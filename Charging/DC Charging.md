@@ -410,12 +410,65 @@ rather than tapering.
 
 ### 5.3 Reference values (Lifeline AGM)
 
-**Charging targets**
+All figures from [Technical Manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Lifeline-Technical-Manual.pdf)
+6-0101 Rev. E §5.4 unless noted. *(The manual numbers two different tables "5-2" —
+charging voltages are Table 5-1, absorption times and conditioning voltages both
+claim 5-2. Cite by section, not table number.)*
 
-- Absorption **14.4 V** at 77 °F, temperature compensated
-- Float **13.2–13.4 V**
-- Full charge = acceptance current tapers to **~0.5% of capacity** and stops falling
-  - 440 Ah bank: **~2.2 A** · 220 Ah string: **~1.1 A** · GPL-27: **~0.5 A**
+**The full-charge criterion — the one everything here turns on**
+
+> *"The battery is considered to be fully charged when the current drops below
+> **0.5% of the battery's rated capacity** (0.5A for a 100Ah battery)."*
+
+- 440 Ah bank: **2.2 A** · 220 Ah string: **1.1 A** · GPL-27 (100 Ah): **0.5 A**
+- *"The absorption stage will typically last **2 – 4 hours** before the current
+  reaches this level."*
+- Confirm by OCV too: fully charged is **2.17 V/cell or higher — 13.0 V for a 12 V
+  battery** — after at least **4 hours** of rest, "regardless of the battery
+  temperature" (FAQ 9).
+
+**Why undercharge compounds** — the manual's own statement of this bank's failure:
+
+> *"If the recharge does not return **102 to 110% of the discharged capacity**, the
+> battery's state of charge will gradually 'walk down' as it is cycled leading to
+> premature failure."*
+
+**Charging voltages** — 77 °F, ± 0.1 V. **For a 6 V battery, divide by 2.**
+
+| | 12 V | 6 V |
+|---|---|---|
+| Absorption | **14.30 V** | 7.15 V |
+| Float | **13.30 V** | 6.65 V |
+
+Temperature-compensated (Table 5-1): at **70 °F — absorption 14.41, float 13.39**;
+at 60 °F, 14.56 / 13.54; at 80 °F, 14.27 / 13.25. Linear coefficient for chargers
+that use one: **0.0022 V/cell/°F — 0.013 V/°F for a 12 V battery**.
+
+> The **14.4 V** figure used throughout this document is the top of the 14.3 ± 0.1
+> tolerance, and is *exactly* right at the 70 °F this compartment runs — Table 5-1
+> gives **14.41 V**. The measured 14.45 V is therefore correct, not high.
+
+**Recommended absorption time, by average depth of discharge**
+
+| Average DOD | Absorption time |
+|---|---|
+| Less than 30% | 2 hours |
+| 30 – 50% | **3 hours** |
+| More than 50% | 4 hours |
+
+> This vindicates raising `Batt AmpHrs` 400 → 1000: it took absorption from 90
+> minutes to **3 hours**, the manual's figure for 30–50% DOD. The manual adds that
+> the time "may need to be fine-tuned… to assure the batteries consistently reach
+> full charge per the criteria given above."
+
+**Charger sizing.** For repetitive cycling deeper than 50% DOD, output should be at
+least **0.2C — 88 A for this 440 Ah bank**; below that "the cycle life of the
+battery may be negatively affected." In-rush tolerance is up to 5C. Recharge time
+≈ [(DOD/100) × Rated Ah ÷ charger amps] + absorb time.
+
+**Storage.** Boost every **90 days**, or when OCV falls to **12.5 V** (6.25 V per
+6 V battery, ≈75% SOC), at **14.4–15.0 V** (7.2–7.5 V) until current falls below
+0.5% of rated capacity.
 
 **Open-circuit voltage after 24 h rest**
 
@@ -454,7 +507,7 @@ figures above are verbatim from the technical note. The
 §5.5 calls the same operation a **Conditioning Charge** — *"an Equalizing Charge
 may be used to provide a Conditioning Charge for Lifeline batteries"* — and
 specifies **8 hours** at **2.58 VPC (15.5 V for a 12 V battery) at 77°F**, with
-the voltage **temperature-compensated** per its Table 5-2:
+the voltage **temperature-compensated** per its §5.5 conditioning table:
 
 | °F | V | °F | V |
 |---|---|---|---|
@@ -469,7 +522,8 @@ voltage by battery temperature, not from anywhere in the band** — 16.3 V is th
 30°F figure, and applying it to a compartment at 70°F is a serious overcharge.
 At the **21°C / 70°F** the Magnum BTS reported, the figure is **15.58 V**.
 
-> ⚠️ **These are 12 V figures, and this bank is 6 V batteries.** Table 5-2 states:
+> ⚠️ **These are 12 V figures, and this bank is 6 V batteries.** Both §5.4 and
+> §5.5 carry the same footnote:
 > *"For a 6 volt battery, divide the voltage by 2."* A series string of two 6 V
 > batteries takes the full 15.58 V across the pair — **7.79 V per battery**. Check
 > each battery against that, not against the string figure.

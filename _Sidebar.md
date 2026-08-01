@@ -1,11 +1,24 @@
 ### [Home](https://github.com/hishma/svpacificloon/wiki/Home)
 
+- **[Charging](https://github.com/hishma/svpacificloon/wiki/Charging)**
+  - **[Solar](https://github.com/hishma/svpacificloon/wiki/Solar)**
+    - [Solar Controller Wiring](https://github.com/hishma/svpacificloon/wiki/Solar-Controller-Wiring)
+    - [Solar Shopping List](https://github.com/hishma/svpacificloon/wiki/Solar-Shopping-List)
+  - [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+  - [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison)
+  - [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging)
+  - [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy)
+  - [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions)
+  - [Documentation Status](https://github.com/hishma/svpacificloon/wiki/Documentation-Status)
+  - [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs)
+  - [LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options)
+  - [Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry)
 - **[Instruments](https://github.com/hishma/svpacificloon/wiki/Instruments)**
   - **[Upgrade Plan](https://github.com/hishma/svpacificloon/wiki/Upgrade-Plan)**
     - **[Archive](https://github.com/hishma/svpacificloon/wiki/Archive)**
       - [IS15 Bringup Checklist](https://github.com/hishma/svpacificloon/wiki/IS15-Bringup-Checklist)
       - [IS15 Depth Display Options](https://github.com/hishma/svpacificloon/wiki/IS15-Depth-Display-Options)
-    - [Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/Upgrade-Strategy)
+    - [Electronics Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/Electronics-Upgrade-Strategy)
   - [Autopilot](https://github.com/hishma/svpacificloon/wiki/Autopilot)
   - [Cable Labels](https://github.com/hishma/svpacificloon/wiki/Cable-Labels)
   - [IS15 Revival](https://github.com/hishma/svpacificloon/wiki/IS15-Revival)

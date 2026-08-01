@@ -1,0 +1,259 @@
+Index and summary for this folder. The detail lives in the documents listed
+below; this page is the orientation.
+
+---
+
+## TL;DR
+
+**The house bank is sulfated, not shorted.** It accepts only 1.5 A after three
+hours of absorption yet rests at 12.68 V — roughly 66–79 Ah locked up as hard
+sulfate. Lifeline publish a procedure for reversing it.
+
+**The cause is now understood, and it's structural.** No charge source terminates
+on acceptance current, and the Magnum skips absorption entirely above 12.8 V —
+which motoring in for 30 minutes guarantees. **The bank has never had a path to a
+complete charge.**
+
+**The plan:**
+
+| | |
+|---|---|
+| **Now** | Millivolt test → split the strings → equalize string A |
+| **Phase 0**, owner, ~$1,000 | WS500 · BMV-712 · solar · battery platform |
+| **Phase 1**, hired, off-season | 2 × LFP Smart 200 Ah + Smart BMS 12/200 + MultiPlus |
+| **Total** | **~$8,500–10,000**, about $1,000/year over the horizon |
+
+**Not doing:** replacing with AGM. It would be all four batteries on a chemistry
+to be abandoned within a year or two.
+
+**Three things still gate the battery order:** daily consumption, the compartment
+height profile, and — now answered — the inverter firmware revision, which came
+back negative.
+
+---
+
+## The documents
+
+| File | What it is |
+|---|---|
+| [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) | The main document — diagnosis, measurements, diagnostic protocol, settings corrections, and the full replacement analysis |
+| [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) | **Start here for the plan.** Component-by-component inventory, the four options assessed, and a phased path to lithium |
+| [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison) | Five battery options priced and compared side by side, with decision logic |
+| [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs) | The **whole** conversion costed — regulator, shore charging, fusing, mounting — not just the battery slice |
+| [LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options) | The detailed reasoning behind the lithium decisions — alternatives considered, criteria applied. Reference, not a plan |
+| [Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry) | Ready-to-send enquiry about upgrading inverter firmware Rev 1.8, with somewhere to record the answers |
+| [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) | **Step-by-step procedure** for splitting, testing and equalizing the existing bank — with decision points |
+| [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) | **Record** of the 30–31 July sessions — what was done, what was found, what's still outstanding |
+| *MC-612 programming procedure* | Field card for reprogramming the Balmar regulator, written to be read on a phone at the boat. ⚠️ **Not in the wiki** — not among the files added. |
+| [Documentation Status](https://github.com/hishma/svpacificloon/wiki/Documentation-Status) | Which components we have manuals and specs for, which we don't, and what still needs identifying |
+| [Solar Shopping List](https://github.com/hishma/svpacificloon/wiki/Solar-Shopping-List) | Parts, what's on hand, what's pending |
+| [Solar Controller Wiring](https://github.com/hishma/svpacificloon/wiki/Solar-Controller-Wiring) | Where the MPPT output lands, fusing and placement rules |
+| *Datasheets and photographs* | ⚠️ **Not in the wiki.** PDFs and images belong in the [manuals repo](https://github.com/hishma/svpacificloon/tree/main/manuals) — a wiki cannot render them. |
+| *Charging manuals* | Magnum MS Series and ME-RC, Balmar MC-612 and Duo Charge, ProMariner ProSafe One, Lifeline technical manual, Beta alternator and belt parts, LFP candidate spec sheets. ⚠️ **Not yet added** — these belong in the [manuals repo](https://github.com/hishma/svpacificloon/tree/main/manuals). |
+
+See [Documentation Status](https://github.com/hishma/svpacificloon/wiki/Documentation-Status) for what each component has
+and hasn't got, and for two files that need renaming or deleting.
+
+---
+
+## The core diagnosis
+
+**Three findings, the first two causally linked.**
+
+**A battery has failed.** Position 3 will not hold charge and position 4 is driven
+far above what a 6 V AGM can sit at. Measured immediately after a complete shore
+charge on 30 July: **6.06 V and 6.81 V** — a 0.75 V split, against **6.49 / 6.39**
+for string A. Because the strings are paralleled, string B caps the whole bank —
+and **the imbalance widens under charge, so every cycle damages position 4
+further.**
+
+**But the root cause is systemic, not the battery.** No charge source on the boat
+terminates absorption on acceptance current. The MC-612 terminates on field
+percentage and holds absorption at 14.18 V against a 14.4 V requirement; the
+Magnum terminates on a 1.5-hour timer that turns out to be a *derived* value, not
+a chosen one — the ME-RC has no absorb-time setting, only a bank-capacity figure
+it looks the duration up from. Chronic undercharge is the primary failure mode
+for Lifeline AGMs, and it is the most likely reason a battery failed at four
+years instead of eight.
+
+**Settings read at the panel 30 July 2026 narrowed this.** The Magnum is on
+`AGM 1` with a working temperature sensor, landing absorption at ~14.42 V against
+a measured 14.45 V — right on Lifeline spec. **Its absorption voltage was never
+the problem; the 90-minute duration was.** `Batt AmpHrs` has since been raised
+from 400 to 1000, doubling absorption to 3 hours.
+
+**And the Magnum has a second undercharge path.** Confirmed from the manuals: on
+connecting shore power the charger reads resting voltage, and **above 12.8 V it
+skips bulk and absorption entirely and floats.** A partially charged bank arriving
+at the dock above that threshold never gets an absorption cycle at all —
+independent of how the absorb time is set, and not adjustable. Some "complete"
+shore charges will have delivered nothing but float.
+
+**Caveat.** Every measurement in §4 was taken with the Nanopulser injecting
+10 kHz across the bank. The diagnosis is formally blocked until the full set is
+repeated with it removed.
+
+**Consequence — and the 31 July measurements largely answered it.** Earlier
+revisions called the bank at or near end of service. **The evidence now points to
+sulfation rather than a shorted cell**, which is treatable.
+
+After a full charge cycle the bank **accepted only 1.5 A** — below the 2.2 A
+end-amps figure, so it takes no more charge — yet **rests at 12.68 V**, around
+82–85% SOC. *"A sulfated battery will be 'finished' charging, yet only have an OCV
+of 12.2–12.5 volts"* is Lifeline's own description. Roughly **66–79 Ah is locked up
+as hard sulfate**, and **Lifeline recommend equalizing their AGMs** — 15.5–16.3 V
+for 6–8 hours — to reverse exactly that.
+
+⚠️ **But not on the assembled bank.** Position 4 still rests at 6.66 V, above what
+a 6 V AGM can hold unaided, so string A is still feeding string B. **Split the
+strings first**, then equalize string A on its own.
+
+If replacement is the answer, Lifeline prohibit mixing new and old within a bank —
+so it is all four.
+
+---
+
+## The four workstreams
+
+| Thread | State |
+|---|---|
+| **Diagnostics** (§8) | Protocol written, not executed. The millivolt drop test and the isolated-battery test are the two that matter |
+| **Settings corrections** (§11) | Fully specified, field card ready. Path A — the PRG-4 → PRG-2 preset swap — is the low-effort route for a bank being replaced within a year. §11.2 rewritten against the Magnum manuals: absorption time is not a settable parameter, it is a lookup from the declared bank capacity |
+| **Solar** | Two SmartSolar 75/10 and 145 W of SunPower flex. Blocked on the ANL stud size and on cable OD against the 6 mm gland ports |
+| **Replacement** (§12) | Converged on Option B — see below |
+
+**The solar finding worth repeating:** the MPPTs are the only charge source on
+this boat capable of terminating absorption on tail current — the criterion whose
+absence caused everything above. Set it deliberately; do not leave absorption on
+Victron's adaptive default, which reproduces the same early-termination failure by
+a third route.
+
+---
+
+## Where the replacement decision landed
+
+**Option B — two Victron LFP Smart 200 Ah plus a Smart BMS 12/200.** Roughly
+$2,700–3,400 for 400 Ah, and the best fit in the envelope: side-mounted they
+stand 5.98 in high against 10 in available, 25.28 in of the 28 in width.
+
+The pre-disconnect signal — a BMS that commands charge sources to stand down
+rather than opening a contactor unannounced — was the criterion that eliminated
+the sealed drop-ins. Then two later findings reshuffled the rest:
+
+- **Heating stopped being a differentiator.** The compartment sits at or below the
+  waterline, local water rarely drops below 40 °F, the boat winters on shore
+  power, and the failure mode is benign — charging is blocked, nothing is
+  damaged. Epoch lost its main advantage.
+- **The Smart BMS 12/200 dissolves the load-dump problem in hardware.** It sits
+  between the alternator and the lithium bank, so the alternator never loses its
+  load. That collapsed the closed-loop CAN argument, which had been the main
+  technical case for the ARCO Zeus over the Wakespeed WS500.
+- **Then §12.5 was rewritten against both manufacturers' own datasheets, and the
+  recommendation reversed to the WS500.** Five claimed Zeus advantages did not
+  survive — Victron CAN, NMEA 2000, size, field polarity and the discrete BMS
+  input are all on both. What remains is a narrower trade: the Zeus is the better
+  instrument, the WS500 the better regulator.
+
+**The ingress counter-argument largely collapsed on 30 July.** It had been the
+strongest case for Option C — IP22 on the Smart line against IP65 on NG. But
+Victron's BMS datasheet shows the **Smart BMS 12/200 is IP65 while NG's mandatory
+Lynx Smart BMS is IP22.** Neither option is a sealed system; one has sealed
+batteries and an unsealed BMS, the other the reverse.
+
+**Real pricing settled it — on space and system cost, not architecture.** With
+Fisheries figures for every component, 400 Ah costs **$3,023 as Option B** against
+**$3,691–3,904 as Option C**. The Lynx was overpriced in the old estimate by half,
+but it *"is part of the Lynx Distribution System"* and needs one or two
+distributors alongside it, so system-to-system the gap is **$667–880** — or
+**$517–730** once B is given a SmartShunt for SOC parity.
+
+C is the better-integrated system: native NMEA 2000, SOC built in, a contactor as
+main switch, a pre-charge circuit, and no 100 A alternator ceiling. **But it needs
+two or three modules mounted where B needs one**, in a compartment whose batteries
+alone take 25 of 28 inches. **Conclusion: B** — with C deserving another look if
+the unmeasured height profile turns out more generous than assumed.
+
+---
+
+## What is actually blocking
+
+**Gating the battery order — one of three now answered:**
+
+1. **Daily amp-hour consumption.** ⏳ *Being measured this weekend* — departure,
+   24 h and 48 h readings off the Xantrex, plus fridge duty cycle.
+2. **Clear height at 12 in of depth.** ⚠️ **Untouched, and now the only original
+   blocker with no plan against it.** The floor follows the hull curve, so the
+   nominal 10 in figure is not the binding measurement. A height profile at 8, 10,
+   12 and 14 in of depth converts the compartment from one ambiguous number into a
+   shape any candidate can be checked against.
+3. ~~MS2012 inverter software revision~~ — **ANSWERED: Rev 1.8**, below Level 1.
+   `Custom` is unavailable, so **the MS2012 cannot be set to LFP voltages and does
+   not carry over.** Every lithium option now also needs a replacement charger, or
+   unbundling into a separate charger and inverter. That cost is not yet in the
+   comparison table.
+
+**Answered 30 July 2026, at the panel:**
+
+- **Battery type is `AGM 1`**, not the Flooded default, and the Magnum BTS works
+  (21 °C). Absorption lands at ~14.42 V predicted against 14.45 V measured —
+  correct. The fault was duration alone.
+- **`Batt AmpHrs` raised 400 → 1000**, doubling absorption from 90 to 180 minutes.
+  1000 was the maximum selectable; the old firmware caps it.
+- **The MC-TS-B was found** — on the house bank, but wired to terminal #14, which
+  does over-temperature shutdown only. **There has never been any cold-weather
+  compensation on the alternator side.** Moving one lead to #15 fixes it, and it's
+  the cheapest improvement available.
+- **MC-TS-A is installed.** All three temperature sensors exist.
+- **Alternator identified: Mahle AAK4855**, P/N 11.204.479. A real spec may be
+  obtainable under the Mahle number.
+- **Nanopulser removed.** The rest measurement set is finally obtainable.
+- **ANL stud is 5/16"** — the bus bar order is unblocked.
+
+**Still outstanding on the boat, and cheap:**
+
+- **String B is not yet split.** Post-charge readings on 30 July show position 4
+  driven to **6.81 V** and position 3 at 6.06 — a 0.75 V split, wider than
+  before. **Each charge cycle is damaging position 4.**
+- **0.3 A residual draw** with everything off — 7.2 Ah/day, source unidentified.
+- **Equalization is on the table** — and an earlier note here saying otherwise was
+  wrong. Lifeline recommend **15.5–16.3 V for 6–8 hours** on their AGMs,
+  explicitly for sailing vessels that can't fully recharge daily. `AGM 1` is
+  therefore the right setting to keep. ⚠️ **But not until the strings are split** —
+  15.5 V across the present bank would drive position 4 above 8 V. See §9.7.
+- The Duo Charge still draws ~500 mA standby: 12 Ah/day, 5.5% of a 220 Ah bank
+  every day the boat sits. The largest confirmed drain.
+- The inverter's **off-state** draw is unspecified in both manuals and unmeasured.
+  Switching it off at the ME-RC does not disconnect it from the battery. (The
+  25 W no-load figure applies only while inverting, and current practice already
+  avoids that.)
+
+The full list is §14 of the main document.
+
+---
+
+## What happens next
+
+The sequence is in [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions),
+which now runs from Thursday's completed session through to equalization.
+
+| When | What | Answers |
+|---|---|---|
+| **Before Friday** | Email Sensata and Lifeline · search the Mahle spec · order the bus bar | — |
+| **Friday evening** | 24 h rest readings · Lifeline's sulfation test · Duo Charge LED · raise Charge Rate and LBCO · restart the charge | Is the bank sulfated? What program is the Duo Charge on? |
+| **Friday +3 h** | **Tail current during absorption** | **Is the bank recoverable or finished?** |
+| **Sat–Sun** | Consumption log · fridge duty cycle | Daily Ah — blocker #1 |
+| **After the weekend** | Split the strings → rest → self-discharge test → equalize | Sulfation or internal short? |
+
+**The two questions that matter most both get answered in the next four days:**
+whether the bank can be recovered, and what the boat actually consumes. Everything
+after that is a decision rather than an investigation.
+
+Two jobs also emerged from Thursday's readings and are recorded in the card:
+**moving the MC-TS-B lead from terminal #14 to #15** — the alternator has never had
+cold-weather compensation — and **tracing the 0.3 A residual draw**.
+
+---
+
+## Subfolder
+
+- [**Solar**](https://github.com/hishma/svpacificloon/wiki/Solar) — the solar install: parts, wiring, and what it's blocked on.

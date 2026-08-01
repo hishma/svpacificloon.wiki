@@ -1,0 +1,691 @@
+Component-by-component inventory and a phased path to lithium.
+Written 31 July 2026.
+
+Companion to [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) (diagnosis
+and detail), [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison)
+(battery options) and [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs)
+(costs).
+
+---
+
+## TL;DR
+
+- **Split the bank now, convert to lithium off-season. Do not buy AGM** — it would
+  be all four batteries spent on a chemistry to be abandoned within a year or two
+- **The kit:** 2 × Victron LFP Smart 200 Ah + Smart BMS 12/200 · Wakespeed WS500 ·
+  MultiPlus 12/1200/50-16 · BMV-712. Alternator direct to the bank through the BMS
+- **Phase 0, owner-installed, ~$1,000** — WS500, BMV-712, solar, battery platform.
+  All of it carries into the conversion unchanged
+- **Phase 0+, optional, ~$815** — bring the MultiPlus forward. Net cost after the
+  labour it saves is only ~$165–315
+- **Phase 1, hired for insurance, ~$4,200–4,500 + 15–25 hrs labour** — batteries and
+  BMS only, the narrowest possible scope
+- **~$8,500–10,000 all-in**, or about $1,000/year over the horizon
+- **Your guidelines decided two things:** wariness of software complexity settles
+  Option B over C, and the WS500 over the Zeus
+
+---
+
+## 1. The frame
+
+**Where the boat is.** The house bank is failing. Recovery is possible but a long
+shot. Chronic undercharging caused it, and the corrections now being made are
+partly to rescue what remains and mostly to protect what replaces it.
+
+**Where it's going.** Lithium, before retirement in 2–3 years, while income
+exists. Then long-distance cruising: days at sail or anchor, limited shore power,
+limited solar, and **less motoring than now**.
+
+**When the work happens.** Not mid-season — there are trips booked and labour is
+scarce in summer. **Off-season, with a hired installer**, for insurance reasons.
+
+### The guidelines, and what each one decides
+
+These are not preferences to note and forget. Several of them settle open
+questions in the other documents.
+
+| Guideline | What it decides |
+|---|---|
+| **Complexity and software dependence concern me** | **Option B over Option C**, decisively — see §4. Also **WS500 over Zeus** |
+| **Offshore and remote — maintenance is hard** | Favours hardware protection over CAN choreography, and devices with hardware fallbacks |
+| **Maintainability is prime** | **Replace the two unsupported instruments.** A Xantrex with no model number and an Ample Power monitor from a defunct vendor are liabilities |
+| **Space is at a premium** | Option B fits; Option C needs a busbar system and distributors |
+| **Power needs will grow** | The 145 W array will want expanding — and the 75/10 controllers cap that (§5.9) |
+| **Less motoring** | **The strongest single argument for lithium** — see §3 |
+| **Last boat, ~10 year horizon** | Do it once, properly. **Do not spend on AGM** |
+| **Competent, but don't want to be overwhelmed** | Fewer boxes, fewer protocols, more hardware interlocks |
+
+---
+
+## 2. The four options
+
+| | Option | Verdict |
+|---|---|---|
+| 1 | **Do nothing for now** | ❌ Position 4 is driven to 6.81 V on every charge cycle. Each one damages it further |
+| 2 | **Split the bank** — isolate string B, run on string A (220 Ah) | ✅ **Do this now.** Stops the damage, and the absorption fix already made is *complete* at 220 Ah |
+| 3 | **Replace the whole bank with AGM** | ❌ **Strategically wrong.** Lifeline prohibit mixing, so it is all four batteries — spent on a chemistry to be abandoned within 1–2 years. Only defensible if lithium were 5+ years away. It isn't |
+| 4 | **Upgrade to lithium** | ✅ **The destination.** Off-season, as one hired job |
+
+**So the answer is 2 now, 4 in the off-season** — and option 3 is the one to
+actively avoid.
+
+---
+
+## 3. Why lithium serves the retirement plan specifically
+
+Beyond the general case, three things map directly onto "days at anchor, limited
+solar, less motoring":
+
+**No absorption tail.** This is the big one. An AGM bank needs 3–4 hours at
+absorption voltage to finish, and the last 20% comes in at a trickle — which is
+why a one-hour engine run barely helps. **LFP accepts everything the alternator
+can give, right up to full.** An hour of motoring puts in ~80–95 Ah instead of
+tapering to nothing. That single property is the difference between motoring to
+charge and motoring to move.
+
+**No penalty for partial state of charge.** Sitting at 60% for a week is fatal to
+lead-acid and irrelevant to lithium. Anchoring out for days stops being a
+maintenance problem.
+
+**A small array does proportionally more.** Every amp-hour the panels make goes
+in, rather than being wasted trying to complete a tail the array cannot sustain.
+
+---
+
+## 4. What the guidelines do to the battery choice
+
+The comparison document had Option B (LFP Smart + Smart BMS 12/200) ahead of
+Option C (NG + Lynx) on space and system cost. **The stated guidelines widen that
+gap considerably.**
+
+| | **B — LFP Smart + Smart BMS 12/200** | **C — NG + Lynx Smart BMS NG** |
+|---|---|---|
+| Boxes to fit | **One BMS** | BMS + 1–2 distributors (+ GX for DVCC) |
+| Protection mechanism | **Hardware** — current limiting, contacts | CAN, DVCC, software choreography |
+| Software dependence | Bluetooth for config, otherwise autonomous | DVCC is the intended architecture |
+| Failure modes to understand | Few | More, and more interacting |
+| Offshore serviceability | Fewer parts, simpler diagnosis | More parts, more protocol |
+
+> **"Complexity concerns me, as does over-reliance on technology and software"
+> reads as a specification, and Option B meets it.** C is the better-integrated
+> system for someone who wants integration. B is the better system for someone
+> who wants to understand it at 3 a.m. in a remote anchorage.
+
+**Recommendation: Option B**, and the guidelines make it a clearer call than cost
+alone did.
+
+---
+
+## 5. Component inventory
+
+Each component: what's there, what happens on the AGM path, what happens on the
+lithium path, and which phase it belongs to.
+
+### 5.1 House bank batteries
+
+| | |
+|---|---|
+| **Now** | 4 × Lifeline GPL-4CT, 6 V AGM, 440 Ah, 2S2P. Installed May 2022. **Position 3 failing, position 4 damaged** |
+| **Option 2** | Split — run on string A, ~220 Ah (110 usable) |
+| **Option 4** | **2 × Victron LFP Smart 200 Ah = 400 Ah.** Side-mounted, 25.28 × 5.98 in |
+| **Phase** | Split **now**; replace **off-season** |
+
+*Capacity note: 400 Ah LFP with ~80% usable is roughly **320 Ah usable against
+220 Ah** from the current bank at 50% DoD. Nearly a 50% increase in real capacity,
+which addresses "power needs will grow."*
+
+### 5.2 Start battery
+
+| | |
+|---|---|
+| **Now** | Lifeline GPL-27, 12 V AGM, 745 CCA. Installed Nov 2024. Healthy |
+| **Both paths** | **Keep. AGM is correct for a cranking battery** — lithium is the wrong chemistry for engine starting |
+| **Under lithium** | Gains a second job: **permanently on the alternator bus as the load-dump sink**, so the alternator never loses its load |
+| **Phase** | No action |
+
+### 5.3 Battery combiner
+
+| | |
+|---|---|
+| **Now** | Balmar DDC-12/24 Digital Duo Charge, 30 A. ~500 mA standby draw. Charges start battery from house bank |
+| **AGM path** | Set battery program to **#6 AGM** (§11.3). Fit a toggle for the standby draw |
+| **Lithium path** | ⚠️ **Removed, not replaced.** The Smart BMS 12/200 has a **dedicated alternator input**: the alternator feeds the start battery directly, and the BMS current-limits what passes to the lithium bank while blocking reverse current. **No combiner needed.** Shore-side top-up comes from the MultiPlus's **1 A starter output** |
+| **Phase** | Program check now; removal **off-season** |
+
+> **This is a genuine simplification** — one device disappears with nothing taking
+> its place. Worth confirming with Victron at design time, but it is the documented
+> architecture.
+
+### 5.4 Alternator regulator
+
+| | |
+|---|---|
+| **Now** | Balmar MC-612. Confirmed live — field wire landed, `FE` responds. **MC-TS-B on terminal #14 (over-temp only), so no temperature compensation has ever run** |
+| **AGM path** | §11.1 corrections, and **move the MC-TS-B lead to #15** |
+| **Lithium path** | **Replace with a Wakespeed WS500.** Current-based regulation, alternator temperature regulation, and a **DIP-switch hardware fallback** |
+| **Phase** | ⭐ **Phase 0 — install the WS500 now.** See below |
+
+> ### The WS500 is the best early-install candidate on the list
+>
+> It is **the only component where early installation has real benefit and zero
+> waste.** Install it on AGM now, flip the DIP switches to a LiFePO4 preset at
+> conversion — same unit, same shunt, same sensors, same wiring. Nothing gets done
+> twice.
+>
+> **What it fixes that nothing else can.** The MultiPlus does **not** do
+> tail-current termination (checked 31 July), so replacing the shore charger leaves
+> §1 unsolved. **The WS500 does** — it regulates on current, voltage and
+> temperature together and can end absorption at the end-amps figure, ~1.1 A on a
+> 220 Ah string. That is the criterion whose absence caused this failure, applied
+> to one of the two main charge sources.
+>
+> Plus: proper battery temperature compensation, replacing a sensor that has been
+> on the wrong terminal since installation; **active** alternator temperature
+> regulation rather than a cutback, which matters when no Mahle output curve
+> exists; and **Adaptive Idle**, which sheds alternator load at low RPM — a real
+> feature on a 30 hp B30 pulling a 120 A alternator.
+>
+> **Design detail to settle before ordering:** the WS500 needs a shunt. Whether it
+> can share the existing house shunt or wants its own affects both cost and the
+> Phase 1 SmartShunt decision.
+>
+> ### ⭐ And it shares a location with the solar install
+>
+> **The MC-612 panel is where the Balmar units live and where both MPPTs are going**
+> — *"mounting at the MC-612 panel (ventilated, next to bank)."* So the sequence
+> matters:
+>
+> - **Solar first, WS500 later** → mount two controllers, then disturb them to fit a
+>   regulator with different wiring and different access needs
+> - **Planned together** → one layout exercise, one set of holes
+>
+> **The access requirement changes too.** The MC-612 field card's "mount it where the
+> RED dot is reachable" consideration disappears — the WS500 needs reachable **DIP
+> switches and a USB port** instead. Same problem if discovered after drilling.
+>
+> **And the Duo Charge's space is temporary** — it disappears at conversion, not
+> replaced. Worth knowing which real estate frees up later.
+>
+> **Practical answer: plan the whole panel layout once, now** — WS500, both MPPTs,
+> and the Duo Charge's eventual departure — then install as parts arrive. Solar
+> needn't wait on a regulator order, and nothing gets mounted twice. **This argues
+> for ordering the WS500 sooner rather than later**, since a job you are about to
+> start depends on its footprint.
+
+**Why WS500 rather than Zeus, given these guidelines:** §12.5 found the two closer
+than first thought once both datasheets were read. But the WS500 has **DIP switches
+plus USB** — it can be set to a sane profile with no software at all — where the
+Zeus is app-first. §12.10's service-life argument and "over-reliance on software"
+are the same concern, and they point the same way. Add a longer marine track
+record for a device whose failure mode is a destroyed alternator.
+
+### 5.5 Alternator
+
+| | |
+|---|---|
+| **Now** | **Mahle AAK4855**, 14 V / 120 A, P/N 11.204.479. New October 2025 with the repower. 6PK serpentine belt upgrade fitted |
+| **Both paths** | **Keep — no change.** Correctly sized at 27% of 440 Ah, and the belt already carries it |
+| **Phase** | No action |
+
+*Expect ~80–95 A sustained rather than 120 A nameplate. Under lithium that current
+flows until the bank is nearly full, rather than tapering — which is the whole
+point.*
+
+### 5.6 Charger / inverter and remote
+
+| | |
+|---|---|
+| **Now** | Magnum MS2012, 2000 W / 100 A charger, with ME-RC remote. **Inverter firmware Rev 1.8 — below every compatibility tier, so LFP voltages cannot be set** |
+| **AGM path** | **Adequate as now corrected.** `Batt AmpHrs` at 1000 gives 180 min absorption, which is *complete* for a 220 Ah string |
+| **Lithium path** | **Victron MultiPlus 12/1200/50-16** (`PMP122120100`, $445.29) plus control — see below |
+| **Phase** | **Off-season, with the conversion** |
+
+> ### Control: both the DMC *and* the Cerbo — and no GX Touch
+>
+> | Item | Part | Price |
+> |---|---|---|
+> | Digital Multi Control 200/200A GX | `DMC000200010R` | **$120.48** |
+> | Cerbo GX MK2 | `BPP900450110` | **$249.45** |
+> | MK3-USB-C | `ASS030140030` | **$61.03** |
+> | ~~GX Touch 50~~ | `BPP900455050` | ~~$201.27~~ **not needed** |
+>
+> **The DMC gives the physical switch and shore-current dial** — the control you can
+> operate without a phone, which is what the wariness of software dependence
+> actually asks for. **The Cerbo adds solar monitoring, VRM and N2K output onto
+> displays already aboard** — which is exactly why the GX Touch is redundant.
+>
+> **Together $369.93, against $450.72 for Cerbo + Touch with no physical switch.**
+> Cheaper and better matched to the guidelines.
+>
+> **Keep the MK3-USB even with a Cerbo** — direct local configuration rather than
+> depending on VRM and a network connection.
+>
+> ⚠️ **Verify the daisy-chain before ordering.** The MultiPlus has **one** VE.Bus
+> RJ45 port. The DMC normally has two sockets so the Cerbo can pass through — if
+> not, a VE.Bus splitter is required.
+>
+> ❌ **No battery temperature sensor.** LFP wants compensation *off* and the BMS
+> handles over-temperature; fitting one would reintroduce what you don't want.
+
+**Why not now:** the charging deficiency on a split bank is already fixed, the
+3c/3d choice benefits from Friday's reading, and a mid-season swap costs downtime
+during booked trips. See the cost sheet's timing note.
+
+> ### The case is broader than "it can't do LFP"
+>
+> That framing undersells it. The MS2012's problems are **properties of the
+> machine**, not settings — and **Phase 0 can work around them but cannot fix
+> them:**
+>
+> | Problem | Fixable? |
+> |---|---|
+> | **Display reads ~0.16 V high** | ❌ No calibration function. *Phase 0's BMV-712 makes it irrelevant — you stop reading the Magnum for numbers* |
+> | **Internal sense of unknown accuracy** | ❌ **Not fixable by any external instrument.** It decides bulk-versus-float |
+> | **Skips absorption above 12.8 V** | ❌ Firmware |
+> | **Absorption on a timer, never on current** | ❌ Firmware — and the ME-RC ammeter cannot resolve below ~10 A anyway |
+> | **Re-bulk at 12.1 V, re-float at 12.7 V** | ❌ Fixed thresholds |
+> | **`Batt AmpHrs` capped at 1000** where 2500 is documented | ❌ Rev 1.8 |
+>
+> **So the argument is not only that it blocks lithium. It is that its decisions
+> cannot be trusted or verified**, on firmware sitting below every documented
+> compatibility tier.
+>
+> **What Phase 0 does buy:** the BMV-712 lets you *time* the shore connection —
+> read the true voltage, connect when genuinely below ~12.60 V, and get a real
+> charge cycle. That converts an improvised load-and-retry into something you
+> simply know. A workaround, and a good one, but still a workaround.
+
+### 5.7 Galvanic isolator
+
+| | |
+|---|---|
+| **Now** | **ProMariner ProSafe One, 30 A** — isolator at the shore inlet, control module at the AC mains, remote display above the panel. Matches the 30 A inlet ✅ |
+| **Both paths** | **No action.** AC-side only, unaffected by any battery decision |
+| **Phase** | None |
+
+### 5.8 Shunts and monitoring
+
+| | |
+|---|---|
+| **Now** | **House:** Xantrex — no model number on the unit, generic manual, may never satisfy its own sync criteria. **Start:** Ample Power "Energy Monitor" — vendor long defunct. **Neither shunt has readable markings** |
+| **AGM path** | Live with them, but treat readings as indicative |
+| **Lithium path** | **Replace both with one Victron BMV-712** — see below |
+| **Phase** | ⭐ **Consider Phase 0** — the measurement it provides gates everything else |
+
+> **"Maintainability is a prime concern" applies directly here.** Two primary
+> instruments with no manuals, no model numbers and no vendors are exactly the
+> liability that guideline is about. They are also the instruments the whole
+> diagnosis depends on.
+>
+> ### BMV-712 *or* SmartShunt — one purchase, not two
+>
+> **These are the same product family and both include the shunt.** The choice is
+> between them, not a pair:
+>
+> | | Shunt included | Display |
+> |---|---|---|
+> | SmartShunt | ✅ | ❌ Bluetooth only |
+> | **BMV-712** | ✅ | ✅ **physical gauge head** |
+>
+> **Choose the BMV-712.** A SmartShunt is Bluetooth-only, so replacing the Xantrex
+> with one means losing the at-a-glance panel gauge and reaching for a phone.
+> **Against the stated wariness of over-reliance on technology and software that is
+> the wrong trade** — and offshore a phone can be flat, dead or overboard.
+>
+> The BMV-712 does everything the SmartShunt does, plus a gauge you can read.
+> **Its shunt is what the WS500 senses across**, since the WS500 ships without one.
+>
+> **And its auxiliary input monitors a second battery's voltage**, so one device
+> covers:
+>
+> | | |
+> |---|---|
+> | **House bank** | SOC, amp-hours, current, voltage, history |
+> | **Start battery** | Voltage, on the same head |
+>
+> That retires the **Ample Power Energy Monitor** as well — the defunct-vendor
+> instrument with no manual. *The aux input gives voltage rather than amp-hours for
+> the second battery; on a start battery that is the number that matters.*
+>
+> **Two for one, both unsupported instruments gone, and a physical gauge retained.**
+>
+*Panel note: the Xantrex is a round instrument with a square bezel, and the BMV-712
+head mounts in a standard round gauge hole. **Not a concern** — an adapter or blank
+is trivial either way.*
+
+### 5.9 Solar
+
+| | |
+|---|---|
+| **Now** | **Fully purchased, nothing outstanding.** 2 × Victron SmartSolar MPPT 75/10, SunPower 50 W and 95 W panels, EGIS 4703-025 breakers, EGIS 6100-004 bus onto the ANL stud, cable, glands and consumables. **Awaiting installation only** |
+| **Both paths** | **Install now.** Chemistry-agnostic, no rework beyond settings |
+| **Settings** | AGM: 14.4 V, fixed 2–3 h absorption, tail current 1.1 A on string A, temperature compensation on. **LFP: 14.2 V, 15 min, float 13.5 V, temperature compensation OFF** |
+| **Phase** | **Now** |
+
+**Three things worth knowing:**
+
+- **The MPPTs are the only charge source on this boat that terminates on tail
+  current** — the criterion §1 identifies as missing everywhere. Confirmed 31 July
+  that the MultiPlus does not do it either, so this stays true after the
+  conversion.
+- **Do not use adaptive absorption.** It derives duration from morning voltage and
+  can collapse to an hour — the same failure that killed the bank.
+- **The 75/10 controllers cap expansion at 10 A each — accepted.** Larger panels
+  later would mean replacing them, which is fine: they are inexpensive, and **the
+  architecture stays right regardless of size.** §11.4's case for one controller
+  per panel is about differential shading between foredeck and bimini, not
+  capacity — so a future upgrade is *two larger controllers*, not one big one.
+
+---
+
+## 6. The phased plan
+
+**Capability is not the constraint — insurance is.** All of this work is within
+owner competence; the lithium installation is hired **solely for insurance
+reasons**. So the split between phases is about *what is worth doing when*, not
+about what can be done.
+
+> ### Installer selection is itself a requirement
+>
+> **Find someone who will let you be actively involved**, so you understand the
+> system well enough to maintain it. That is not a universal willingness — many
+> yards prefer to work unobserved — so it belongs in the selection criteria
+> alongside price and availability.
+>
+> It also serves the **"maintainability is prime"** guideline more directly than
+> any component choice: being present at commissioning is how a system stops being
+> a black box. Pair it with the §12.10 practice of **recording every setting in
+> writing at commissioning** — a markdown file with each parameter and its value,
+> so a replacement device can be set to match years later.
+
+> ### Phase 0's physical work is one project, in one area
+>
+> The MC-612 panel hosts the Balmar units, both MPPTs are going there, **and the
+> shunt is in the same general location.** So the WS500, the SmartShunt and the
+> solar install are not three jobs — they are one layout exercise and one work
+> session.
+>
+> **Settle on paper first:**
+>
+> 1. **Panel layout** — WS500 (DIP switches and USB reachable), both MPPTs, and the
+>    Duo Charge's eventual departure
+>
+>    ⚠️ **Take this seriously — there is already a cautionary example aboard.** On
+>    31 July the Duo Charge's startup LED could not be read with confidence, and
+>    **programming it would require uninstalling the unit and its neighbours.**
+>    Everything mounted in Phase 0 must be **readable and configurable in place**:
+>    the WS500's DIP switches and USB port, the BMV-712's rear connections, the
+>    Cerbo's ports.
+> 2. **The shunt question — answered from the WS500 manual, 31 July.** The WS500
+>    **taps** a shunt via two sense wires (purple = high, grey = low, 16 ga) rather
+>    than being one. *"Only one shunt is required for regulator operation"*, and it
+>    may go on **either the positive or negative line**. Default rating **500 A /
+>    50 mV**, calibratable. **The shunt is not included.**
+>
+>    **The Victron BMV-712's shunt is also 500 A / 50 mV** — the WS500's default
+>    exactly. So one shunt should serve both: the BMV monitors across it while the
+>    WS500 senses the same millivolt drop. *Neither manufacturer documents that
+>    pairing, so verify before committing; two shunts in series is the conservative
+>    fallback.*
+>
+>    Extend sense wires with **twisted pair**; shielded is acceptable with the
+>    **shield grounded at one end only**.
+> 3. ⚠️ **Determine the alternator's field polarity — P-type or N-type.** Wakespeed
+>    supply **different harnesses** (the manual lists PH and NH variants) and the
+>    right one must be ordered. The MC-612 is currently driving the Mahle, so the
+>    answer exists on the boat. *(The Zeus ships with both harnesses included — a
+>    minor point in its favour if this proves awkward to establish.)*
+> 4. **Then order**, and install as parts arrive
+>
+> *Nothing gets mounted twice, and everything installed carries to lithium
+> unchanged.*
+
+### Phase 0 — owner, this season and autumn *(no hired labour, no disruption)*
+
+**Hardware cost: $733.21.** Fisheries Supply, 31 July 2026.
+
+| Item | Price |
+|---|---|
+| Wakespeed WS500 | **$584.99** |
+| Victron BMV-712 | **$148.22** |
+| Solar | **$0 — everything already purchased** |
+| Shunt for the WS500 | **$0 — shared with the BMV's** |
+| **Hardware total** | **$733.21** |
+| Consumables and incidentals | ≈ $150–270 |
+| **Realistic all-in** | **~$1,000** |
+
+*Incidentals: a **3 A ATC fuse and sealed holder** for the WS500's battery sense
+wire (specified in its manual), **twisted-pair instrument cable** to extend the
+shunt sense wires, 14 ga wire, lugs and heat shrink for harness extensions, a
+**panel adapter or blank** where the Xantrex comes out, plus clamps, ties and
+terminal protection.*
+
+> **For $733 and owner labour, Phase 0 buys:** the alternator side of §1 fixed
+> (tail-current termination), trustworthy consumption data, two unsupported
+> instruments retired, a physical gauge retained, and the solar array finally
+> running. **All of it carries into the lithium conversion unchanged.**
+
+| | Task | Why now |
+|---|---|---|
+| ⬜ | **Finish the diagnosis** — Friday's readings, weekend consumption log | Gates everything below |
+| ⬜ | **Split the bank** — isolate string B (§9.1) | Stops the damage to position 4 |
+| ⬜ | **Install the solar** — everything is bought | Chemistry-agnostic, and the only tail-current-capable source |
+| ⭐ | **Install the Wakespeed WS500** | **Fixes the alternator side of §1.** Carries to lithium with a DIP-switch change — no rework |
+| ⬜ | **Move the MC-TS-B lead from #14 to #15** | Restores cold-weather compensation for autumn *(moot if the WS500 goes in first — it brings its own sensing)* |
+| ⬜ | **Set the Duo Charge to program #6 (AGM)** if it isn't | It has been running a lead-acid profile into an AGM start battery |
+| ⬜ | Trace the 0.3 A residual draw | 7.2 Ah/day, source unknown |
+| ⭐ | **Consider bringing the battery monitor forward** — BMV-712 | See below |
+| ⭐ | **Measure the compartment height profile, then build the battery platform** | See below |
+
+> ### Build the battery platform in Phase 0, not Phase 1
+>
+> The compartment floor follows the hull curve and the batteries go in
+> side-mounted, so a platform or cradle is needed. **Doing it yourself, in advance,
+> takes the single most under-quoted item out of the hired scope** — and it is the
+> part not visible until the old batteries are out.
+>
+> 1. **Measure** clear height at 8, 10, 12 and 14 in of depth
+> 2. **Design and build** for 2 × LFP Smart 200 Ah side-mounted —
+>    **12.64 in wide × 5.98 in high × 9.33 in deep** each
+> 3. **Fit-check** when the batteries arrive
+> 4. The installer then does electrical work on a prepared compartment
+>
+> **It also derisks the decision.** Any nasty surprise in that compartment surfaces
+> *months* before the conversion rather than with an electrician on the clock — and
+> if the space turns out more generous than assumed, Option C comes back into play
+> while there is still time to change course.
+
+> ### The battery monitor is worth pulling into Phase 0
+>
+> **Daily consumption is the top blocking item for the whole battery decision — and
+> the instrument measuring it cannot be trusted.** The Xantrex has no model number,
+> a generic manual, an ambiguous 90 Ah reading, and may never satisfy its own sync
+> criteria.
+>
+> A **BMV-712** (see §5.8) is inexpensive, **carries to lithium with no rework**, and
+> buys four things at once:
+>
+> - **Trustworthy consumption data** — the input everything else depends on
+> - **Bank voltage and temperature to the MPPTs over VE.Smart**, which the Xantrex
+>   cannot provide, so the solar install lands better
+> - **A shunt the WS500 can share** — 500 A / 50 mV, matching its default exactly
+> - **Both unsupported instruments retired**, per the maintainability guideline
+>
+> *Fitting it before the weekend log would give a measurement worth relying on.
+> Fitting it after means repeating the exercise.*
+
+*None of this is wasted under the lithium path. The MC-TS-B lead is the only item
+that reverses, and it is one wire — or superseded entirely by the WS500.*
+
+### Phase 0+ — an option: bring the inverter/charger forward
+
+*Not the base plan. A defensible variant, and Friday's reading may make it the
+obvious one.*
+
+**Move the MultiPlus, DMC and Cerbo into Phase 0, owner-installed.** They are not
+lithium-specific, so no insurance trigger, and the case rests on four things:
+
+| | |
+|---|---|
+| **Panel work consolidates** | The BMV-712 needs the Xantrex hole resolved; the DMC needs a mounting position. **One session instead of two**, and panel work is fiddly |
+| **Hired scope shrinks** | Removes **3–4 hrs** from Phase 1 — **$500–650 back** at $160/hr |
+| **You learn it first** | Better to meet VEConfigure with an AGM bank than a new lithium one. Serves "maintain it myself" directly |
+| **The MS2012's faults are present now** | The stage-entry rule means some shore charges do nothing. The load-and-retry workaround exists because of it |
+
+**Cost:**
+
+| | |
+|---|---|
+| Hardware now | ~$815 — MultiPlus $445.29 + DMC $120.48 + Cerbo $249.45 |
+| Phase 0 total | ~$1,000 → **~$1,850** |
+| Less labour saved in Phase 1 | −$500–650 |
+| **Net cost of moving it forward** | **~$165–315** |
+
+**Cost in disruption:** removing the MS2012 means **no AC and no shore charging**
+until the MultiPlus is in — a day or two. **Schedule it between trips**, not
+opportunistically. Allow 4–6 hours.
+
+> **What it leaves:** Phase 1 becomes **batteries and BMS only** — the narrowest
+> possible hired scope, the cheapest, and the least likely to go wrong.
+
+> ### ⬜ Precondition: one measurement, and the rest is solvable
+>
+> **The MultiPlus is 15.98 in tall against the MS2012's 13.75** — it needs **~2¼ in
+> more vertical run**, and gives back 2.81 in of width and 4.06 in of depth.
+>
+> **The installation as inspected 31 July:** the MS2012 is **mounted inverted** on
+> a **side wall** of a cabinet, with the **curved hull as the back wall** and two
+> circular vents above it into the cabin. A wooden shelf sits in front of it.
+>
+> **Most of the obstacles turned out to be soft:**
+>
+> | | |
+> |---|---|
+> | **Shelf in front** | ✅ Removable, and can be trimmed to fit or left out |
+> | **Ventilation** | ✅ More vents can be added; a small fan as a last resort. *The MultiPlus is fan-assisted already* |
+> | **Mounting surface** | ✅ Continuous fiberglass where the taller unit's fixings would land |
+> | **Cable routing** | ✅ **Favours the MultiPlus.** The heavy runs come in from the left and currently **loop up and over** to reach top terminals — an artefact of the inverted mount. Bottom entry meets them **lower and more directly**, and the existing slack looks generous |
+> | **Depth against the hull** | ✅ Projecting **3.94 in instead of 8.00** matters more than the number suggests — the hull curves, so available depth varies with height, and a shallower unit places more freely |
+>
+> ⚠️ **The MultiPlus cannot be mounted inverted.** Victron permit horizontal or
+> vertical, vertical preferred — not terminals-up, since water would run down the
+> cables into them. So the cable approach changes regardless.
+>
+> **Assessment 1 August 2026: reasonably confident there is enough space.** Not a
+> precise measurement, but a considered look at the actual installation.
+>
+> ✅ **So Phase 0+ is viable.** The remaining precision — exact clearance to the
+> vents, and where the extra 2.23 in is taken from — can be settled when the
+> cardboard template goes up, before ordering.
+
+⚠️ **Friday may also decide the urgency.** If the `Batt AmpHrs` change **did not
+take effect** — absorption still ending near 90 minutes — the MS2012 is inadequate
+even for a 220 Ah string and this stops being optional. **Know that before
+ordering.**
+
+### Phase 1 — off-season, hired *(the lithium conversion)*
+
+**Hardware: $4,133 priced, ~$4,200–4,500 realistic.** Full itemisation in
+[LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs) §5a.
+
+| Section | Amount |
+|---|---|
+| Batteries and BMS | $3,023.55 |
+| MultiPlus, DMC, Cerbo, MK3-USB | $876.25 |
+| Cables and accessories | $102.86 |
+| Class T fuse and block | $130.43 |
+| Disposal | $0 — Fisheries take the old batteries |
+| **Priced** | **$4,133.09** |
+| Cable, lugs, BMS link | ❓ |
+| **Labour** | **~15–25 hrs** — see below |
+
+#### Labour estimate
+
+*Scope-based, for judging quotes rather than budgeting.*
+
+| Task | Hours | Who |
+|---|---|---|
+| ~~Remove 4 AGMs, off the boat, disposal run~~ | — | **Owner** |
+| ~~Mount 2 LFP — platform, restraint~~ | — | **Owner, in Phase 0** |
+| Remove MS2012, ME-RC, Duo Charge | 2–3 | Hired |
+| Mount and wire the Smart BMS 12/200 | 2–3 | Hired |
+| Mount and wire the MultiPlus — AC and DC | 3–4 | Hired |
+| Class T, bus bars, cable fabrication and routing | 3–5 | Hired |
+| DMC and Cerbo — panel work, VE.Direct, VE.Bus | 2–4 | Hired |
+| Configuration and commissioning | 2–4 | Hired |
+| Testing, documentation, handover | 1–2 | Hired |
+| **Billed total** | **15–25 hrs** | |
+
+**Prep cable and lugs in advance** and it trends toward the lower end. **The hired
+scope is now purely electrical** — nothing heavy, nothing fabricated, nothing that
+needs discovering with an electrician on the clock.
+
+**At $160/hr: $2,400 – $4,000.**
+
+> **Every hour taken on yourself is worth $160.** The platform fabrication alone —
+> 3–6 hours — saves **$480–960**, and battery removal and the disposal run save
+> another **$320–480**. Owner participation on this job is worth roughly
+> **$800–1,400**, before counting the value of understanding the system you will
+> be maintaining offshore.
+
+> **A quote at 10 hours suggests something has been missed; one at 40 suggests
+> either access problems they have spotted and you have not, or padding.** Ask for
+> commissioning to be itemised separately — it is the part most often compressed,
+> and the part you most want done properly.
+
+| | Task |
+|---|---|
+| ⬜ | **2 × Victron LFP Smart 200 Ah + Smart BMS 12/200** |
+| ⬜ | **MultiPlus 12/1200/50-16** replacing the MS2012, plus remote — *unless brought forward under Phase 0+* |
+| ⬜ | **Remove the Duo Charge** — not replaced |
+| ⬜ | **BMV-712** replacing the Xantrex *and* the Ample Power monitor — *unless brought forward to Phase 0* |
+| ⬜ | Class T fuse, cabling, mounting, ABYC restraint |
+| ⬜ | Reconfigure the WS500 to a LiFePO4 preset |
+| ⬜ | Reconfigure both MPPTs for LFP, **temperature compensation off** |
+
+> **The hired scope is narrower than it looked.** With the regulator and solar done
+> in Phase 0, the winter job reduces to the battery bank, the BMS, and the
+> inverter/charger. **The MultiPlus is not itself lithium-specific** — if you would
+> rather install it yourself, the hired scope could narrow further to just the bank
+> and BMS. Worth weighing against having one installer responsible for the whole
+> charging path.
+
+### Deliberately not doing
+
+- **Option 3 — a new AGM bank.** All four batteries, on a chemistry to be
+  abandoned within 1–2 years
+- **Option 1 — nothing.** Position 4 degrades on every cycle
+- **Buying the MultiPlus mid-season.** No charging deficiency remains on a split
+  bank, and the decision improves with Friday's data
+
+---
+
+## 7. What still gates each phase
+
+**Phase 0:**
+- Friday's tail-current reading — is string A worth keeping, and did the
+  `Batt AmpHrs` change take effect?
+- Weekend consumption log — **the top blocking item for sizing anything**
+
+**Phase 1:**
+- ⬜ **Compartment height profile** at 8, 10, 12 and 14 in of depth. Still
+  unmeasured, and it gates the battery choice
+- ⬜ **Vertical clearance** where the MultiPlus would mount — ~16 in
+- ⬜ **Sensata** on Rev 1.8 — could change §5.6 entirely
+- ⬜ Installer availability and quote — the labour cost is not yet in any document
+
+---
+
+## 8. The one thing that would change this plan
+
+**If Friday shows string A is genuinely healthy** — resting near 12.85 V, tail
+current tapering to ~1.1 A — then a recovered 220 Ah bank plus new solar might
+carry the boat comfortably through to a *later* conversion, closer to retirement.
+That would buy time, not change direction.
+
+**If it shows string A is also compromised**, the conversion moves up the calendar
+rather than waiting, because 110 usable amp-hours will not carry a season of the
+sailing described.
+
+Either way the destination is the same and the sequence is unchanged. Only the
+timing of Phase 1 moves.

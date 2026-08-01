@@ -6,7 +6,7 @@ Index for the upgrade plan. For the boat's system documentation as a whole, star
 
 ## Start here — the plan
 
-- [**Upgrade Strategy**](https://github.com/hishma/svpacificloon/wiki/Upgrade-Strategy) *(here in Upgrade Plan)* — the phased upgrade plan (the *what and why*): interim IS15 depth revival → M1 radar + Zeus2 to helm → M2 autopilot upgrade → M3 retire IS15s. Budgets and sequencing.
+- [**Upgrade Strategy**](https://github.com/hishma/svpacificloon/wiki/Electronics-Upgrade-Strategy) *(here in Upgrade Plan)* — the phased upgrade plan (the *what and why*): interim IS15 depth revival → M1 radar + Zeus2 to helm → M2 autopilot upgrade → M3 retire IS15s. Budgets and sequencing.
 
 ## System references (how the boat is wired) — living docs, in `../`
 
@@ -60,6 +60,6 @@ Index for the upgrade plan. For the boat's system documentation as a whole, star
 - ✅ **Autopilot ↔ N2K — resolved:** the autopilot's SimNet is **confirmed bridged** to the modern N2K bus (data), and it's now **load-bearing** (carries depth/wind to the IS15). The Zeus2 still can't *steer* the old AC20 — that's Milestone 2.
 - 🧹 **Nav-station cleanup** — a candidate: the removed iKonvert's wiring can go; **keep** the SimNet bridge and the AT15 (load-bearing).
 - 📐 **SVG diagrams** — stale; text docs are current.
-- 🗺️ **Big picture** — interim stage complete; Milestones 1–3 ahead ([Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/Upgrade-Strategy)).
+- 🗺️ **Big picture** — interim stage complete; Milestones 1–3 ahead ([Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/Electronics-Upgrade-Strategy)).
 
-*Convention: details live in topic docs (in `../`); this index and the [strategy](https://github.com/hishma/svpacificloon/wiki/Upgrade-Strategy) are the summaries. Update the relevant topic doc first, then reflect status here.*
+*Convention: details live in topic docs (in `../`); this index and the [strategy](https://github.com/hishma/svpacificloon/wiki/Electronics-Upgrade-Strategy) are the summaries. Update the relevant topic doc first, then reflect status here.*

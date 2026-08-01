@@ -49,7 +49,7 @@ IS15 depth/wind now depends on the **SimNet↔N2K bridge** staying intact — th
 
 ## Milestone context
 
-This is the **interim** depth/wind glance. It survives until **Milestone 3** retires the IS15 heads and closes the cockpit cutouts (see [Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/Upgrade-Strategy)). It reuses existing hardware, so nothing here is thrown away before then.
+This is the **interim** depth/wind glance. It survives until **Milestone 3** retires the IS15 heads and closes the cockpit cutouts (see [Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/Electronics-Upgrade-Strategy)). It reuses existing hardware, so nothing here is thrown away before then.
 
 ---
 

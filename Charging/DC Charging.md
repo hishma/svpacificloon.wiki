@@ -1,0 +1,949 @@
+**Rev 4 — diagnosis and current state.** *Restructured 1 August 2026 by charge
+source, with the replacement analysis moved out.*
+
+| Looking for | Go to |
+|---|---|
+| **What to do with the bank** | [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) |
+| **The upgrade plan and phasing** | [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) |
+| **Battery options priced** | [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison) |
+| **Full project costs** | [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs) |
+| **LFP reasoning in detail** | [LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options) |
+| **What was measured, and when** | [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) |
+
+---
+
+## TL;DR
+
+- **The bank is sulfated, not shorted** — it accepts only 1.5 A after three hours
+  of absorption yet rests at 12.68 V. Roughly 66–79 Ah locked up as hard sulfate.
+  **Treatable**, and Lifeline publish the procedure
+- **String A (6.39 / 6.29) is worth saving. String B (6.02 / 6.66) probably isn't** —
+  position 4 is being driven above its ceiling on every charge cycle
+- **No charge source terminates on acceptance current.** The Magnum also **skips
+  absorption entirely above 12.8 V** — and motoring in for 30 minutes leaves the
+  bank above that, so it floats on essentially every arrival. **That is what
+  sulfated the bank**
+- **The MS2012 cannot be configured for lithium.** Firmware Rev 1.8 is below every
+  compatibility tier
+- **Next:** millivolt drop test → split the strings → equalize string A. See
+  [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+
+---
+
+## 1. Summary
+
+### Finding 1 — one battery has failed, and it is damaging its partner
+
+Position 3 will not hold charge; position 4 is driven far above what a 6 V AGM can
+sit at. Measured 31 July after a full charge and 24 hours' rest:
+
+| Position | Rest | Approx. SOC |
+|---|---|---|
+| 1 | 6.39 | ~90% |
+| 2 | 6.29 | ~77% |
+| **3** | **6.02** | **well below 50%** |
+| **4** | **6.66** | *above its 6.42–6.45 ceiling* |
+
+**String A split 0.10 V · String B split 0.64 V**
+
+Position 4 cannot hold 6.66 V unaided — **string A is still feeding string B with
+everything disconnected.** Because the strings are paralleled, string B caps the
+whole bank, and the imbalance widens under charge.
+
+### Finding 2 — no charge source terminates on acceptance current
+
+The only criterion that indicates a full battery is current taper, and nothing on
+this boat uses it. **The MC-612 terminates on field percentage; the Magnum on a
+timer.**
+
+> *This survives the planned replacement.* The **MultiPlus does not support
+> tail-current termination either** — it lacks accurate internal DC current
+> measurement. **The MPPTs remain the only source capable of the correct
+> criterion** (§6.3), which raises the value of finishing the solar install.
+
+**The Magnum's voltages, by contrast, are correct.** `AGM 1` at 14.3 V plus BTS
+compensation gives 14.42 V predicted against 14.4 V measured. **Its fault is
+duration** — 90 minutes where 3–4 hours is needed. Now raised to 180 minutes,
+which is the maximum this firmware allows.
+
+### Finding 2b — the Magnum also skips absorption entirely above 12.8 V
+
+On connecting AC it reads resting voltage; above the threshold it goes straight to
+float. **A partially charged bank arriving at the dock receives no absorption cycle
+at all.** Firmware, not a setting.
+
+### Finding 3 — the alternator has never had temperature compensation
+
+The MC-TS-B is installed on the house bank but wired to **terminal #14**, which
+performs over-temperature shutdown only. **Terminal #15 compensates.** One lead
+fixes it (§6.2).
+
+---
+
+### ⭐ Finding 4 — the faults compound, and the usage pattern closes the trap
+
+*Established 1 August 2026.* Findings 2 and 2b would each be survivable alone.
+**Together, in the way this boat is used, the bank has no path to a complete charge.**
+
+| | On essentially every arrival |
+|---|---|
+| **1** | **Motor in ~30 minutes**, alternator at 80–95 A. Puts **40–47 Ah** in — real bulk work — but **cannot complete absorption**, which needs 3–4 hours |
+| **2** | **Arrive with the bank elevated** — 13.0–13.4 V immediately after shutdown, 12.9–13.0 an hour later, approaching 12.8 only after several hours |
+| **3** | **Connect shore power inside that window** → above 12.8 V → **bulk and absorption skipped** |
+| **4** | **Float only.** After four hours the charger switches off (Battery Saver), waking at 12.7 V for four more hours, repeating |
+
+> **The alternator's useful work is precisely what disqualifies the shore charger
+> from finishing the job.** The bank arrives part-charged, and the one source
+> capable of completing the charge declines to start *because* it is part-charged.
+
+**The boat then cycles between ~12.7 V and float voltage, never receiving an
+absorption cycle.** That is maintenance, not charging — and it is the mechanism
+that sulfated this bank while both charge sources appeared to work normally.
+
+**It is self-concealing.** The ME-RC shows `Float Charging`, which looks like a
+healthy bank being maintained rather than a starved one being refused.
+
+**None of it is configuration.** The trap opens only when the hardware changes.
+Until then it must be worked around deliberately — see the standing rule in §8.
+
+---
+
+### Consequence for planning
+
+**The bank's prognosis is open, not closed.** The 31 July measurements point to
+**sulfation rather than a shorted cell**, which is treatable — see §5.1.
+
+**The inverter/charger does not survive a lithium conversion.** Inverter firmware
+is **Rev 1.8**, below every documented compatibility tier, so the `Custom` battery
+type is unavailable and LFP voltages cannot be set (§6.1).
+
+**Lifeline prohibit mixing new and old within a bank**, so if replacement is the
+answer it is all four.
+
+---
+
+## 2. Current state and immediate actions
+
+**Done 30–31 July 2026:**
+
+- ✅ Nanopulser removed — valid rest measurements possible for the first time
+- ✅ ME-RC settings read and recorded (§6.1)
+- ✅ `Batt AmpHrs` 400 → 1000, absorption 90 → **180 minutes, confirmed exact**
+- ✅ `Charge Rate` → 100% · `LowBattCutOut` → 11.0 V
+- ✅ Full charge cycle observed with tail current captured (§4)
+
+**Next — the sequenced procedure is in
+[Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan):**
+
+1. **Millivolt drop test** while the bank is assembled and charging
+2. **Split the strings** — stops position 4 being driven up every cycle
+3. **Rest 24 h**, read both strings independently
+4. **Self-discharge test** over several days on string B
+5. **Equalize string A**
+6. **Capacity test**
+
+**Still outstanding:**
+
+- **Move the MC-TS-B lead from #14 to #15** (§6.2)
+- **Trace the 0.3 A residual draw** (§8)
+- **Compartment height profile** — the last untouched battery-order blocker
+- **Contact Sensata** about Rev 1.8 ([Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry))
+- **Email Lifeline** for a custom equalizing routine
+- **Daily consumption** — the top blocking input for battery sizing
+
+---
+
+## 3. System inventory
+
+### Batteries
+
+| Item | Detail |
+|---|---|
+| House bank | 4 × Lifeline GPL-4CT, 6 V AGM, 220 Ah each, 2S2P — 12 V / ~440 Ah |
+| House installed | May 2022, under previous ownership |
+| Start battery | Lifeline GPL-27, 12 V AGM, 745 CCA. November 2024. **Healthy — 12.9 V at rest** |
+| Compartment | Dry, no swelling or electrolyte residue |
+
+### Charge sources
+
+| Item | Detail |
+|---|---|
+| Engine | **Beta Marine B30**, heat-exchanger cooled. Repowered October 2025 |
+| Alternator | **Mahle AAK4855**, 14 V / 120 A, P/N 11.204.479, code 23-128. Beta rebadge 200-27432. **No published output curve** |
+| Belt | Poly-V serpentine, **6PK** — Beta V-belt-to-serpentine upgrade kit, fitted |
+| Regulator | **Balmar MC-612**. Confirmed live — field wire landed, `FE` responds |
+| DC-DC to start | Balmar DDC-12/24 Digital Duo Charge, 30 A |
+| Inverter/charger | **Magnum MS2012**, 2000 W / 100 A charger. **Firmware Rev 1.8** |
+| Charger remote | Magnum ME-RC, Rev 1.2 |
+| Solar | Victron SmartSolar MPPT 75/10 × 2, SunPower 50 W + 95 W — **purchased, awaiting installation** |
+
+### Monitoring
+
+| Item | Detail |
+|---|---|
+| House monitor | Xantrex — **no model number on the unit**, generic manual. Sign convention: **positive = into the bank** |
+| House shunt | Installed, negative bus bar above it. **No readable markings** |
+| Start monitor | **Ample Power "Energy Monitor"** — own shunt. Vendor defunct |
+| **Balmar MC-TS-A** | **Installed** on the alternator |
+| **Balmar MC-TS-B** | **Installed on the house bank — wired to terminal #14.** Over-temp shutdown only, not compensation |
+| **Magnum BTS** | **Installed and working** — 21 °C |
+| Pulse desulfator | Nanopulser PG-12N — **removed 30 July 2026** |
+| Residual load | **0.3 A** with everything off (~7.2 Ah/day). Source unidentified |
+
+### AC shore side
+
+**ProMariner ProSafe One, 30 A** — three units, all present: isolator at the shore
+inlet, control module at the AC mains, remote display above the panel, four-wire
+sense cable. Meets ABYC A-28. Tests reverse polarity, ground continuity and
+isolator integrity on connection, on push-to-test, and every 3 hours.
+
+**Panel architecture:**
+
+```
+Shore → AC MASTER → bus ─┬─ OUTLETS (port, incl. GALLEY)  ← shore only
+                         ├─ WATER HEATER                   ← shore only
+                         ├─ SPARE                          ← shore only
+                         └─ INVERTER CHARGER ─→ MS2012 AC IN
+                                                     │
+                                   MS2012 AC OUT ────┴─┬─ STARBOARD OUTLETS
+                                                       └─ SPARE
+```
+
+---
+
+## 4. Measurements
+
+### Bank layout, left to right as installed
+
+| Position | String |
+|---|---|
+| 1 (left) | A |
+| 2 | A |
+| 3 | B |
+| 4 (right) | B |
+
+Totals reconcile, confirming the pairing. Crossed pairing would give 12.2 V and
+12.9 V, and paralleled strings cannot sit 0.7 V apart.
+
+---
+
+### ⭐⭐ 31 July 2026 — charge cycle, 19:00 onward
+
+**The tail-current measurement this project was working toward.**
+
+| Time | Reading |
+|---|---|
+| Before connecting | **12.50 V** at the posts — *reached by running the fridge; at the 12.68 V rest figure it would likely have floated* |
+| 19:00 | Shore on. **Entered `Bulk`** |
+| Almost immediately | **`Absorb`** — ME-RC 14.2 → 14.3 V, **Xantrex 14.4 V** |
+| 21:50 (2 h 50 m) | Still `Absorb`. **Xantrex current 1.5 A** |
+| 22:00 (3 h 00 m) | **`Float`**, ~13.3 V. Xantrex −1.2 A |
+| ~22:15 | Float 13.0 V. Xantrex **−1.0 A**, fluctuating. *Load: a few lights* |
+
+#### 1 — `Batt AmpHrs` works, exactly
+
+Absorption ran **precisely 180 minutes**. The 400 default would have ended it
+around 20:30. **Rev 1.8 honoured the lookup without deviation** — unlike the three
+settings where it exposes less than documented (§6.1).
+
+#### 2 — Absorption and float voltages both correct
+
+| | Predicted | Measured |
+|---|---|---|
+| Absorption | `AGM 1` 14.3 + 0.12 compensation = **14.42** | **14.4** |
+| Float | `AGM 1` 13.1 + 0.12 = **13.22** | **~13.3** |
+
+#### 3 — ⭐ The bank is sulfated, not shorted
+
+**Tail current tapered to 1.5 A** — *below* the 2.2 A end-amps figure for 440 Ah.
+The shorted-cell signature is current that **stalls at a higher value and stops
+falling**. That is not what happened.
+
+#### 4 — The negative float current is surface charge, not a fault
+
+After three hours at 14.4 V the bank's terminal voltage sits **above** the
+~13.22 V float setpoint, so the charger outputs nothing and the standing load is
+supplied by the battery until surface charge dissipates.
+
+| | |
+|---|---|
+| Residual draw, everything off | 0.3 A |
+| A few lights | ~0.5 A |
+| **Expected** | **~0.8–1.0 A** |
+| **Measured** | **−1.0 A** ✅ |
+
+⬜ *Confirm at 1–2 hours into float — should reach roughly zero.*
+
+---
+
+### ⭐ 31 July 2026 — 24-hour rest, Nanopulser removed
+
+**The first uncontaminated rest measurement.**
+
+| Position | 31 Jul rest | 30 Jul surface | Prior rest *(contaminated)* |
+|---|---|---|---|
+| 1 | **6.39** | 6.49 | 6.3 |
+| 2 | **6.29** | 6.39 | 6.3 |
+| **3** | **6.02** | 6.06 | 5.9 |
+| **4** | **6.66** | 6.81 | 6.6 |
+
+String A **12.68 V** · String B **12.68 V** · **Start battery 12.9 V**
+
+**String A split 0.10 V · String B split 0.64 V**
+
+> **Position 4 at 6.66 V after 24 hours' rest cannot be held there unaided.**
+> String A is still driving current into string B with everything disconnected —
+> and this reading is no longer explicable as a Nanopulser artefact.
+
+**Bank at 12.68 V ≈ 82–85% SOC.** After a complete charge cycle *and* 24 hours'
+rest, the bank does not reach full. **The split narrows at rest** — 0.64 V against
+0.75 V under surface charge — consistent with position 4 being driven upward during
+charging.
+
+---
+
+### 30 July 2026 — surface charge, 17:15
+
+Taken immediately after a complete shore charge, with charger, inverter and house
+switch off and the Nanopulser still fitted.
+
+| Position | Volts |
+|---|---|
+| 1 | 6.49 |
+| 2 | 6.39 |
+| 3 | **6.06** |
+| 4 | **6.81** |
+| String A / String B | 12.88 / 12.88 |
+
+### Also measured, 30 July
+
+| Reading | Value | Note |
+|---|---|---|
+| Xantrex at float | **+0.2 A** | *Not a fullness test — float is ~1 V below absorption* |
+| Xantrex **amp-hours** | **90** | ⚠️ **Convention unresolved.** If consumed, ~80% SOC on 440 Ah — matching the resting-voltage inference. **Resolve with a load test** |
+| Xantrex residual, all off | **−0.3 A** | ~7.2 Ah/day |
+| House switch off | **Does not kill the Xantrex or ME-RC** | Both fed upstream |
+
+*Charge history that session: bank rested ~36 h, owner connected shore power,
+observed **bulk → absorb (~90 min) → float**.*
+
+### Session history
+
+| Condition | DMM at posts | Xantrex | Magnum |
+|---|---|---|---|
+| Shore charge, 24 h rest | 12.75 | 12.75 | 12.90 |
+| Alternator charge, 48 h rest | — | 12.64 | 12.80 |
+| ~36 h rest | 12.6 | 12.69 | 12.90 |
+
+*All taken with the Nanopulser connected and therefore suspect.*
+
+---
+
+## 5. The bank
+
+### 5.1 Viability — assessment as of 1 August 2026
+
+#### The finding: sulfation, not a shorted cell
+
+After three hours of absorption at a correct 14.4 V the bank accepted only
+**1.5 A** — below the 2.2 A end-amps figure — yet rests at **12.68 V**.
+
+> **A bank that finishes charging yet rests low is Lifeline's own description of
+> sulfation.** Roughly **66–79 Ah is locked up as hard lead sulfate** that will not
+> reconvert at normal charging voltages.
+
+#### Verdict
+
+**As a 440 Ah bank: finished.** Not from one failed cell but because all four are
+sulfated to some degree and two are badly compromised. Position 3 will not accept
+charge; position 4 has been driven above its natural ceiling on every cycle, which
+is grid-corrosion territory.
+
+**String A alone: plausibly worth saving.** 6.39 / 6.29 with a 0.10 V split is a
+matched pair that is *sulfated rather than damaged*.
+
+> ⚠️ **But even the good outcome is 220 Ah — about 110 usable.** That is a season
+> or two of present sailing, not a foundation for retirement cruising. **It buys
+> time, not a solution.**
+
+#### One thing still unexcluded
+
+The bank reached 14.4 V **almost immediately** from 12.5 V, which is consistent
+with sulfation **or with a high-resistance connection**. **The millivolt drop test
+has never been done**, and it is cheap.
+
+> **Interpretation:** a sound bolted joint reads a few millivolts under high
+> current; **above roughly 25 mV indicates a defect.** *A bad joint would be a much
+> better problem to have.* Procedure in
+> [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) Step 1.
+
+---
+
+### 5.2 The failure mechanism
+
+**Why 6.66 V is the tell.** A Lifeline 6 V AGM tops out near 6.42–6.45 V open
+circuit. Position 4 can only be held above that by current flowing in. String A is
+continuously pushing current through string B; position 3 can no longer hold its
+share, so position 4 takes the remainder needed to match the parallel bus.
+
+**Why it is self-reinforcing.** Position 3 is held in permanent partial charge,
+accelerating sulfation. Position 4 is held above its natural resting voltage,
+accelerating grid corrosion. String A drains continuously into string B, which is
+why the bank never rests where it should.
+
+**Why one battery and not four.** All four lived in the same box on the same
+charging system. Chronic undercharge degrades batteries roughly evenly — and it
+did, since positions 1 and 2 remain matched. It does not explain one unit
+diverging. **That points to either a defect in that battery or a high-resistance
+connection in string B.**
+
+**Note on position 3's location.** Inner batteries run warmer, and heat accelerates
+degradation. But position 2 is equally inner and reads fine, so heat alone is not
+the explanation.
+
+**Under charge the interpretation inverts:** a degraded battery reads **higher**,
+because more of the applied voltage lands across its elevated internal resistance.
+A bank with a shorted cell stalls at a higher acceptance current and stops falling
+rather than tapering.
+
+---
+
+### 5.3 Reference values (Lifeline AGM)
+
+**Charging targets**
+
+- Absorption **14.4 V** at 77 °F, temperature compensated
+- Float **13.2–13.4 V**
+- Full charge = acceptance current tapers to **~0.5% of capacity** and stops falling
+  - 440 Ah bank: **~2.2 A** · 220 Ah string: **~1.1 A** · GPL-27: **~0.5 A**
+
+**Open-circuit voltage after 24 h rest**
+
+| SOC | 12 V bank | 6 V battery |
+|---|---|---|
+| 100% | ~12.85–12.9 | ~6.42–6.45 |
+| 90% | ~12.75 | ~6.38 |
+| 80% | ~12.65 | ~6.33 |
+| 50% | ~12.3 | ~6.15 |
+
+**Lifeline's sulfation test.** A battery that has "finished" charging yet rests at
+only **12.2–12.5 V** is sulfated; healthy is **12.8 V or higher**.
+
+---
+
+### 5.4 Equalization — the indicated treatment
+
+**Lifeline recommend equalizing their AGMs.** Their technical note answers
+directly: *"The short answer is Yes! Our batteries are hand built and have large
+inter-cell connections, allowing them to be equalized."*
+
+They aim it at boats like this one: *"especially sailing vessels, cannot always
+fully recharge every day. As a result you will need to equalize."*
+
+| Parameter | Value |
+|---|---|
+| Voltage | **15.5–16.3 V** |
+| Duration | **6–8 hours** |
+| Precondition | A normal charge completed, batteries at float |
+| Repeats | **2–3 times** depending on sulfation |
+| Current | Not critical — 5–20 A typical |
+
+> ⚠️ **Never on the assembled bank.** With string B at 6.02 / 6.66, applying 15.5 V
+> forces those two to divide it and **position 4 would go above 8 V.** Split the
+> strings first.
+
+**On the Magnum:** it delivers 15.5 V — the bottom of the range — for **4 hours**,
+then returns to float automatically. It needs re-triggering to reach 6–8.
+**`AGM 1` is the battery type to keep**; `AGM 2` and `GEL` disable equalization
+entirely.
+
+**The limit of the technique:** equalization reverses *sulfation*, not an internal
+short. The multi-day self-discharge test distinguishes them — procedure in
+[Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan).
+
+**Worth an email first.** Lifeline offer to design a routine for a specific vessel
+and have clearly seen this failure pattern on sailboats.
+
+---
+
+## 6. Charge sources
+
+### 6.1 Shore power — Magnum MS2012 and ME-RC
+
+#### Settings as found, 30–31 July 2026
+
+| Setting | Found | Now | Note |
+|---|---|---|---|
+| `TECH → 02 Revisions → Inverter:` | **Rev 1.8** | — | **Below every compatibility tier** |
+| `TECH → 02 Revisions → Remote:` | Rev 1.2 | — | |
+| `TECH → 03 Inv Model` | MS2012 | — | |
+| `TECH → 01 Temperatures → BTS` | **21 °C** | — | Sensor present and working |
+| `04 Battery Type` | **`AGM 1`** | **keep** | Voltage correct; also the only AGM profile retaining equalization |
+| `03 Batt AmpHrs` | 400 (90 min) | **1000 (180 min)** | 1000 was the maximum selectable |
+| `05 Charge Rate` | 80% | **100%** | ⚠️ **Reduce to 80% after the string split** — 100 A into 220 Ah is C/2.2 |
+| `02 LowBattCutOut` | 10.0 V | **11.0 V** | Manual puts 10.0–11.4 V in the ~50% DoD band, matching Lifeline's maximum |
+| `SHORE: Shore Max` | 30 A | — | |
+
+#### The voltages are correct — it is duration and stage entry that fail
+
+`AGM 1` is the Concorde/Lifeline profile at 14.3 V, and with the BTS reading 21 °C
+compensation adds ~0.12 V. **14.42 V predicted against 14.4 V measured.**
+
+**Absorption duration is not a setting.** The ME-RC has no absorb-time control; it
+is a lookup from `Batt AmpHrs`:
+
+| `Batt AmpHrs` | Absorb time |
+|---|---|
+| 310–500 | 90 min ← *factory default* |
+| 710–900 | 150 min |
+| 910–1100 | **180 min** ← *now set* |
+| 1310–1500 | 240 min *(unavailable on Rev 1.8)* |
+
+So the 90-minute absorption was a *consequence* of the 400 default, not a timer
+anyone chose.
+
+#### ⚠️ The stage-entry rule — Finding 2b
+
+**Above 12.8 V when AC is accepted, the charger skips bulk and absorption and
+floats.** Not adjustable. Combined with the usage pattern, this is the trap
+described in §1 Finding 4.
+
+**Full Charge / Battery Saver:** after 4 hours of float the charger switches off,
+returning to float at ≤12.7 V and re-bulking only at ≤12.1 V. Both fixed.
+
+#### ⚠️ Rev 1.8 exposes less than the manual documents
+
+| Documented | Actually available |
+|---|---|
+| `Batt AmpHrs` to **2500** | **Capped at 1000** |
+| `Custom` battery type, 12.0–16.0 V | **Absent** |
+| `LowBattCutOut` in 0.5 V steps, 9.0–12.2 | **Stepped 10 → 11 → 12+** |
+
+**That is a pattern, not three coincidences.** MS §3.10's compatibility table puts
+the MS2012 at L1 ≥ Rev 2.6 — so **Rev 1.8 reaches no tier at all.**
+
+> **Consequence: `Custom` is unavailable, so LFP voltages (14.2 / 13.5 V) cannot be
+> set. The MS2012 does not carry over to a lithium conversion.**
+>
+> ⚠️ **Also: the BTS must be disconnected under LFP.** Compensation at −5 mV/°C/cell
+> (−30 mV/°C on 12 V) adds **+0.45 V at 10 °C** — pushing a 14.2 V target to
+> 14.65 V, above a typical BMS cutoff.
+
+#### Equalization hazard — and it is not a hazard
+
+`AGM 1` carries a 15.5 V equalize, started by a five-second hold of
+`ON/OFF CHARGER` in float or Full Charge. **Earlier revisions treated this as a
+danger. It is not** — 15.5 V is the bottom of Lifeline's recommended range (§5.4).
+
+#### Verdict
+
+**The problems are properties of the machine, not settings.** The display reads
+±1.5% (±0.22 V at 14 V, and it has read both high and low), the internal sense is
+of unknown accuracy, and the stage-entry, timer and re-bulk behaviours are all
+firmware. **Only replacement fixes them** — see
+[DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.6.
+
+---
+
+### 6.2 Alternator — Mahle AAK4855 and Balmar MC-612
+
+#### What is installed
+
+**Mahle AAK4855**, 14 V / 120 A, new October 2025 with the repower, driven by a
+**6PK serpentine belt** fitted as the Beta upgrade kit. Correctly sized at 27% of
+440 Ah, within Balmar's 25–40% guidance.
+
+**No published output curve or thermal rating** — confirmed absent from both the
+Beta parts page and the engine manual. *Possibly obtainable under the Mahle P/N
+11.204.479.* Expect **80–95 A sustained** rather than 120 A nameplate.
+
+**The MC-612 is live** — field wire landed on the alternator, `FE` responds.
+
+#### ⚠️ MC-TS-B is on the wrong terminal
+
+The sensor is installed on the house bank but wired to **Battery #2, terminal
+#14** — which per Balmar *"indicates an over-temperature condition at secondary
+battery bank… discontinues field current… activates Dash Lamp."* **That is
+protection only. Terminal #15 performs temperature compensation.**
+
+> **So there has never been any cold-weather compensation on the alternator side.**
+> The sensor has been fitted the whole time, waiting for a thermal event that never
+> came.
+
+**Moving one lead from #14 to #15 fixes it** — the cheapest real improvement
+available. Confirm afterwards via the `b1` display. *(This reverses under LFP,
+which wants no compensation.)*
+
+**MC-TS-A is installed** on the alternator, so the regulator already reduces field
+output on alternator over-temperature.
+
+#### Settings — assumed PRG-4, never verified
+
+| Parameter | PRG-4 | Lifeline wants |
+|---|---|---|
+| Bulk | 14.38 V | 14.4 V |
+| **Absorption** | **14.18 V** | **14.4 V** |
+| Float | 13.38 V | 13.2–13.4 ✓ |
+| Absorption time | 36 min | 3–4 h |
+
+**Absorption runs 0.22 V low and terminates when field output falls below `FBA`**
+(factory ~75%) — which happens well before the batteries are full.
+
+**Corrections**, if the regulator is reprogrammed — procedure in
+the MC-612 programming field card (⚠️ **not in the wiki** — that file was not among those added):
+
+| Setting | Change to | Reason |
+|---|---|---|
+| `Au` absorption | 14.4 V | Lifeline spec |
+| `Bu` bulk | 14.4 V | No reason to charge lower during the tail |
+| `A1c` absorption time | 2.0–3.0 h | Floor under the tail |
+| `FBA` field threshold | 40–50% | Lowering extends calculated absorption |
+| `CL` compensation limit | Verify ≥15.0 V | Allows cold-weather increase |
+| `AP` Amp Manager | Verify | ⚠️ **On a B30, 120 A is ~5 hp at the pulley.** A reduced setting may be deliberate, not an error |
+
+> **`Eu` / `E1c` equalization — corrected.** An earlier version said "never engage
+> on AGM." **That is wrong for Lifeline** (§5.4).
+
+#### Remaining belt questions
+
+**Rib count resolved: 6PK.** **Pulley diameter** — which sets alternator speed at
+cruise — and **tension arrangement** remain open. The replacement alternator ships
+without a pulley, so whatever is fitted was a deliberate choice.
+
+#### Verdict
+
+**The hardware is new and correctly sized. What is wrong is configuration** — and
+the MC-612 cannot terminate on acceptance current in any configuration. That
+capability requires a **Wakespeed WS500**, which is the recommendation in
+[DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.4.
+
+---
+
+### 6.3 Solar — Victron SmartSolar MPPT 75/10 × 2
+
+**Purchased, awaiting installation.** Everything is on hand.
+
+#### Sizing checks out
+
+One panel per controller: **50 W** (Vmp 17.7, Imp 2.8, Voc 21.5) and **~95 W**
+(Voc ~20). Both far inside the 75 V ceiling — even at −10 °C, worst-case Voc rises
+only to about 25 V. Output is roughly 3.7 A and 7.4 A against a 10 A limit.
+
+**One controller per panel is right on a sailboat**, where foredeck and bimini
+shade differently and a shared controller would let one drag the other down.
+
+#### ⭐ The MPPTs are the only source that can terminate on tail current
+
+**VictronConnect exposes a tail-current parameter directly.** Set it to the correct
+end-amps figure — **~2.2 A for 440 Ah, ~1.1 A for string A alone.** This is the
+criterion §1 identifies as missing everywhere else, **and it remains true after
+the MultiPlus goes in** — the MultiPlus cannot do it either.
+
+⚠️ **Do not use adaptive absorption.** Victron's adaptive setting derives duration
+from morning battery voltage and can collapse to about an hour — the same
+early-termination failure that killed this bank, arriving by a third route.
+**Use fixed absorption time.**
+
+#### Settings
+
+| Parameter | AGM | **LFP** |
+|---|---|---|
+| Absorption | 14.4 V | **14.2 V** |
+| Absorption time | Fixed, 3–4 h *(2–3 h on string A)* | **15 min** |
+| Float | 13.2–13.4 V | **13.5 V** |
+| Tail current | 2.2 A *(1.1 A on string A)* | — |
+| Temperature compensation | **Enabled**, via Smart Battery Sense | **DISABLED** |
+
+**Battery Sense is required.** The monitor is a Xantrex, not a Victron SmartShunt
+or BMV, so the MPPTs cannot obtain bank voltage or temperature over VE.Smart.
+Network both MPPTs and the house Battery Sense together; keep any start-battery
+unit out of that network.
+
+#### Installation notes
+
+**Solar feeds the bank side of the house switch** — it charges regardless of switch
+position, and the breakers are the only solar disconnect. Output lands via two
+**EGIS 4703-025** breakers onto the **EGIS 6100-004 bus**, which bolts to the ANL
+stud (**5/16"**).
+
+*Mast route abandoned — the mast tube drains into the propane locker, an ABYC A-1
+problem. Panels go on the bimini and foredeck.*
+
+#### Yield expectations
+
+145 W nominal, flat marine mounting, PNW: roughly **25–40 Ah on a good summer day**,
+very little through winter overcast. Bonded flexible panels run hot, costing perhaps
+10% at realistic cell temperatures — an air gap is worth engineering.
+
+**But note what it can do.** Whether the array completes an absorption cycle depends
+on the *load*. With the fridge running it never will. **With the boat unattended and
+the fridge off, 145 W can comfortably supply a 2 A tail and finish a proper
+absorption** — which is precisely when sulfation prevention matters most.
+
+---
+
+### 6.4 Start battery path — Balmar Duo Charge
+
+**DDC-12/24, 30 A.** Charges the start battery from the house bank whenever house
+voltage exceeds 13 V.
+
+#### Status, 31 July 2026 — wrong program, **not worth fixing**
+
+**The LED sequence showed #3 or #4 — a lead-acid profile, definitely not #6 (AGM).**
+So it has been running a flooded profile into a Lifeline AGM start battery since
+November 2024.
+
+**But the start battery reads 12.9 V** — fully charged and healthy. Twenty months
+of charging slightly high has done no measurable harm to a cranking battery that is
+rarely deeply cycled.
+
+⚠️ **And it cannot be read or programmed where it sits** without uninstalling the
+unit and its neighbours.
+
+> **So leave it.** The Duo Charge is **removed entirely at the conversion** — not
+> replaced, since the Smart BMS 12/200 handles start-battery priority. It has
+> months left, on a battery in good condition.
+
+#### Configuration
+
+**Basic four-wire installation** — input and output on screw terminals, **ground and
+ON/OFF the only pins in use.** Temperature sensor and solenoid drive pins unused.
+
+> **All temperature sensors are on the MC-612.** There is exactly one MC-TS-A and
+> one MC-TS-B on the boat.
+
+#### The standby draw
+
+**~500 mA asleep** with the ON/OFF wire on house battery positive — about **12
+Ah/day**, over 5% of a 220 Ah bank across a 48-hour rest. **Fit a toggle**, or
+relocate the wire to the regulator ignition circuit. *A toggle is preferable:* the
+ignition option means the start battery no longer tops up from shore power or solar.
+
+#### Installation detail worth checking
+
+Balmar specify a **short input cable** to the house battery and a **minimum 8 ft
+output run** to the start battery — the long output acts as an "electric spring"
+that lets the unit deliver higher current. **If the runs are reversed, output is
+being limited by the installation.**
+
+**Voltage limits are independently programmable** in 0.1 V steps from 12.3 V to
+above 14.6 V, so the unit is not restricted to its four presets.
+
+---
+
+## 7. Monitoring and instruments
+
+### Which instrument to trust
+
+**Xantrex — primary, but unverified.** No model number on the unit, generic manual,
+and it may never satisfy its own sync criteria. **Nothing has ever checked it.**
+
+> **Cross-check it once.** Clamp the same conductor its shunt sits in, during bulk,
+> and compare. Agreement at 60–80 A is the first real evidence it can be trusted at
+> the low end. Procedure in [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) Step 1.
+
+**Magnum ME-RC — do not calibrate against it.** Specified at **±1.5% with 0.1 V
+resolution** — ±0.22 V at 14 V. It has read both **+0.16 V high** and **−0.20 V
+low** on different occasions, so there is no fixed offset to correct for. **Use it
+to see what the charger is *doing*, not what the voltage *is*.**
+
+⚠️ **The DC ammeter is worse.** Current **below about 10 A DC is simply not
+detected**, and above that the display is **±20%**. A reading of `0A` means only
+"less than roughly 10 amps." **The ME-RC cannot judge the end-amps criterion at
+all** — the 2.2 A target sits an order of magnitude below its noise floor.
+
+*This also qualifies any ME-ARC recommendation: it provides Absorb Done by amps,
+but needs a current source, which on a Magnum system means the ME-BMK.*
+
+### The instruments themselves
+
+| | |
+|---|---|
+| **Xantrex** | No model number, generic manual. **Ah convention unresolved** — consumed or remaining. Resolve with a load test |
+| **House shunt** | No readable markings. Rating unknown |
+| **Ample Power Energy Monitor** | Start battery, own shunt. **Vendor defunct** — no manual, no support, no calibration reference |
+| **Sign convention** | **Positive = into the bank**, established from +0.2 A charging and −0.3 A discharging |
+| **House switch** | **Does not kill the Xantrex or the ME-RC** — both fed upstream, direct from the battery |
+
+> **"Maintainability is a prime concern" applies directly here.** Two primary
+> instruments with no manuals, no model numbers and no vendors are exactly that
+> liability — and they are the instruments the whole diagnosis depends on. **One
+> BMV-712 retires both** ([DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.8).
+
+**Outstanding:** confirm all negative returns — inverter, windlass, engine start —
+pass through the shunt. If any bypass it, consumption is under-counted.
+
+---
+
+## 8. Ongoing practice
+
+> ## ⚠️ Standing rule — the shore charge only works if the bank is low enough
+>
+> **The Magnum decides bulk-versus-float once, at the instant AC is accepted.**
+> Above **12.8 V** by its own internal sense it **skips bulk and absorption and
+> floats.** No absorption cycle happens, and nothing tells you.
+>
+> | | |
+> |---|---|
+> | Threshold, by the charger's sense | **12.8 V** |
+> | This bank, rested 24 h *(31 July)* | **12.68 V** — *would likely have floated* |
+> | What actually triggered bulk | **12.50 V** |
+>
+> ### ⚠️ Motoring in makes this worse, not better
+>
+> **Thirty minutes of alternator charging on the way to the slip leaves the bank at
+> 13.0–13.4 V.** Connect within a few hours of arriving and it will float every
+> time. **The alternator's useful work is what disqualifies the shore charger** —
+> §1 Finding 4.
+>
+> ### Routine arrivals — connect and let it float
+>
+> That is maintenance, and it is fine most of the time.
+>
+> ### Periodically — force a proper cycle
+>
+> **Monthly, or after any heavy weekend:**
+>
+> 1. **Do not connect on arrival.** Let the boat sit overnight or longer
+> 2. **Measure at the posts with a DMM.** Do not trust the ME-RC
+> 3. **If above ~12.60 V, run load** down to **12.50–12.55 V**
+> 4. **Connect, confirm `Bulk Charging`.** `Float Charging` means the visit
+>    accomplishes nothing
+> 5. **Leave it for the full three hours**
+>
+> ### A better version of step 3 — use the load while sailing
+>
+> **The fridge is the right load** — it converts the draw into **thermal mass**,
+> which is useful anyway. Colder box, frozen bottles, compressor runs less
+> afterwards.
+>
+> ⚠️ **Only works combined with waiting** — the last 30 minutes of motoring puts
+> surface charge back on top regardless.
+>
+> ⚠️ **Do not discharge deeply to satisfy a charger.** Lifeline want no more than
+> 50% DoD and this bank is already sulfated. **Aim to arrive around 12.4–12.5 V
+> rested, not 12.1.**
+>
+> **This is firmware, not a setting. It goes away only when the MS2012 does.**
+
+### Eliminate the parasitic drains
+
+On 220 Ah these matter roughly twice as much as they did on 440 Ah.
+
+- **Duo Charge standby: ~500 mA** = 12 Ah/day, **5.5% of a 220 Ah bank every day the
+  boat sits.** Fit a toggle. **The largest confirmed drain**
+- **Residual load: 0.3 A** with everything off — **~7.2 Ah/day**. Source
+  unidentified; the ProSafe One, both monitors and the inverter control board are
+  all fed upstream of the house switch. **Trace by pulling one fuse at a time**
+- **Inverter — already handled.** 25 W inverting, <8 W searching. *Switched off when
+  not in use, so not being incurred.* **The off-state draw is unknown** — neither
+  manual specifies it
+- ~~Nanopulser~~ ✅ removed 30 July
+
+### Cycle shallower
+
+Lifeline recommend average depth of discharge no greater than 50%. On 220 Ah that is
+110 Ah usable — but going shallower pays disproportionately. **Cycling to 30%
+instead of 50% can more than double cycle life.** With a sulfated bank,
+conservatism buys more time than almost anything else.
+
+### Refrigeration — measurement yes, modification no
+
+> **Decision, 1 August 2026: no fridge modifications in the foreseeable future** —
+> insulation, condenser airflow, keel cooling, seals, compressor are all deferred to
+> well after the lithium conversion.
+
+**What remains live:**
+
+- **Measurement.** Duty cycle and running current are diagnostic, and **daily
+  consumption is the top blocking input for battery sizing.** Clamp the fridge
+  circuit — an hour's work. ⚠️ *Running more than roughly **50% of the time**
+  indicates a fault rather than normal operation*
+- **Running it as thermal mass** while sailing — a habit, not a modification
+
+**A useful consequence:** sizing the new bank against the **actual, unmodified
+fridge** is conservative and correct. Improve it later and you have headroom.
+
+### Habits that extend life
+
+- **Judge full charge by acceptance current**, not voltage
+- **Return to full promptly after each discharge.** Time spent partially charged is
+  what causes sulfation
+- **Read resting voltage after 24 h periodically** — and read *individual*
+  batteries. The bank total concealed this failure for some time
+- **Keep terminals clean and lugs torqued.** Drop under charge is undercharge
+
+---
+
+## 9. Provenance and history
+
+Roughly half this bank's life predates current ownership.
+
+| Event | Date | Notes |
+|---|---|---|
+| House bank installed | May 2022 | Under previous ownership |
+| Boat purchased | 2024 | |
+| Start battery installed | November 2024 | |
+| Repower, upgraded 120 A alternator, serpentine belt conversion | October 2025 | All at the same time |
+
+**Implications:**
+
+- The bank spent roughly two years on an uncharacterized charging arrangement before
+  this ownership. **It may have arrived already compromised**
+- A previous owner fitted the Nanopulser, which suggests sulfation was a known or
+  suspected problem — likely on an *earlier* bank. That makes undercharge **a
+  property of the installation rather than of these four units**
+- **Nothing should be assumed to have been configured deliberately for these
+  batteries.** The MC-612 program, the MC-TS-B terminal, the Magnum battery type and
+  the 2S2P topology were all inherited
+- Worth locating: service records or electrical invoices from the sale paperwork
+
+---
+
+## 10. Open items
+
+### Closed 30 July – 1 August 2026
+
+- [x] **MS2012 inverter software revision** → **Rev 1.8**, below Level 1
+- [x] **Magnum BTS fitted?** → yes, working, 21 °C
+- [x] **ME-RC settings as found** → recorded, §6.1
+- [x] **MC-TS-B location and terminal** → house bank, **terminal #14**
+- [x] **MC-TS-A installed?** → yes
+- [x] **Alternator part number** → **Mahle AAK4855**, P/N 11.204.479
+- [x] **Engine model** → **Beta B30**
+- [x] **Nanopulser removed**
+- [x] **Belt configuration** → poly-V serpentine, 6PK, upgrade kit fitted
+- [x] **ANL stud size** → **5/16"**
+- [x] **Xantrex sign convention** → positive = into the bank
+- [x] **Terminal condition** → no corrosion, dielectric grease only
+- [x] **Duo Charge program** → #3 or #4, not AGM. **Not worth fixing**
+- [x] **Is the bank shorted or sulfated?** → **sulfated** (§5.1)
+- [x] **Did `Batt AmpHrs` take effect?** → **yes, 180 min exactly**
+
+### Still open
+
+- [ ] **Millivolt drop test** — never done, and it could still overturn the
+      diagnosis (§5.1)
+- [ ] **String-division clamp reading** — is string B accepting anything at all?
+- [ ] **Taper shape** — one point is not a trend
+- [ ] **Typical daily consumption in Ah** — top blocking item for the battery
+      decision
+- [ ] **Compartment height profile** at 8, 10, 12, 14 in of depth — the last
+      untouched battery-order blocker
+- [ ] **Move the MC-TS-B lead from #14 to #15** (§6.2)
+- [ ] **Trace the 0.3 A residual draw**
+- [ ] **Xantrex Ah convention** — consumed or remaining? Resolve with a load test
+- [ ] **Xantrex programmed parameters** — capacity, charged voltage, charged current
+      threshold, minimum charged time
+- [ ] **House and start shunt ratings** — no readable markings on either
+- [ ] **Sensata** on whether Rev 1.8 can be upgraded
+- [ ] **Lifeline** on a custom equalizing routine
+- [ ] **Mahle AAK4855 output curve** — searchable under P/N 11.204.479
+- [ ] **Alternator pulley diameter** and belt tension arrangement
+- [ ] **ProSafe One isolator rating** — 30 A or 50/60 A. *Needs panels removed*
+- [ ] **Whether all negative returns pass through the house shunt**
+- [ ] **Inverter off-state draw** — unspecified in both manuals
+- [ ] **Float current at 1–2 hours** — confirm the −1.0 A settles to zero
+- [ ] **Charging arrangement before the October 2025 repower**
+- [ ] **Cable sizes and run lengths** — alternator→bank, bank→Magnum
+- [ ] **Battery switch and combining arrangement** — any ACR or isolator

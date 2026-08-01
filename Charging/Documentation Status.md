@@ -1,0 +1,159 @@
+What we have manuals and specs for, what we don't, and what cannot be sourced
+until the part is identified.
+
+Companion to [Charging](https://github.com/hishma/svpacificloon/wiki/Charging) and
+[DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging).
+
+## TL;DR
+
+**Most gaps are closed.** Manuals now on file for the MC-612, Duo Charge, MS2012,
+ME-RC, ProSafe One, WS500, MPPT 75/10, Battery Sense and the Lifeline range.
+
+**Three are effectively unobtainable:**
+
+- **Xantrex** — no model number on the unit; can't be identified, so can't be sourced
+- **Ample Power Energy Monitor** — vendor long defunct
+- **SunPower 95 W datasheet** — can't be located *(the 100/110 W sheet is a
+  workable stand-in)*
+
+**One is sourceable but not yet found:** the **Mahle AAK4855** output curve and
+thermal rating, under P/N 11.204.479.
+
+**Still unidentified aboard:** both shunt ratings, the battery switch arrangement,
+the DC panel, and the galvanic isolator rating. **All answerable with a torch and
+ten minutes** — no downloading required.
+
+---
+
+**Legend:** ✅ have · ◐ partial · ❌ missing · ❓ component not identified
+
+---
+
+## Installed — batteries and engine charging
+
+| Component | Make / model | Doc |
+|---|---|---|
+| House bank | Lifeline GPL-4CT × 4, 6 V AGM 220 Ah | ✅ `Lifeline-Technical-Manual.pdf` + `Can I Equalize AGM Batteries? - Lifeline Batteries.pdf` |
+| Start battery | Lifeline GPL-27, 12 V AGM ~100 Ah | ✅ same |
+| Engine | **Beta Marine B30**, heat-exchanger cooled | ◐ `Engine/OM-221-20031-HE` covers the whole Beta 10–115T range |
+| Alternator | **Mahle AAK4855**, 14 V 120 A, P/N **11.204.479**, code 23-128. Beta rebadges as 200-27432 | ◐ Beta parts page only — but **now searchable under the Mahle number**, so an output curve and thermal rating may be obtainable |
+| Belt | Poly-V serpentine 6PK, Beta upgrade kit, fitted | ◐ parts page only, in a misnamed file — see below |
+| Regulator | Balmar MC-612 Max Charge | ✅ `MC-612-Regulator-Manual-2005-2009.pdf` |
+| Battery temp sensor | Balmar MC-TS-B | ✅ documented. **Installed on the house bank — but on terminal #14, which is over-temp only. Move to #15** |
+| Alternator temp sensor | Balmar MC-TS-A | ✅ documented. **Installed** |
+| DC-DC to start | Balmar DDC-12/24 Digital Duo Charge | ✅ `SUP-0202-…-REV.B.pdf` |
+| Inverter/charger | Magnum Energy MS2012 | ✅ `64-0007 G` |
+| Charger remote | Magnum ME-RC | ✅ Rev-D manual |
+| Charger battery temp sensor | Magnum BTS | ◐ behaviour in the MS manual. **Installed and working — 21 °C** |
+| Inverter software | **Rev 1.8** — below Level 1 on the MS2012 table | Determines that `Custom` battery type is unavailable. See charging doc §11.2 |
+
+## Installed — monitoring
+
+| Component | Make / model | Doc |
+|---|---|---|
+| House battery monitor | **Xantrex — the unit carries no model number.** The manual aboard is titled only "Xantrex Battery Monitor" | ◐ generic manual aboard. Programmed parameters still unread — they must come off the device |
+| House shunt | **No readable markings** | ❌ rating unknown; may need tracing or measurement |
+| Start battery monitor | **Ample Power Company "Energy Monitor"** | ❌ vendor long defunct; likely unobtainable |
+| Start battery shunt | **No readable markings** | ❌ |
+| Pulse desulfator | Pulse Genetech Nanopulser PG-12N | **Removed 30 July 2026** |
+
+## Installed — AC shore side
+
+**ProMariner ProSafe One** — three units, all present. ✅ `ProSafe-One-Manual.pdf`
+
+| Unit | Part | Location |
+|---|---|---|
+| Galvanic isolator | 30 A or 50/60 A — **rating unconfirmed** | Near the shore power inlet |
+| Control module | PN 22079, single shore cord | Inlet side of the AC main breaker |
+| Remote display | PN 22075 | Above the electrical panel |
+| Isolator sense cable | 4-wire, PN 22110/11/12/13 | Module to isolator |
+
+## Installed — distribution
+
+| Component | Doc |
+|---|---|
+| Battery switches / any ACR | ❓ unidentified |
+| ANL fuse holder | ❓ unidentified. **Stud size unmeasured** |
+| DC distribution panel | ❓ unidentified |
+
+## On hand, not yet installed
+
+| Component | Doc |
+|---|---|
+| Victron SmartSolar MPPT 75/10 × 2 | ✅ `Datasheet-SmartSolar…MPPT-75-10,-75-15,-100-15,-100-20_48V` + general MPPT manual + range overview |
+| Victron Smart Battery Sense × 2 | ✅ `17801-Smart_Battery_Sense_Manual` |
+| SunPower SPR-E-Flex 50 W | ✅ two datasheets |
+| **SunPower SPR-E-Flex 95 W** | ❌ **not covered** — folder has 50 W and 100/110 W only. Can't locate |
+| Scanstrut DS-HD6 cable seal | ✅ instructions + technical drawing |
+| EGIS 4703-series breakers | ✅ `Solar/4703-…pdf` — the complete copy |
+| Blue Sea RT-series fuse block / busbar | ✅ spec sheet. Role in the system unconfirmed |
+
+## Under consideration
+
+| Item | Doc |
+|---|---|
+| Epoch C12460A | ✅ quick spec + system confirmation |
+| Victron LFP Smart | ✅ datasheet |
+| Victron Lithium NG | ✅ datasheet |
+| Victron Smart BMS 12/200 | ✅ datasheet + dimension drawing |
+| Victron BMS range | ✅ overview |
+| ARCO Zeus regulator | ✅ datasheet |
+| Wakespeed WS500 | ✅ product manual + two datasheets (2022 and 2024) |
+| **Magnum ME-ARC** | ❌ recommended in §7 and §11.2 |
+| **Magnum ME-BMK** | ❌ may be required for *Absorb Done by amps* |
+| Lithionics, Discover, Mastervolt, MG Energy, Relion | ❌ none priced or documented |
+
+---
+
+## File problems
+
+Both resolved:
+
+- ~~`Beta 10 - 25 Mini series Sea Water Pump Clamp.pdf` is misnamed~~ — renamed to
+  `Beta Alternator Belt Upgrade Kit - V-Belt to Serpentine 6PK.pdf`.
+- ~~The root copy of the EGIS 4703 datasheet is a one-page screenshot~~ — deleted.
+  The complete two-page version in `Solar/` is the one to use.
+
+## Naming corrections
+
+- The 4703 series is **EGIS Mobile Electric**, not Blue Sea. The RT-series fuse
+  block is the only Blue Sea item in the folder.
+- Blue Sea 285-series is **not being used** — removed from the shopping list.
+
+---
+
+## Closing the gaps
+
+**Answerable aboard with a phone and a wrench:**
+
+*Struck items were answered at the panel on 30 July 2026.*
+
+- [x] ~~Xantrex model~~ — **there isn't one on the unit**; the manual aboard is generic
+- [x] ~~ANL fuse holder stud size~~ — **5/16"**. Bus bar order unblocked
+- [x] ~~Beta engine model~~ — **B30**
+- [x] ~~Alternator part number~~ — **Mahle AAK4855**, P/N 11.204.479, code 23-128
+- [ ] Xantrex **programmed parameters** — capacity, charged voltage, charged
+      current threshold, minimum charged time
+- [ ] House shunt and start shunt ratings — **no readable markings on either**
+- [ ] Battery switch arrangement; whether any ACR exists
+- [ ] DC panel make
+- [ ] Alternator pulley diameter
+- [ ] Galvanic isolator rating — 30 A or 50/60 A *(needs panels removed)*
+- [ ] Source of the **0.3 A residual draw** — pull fuses one at a time, watch the Xantrex
+
+**Needs sourcing:**
+
+- [ ] **Mahle AAK4855 specification** — output curve and thermal rating. Now
+      plausible under the Mahle part number, where Beta's parts page had nothing
+- [ ] SunPower SPR-E-Flex 95 W datasheet
+- [ ] Magnum ME-ARC manual, and ME-BMK if *Absorb Done by amps* requires it
+
+**Answer needed from a manufacturer:**
+
+- [ ] **Sensata** — can MS2012 inverter firmware Rev 1.8 be upgraded, and at what
+      cost? Rev 1.8 is below Level 1, which is why `Custom` is unavailable and the
+      MS2012 cannot be set to LFP voltages
+
+**Accepted as unobtainable:**
+
+- Ample Power Energy Monitor — vendor gone

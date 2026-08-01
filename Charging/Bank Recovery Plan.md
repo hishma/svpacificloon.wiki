@@ -1,0 +1,395 @@
+Step-by-step procedure. Written 1 August 2026, from the 30–31 July findings.
+
+**The question this answers:** is string A worth keeping for a season or two, and
+is string B scrap? See [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging)
+§5.1 for the reasoning.
+
+---
+
+## TL;DR
+
+**Six steps, in order. Do not skip ahead — each one enables the next.**
+
+| | Step | Answers |
+|---|---|---|
+| **1** | **Millivolt drop test** while the bank is assembled and charging | Is it a dying bank or a bad connection? *Could overturn everything* |
+| **2** | **Split the strings** | Stops position 4 being driven above 6.6 V every cycle. **Precondition for everything below** |
+| **3** | **Rest 24 h, read both strings** | Does position 4 fall? Does position 3 rise? |
+| **4** | **Self-discharge test, several days** *(string B)* | **Sulfated or internally shorted?** |
+| **5** | **Equalize string A** — 15.5–16.3 V, 6–8 h | Can the sulfation be reversed? |
+| **6** | **Capacity test** | Does it deliver ~110 Ah? |
+
+⚠️ **Never equalize the assembled bank** — 15.5 V across it would drive position 4
+above 8 V.
+
+⚠️ **The battery posts are live no matter which switches are off.**
+
+**Email Lifeline before Step 5** — they design equalizing routines for specific
+vessels, free.
+
+---
+
+## Before you start
+
+### Standing safety rules
+
+> ⚠️ **The battery posts are live no matter which switches are off.** The house
+> switch disconnects loads; it does not de-energise the terminals. A dropped
+> spanner across a 440 Ah bank is thousands of amps and welds instantly.
+>
+> - **Insulated tools. Rings and watch off.**
+> - **One connection at a time.** Insulate each removed end before touching the next
+> - **Negative first** when disconnecting, positive first when reconnecting
+> - **Charger off** before any terminal work
+
+### Tools
+
+DMM (2 decimals) · Fluke DC clamp · insulated spanners · electrical tape or boots
+for cable ends · phone for photographs · this plan · pen
+
+### Record everything
+
+Every reading gets a **date, time and value**. The comparisons matter more than any
+single figure, and a reading you didn't write down is a reading you didn't take.
+
+---
+
+## Step 1 — Millivolt drop test *(do this first if a charge is due)*
+
+**Why first:** it needs the bank **assembled and charging at high current**, which
+stops being possible once you split it. It also answers a question nothing else
+does — whether the near-instant jump to absorption on 31 July was a sulfated bank
+or **a bad connection**.
+
+> *If a charge cycle isn't convenient before the split, do this on string A
+> afterwards instead and accept that string B's internals go untested.*
+
+### Procedure
+
+1. Get the bank below **12.5 V** — run loads if needed *(31 July needed the fridge
+   for a while)*
+2. Connect shore power. **Confirm it enters `Bulk`**, not `Float`
+3. While still in bulk at high current, measure the **voltage drop across each
+   individual connection** — **DMM set to millivolts DC**, not the clamp meter
+
+> **How it works.** Current through a resistive joint produces a voltage drop
+> across it. **One probe each side of the joint**, read the millivolts.
+>
+> **Probe placement is easy to get wrong.** One probe on the **battery post
+> itself** — the lead, not the cable. The other on the **lug metal** at the
+> terminal, not the cable an inch away. You are measuring the *joint*, not a length
+> of cable; probing too far apart includes cable resistance and inflates the
+> reading.
+>
+> **Only meaningful at high current.** At 2 A even a bad joint shows almost
+> nothing; at 80 A it shows clearly. Hence during bulk.
+>
+> *The clamp meter is used in the same session but for the current readings at the
+> bottom of this step — different instrument, different measurement.*
+
+**Connections to test:**
+
+- [ ] Each **post to its lug** — 8 batteries' worth of terminals
+- [ ] Each **lug to lug** interconnect
+- [ ] The **series link** within string A (1→2)
+- [ ] The **series link** within string B (3→4)
+- [ ] **Both paralleling cables**
+- [ ] Main positive termination
+- [ ] Main negative termination
+- [ ] Shunt connections
+
+### Interpretation
+
+| Reading at high current | Means |
+|---|---|
+| **A few mV** | Sound joint |
+| **>25 mV** | **Defect.** Clean, re-torque, re-test |
+
+> **A bad joint would be a much better problem than a dead bank.** It would explain
+> the instant absorption, the chronic undercharge, and possibly why position 3
+> degraded faster than its neighbours.
+
+---
+
+### Current measurements during the same charge
+
+*These were missed on 31 July. Three separate measurements, and **they do not use
+the same instrument**.*
+
+| Measurement | Instrument | Why |
+|---|---|---|
+| **1.** Total current in bulk | **Both** | The one chance to cross-check the Xantrex against the clamp at 80–100 A |
+| **2.** String division | **Clamp only** | The Xantrex sees only net current through its shunt — it cannot tell string A from string B |
+| **3.** The taper | **Xantrex** | Shunt-based instruments are good at low current; clamps are weakest exactly there |
+
+> **Clamp technique:** **zero it immediately before every reading** — DC clamps
+> drift with temperature and orientation. **Watch the arrow on the jaw**, which
+> sets the sign; clamping backwards reads negative and looks like discharge.
+
+#### 1 · Total charge current, early in bulk — *both instruments*
+
+**Where:** clamp around the **main positive cable** feeding the bank *(main
+negative works equally — either gives total bank current)*. Read the Xantrex at the
+same moment.
+
+**When:** first few minutes of bulk, before it switches to absorption.
+
+- [ ] **Clamp:** ______ A · **Xantrex:** ______ A
+
+**Why it matters.** In bulk the charger delivers all the current it can while
+voltage climbs. On 31 July voltage hit 14.4 V almost immediately — **the current
+says why:**
+
+| Current | Means |
+|---|---|
+| **Low — 10–30 A** | The bank isn't accepting. Modest current produces a large voltage rise because internal resistance is high → **degradation** |
+| **High — 80–100 A** | Current *is* flowing but voltage is lost between charger and battery. The charger sees 14.4 V while the batteries sit lower → **a bad connection** |
+
+> **And compare the two instruments.** Agreement at 80 A is the first real evidence
+> the Xantrex can be trusted — nothing has ever verified it. **Disagreement matters
+> more than the reading you came for.**
+
+#### 2 · String A vs string B — *clamp only* ⭐
+
+**Where:** clamp **each string's own cable separately**, where it runs to the
+parallel takeoff. Each string has its own connection to the common bus.
+
+**When:** during bulk, while real current is flowing.
+
+- [ ] **String A:** ______ A · **String B:** ______ A
+
+| | Means |
+|---|---|
+| Roughly equal | Both accepting — the problem is elsewhere |
+| **String B taking little or nothing** | **Position 3 is refusing charge.** §5 measured rather than deduced |
+| String B taking more | Unexpected — investigate |
+
+> **Everything about string B so far has been inferred from resting voltages. This
+> shows the current directly.**
+
+#### 3 · The taper — *Xantrex*
+
+**Where:** total bank current, same point as #1.
+
+**When:** at intervals through absorption. **31 July gave one point — 1.5 A at
+2 h 50 m — which has no shape.**
+
+| Elapsed | Xantrex |
+|---|---|
+| 30 min | ______ A |
+| 1 h | ______ A |
+| 2 h | ______ A |
+| 2 h 50 m | ______ A |
+
+| | Means |
+|---|---|
+| **Still falling at 2 h 50 m** | 180 minutes isn't quite enough — longer absorption would put more in |
+| **Plateaued around 1.5 A** | The bank genuinely finished. 180 minutes is sufficient |
+
+---
+
+## Step 2 — Split the strings
+
+**This stops position 4 being driven above 6.6 V on every charge cycle, and it is
+the precondition for everything that follows.** Equalizing the assembled bank would
+push position 4 above 8 V.
+
+### Procedure
+
+1. [ ] **Charger off. Inverter off. House switch off. Duo Charge ON/OFF spade
+       pulled.**
+2. [ ] **Photograph every cable and termination** before touching anything
+3. [ ] **Label both ends of every cable you will disturb**
+4. [ ] Identify the **two paralleling cables** — the links joining string B's
+       positive to the common positive, and string B's negative to the common
+       negative
+5. [ ] **Disconnect string B's negative paralleling cable first.** Insulate the end
+       immediately
+6. [ ] **Disconnect string B's positive paralleling cable.** Insulate immediately
+7. [ ] Confirm string B is fully isolated — **no continuity to string A**
+
+**Result:** string A (positions 1–2, ~220 Ah) remains in service. String B
+(positions 3–4) is isolated and idle.
+
+> ⚠️ **Reduce `SETUP: 05 Charge Rate` from 100% to 80% or lower.** 100 A into
+> 220 Ah is C/2.2 — it buys nothing and runs hot. *(Set to 100% on 31 July while
+> the bank was still 440 Ah.)*
+
+**While the terminals are exposed:** inspect and clean every lug, check for
+corrosion beneath them, and note any visibly unequal interconnect lengths (§8.4).
+
+---
+
+## Step 3 — Rest 24 hours, then read both strings independently
+
+**The first time either string has been measured without the other feeding it.**
+
+> **Both strings start charged**, because Step 1 involved a full charge cycle. That
+> satisfies §8.1's requirement to compare *"from a charged starting point"* rather
+> than a partial one.
+
+> ⚠️ **One asymmetry to keep in mind.** **String A stays connected to the boat**, so
+> it carries the **0.3 A residual draw** through the rest — about **7.2 Ah, or 3.3%
+> of 220 Ah** over 24 hours. **String B, fully isolated, has no load at all.**
+>
+> String A's resting voltage will therefore read slightly low relative to a true
+> no-load rest. **Comparisons against the 31 July readings still hold** — same
+> condition — but **do not compare string A against string B** as though they had
+> identical treatment.
+
+### Procedure
+
+1. [ ] Everything off — charger, inverter, house switch, Duo Charge spade out
+2. [ ] Wait **24 hours minimum**
+3. [ ] Read at the posts, two decimals
+
+| | Reading | Date/time |
+|---|---|---|
+| Position 1 | ______ | |
+| Position 2 | ______ | |
+| **String A total** | ______ | |
+| Position 3 | ______ | |
+| Position 4 | ______ | |
+| **String B total** | ______ | |
+
+### Interpretation — the drift direction is the diagnosis
+
+| | Was | Expect if sound | Expect if damaged |
+|---|---|---|---|
+| **Position 4** | 6.66 | **Falls to 6.35–6.42** — it survived being held high | **Materially lower** — the overcharge damaged it |
+| **Position 3** | 6.02 | **Rises** — it was merely being held down | **Stays or falls** — internal defect |
+| **String A** | 12.68 | Near **12.85** → sound | Still ~12.6–12.7 → sulfated, as measured |
+
+> **Position 4 has been held above its natural ceiling by current from string A.**
+> With that removed it must fall. Where it settles is the answer.
+
+---
+
+## Step 4 — Self-discharge test, several days
+
+**The definitive test.** Distinguishes sulfation, which equalization can reverse,
+from an internal short, which nothing can.
+
+> **String B only.** **String A stays in service** as the working bank throughout —
+> it cannot be self-discharge tested while it is carrying the boat. Its condition is
+> assessed instead by how it responds to equalization (Step 5) and by the capacity
+> test (Step 6).
+
+### Procedure
+
+Leave string B disconnected and read each battery daily.
+
+| Day | Position 3 | Position 4 |
+|---|---|---|
+| 0 *(from Step 3)* | | |
+| 1 | | |
+| 2 | | |
+| 3 | | |
+| 5 | | |
+| 7 | | |
+
+### Interpretation
+
+> **A healthy Lifeline AGM in isolation loses only a few percent per _month_.**
+> **Any battery that drops measurably over several days has an internal short.**
+
+| | Means | Then |
+|---|---|---|
+| Holds steady | **Sulfated** | Equalization may recover it |
+| **Drops measurably** | **Internally shorted** | **Scrap. No voltage will fix it** |
+
+⚠️ **Do not leave position 3 sitting near 6.0 V for weeks** — that deepens
+sulfation. A week for diagnosis is fine.
+
+---
+
+## Step 5 — Equalize string A
+
+**Only after Steps 2–4.** Lifeline's specification, from their technical note:
+
+| | |
+|---|---|
+| Voltage | **15.5–16.3 V** |
+| Duration | **6–8 hours** |
+| Precondition | A normal charge completed, batteries **at float** |
+| Repeats | **2–3 times** depending on sulfation |
+| Current | Not critical — 5–20 A typical |
+
+### ⚠️ Before starting
+
+- [ ] **String B disconnected and isolated** — non-negotiable
+- [ ] **Disconnect sensitive DC loads.** 15.5 V is above normal system voltage and
+      can damage electronics. Magnum's own warning: *"Ensure the DC loads will not
+      be damaged by the higher voltage… If in doubt, disconnect the DC loads."*
+      **House switch off isolates the loads while the charger still reaches the
+      bank**
+- [ ] **Ventilate.** AGMs gas somewhat at 15.5 V
+- [ ] **Have a way to monitor case temperature**
+
+### Procedure on the Magnum
+
+1. [ ] Run a **normal full charge** until it reaches **`Float`** or **`Full Charge`**
+2. [ ] **Hold `ON/OFF CHARGER` for about 5 seconds** until the display reads
+       `Equalizing`
+3. [ ] It runs **4 hours at 15.5 V**, then returns to float automatically
+4. [ ] **Re-trigger** to reach Lifeline's 6–8 hours
+5. [ ] Monitor **case temperature** throughout. Stop if any battery gets hot
+6. [ ] Record current periodically: ______ A
+
+> **`AGM 1` is the right battery type to keep** — `AGM 2` and `GEL` disable
+> equalization entirely by setting the equalize voltage equal to absorption.
+
+**Repeat the whole cycle 2–3 times** if the first pass shows partial improvement.
+
+---
+
+## Step 6 — Did it work?
+
+### Procedure
+
+1. [ ] **Full normal charge**, then rest **24 hours**
+2. [ ] Read string A and both batteries
+
+| | Before *(31 Jul)* | After |
+|---|---|---|
+| Position 1 | 6.39 | ______ |
+| Position 2 | 6.29 | ______ |
+| **String A** | 12.68 | ______ |
+
+3. [ ] **Next charge: record the tail current** at 30 min, 1 h, 2 h, 2 h 50 m
+4. [ ] **Capacity test** — discharge at a known steady load, counting amp-hours,
+       until string A reaches 50% (≈12.1 V under light load). **Close to 110 Ah
+       delivered means the pair is serviceable**
+
+### Interpretation
+
+| Result | Means |
+|---|---|
+| **Rest near 12.85 V, tail below ~1.1 A, ~110 Ah delivered** | **Recovered.** Good for a season or two |
+| **Rest still ~12.68 V, little change** | Sulfation too hard to reverse. **The conversion moves up the calendar** |
+| Partial improvement | Run another equalization cycle before deciding |
+
+*End-amps for a 220 Ah string is **~1.1 A**, half the 2.2 A figure used for the
+full bank.*
+
+---
+
+## Decision points
+
+| After | If | Then |
+|---|---|---|
+| **Step 1** | A joint reads >25 mV | **Fix it and re-test the whole bank.** The diagnosis may change entirely |
+| **Step 4** | Position 3 self-discharges | **String B is scrap.** Don't attempt equalization on it |
+| **Step 4** | Position 3 holds steady | Consider equalizing string B separately, after string A |
+| **Step 6** | String A recovers | Run on it to the conversion. Phase 1 stays off-season |
+| **Step 6** | String A doesn't recover | **110 usable amp-hours will not carry a season.** Bring the conversion forward |
+
+---
+
+## Before you begin — one email
+
+**Lifeline offer to design an equalizing routine for a specific vessel**, and they
+have clearly seen this failure pattern on sailboats. Describe the bank, its history,
+and the 6.02 / 6.66 V split. **Free expert opinion, and worth having before Step 5.**
+
+Draft context is in [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §9.7.

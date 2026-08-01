@@ -12,3 +12,16 @@ Part of [Charging](https://github.com/hishma/svpacificloon/wiki/Charging) — st
 ## Blocked on
 
 Two measurements, both at the boat: the **ANL stud size** — since resolved as 5/16", unblocking the bus bar order — and **cable OD against the 6 mm gland ports**.
+
+## Manuals
+
+In the [manuals repo](https://github.com/hishma/svpacificloon/tree/main/manuals/Charging/Solar) — blob links open a PDF in the browser.
+
+| Component | Documents |
+|---|---|
+| SmartSolar MPPT controllers | [MPPT charger manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Solar/29694-MPPT_solar_charger_manual-pdf-en.pdf) · [75/10–100/20 datasheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Solar/Datasheet-SmartSolar-charge-controller-MPPT-75-10%2C-75-15%2C-100-15%2C-100-20_48V-EN.pdf) · [range overview](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Solar/Datasheet-BlueSolar-and-SmartSolar-charge-controller-overview-EN.pdf) · [BlueSolar/SmartSolar 100/15](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Solar/BlueSolar-%26-Smartsolar-MPPT-100-15.pdf) |
+| SunPower E-Flex panels | [50 W datasheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Solar/SunPower_E_Flex_50W_flexible_solar_panel_Data_sheet.pdf) · [100/110 W datasheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Solar/SunPower_E_Flex_100W_and_110W_flexible_solar_panel_Data_sheet.pdf) · [50 W spec sheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Solar/50w-flexible-panel-spec-sheet-0_0.pdf) |
+| Victron Smart Battery Sense | [manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Solar/17801-Smart_Battery_Sense_Manual-pdf-en.pdf) |
+| EGIS 4703 breakers | [50–150 A surface mount](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Solar/4703-series-surface-mount-circuit-breakers-50-150a-rev-1.1.pdf) — the replacement candidate for the dropped Blue Sea 285s |
+| Cable glands | [DS-HD6 installation](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Solar/DS-HD6_Installation_Instructions_-_Issue_2.pdf) · [DS-HD6-BLK drawing](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Solar/DS-HD6-BLK_Horizontal_Double_Cable_Seal_-_Black_Technical_Drawing-Issue_4.pdf) — the 6 mm port the cable OD is measured against |
+| Fuse block / busbar | [RT-series spec sheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Solar/rt-series-fuse-block-and-busbar-kits-8023-04---6100-004-specification-sheet.pdf) |

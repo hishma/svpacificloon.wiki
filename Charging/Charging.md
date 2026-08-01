@@ -48,8 +48,8 @@ back negative.
 | [Documentation Status](https://github.com/hishma/svpacificloon/wiki/Documentation-Status) | Which components we have manuals and specs for, which we don't, and what still needs identifying |
 | [Solar Shopping List](https://github.com/hishma/svpacificloon/wiki/Solar-Shopping-List) | Parts, what's on hand, what's pending |
 | [Solar Controller Wiring](https://github.com/hishma/svpacificloon/wiki/Solar-Controller-Wiring) | Where the MPPT output lands, fusing and placement rules |
-| *Datasheets and photographs* | ⚠️ **Not in the wiki.** PDFs and images belong in the [manuals repo](https://github.com/hishma/svpacificloon/tree/main/manuals) — a wiki cannot render them. |
-| *Charging manuals* | Magnum MS Series and ME-RC, Balmar MC-612 and Duo Charge, ProMariner ProSafe One, Lifeline technical manual, Beta alternator and belt parts, LFP candidate spec sheets. ⚠️ **Not yet added** — these belong in the [manuals repo](https://github.com/hishma/svpacificloon/tree/main/manuals). |
+| [Wiring diagrams](https://github.com/hishma/svpacificloon/tree/main/manuals/Charging) | Positive and negative charging-wire diagrams, in the manuals repo |
+| [Charging manuals](https://github.com/hishma/svpacificloon/tree/main/manuals/Charging) | Every datasheet and manual, listed by component below |
 
 See [Documentation Status](https://github.com/hishma/svpacificloon/wiki/Documentation-Status) for what each component has
 and hasn't got, and for two files that need renaming or deleting.
@@ -251,6 +251,51 @@ after that is a decision rather than an investigation.
 Two jobs also emerged from Thursday's readings and are recorded in the card:
 **moving the MC-TS-B lead from terminal #14 to #15** — the alternator has never had
 cold-weather compensation — and **tracing the 0.3 A residual draw**.
+
+---
+
+## Manuals
+
+Datasheets and manuals live in the [manuals repo](https://github.com/hishma/svpacificloon/tree/main/manuals/Charging) — a wiki cannot render a PDF. Blob links open them in the browser.
+
+**Installed now**
+
+| Component | Documents |
+|---|---|
+| Magnum MS2012 inverter/charger | [MS Series owner's manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/64-0007%20G%20%28Owners%20Manual%2C%20MS%20Series%29_1.pdf) · [ME-RC remote](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Magnum%20Energy%20Rev-D-ME-RC%20control%20manual.pdf) |
+| Balmar MC-612 regulator | [MC-612 manual (2005–2009)](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/MC-612-Regulator-Manual-2005-2009.pdf) |
+| Balmar Digital Duo Charge | [DDC-1224 install & operation](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/SUP-0202-Digital-Duo-Charge-DDC-1224-Installation-and-Operation-Manual-REV.B.pdf) |
+| ProMariner ProSafe One | [ProSafe One manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/ProSafe-One-Manual.pdf) |
+| Lifeline AGM house bank | [technical manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Lifeline-Technical-Manual.pdf) · [can I equalize AGMs?](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Can%20I%20Equalize%20AGM%20Batteries%3F%20-%20Lifeline%20Batteries.pdf) — the equalization procedure §9 relies on |
+| Beta alternator | [30/45T replacement](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Beta%2030%2045T%20Alternator%20Replacement.pdf) · [belt upgrade V-belt → 6PK](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Beta%20Alternator%20Belt%20Upgrade%20Kit%20-%20V-Belt%20to%20Serpentine%206PK.pdf) |
+
+**Regulator candidates** — the §12.5 comparison
+
+| Component | Documents |
+|---|---|
+| Wakespeed WS500 *(recommended)* | [product manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/WS500-Product-Manual-10.21.24-compressed.pdf) · [datasheet 2022](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Wakespeed-WS500-Data-Sheet-9-26-22.pdf) · [plastic datasheet 2024](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Wakespeed-WS500_Plastic-Data-Sheet-4.12.24.pdf) |
+| ARCO Zeus | [datasheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/arco-zeus-bluetooth-alternator-regulator-datasheet-pdf.pdf) |
+
+**Battery candidates** — Option B vs C
+
+| Component | Documents |
+|---|---|
+| Victron LFP Smart 200 Ah *(Option B)* | [Smart LFP datasheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-12%2C8-%26-25%2C6-Volt-lithium-iron-phosphate-batteries-Smart-EN.pdf) · [200 Ah drawing](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/LiFePO4_25%2C6V-200Ah-Smart.pdf) |
+| Victron Smart BMS 12/200 *(Option B)* | [datasheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-Smart-BMS-12-200-EN.pdf) · [dimension drawing](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Dimensiondrawing-Smart-BMS-12V200A.pdf) · [BMS range overview](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-BMS-overview-EN.pdf) |
+| Victron Lithium NG *(Option C)* | [NG datasheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-Lithium-NG-batteries-12%2C8V-25%2C6V-51%2C2V-EN-.pdf) · [NG battery manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/173204-Lithium_NG_battery_manual-pdf-en.pdf) · [12.8V 200Ah drawing](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/LiFePO4-Battery-12.8V200Ah-NG.pdf) |
+| Lynx Smart BMS NG *(Option C)* | [datasheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-Lynx-Smart-BMS-NG-EN.pdf) · [NG BMS overview](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-BMS-NG-overview-EN.pdf) — the IP22 finding that collapsed the ingress argument |
+| Epoch *(eliminated)* | [C12460A quick spec](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/epoch_C12460A_quick_spec_sheet.pdf) · [system confirmation](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Battery_System_Confirmation_C12460A-1.pdf) |
+
+**Replacement charging** — needed because the MS2012 at Rev 1.8 cannot be set to LFP voltages
+
+| Component | Documents |
+|---|---|
+| Victron MultiPlus 12/1200 | [120V datasheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-MultiPlus-500-1200VA-120V-EN.pdf) · [manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/155314-MultiPlus_500-1200VA_120Vac-pdf-en.pdf) · [12/24/48V datasheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/MultiPlus-12V-24V-48V-1200VA.PDF) |
+| Victron Phoenix inverter | [VE.Direct 250–1600VA datasheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-Inverter-VE.Direct-250VA-1600VA-EN.pdf) |
+
+**Wiring diagrams** — [positive](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/charging-positive.svg) · [negative](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/charging-negative.svg)
+
+Solar documents are listed on [Solar](https://github.com/hishma/svpacificloon/wiki/Solar).
 
 ---
 

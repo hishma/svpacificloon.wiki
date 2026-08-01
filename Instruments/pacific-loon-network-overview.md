@@ -60,7 +60,9 @@ Autopilot control loop (Robnet2 — private, NOT on the N2K bus):
    AP16 head ─(SimNet, J3)─ AT15 ;  (SimNet, J4)─ WR20 wireless remote (dead)
 ```
 
-**Diagrams:** the four companion SVGs are **known-stale** — they predate the boat tracing and show a legacy-branch picture that isn't how it's wired. Trust this document over the diagrams until they're redrawn.
+> ⚠️ **Diagrams:** the four companion SVGs embedded through this document are **known-stale** — they predate the boat tracing and show a legacy-branch picture that isn't how it's wired. Trust this document over the diagrams until they're redrawn. Topology below; physical backbone in §2, legacy branch in §3, DC power in §5.
+
+![Pacific Loon NMEA 2000 network topology](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/pacific-loon-network-topology.svg)
 
 ---
 
@@ -80,6 +82,10 @@ Pacific Loon is a 34′ sailboat. Where each item lives:
 | **Helm (cockpit)** | Furuno M821 radar display |
 
 The **nav station is the hub** — the modern network, its power, the WindyPlug, and the SimNet bridge converge there. The two depth sensors are **separated fore-and-aft** (DST810 forward, P79S aft).
+
+The backbone as drawn, terminator to terminator (`pacific-loon-n2k-physical.svg` — ⚠️ stale; the table above is authoritative):
+
+![Pacific Loon NMEA 2000 physical backbone](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/pacific-loon-n2k-physical.svg)
 
 ---
 
@@ -135,6 +141,10 @@ Flush-mounted, display-only, each with a self-configuring NMEA 0183 port on **co
 - **IS15 Wind** — wind display; now showing apparent wind via the AT15 (smoother than the old iKonvert feed).
 - **IS15 Multi** / **IS15 Combo** — text data heads; showing **big-number depth**.
 Fed via the **AT15 → head #4 → Roblink** path above. The IS15 accepts `DPT`/`MWV`; depth and wind confirmed working. Water temp isn't delivered on this interface (minor). **Location:** cockpit, port side by the companionway.
+
+`pacific-loon-legacy-branch.svg` — ⚠️ **the most wrong of the four diagrams.** It shows the pre-tracing guess at the legacy branch, before the AT15 path was found and proven. Kept only to show what was superseded; the text above is what's actually wired.
+
+![Pacific Loon legacy branch](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/pacific-loon-legacy-branch.svg)
 
 ### Legacy — Autopilot (summary; full detail in `pacific-loon-autopilot.md`)
 

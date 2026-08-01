@@ -1,5 +1,3 @@
-# IS15 Cockpit Displays — Depth Readout Options
-
 Notes on getting the cockpit IS15 instrument displays doing something useful, primarily a **big-number depth** readout, without cutting the fiberglass bulkhead.
 
 ## The boat's current setup

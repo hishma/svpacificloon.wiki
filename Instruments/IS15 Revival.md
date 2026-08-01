@@ -1,5 +1,3 @@
-# IS15 Depth & Wind Revival — DONE (via the AT15)
-
 Goal: restore a big-number **depth** readout (and, as it turned out, **wind**) on the IS15 cockpit heads, fed from the modern N2K sensors — the always-on glance to carry through the interim until the IS15s eventually retire.
 
 **Status: DONE.** The IS15 heads show **depth and wind** again, fed from the modern N2K sensors through the boat's own **AT15** converter — reusing wiring already in place. No new cable, no added gateway.
@@ -47,12 +45,12 @@ The fed head's connector **#4** is a **listener**, and Roblink is **On** so it r
 
 ## Load-bearing dependency (important)
 
-IS15 depth/wind now depends on the **SimNet↔N2K bridge** staying intact — that bridge is what carries the modern sensor data to the AT15. **Do not remove it** during any nav-station cleanup. (See `pacific-loon-autopilot.md` §5 — do-no-harm rules.)
+IS15 depth/wind now depends on the **SimNet↔N2K bridge** staying intact — that bridge is what carries the modern sensor data to the AT15. **Do not remove it** during any nav-station cleanup. (See `Autopilot.md` §5 — do-no-harm rules.)
 
 ## Milestone context
 
-This is the **interim** depth/wind glance. It survives until **Milestone 3** retires the IS15 heads and closes the cockpit cutouts (see `Upgrade Plan/pacific-loon-electronics-strategy.md`). It reuses existing hardware, so nothing here is thrown away before then.
+This is the **interim** depth/wind glance. It survives until **Milestone 3** retires the IS15 heads and closes the cockpit cutouts (see `Upgrade Plan/Upgrade Strategy.md`). It reuses existing hardware, so nothing here is thrown away before then.
 
 ---
 
-*Restored the always-on depth (and wind) glance via the boat's own AT15 — the cleanest possible outcome. Autopilot/SimNet detail in `pacific-loon-autopilot.md`; full network state in `pacific-loon-network-overview.md`.*
+*Restored the always-on depth (and wind) glance via the boat's own AT15 — the cleanest possible outcome. Autopilot/SimNet detail in `Autopilot.md`; full network state in `Network Overview.md`.*

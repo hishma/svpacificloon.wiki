@@ -1,5 +1,3 @@
-# IS15 Bring-Up Checklist — Big-Number Depth
-
 Goal: get the already-installed cockpit IS15 displays working, primarily a large single-value **depth** readout. Reuse existing hardware (IS15s + AT15). Autopilot control stays on the AP16 — the IS15s are display-only.
 
 Signal chain: `N2K depth sensor → SimNet/N2K backbone → AT15 converter → Roblink → IS15 display`

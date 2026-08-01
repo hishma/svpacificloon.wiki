@@ -1,5 +1,3 @@
-# Pacific Loon — Electronics Upgrade Strategy
-
 A phased plan for evolving Pacific Loon's electronics toward a cruising-ready end state. Companion to the network overview and diagrams. All budgets assume **DIY installation** (owner labor), so cost ≈ parts.
 
 ---

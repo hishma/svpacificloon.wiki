@@ -1,8 +1,6 @@
-# Instruments — index
-
 Everything about Pacific Loon's electronics: the NMEA 2000 network, the devices on it, the two bridged legacy Simrad systems, and the upgrade plan.
 
-> **Start with [Pacific Loon — Instruments & Network Overview](https://github.com/hishma/svpacificloon/wiki/pacific-loon-network-overview).** It is the authoritative current state of the boat. Where any other page (or diagram) disagrees with it, it wins.
+> **Start with [Network Overview](https://github.com/hishma/svpacificloon/wiki/Network-Overview).** It is the authoritative current state of the boat. Where any other page (or diagram) disagrees with it, it wins.
 
 ## System references — how the boat is wired
 
@@ -10,19 +8,19 @@ Living documents, kept current.
 
 | Page | What it covers |
 |---|---|
-| [Instruments & Network Overview](https://github.com/hishma/svpacificloon/wiki/pacific-loon-network-overview) | **Authoritative.** Every device, LEN/power budget, DC circuits, redundancy, open items. |
-| [Autopilot System](https://github.com/hishma/svpacificloon/wiki/pacific-loon-autopilot) | AP16 head / AC20 computer, the confirmed SimNet↔N2K bridge, and the **do-no-harm rules** (§5) any change gets checked against. |
-| [PGN Source Map](https://github.com/hishma/svpacificloon/wiki/pacific-loon-pgn-sources) | Which device puts which NMEA 2000 PGN on the bus. Boat-specific. |
-| [NMEA 2000 Cable Labels](https://github.com/hishma/svpacificloon/wiki/pacific-loon-cable-labels) | The function-based labeling scheme. Label both ends of every cable. |
+| [Network Overview](https://github.com/hishma/svpacificloon/wiki/Network-Overview) | **Authoritative.** Every device, LEN/power budget, DC circuits, redundancy, open items. |
+| [Autopilot](https://github.com/hishma/svpacificloon/wiki/Autopilot) | AP16 head / AC20 computer, the confirmed SimNet↔N2K bridge, and the **do-no-harm rules** (§5) any change gets checked against. |
+| [PGN Source Map](https://github.com/hishma/svpacificloon/wiki/PGN-Source-Map) | Which device puts which NMEA 2000 PGN on the bus. Boat-specific. |
+| [Cable Labels](https://github.com/hishma/svpacificloon/wiki/Cable-Labels) | The function-based labeling scheme. Label both ends of every cable. |
 
 ## Projects
 
-- [**IS15 Depth & Wind Revival**](https://github.com/hishma/svpacificloon/wiki/is15-revival-plan) — **DONE.** Big-number depth and wind restored on the cockpit heads via the boat's own **AT15** converter, reusing existing wiring. The AT15 and the SimNet↔N2K bridge are now **load-bearing** — removing either darkens the IS15 heads.
+- [**IS15 Revival**](https://github.com/hishma/svpacificloon/wiki/IS15-Revival) — **DONE.** Big-number depth and wind restored on the cockpit heads via the boat's own **AT15** converter, reusing existing wiring. The AT15 and the SimNet↔N2K bridge are now **load-bearing** — removing either darkens the IS15 heads.
 
 ## Protocol references — generic
 
-- [**NMEA 0183 Sentence Reference**](https://github.com/hishma/svpacificloon/wiki/nmea-0183-sentence-reference) — sentence codes; the **PL** column marks the ones in play on this boat.
-- [**NMEA 2000 PGN Reference**](https://github.com/hishma/svpacificloon/wiki/nmea-2000-pgn-reference) — PGN glossary, plus how PGNs and instances actually work.
+- [**NMEA 0183 Sentences**](https://github.com/hishma/svpacificloon/wiki/NMEA-0183-Sentences) — sentence codes; the **PL** column marks the ones in play on this boat.
+- [**NMEA 2000 PGNs**](https://github.com/hishma/svpacificloon/wiki/NMEA-2000-PGNs) — PGN glossary, plus how PGNs and instances actually work.
 
 ## Printable
 
@@ -30,7 +28,7 @@ Living documents, kept current.
 
 ## Diagrams
 
-> ⚠️ **All four are known-stale.** They predate the boat tracing; `pacific-loon-legacy-branch.svg` shows wiring the AT15 path superseded. They are embedded in context throughout the [network overview](https://github.com/hishma/svpacificloon/wiki/pacific-loon-network-overview) with the same warning. Deliberately not redrawn — costly.
+> ⚠️ **All four are known-stale.** They predate the boat tracing; `pacific-loon-legacy-branch.svg` shows wiring the AT15 path superseded. They are embedded in context throughout the [network overview](https://github.com/hishma/svpacificloon/wiki/Network-Overview) with the same warning. Deliberately not redrawn — costly.
 
 - [`pacific-loon-network-topology.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/pacific-loon-network-topology.svg) — what drops off the backbone, and what feeds what.
 - [`pacific-loon-n2k-physical.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/pacific-loon-n2k-physical.svg) — the backbone terminator to terminator.

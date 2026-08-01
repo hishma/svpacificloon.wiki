@@ -1,5 +1,3 @@
-# Pacific Loon — Autopilot System
-
 Reference for the Simrad AP16 / AC20 autopilot: its components, data architecture, how its data is handled today, and — most importantly — **the rules for keeping it working correctly as other electronics change around it.**
 
 The autopilot is a **safety-critical, self-contained system**. Most of it lives on its own private network and shares nothing with the rest of the boat. The risk isn't that it's fragile — it's that a well-meaning change *elsewhere* (a bus tie-in, a SimNet edit, a device removal) quietly degrades it. This doc exists to prevent that.
@@ -113,7 +111,7 @@ The AC20/AP16 can *optionally* share data with instruments/plotters through:
 
 ## 6. Milestone 2 context
 
-The **AC20 is an older-generation (AC-series, Robnet2) computer** — it predates the clean NMEA 2000 track control of the NAC‑2/NAC‑3. So plotter-steering-the-pilot isn't a native capability, and **Milestone 2 is a genuine replacement** (AC20 + AP16 → **NAC‑2 + Precision‑9 compass + Triton² keypad**, reusing the HLD350 drive) — see `Upgrade Plan/pacific-loon-electronics-strategy.md`. The dead wireless remote confirms the budget for a new **WR10** there.
+The **AC20 is an older-generation (AC-series, Robnet2) computer** — it predates the clean NMEA 2000 track control of the NAC‑2/NAC‑3. So plotter-steering-the-pilot isn't a native capability, and **Milestone 2 is a genuine replacement** (AC20 + AP16 → **NAC‑2 + Precision‑9 compass + Triton² keypad**, reusing the HLD350 drive) — see `Upgrade Plan/Upgrade Strategy.md`. The dead wireless remote confirms the budget for a new **WR10** there.
 
 Until then, anything we do with heading/nav should be **interim and reversible**, because the NAC‑2 puts heading on N2K natively and does route-steering properly and safely.
 

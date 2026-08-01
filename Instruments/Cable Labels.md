@@ -1,5 +1,3 @@
-# Pacific Loon — NMEA 2000 Cable Labels
-
 Function-based labels for the N2K bus cables. **Label both ends of every cable.** Scheme reads by function so a label alone tells you what the cable is, no cross-reference needed.
 
 Backbone: two 4-way tees with a short extension between them.

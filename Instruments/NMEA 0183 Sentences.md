@@ -1,5 +1,3 @@
-# NMEA 0183 Sentence Reference
-
 Quick glossary of NMEA 0183 sentence codes. The **PL** column marks ones in play on Pacific Loon (iKonvert output, IS15 input, AIS, autopilot).
 
 ## How to read a sentence

@@ -1,6 +1,4 @@
-# NMEA 2000 PGN Reference
-
-Quick glossary of NMEA 2000 **PGNs** (Parameter Group Numbers). Companion to `nmea-0183-sentence-reference.md`.
+Quick glossary of NMEA 2000 **PGNs** (Parameter Group Numbers). Companion to `NMEA 0183 Sentences.md`.
 
 ## How NMEA 2000 works (vs 0183)
 

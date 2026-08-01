@@ -466,9 +466,65 @@ least **0.2C — 88 A for this 440 Ah bank**; below that "the cycle life of the
 battery may be negatively affected." In-rush tolerance is up to 5C. Recharge time
 ≈ [(DOD/100) × Rated Ah ÷ charger amps] + absorb time.
 
-**Storage.** Boost every **90 days**, or when OCV falls to **12.5 V** (6.25 V per
-6 V battery, ≈75% SOC), at **14.4–15.0 V** (7.2–7.5 V) until current falls below
-0.5% of rated capacity.
+**Storage** (§5.1). Boost every **90 days**, or when OCV falls to **12.5 V**
+(6.25 V per 6 V battery, ≈75% SOC), at **14.4–15.0 V** (7.2–7.5 V) until current
+falls below 0.5% of rated capacity. Store *"in the coolest environment available,
+preferably not exceeding 68°F (20°C)"* — the warmer the store, the faster the
+self-discharge and the more often it needs boosting. Warranty requires boost
+charging in storage and installation within 12 months of factory ship date.
+
+**Self-discharge** (Table 3-1): **1 to 3% per month** at room temperature, and
+*"remains stable over life"* — unlike flooded, which starts at 5–10% and worsens.
+
+**Temperature range** (§4.5)
+
+| | |
+|---|---|
+| Storage, fully charged | **−67°F to 122°F** (−55°C to 50°C) |
+| Operating | **−40°F to 160°F** (−40°C to 71°C) |
+
+**Temperature and life** — the rule of thumb that matters most:
+
+> *"battery life decreases by **50% for every 10°C rise** in temperature. Thus, a
+> battery that lasts 6 years at 25°C will last 3 years at 35°C, 1.5 years at 45°C…
+> Similarly, a battery that lasts 1000 cycles at 25°C will last 500 cycles at 35°C,
+> 250 cycles at 45°C."*
+
+**This clears heat as a suspect here.** The compartment measured **21°C** — at or
+below the 25°C reference — so the bank has been living at its rated temperature.
+Nothing was lost to heat, which leaves undercharge as the explanation, consistent
+with §5.2. The manual also warns that *"the temperature of the battery itself and
+ambient temperature can be vastly different"* because of thermal mass, so the BTS
+reading at the battery is the one to trust.
+
+**Capacity in cold.** A battery operating continuously at **0°F (−18°C) delivers
+only about 60%** of its room-temperature capacity. Reduced output, not damage.
+
+**Freezing** (Table 6-2) — state of charge sets the freezing point:
+
+| SOC | Electrolyte freezes at |
+|---|---|
+| 100% | −70°C (−94°F) |
+| 75% | −47°C (−53°F) |
+| 50% | −25°C (−13°F) |
+| 25% | −13°C (9°F) |
+| 0% | −6°C (21°F) |
+
+**Relevant to winter layup.** A full bank cannot freeze in any climate this boat
+sees; a **discharged one freezes at 21°F**. A sulfated bank sitting part-charged
+through a winter, with the 0.3 A residual draw still pulling 7.2 Ah/day, moves *down*
+this table. Frozen batteries thaw at room temperature for at least 24 hours before
+charging — and a cracked container is scrap.
+
+**Overcharge tolerance.** More forgiving than gel: *"increasing the charging voltage
+1.0V above the recommended… results in only a **23% reduction** in cycle life"*
+(gel loses 60% at +0.7 V). This is the headroom that makes conditioning at 15.5 V
+safe — but it is headroom, not licence.
+
+**Thermal runaway** (§6.4) can *"only occur if the battery is at high ambient
+temperature and/or the charging voltage is set too high."* Concorde know of no
+Lifeline AGM that has failed this way. Keep batteries away from heat sources and
+direct sunlight, with air circulation around them.
 
 **Open-circuit voltage after 24 h rest**
 

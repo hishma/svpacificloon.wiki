@@ -1,8 +1,8 @@
 # Pacific Loon — Electronics Docs
 
-Index for the boat's electronics documentation.
+Index for the upgrade plan. For the boat's system documentation as a whole, start at [**Instruments**](https://github.com/hishma/svpacificloon/wiki/Instruments).
 
-**Folder layout:** the **general reference docs** live one level up in the parent **`Instruments/`** folder (alongside the device manuals), because they're useful in any context. The **upgrade plan itself** and this index stay here in **`Upgrade Plan/`**. Paths below reflect that (`../` = the parent `Instruments/` folder).
+**Folder layout:** the **general reference docs** live one level up in the parent **`Instruments/`** folder, because they're useful in any context. The **upgrade plan itself** and this index stay here in **`Upgrade Plan/`**. Paths below reflect that (`../` = the parent `Instruments/` folder). Note that folders are organizational only — GitHub serves every wiki page from a flat URL regardless of which folder it sits in.
 
 ---
 
@@ -52,7 +52,7 @@ Index for the boat's electronics documentation.
 
 ## Archive — here in `Upgrade Plan/archive/`
 
-- **`archive/`** — superseded / completed-work docs kept for history: early IS15 depth exploration and bring-up checklist; the AT10 field-check (it was an AT15); the iKonvert-based revival printable; the autopilot/SimNet-bridge field-check (bridge now confirmed); the AT15 depth test (passed); the wind issue (resolved); and the spare-cable trace how-to (unneeded — the AT15 reused existing wiring).
+- [**`archive/`**](https://github.com/hishma/svpacificloon/wiki/archive) — superseded / completed-work docs kept for history: the early IS15 depth exploration and bring-up checklist, and the autopilot/SimNet-bridge field-check (bridge now confirmed). The rest — the AT10 field-check (it was an AT15), the iKonvert-based revival printable, the AT15 depth test (passed), the wind issue (resolved), and the spare-cable trace how-to (unneeded, the AT15 reused existing wiring) — were removed once folded into the living docs; they remain in git history.
 
 ---
 

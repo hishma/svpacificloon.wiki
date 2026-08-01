@@ -1,0 +1,91 @@
+<svg width="100%" viewBox="0 0 680 440" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Pacific Loon NMEA 2000 physical backbone</title>
+<desc>The NMEA 2000 trunk cable with a 120 ohm terminator at each end and a dedicated power tee in the middle. Seven tees drop to devices: P79S, DST810, CV7 via WindyPlug, IC-M506, Vesper XB-8000, Orca Core 2, and the B&amp;G Zeus2. Device order along the backbone is not yet determined.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<style>
+.t{fill:#3d3d3a;font-size:14px}
+.ts{fill:#73726c;font-size:12px}
+.th{fill:#2c2c2a;font-size:14px;font-weight:500}
+.trunk{stroke:#3d3d3a;stroke-width:4;stroke-linecap:round}
+.drop{stroke:#73726c;stroke-width:1.5}
+.teal{fill:#E1F5EE;stroke:#0F6E56}
+.teal .th,.teal .ts{fill:#04342C}
+.blue{fill:#E6F1FB;stroke:#185FA5}
+.blue .th,.blue .ts{fill:#042C53}
+.purple{fill:#EEEDFE;stroke:#534AB7}
+.purple .th,.purple .ts{fill:#26215C}
+.green{fill:#EAF3DE;stroke:#3B6D11}
+.green .th,.green .ts{fill:#173404}
+.gray{fill:#F1EFE8;stroke:#5F5E5A}
+.gray .th,.gray .ts{fill:#2C2C2A}
+.amber{fill:#FAEEDA;stroke:#854F0B}
+.amber .th,.amber .ts{fill:#412402}
+.tee{fill:#F1EFE8;stroke:#5F5E5A;stroke-width:0.5}
+</style>
+
+<text class="th" x="40" y="28">NMEA 2000 backbone — physical wiring</text>
+<text class="ts" x="40" y="46">Device order along the trunk not yet determined</text>
+
+<g class="gray"><rect x="34" y="150" width="34" height="30" rx="6" stroke-width="0.5"/></g>
+<text class="ts" x="51" y="169" text-anchor="middle">120&#8486;</text>
+<text class="ts" x="51" y="196" text-anchor="middle">term.</text>
+
+<g class="gray"><rect x="612" y="150" width="34" height="30" rx="6" stroke-width="0.5"/></g>
+<text class="ts" x="629" y="169" text-anchor="middle">120&#8486;</text>
+<text class="ts" x="629" y="196" text-anchor="middle">term.</text>
+
+<line x1="68" y1="165" x2="612" y2="165" class="trunk"/>
+
+<rect class="tee" x="97" y="158" width="14" height="14" rx="2"/>
+<rect class="tee" x="167" y="158" width="14" height="14" rx="2"/>
+<rect class="tee" x="237" y="158" width="14" height="14" rx="2"/>
+<rect class="tee" x="307" y="158" width="14" height="14" rx="2"/>
+<rect class="tee" x="377" y="158" width="14" height="14" rx="2"/>
+<rect class="tee" x="447" y="158" width="14" height="14" rx="2"/>
+<rect class="tee" x="517" y="158" width="14" height="14" rx="2"/>
+<rect class="tee" x="559" y="158" width="14" height="14" rx="2"/>
+
+<line x1="104" y1="172" x2="104" y2="240" class="drop"/>
+<line x1="174" y1="172" x2="174" y2="306" class="drop"/>
+<line x1="244" y1="172" x2="244" y2="240" class="drop"/>
+<line x1="314" y1="172" x2="314" y2="306" class="drop"/>
+<line x1="384" y1="172" x2="384" y2="240" class="drop"/>
+<line x1="454" y1="172" x2="454" y2="306" class="drop"/>
+<line x1="524" y1="172" x2="524" y2="240" class="drop"/>
+
+<line x1="566" y1="158" x2="566" y2="120" class="drop"/>
+
+<g class="teal"><rect x="44" y="240" width="120" height="52" rx="8" stroke-width="0.5"/>
+<text class="th" x="104" y="262" text-anchor="middle">P79S</text>
+<text class="ts" x="104" y="280" text-anchor="middle">Depth</text></g>
+
+<g class="teal"><rect x="114" y="306" width="120" height="52" rx="8" stroke-width="0.5"/>
+<text class="th" x="174" y="328" text-anchor="middle">DST810</text>
+<text class="ts" x="174" y="346" text-anchor="middle">Depth/speed/temp</text></g>
+
+<g class="teal"><rect x="184" y="240" width="120" height="52" rx="8" stroke-width="0.5"/>
+<text class="th" x="244" y="262" text-anchor="middle">CV7</text>
+<text class="ts" x="244" y="280" text-anchor="middle">via WindyPlug</text></g>
+
+<g class="blue"><rect x="254" y="306" width="120" height="52" rx="8" stroke-width="0.5"/>
+<text class="th" x="314" y="328" text-anchor="middle">IC-M506</text>
+<text class="ts" x="314" y="346" text-anchor="middle">VHF / AIS rx</text></g>
+
+<g class="purple"><rect x="324" y="240" width="120" height="52" rx="8" stroke-width="0.5"/>
+<text class="th" x="384" y="262" text-anchor="middle">Vesper</text>
+<text class="ts" x="384" y="280" text-anchor="middle">XB-8000 AIS</text></g>
+
+<g class="purple"><rect x="394" y="306" width="120" height="52" rx="8" stroke-width="0.5"/>
+<text class="th" x="454" y="328" text-anchor="middle">Orca Core 2</text>
+<text class="ts" x="454" y="346" text-anchor="middle">GPS / gateway</text></g>
+
+<g class="green"><rect x="464" y="240" width="120" height="52" rx="8" stroke-width="0.5"/>
+<text class="th" x="524" y="262" text-anchor="middle">B&amp;G Zeus2</text>
+<text class="ts" x="524" y="280" text-anchor="middle">Chartplotter</text></g>
+
+<g class="amber"><rect x="506" y="68" width="120" height="52" rx="8" stroke-width="0.5"/>
+<text class="th" x="566" y="90" text-anchor="middle">12V power</text>
+<text class="ts" x="566" y="108" text-anchor="middle">Dedicated tee</text></g>
+</svg>

@@ -1,0 +1,94 @@
+TRACING A SPARE CABLE WITH A MULTIMETER -- HOW-TO
+=================================================
+Goal: find the FAR END of a spare 2-pin Roblink cable (its near end is a plug at
+the IS15 heads). If the far end surfaces near the nav station, you can reuse the
+cable to run the iKonvert's 0183 depth feed to the IS15 head socket #4 -- no new
+cable to fish.
+
+THE PLAN (why we're doing this)
+  - Spare 2-pin plug -> plugs into IS15 head socket #4 (all 4 head sockets are
+    identical 2-pin). No cutting at the IS15 end.
+  - The cable's 2 conductors carry the NMEA depth pair.
+  - Far end -> lands on the iKonvert's ORANGE + BROWN (either order; the IS15
+    input is non-polarized).
+  - This how-to is just about FINDING that far end.
+
+TOOLS
+  - Multimeter + leads
+  - A sewing pin / needle / single fine wire strand (to reach the plug's small
+    holes -- see "THIN PROBE" below)
+  - A jumper wire or two, alligator clips help
+  - (Optional but great) a helper with a phone at the other end
+
+
+METER SETUP (do first)
+----------------------
+  - BLACK probe -> jack marked COM
+  - RED probe   -> jack marked V-Ohm  (NOT the 10A / high-current jack)
+  - Two dial positions you'll use:
+      DC VOLTS    = "V" with a solid line over a dashed line (V=)   NOT "V~"
+      CONTINUITY  = the speaker / sound-wave icon  )))
+                    (on some meters, press SELECT/FUNC until you see it)
+
+THIN PROBE (the plug holes are tiny)
+  - Don't force the fat probe in -- it can splay the socket and ruin the plug.
+  - Instead: put a SEWING PIN / NEEDLE (or one strand of fine solid wire) into
+    the hole, and clip your meter lead to the exposed end of that.
+
+
+PHASE 1 -- CONFIRM THE CABLE IS DEAD  (DC VOLTS)
+-----------------------------------------------
+1. Dial to DC VOLTS (range 20V if it asks).
+2. Clip/hold BLACK probe on BOAT GROUND (the negative (-) bus at the DC panel,
+   or any black/negative terminal).
+3. Needle in ONE hole of the plug; touch RED probe to the needle. Read it.
+4. Repeat for the OTHER hole.
+     Both read ~0 V  -> good, cable is dead. Continue.
+     Any real voltage (e.g. 12V) -> STOP. Not a safe spare; don't use it.
+
+
+PHASE 2 -- FIND THE FAR END  (CONTINUITY)
+-----------------------------------------
+Set up the reference:
+5. At the IS15 end: needle in ONE hole, run a jumper from that needle to BOAT
+   GROUND (same negative bus). Now that conductor is grounded along its length.
+   Leave it clipped.
+6. Clip the BLACK probe (use your long lead) to a FIXED ground point and leave
+   it there -- now black is "always on ground" while you roam with red.
+
+Switch modes:
+7. Dial to CONTINUITY ))). Touch the two probes together -> it should BEEP and
+   read ~0. That confirms beep mode is on.
+   (No beeper? Use OHMS instead: a good connection reads a LOW number; an open
+    reads "OL" or "1".)
+
+Hunt:
+8. Walk the boat with the RED probe (needle on tip if the far ends are also
+   connectors). Touch each LOOSE cable end -- START AT THE NAV STATION.
+9. The far end of the grounded cable will BEEP.
+
+Confirm it's really the one (IMPORTANT -- lots of things read to ground):
+10. Go back to the IS15 end and UNCLIP the needle from ground.
+    -> the beep at the far end should STOP.
+    Re-clip -> it beeps again.
+11. Beep TOGGLES with your clip/unclip  = THIS is your cable.
+    Beeps no matter what                = false alarm, keep looking.
+
+  The toggle test is the whole trick. A HELPER with a phone at the other end
+  makes step 10 five minutes instead of a lot of walking.
+
+
+AFTER YOU FIND IT
+-----------------
+  [ ] LABEL both ends immediately (tape flag) before you lose it in the bundle.
+  [ ] Confirm the far end is truly loose (not tied into the Roblink bus / IS15
+      Transceiver). A real spare is capped/coiled.
+  [ ] Test-fit the plug into IS15 head socket #4 -- does it seat/click like the
+      other IS15 connectors? If yes, that end is done (no cutting).
+  [ ] At the far end: cut off any connector, land the 2 conductors on the
+      iKonvert ORANGE + BROWN (either order).
+  [ ] If the cable has a drain/shield wire, ground it at the IS15 end ONLY.
+
+CAUTIONS
+  - Don't jam an oversized probe into the plug holes (splays the contacts).
+  - Don't cut the IS15-end plug -- you want it intact to plug into #4.

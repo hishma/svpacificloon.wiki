@@ -1,0 +1,106 @@
+IS15 MENU CHEAT SHEET -- button by button
+=========================================
+For configuring an IS15 head during the depth revival. Maps the manual's two
+arrow keys to the physical buttons.
+
+BUTTONS (the two bottom keys on the head)
+  LL = lower-left key    (manual's "left arrow")
+  LR = lower-right key   (manual's "right arrow")
+
+PRESS TYPES
+  tap       = quick press
+  hold 2s   = press and hold about 2 seconds
+  hold 10s  = press and hold about 10 seconds
+
+DIRECTION
+  LR = next / up / increase        LL = back / previous / decrease
+  (If your unit moves the opposite way, just use the other key -- you can't
+   hurt anything. Tap LL to step back if you overshoot.)
+
+
+CORE MOVES (how the menu works)
+-------------------------------
+  Open the menu ........ hold LL 10s   -> opens on Group 1 "General"
+  Change group ......... tap LR (or LL)  cycles Group 1, 2, 3 ...
+  Enter the group ...... hold LL 2s    -> opens on that group's Screen 1
+  Change screen ........ tap LR (or LL)  cycles Screen 1, 2, 3 ...
+  Start editing ........ hold LL 2s    -> the value starts FLASHING
+  Change the value ..... tap LR = up,  tap LL = down
+  Save ................. hold LR 2s
+  Exit ................. hold LR 2s  (screen -> group),
+                         hold LR 2s again (group -> main screen)
+
+
+==================================================
+TASK 1 -- Set the NMEA port to LISTEN (NMEA IN)
+  Group 1 "General", Screen 4  ("NMEA 183 COM")
+  Do this on the head you feed with the iKonvert.
+
+  1. hold LL 10s   -> menu opens on Group 1 (General)
+  2. hold LL 2s    -> enter General, on Screen 1
+  3. tap LR x3     -> Screen 4  (shows "NMEA 183 COM")
+  4. hold LL 2s    -> value flashes
+  5. tap LR/LL     -> set it to  In
+  6. hold LR 2s    -> save
+  7. stay here for Task 2, or hold LR 2s x2 to exit
+
+
+==================================================
+TASK 2 -- Confirm ROBLINK is ON
+  Group 1 "General", Screen 5  ("ROBLINK")
+  3-head system: Roblink MUST be On.
+
+  From Task 1 (still in General):  tap LR x1  -> Screen 5
+  Or from the main screen:
+  1. hold LL 10s   -> Group 1 (General)
+  2. hold LL 2s    -> Screen 1
+  3. tap LR x4     -> Screen 5  ("ROBLINK ... On/Off")
+
+  Reads "On"  -> good, nothing to do.
+  Reads "Off" -> hold LL 2s (flash), tap LR/LL to On, hold LR 2s (save).
+
+  Exit: hold LR 2s x2
+
+
+==================================================
+TASK 3 -- Depth unit + offset, then check the source
+  Group 2 "Depth"
+
+  1. hold LL 10s   -> Group 1 (General)
+  2. tap LR x1     -> Group 2 (Depth)
+  3. hold LL 2s    -> Screen 1  "DEPTH UNIT"
+        hold LL 2s (flash), tap LR/LL to FEET / MTRS / FATH, hold LR 2s (save)
+
+  4. tap LR x1     -> Screen 2  "DEPTH OFFSET"
+        hold LL 2s (flash)
+        tap LR = more positive,  tap LL = more negative
+           0      = depth from the transducer
+           +value = depth from the WATER SURFACE  (offset = surface-to-transducer)
+           -value = depth from the KEEL           (offset = transducer-to-keel)
+        hold LR 2s (save)
+
+  5. tap LR x1     -> Screen 3  "DEPTH SOURCE"   (Combi head only; READ ONLY)
+        Should show:
+           NMEA   = external depth  <-- the iKonvert feed = what you want
+           Rlink  = the IS15's own (now-removed) transducer
+
+  6. Exit: hold LR 2s x2
+
+
+==================================================
+BRING-UP ORDER (putting it together)
+  1. iKonvert wired to a head's SOCKET #4; iKonvert powered ON.
+  2. TASK 1 -- set that head to NMEA IN.
+  3. TASK 2 -- confirm Roblink ON.
+  4. TASK 3 -- set depth unit + offset; check DEPTH SOURCE = NMEA.
+  5. Set a big-number depth page on the Multi/Combo (normal display menu).
+
+  No depth, but the iKonvert N0183 LED is flashing?
+     -> swap the two head wires at the terminal block, re-check.
+
+
+RESET NOTES (only if a port refuses to behave)
+  Comm Reset   = Group 1, Screen 7   (re-runs port auto-config; KEEPS calibration)
+  Master Reset = Group 1, Screen 8   (wipes EVERYTHING incl. calibration -- avoid)
+  After either: power ON all connected talkers/listeners FIRST, then power the
+  IS15 -- it auto-assigns each NMEA port as listener/talker at that moment.

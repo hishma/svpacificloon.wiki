@@ -1,0 +1,98 @@
+<svg width="100%" viewBox="0 0 680 520" xmlns="http://www.w3.org/2000/svg" role="img" font-family="Helvetica, Arial, sans-serif">
+<title>Pacific Loon DC power distribution</title>
+<desc>Three independent DC breaker circuits from the panel. Circuit 1 feeds the Vesper XB-8000 AIS and its external GPS. Circuit 2 feeds the IC-M506 VHF. Circuit 3 feeds the NMEA 2000 backbone, the B and G Zeus2 chartplotter, and the legacy branch (AT15 converter, IS15 displays, AP16 autopilot), each on its own power wire from the same breaker.</desc>
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+</defs>
+<style>
+.t{fill:#3d3d3a;font-size:14px}
+.ts{fill:#73726c;font-size:12px}
+.th{fill:#2c2c2a;font-size:14px;font-weight:500}
+.pwr{stroke:#A32D2D;stroke-width:1.5}
+.gray{fill:#F1EFE8;stroke:#5F5E5A}
+.gray .th,.gray .ts{fill:#2C2C2A}
+.red{fill:#FCEBEB;stroke:#A32D2D}
+.red .th,.red .ts{fill:#501313}
+.purple{fill:#EEEDFE;stroke:#534AB7}
+.purple .th,.purple .ts{fill:#26215C}
+.blue{fill:#E6F1FB;stroke:#185FA5}
+.blue .th,.blue .ts{fill:#042C53}
+.green{fill:#EAF3DE;stroke:#3B6D11}
+.green .th,.green .ts{fill:#173404}
+.amber{fill:#FAEEDA;stroke:#854F0B}
+.amber .th,.amber .ts{fill:#412402}
+</style>
+
+<text class="th" x="40" y="28">DC power distribution — three independent circuits</text>
+
+<g class="gray"><rect x="270" y="48" width="140" height="46" rx="8" stroke-width="0.5"/>
+<text class="th" x="340" y="68" text-anchor="middle">12V DC panel</text>
+<text class="ts" x="340" y="84" text-anchor="middle">Breakers</text></g>
+
+<line x1="340" y1="94" x2="340" y2="112" class="pwr"/>
+<line x1="100" y1="112" x2="550" y2="112" class="pwr"/>
+<line x1="100" y1="112" x2="100" y2="140" class="pwr" marker-end="url(#arrow)"/>
+<line x1="250" y1="112" x2="250" y2="140" class="pwr" marker-end="url(#arrow)"/>
+<line x1="400" y1="112" x2="400" y2="140" class="pwr" marker-end="url(#arrow)"/>
+<line x1="550" y1="112" x2="550" y2="140" class="pwr" marker-end="url(#arrow)"/>
+
+<g class="red"><rect x="45" y="140" width="110" height="46" rx="8" stroke-width="1"/>
+<text class="th" x="100" y="160" text-anchor="middle">Circuit 1</text>
+<text class="ts" x="100" y="176" text-anchor="middle">AIS</text></g>
+
+<g class="red"><rect x="195" y="140" width="110" height="46" rx="8" stroke-width="1"/>
+<text class="th" x="250" y="160" text-anchor="middle">Circuit 2</text>
+<text class="ts" x="250" y="176" text-anchor="middle">VHF</text></g>
+
+<g class="red"><rect x="345" y="140" width="110" height="46" rx="8" stroke-width="1"/>
+<text class="th" x="400" y="160" text-anchor="middle">Circuit 3</text>
+<text class="ts" x="400" y="176" text-anchor="middle">Instruments</text></g>
+
+<g class="red"><rect x="495" y="140" width="110" height="46" rx="8" stroke-width="1"/>
+<text class="th" x="550" y="160" text-anchor="middle">Circuit 4</text>
+<text class="ts" x="550" y="176" text-anchor="middle">AP computer</text></g>
+
+<line x1="100" y1="186" x2="100" y2="214" class="pwr" marker-end="url(#arrow)"/>
+<g class="purple"><rect x="30" y="214" width="150" height="60" rx="8" stroke-width="0.5"/>
+<text class="th" x="105" y="238" text-anchor="middle">Vesper XB-8000</text>
+<text class="ts" x="105" y="258" text-anchor="middle">AIS + external GPS</text></g>
+
+<line x1="250" y1="186" x2="250" y2="214" class="pwr" marker-end="url(#arrow)"/>
+<g class="blue"><rect x="195" y="214" width="120" height="60" rx="8" stroke-width="0.5"/>
+<text class="th" x="255" y="238" text-anchor="middle">IC-M506</text>
+<text class="ts" x="255" y="258" text-anchor="middle">VHF radio</text></g>
+
+<line x1="550" y1="186" x2="550" y2="214" class="pwr" marker-end="url(#arrow)"/>
+<g class="green"><rect x="480" y="214" width="150" height="60" rx="8" stroke-width="0.5"/>
+<text class="th" x="555" y="238" text-anchor="middle">AP course computer</text>
+<text class="ts" x="555" y="258" text-anchor="middle">Drive / rudder</text></g>
+
+<line x1="400" y1="186" x2="400" y2="300" class="pwr"/>
+<line x1="100" y1="300" x2="580" y2="300" class="pwr"/>
+<line x1="100" y1="300" x2="100" y2="326" class="pwr" marker-end="url(#arrow)"/>
+<line x1="260" y1="300" x2="260" y2="326" class="pwr" marker-end="url(#arrow)"/>
+<line x1="420" y1="300" x2="420" y2="326" class="pwr" marker-end="url(#arrow)"/>
+<line x1="580" y1="300" x2="580" y2="326" class="pwr" marker-end="url(#arrow)"/>
+<text class="ts" x="410" y="296" text-anchor="start">each on its own power wire</text>
+
+<g class="gray"><rect x="45" y="326" width="110" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="100" y="350" text-anchor="middle">N2K backbone</text>
+<text class="ts" x="100" y="368" text-anchor="middle">Bus power</text></g>
+
+<g class="green"><rect x="205" y="326" width="110" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="260" y="350" text-anchor="middle">B&amp;G Zeus2</text>
+<text class="ts" x="260" y="368" text-anchor="middle">Chartplotter</text></g>
+
+<g class="amber"><rect x="365" y="326" width="110" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="420" y="347" text-anchor="middle">IS15 heads</text>
+<text class="ts" x="420" y="365" text-anchor="middle">via AT15 (Roblink)</text></g>
+
+<g class="amber"><rect x="525" y="326" width="110" height="56" rx="8" stroke-width="0.5"/>
+<text class="th" x="580" y="347" text-anchor="middle">AP16 head</text>
+<text class="ts" x="580" y="365" text-anchor="middle">SimNet side</text></g>
+
+<text class="ts" x="40" y="416">Independent circuits mean a tripped breaker takes out only its group:</text>
+<text class="ts" x="40" y="436">C1 &#8594; AIS + Vesper GPS. C2 &#8594; VHF. C4 &#8594; autopilot drive (rudder control).</text>
+<text class="ts" x="40" y="456">C3 &#8594; the N2K bus (all sensors, depth, wind), the plotter, the IS15 heads, and the AP16 head.</text>
+<text class="ts" x="40" y="476">On C3 each device has its own power wire. Orca GPS + iPad WiFi ride the N2K bus, so they drop with C3 too.</text>
+</svg>

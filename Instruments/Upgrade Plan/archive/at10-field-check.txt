@@ -1,0 +1,143 @@
+AT10 vs AT15 — FIELD CHECK (take to the boat)
+=============================================
+
+Purpose (two jobs now):
+ (1) DEPTH REVIVAL — SETTLED. Use the iKonvert into an IS15 HEAD's NMEA
+     connector #4 (full wiring + bring-up in is15-revival-plan.md). This sheet
+     is the take-to-boat checklist for that install.
+ (2) DOC CORRECTION. Confirm the AT10 identity/wiring so the network docs
+     (which still say "AT15") can be fixed.
+
+
+THE KEY FACT
+------------
+Per the Simrad manual, these are NOT interchangeable:
+
+  "AT10 is a universal converter as compared to AT15 which is a converter for
+   IS15 only. None of them should be used to replace the other."
+
+                     AT10 (manual on hand)        AT15 (what our docs assumed)
+  Type               Universal converter          IS15-only converter
+  Sides              SimNet <-> bare-wire 0183     SimNet <-> Roblink (IS15 bus)
+  Drives IS15 heads  No (per manual)               Yes — that's its whole job
+   directly?
+  Converts DPT/MWV?  Yes, both directions          (IS15-specific)
+  Power              SimNet bus, or N2K adaptor    SimNet bus
+
+Why it matters: If the box is an AT10, our "Roblink side / SimNet side
+two-sided bridge feeding IS15s + AP16" description is wrong — an AT10 has no
+Roblink side. And an AT10 already pulls depth off N2K and outputs 0183 DPT,
+which is exactly the job we were going to add the iKonvert to do. So the depth
+bridge may already be aboard.
+
+
+AT10 WIRING REFERENCE (from the manual)
+---------------------------------------
+SimNet side: two SimNet connectors on top of the unit (bus + power).
+
+NMEA 0183 side: bare-wire cable, 4 signal wires —
+
+  White   Rx+ (A)   From NMEA Talker   (0183 INPUT)
+  Brown   Rx- (B)   From NMEA Talker   (0183 INPUT)
+  Yellow  Tx+ (A)   To NMEA Listener   (0183 OUTPUT)
+  Green   Tx- (B)   To NMEA Listener   (0183 OUTPUT)
+
+Depth note: AT10 TRANSMITS DPT but only RECEIVES DBT — if an IS15 wants DBT,
+that's a mismatch (same gotcha as the iKonvert).
+
+
+SIMNET SIDE — LIKELY WIRING (from recollection, to verify)
+----------------------------------------------------------
+The AT10's SimNet side appears to be teed into the modern N2K backbone via a:
+
+  Simrad/Lowrance SimNet -> NMEA 2000 Adapter Kit, SKU 000-0127-45
+  Kit contents: N2K tee (T-piece) + 0.5 m SimNet-to-Micro-C cable
+               + SimNet inline joiner (yellow)
+
+Recollection is that this taps in "from the Vesper XB-8000" — i.e. the tee
+sits on the backbone at/near the Vesper's drop. Because the kit includes a
+TEE, the AT10 is a proper bus tap (inline on the trunk), not hanging off the
+Vesper's own port.
+
+What this means: the AT10 has full access to modern N2K data, incl. depth
+(DPT) and wind (MWV). It COULD in principle output 0183 depth to the IS15s --
+but its 0183 wiring isn't accessible without surgery, so we're not using it.
+See DECISION below. (This section is now kept only for the doc correction.)
+
+
+DEPTH-SOURCE HISTORY (now resolved)
+-----------------------------------
+- OLD: Airmar 0183 depth sounder fed the IS15 system (displays lit) AND was
+  published up to N2K via the AT10 (0183 -> N2K), so the plotter saw depth.
+  The AT10 ran 0183-IN -> N2K.
+- CHANGE: that 0183 sounder was REPLACED by the DST810 (N2K). The IS15 system
+  lost its transducer -> heads went dark, even though N2K depth is now better
+  than ever (DST810 + P79S).
+- NOW: both P79S and DST810 show LIVE depth on the Zeus2/Orca (confirmed).
+  => Revival-plan Part 1 ("modern sensors broadcasting depth") is PASSED.
+
+Implication: to revive the IS15 depth glance, feed N2K depth as 0183 DPT into
+the IS15's 0183 input. Two boxes could do this -- the installed AT10, or the
+owned (not installed) iKonvert.
+
+DECISION: use the iKONVERT.
+  The AT10's only edge was "already wired," BUT its 0183 connections are NOT
+  accessible without cutting into existing terminated wiring (surgery). That
+  risks whatever else the AT10 may still be bridging, on a discontinued box,
+  with no diagnostic feedback. The iKonvert is clean/additive/reversible, has
+  an N0183 activity LED, and is galvanically isolated. -> iKonvert wins.
+
+CONFIRMED (from the IS15 General Manual + IS15 sentence list):
+  - LANDING POINT = an IS15 instrument HEAD, connector #4 (NMEA), set as
+    listener. NOT the Transceiver (it has no NMEA port -- only analog
+    transducer terminals TB2 speed/temp + TB3 depth) and NOT the AT10.
+  - The head auto-configures #4 as listener, displays depth, and REPEATS it to
+    the other heads over Roblink.
+  - IS15 ACCEPTS DPT on input (higher priority) -> iKonvert Gateway-mode DPT
+    drops straight in. The DPT-vs-DBT worry is retired.
+  - BONUS: IS15 also accepts MWV (wind), VHW (speed), MTW (temp), VLW (log),
+    all output by iKonvert Gateway mode.
+  - Set depth OFFSET on the head (the incoming DPT offset field is ignored).
+  - Old path (now understood): analog depth transducer -> Transceiver TB3 ->
+    heads; and a head talked 0183 depth OUT to the AT10 -> N2K -> plotter.
+    Swapping that analog transducer for the N2K DST810 is why the heads went
+    dark. => full detail in is15-revival-plan.md.
+
+
+WHAT TO DO / CONFIRM AT THE BOAT
+--------------------------------
+
+A. iKONVERT DEPTH REVIVAL (the actual job)
+   [ ] Pick the head to feed: a MULTI or COMBO (text) head -- not Wind.
+   [ ] Get an IS15 NMEA lead onto that head's connector #4 (mating 2-pin plug;
+       any IS15 cable that fits the socket works -- cut far end, use its two
+       conductors). SOCKET #4 ONLY: #4 = NMEA; #1 PWR-ROBLINK = 12V and would
+       fry the iKonvert. Power off while wiring.
+       (Cable/socket detail: is15-revival-plan.txt sec 6.)
+   [ ] Tee the iKonvert N2K drop into the backbone (spare port). Mount >=1 m
+       from a compass, dry, below deck.
+   [ ] iKonvert Gateway Mode (all 4 DIP OFF, 4800 baud), power-cycle.
+   [ ] Terminal block: the two head-#4 wires -> iKonvert ORANGE and BROWN, in
+       EITHER ORDER. The IS15 input is non-polarized -- the head wires have no
+       fixed A/B, so you can't wire them "wrong"; the swap-test below sorts it.
+       Cap Yellow/Green/Red/Black.
+   [ ] Power up; set head to big-number depth. No depth? Check iKonvert N0183
+       LED (flashing = 0183 sending, problem is IS15-side), then SWAP
+       Orange/Brown (non-polarized input).
+   [ ] Set depth OFFSET on the head.
+   [ ] Confirm depth REPEATS to the other heads over Roblink. If not, use the
+       manual's repeater config (Roblink Power Cable P/N 22093587, Transceiver
+       out of path) -- see is15-revival-plan.md sec 8.
+   [ ] Bonus: check Wind head for MWV; add speed/temp/trip pages if wanted.
+
+B. TOPOLOGY TRACE (for the network-doc correction only)
+   [ ] Converter label: confirm AT10 (and that there's no separate AT15).
+   [ ] AT10 SimNet side: confirm the 000-0127-45 tee into the backbone (yellow
+       SimNet joiner + Micro-C tee); on the main trunk or at the Vesper drop?
+   [ ] AT10 0183 wires: where do White/Brown and Yellow/Green land? (Expect a
+       head's #4 -- the old depth-out-to-N2K path.)
+   [ ] How does the AP16 tie in?
+   [ ] Photos: converter label(s), converter wiring, AP16 connection.
+
+Once B is traced, network-overview.md + the two SVGs get corrected (AT10, not
+AT15; IS15 Transceiver-hub architecture). A is the install itself.

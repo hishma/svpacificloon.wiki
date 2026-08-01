@@ -1,0 +1,112 @@
+	AUTOPILOT DATA / SIMNET BRIDGE -- FIELD CHECK
+=============================================
+Goal: understand how the autopilot (AP16 head / AC20 computer) data is handled,
+and settle THE key question: is the autopilot's SimNet quietly bridged to the
+modern N2K bus, or genuinely isolated? That one fact changes everything.
+
+
+WHAT WE'VE ESTABLISHED (so far)
+-------------------------------
+- Two networks meet at the AP16 HEAD (4 ports, left->right):
+    Port 1 = J1 ROBNET2  -> cable to the AC20 computer (the control link)   [verify]
+    Port 2 = J2 ROBNET2  -> empty (spare)
+    Port 3 = J3 SIMNET   -> the AT15
+    Port 4 = J4 SIMNET   -> wireless remote (DEAD / doesn't work)
+- ROBNET2 = the private control core (head <-> AC20 <-> compass <-> rudder
+  feedback <-> drive). This is what steers in AUTO. Shares nothing else.
+- SIMNET (J3/J4) = the pilot's data-sharing bus. The head puts HEADING onto it.
+- AT15 = a SimNet <-> NMEA0183 converter:
+    0183 side   -> fixed cable through bulkhead -> SPLICED into IS15 heads' #4
+    SimNet side -> a port/connector -> toward AP16 J3 + the SimNet run that
+                   reaches the N2K backbone (see UPDATE)
+  It bridged autopilot heading -> IS15, and IS15 transducer data -> autopilot.
+- YOU CHANGED IT: unspliced the IS15 from the AT15's 0183 side (fixed cable) and
+  put the iKonvert on the IS15 #4 instead. So that 0183 side is now dangling;
+  the AT15's SimNet side is still live.
+
+
+THE KEY QUESTION -- LIKELY ANSWERED: BRIDGED
+--------------------------------------------
+Is the autopilot's SimNet connected to the modern N2K backbone, or capped?
+
+UPDATE (from boat tracing): a SimNet cable is CONNECTED to the N2K backbone at
+one end, and it RUNS TOWARD the AT15 / AP16 SimNet at the other. That strongly
+indicates the autopilot's SimNet is BRIDGED to the modern N2K bus -- i.e. the
+"isolated island" idea is wrong; the pilot is data-connected to N2K.
+
+  Bridged for DATA does NOT mean the Zeus2 can STEER the old AC20 (control is
+  separate) -- so "heading on the bus" and "can't steer the pilot" can both be
+  true. That reconciles it with the pilot feeling separate.
+
+STILL TO CONFIRM:
+  [ ] That the SimNet cable actually LANDS on the AT15/AP16 SimNet (not on some
+      other device en route). Follow it to its far end.
+  [ ] DATA CHECK: does the Zeus2 show a live HEADING value? If the bridge is
+      live AND the AP16 broadcasts heading on SimNet, heading is on N2K. If the
+      Zeus2 shows NO heading, the AP16 may not put heading on SimNet even though
+      the bus is bridged (which would also explain the IS15 true-wind gap).
+
+(Ignore the old "SIM NM2K" heat-shrink label -- self-added, may be wrong. Go by
+the physical connectors.)
+
+
+CONNECTOR ID (go by these, not labels)
+--------------------------------------
+  SIMNET          = small YELLOW round connector (skinny, 5-pin)
+  NMEA2000/Micro-C = black round connector with a THREADED collar (chunkier)
+  SimNet->N2K adapter (P/N 000-0127-45) = yellow SimNet on one end, black
+                     Micro-C on the other, joined by a short cable + a tee.
+
+
+FIELD CHECKS
+------------
+A. THE BRIDGE (settles the key question)
+   [ ] Find the yellow SimNet connector in the nav-station bundle (the
+       yellow-collared one near the top of the panel).
+   [ ] Is it MATED to a black threaded Micro-C connector (-> bridge to N2K),
+       or CAPPED / hanging (-> isolated)?
+   [ ] Follow the yellow SimNet cable: does it run toward the cockpit/autopilot
+       (AT15/AP16), or dead-end into the black N2K trunk right here?
+   => This yes/no is the whole ballgame.
+
+B. CONFIRM THE TOPOLOGY WE INFERRED
+   [ ] AP16 Port 1 (J1 Robnet2) cable -- follow it; does it land at the AC20?
+   [ ] The AT15's fixed cable through the bulkhead -- does it land on AP16 J3?
+   [ ] Which heading compass does the AC20 have: RFC35 (fluxgate) or RC36
+       (rate)? (Affects heading quality if we ever use it.)
+
+C. XB-8000 INVOLVEMENT (only if not already answered by A)
+   The XB power/data is a single 10-pin cable; the data wires break out
+   downstream at a terminal/splice. At that breakout:
+   [ ] Are GREEN/WHITE (0183 IN, 4800, "heading in") landed on anything? Trace
+       where -> could go to the AC20 heading output (Port 2 TX2).
+   [ ] Are GRAY/YELLOW (0183 OUT, 38400) used? Where to?
+   [ ] Are ORANGE/PINK (should be unused) connected to anything? (would be odd)
+
+
+REFERENCE -- AC20 NMEA PORTS (from AP16 manual, secs 3.20-3.23)
+---------------------------------------------------------------
+The AC20 (and AC40) have TWO NMEA0183 ports:
+  Port 1  Main PCB:  TX1+/TX1- = output (heading to IS15/radar listeners)
+                     RX1+/RX1- = input (a NAV receiver/plotter -> NAV mode)
+  Port 2  Power PCB: TX2+/TX2- = OUTPUT: continuous HEADING (HDG magn / HDT
+                                 true) at 10 Hz + RUDDER angle (RSA) at 5 Hz
+                     RX2+/RX2- = input (a NMEA compass)
+  -> Port 2 TX2 is a ready-made, always-on heading source. Tapping an OUTPUT
+     is passive -- it does NOT affect the pilot's steering.
+
+REFERENCE -- XB-8000 10-pin power/data pinout
+---------------------------------------------
+  Red    DC + (via 2A fuse)          Black  DC -
+  Gray   0183 OUT (+) A  [38400]     Yellow 0183 OUT (-) B  [38400]
+  Green  0183 IN  (+) A  [4800]      White  0183 IN  (-) B  [4800]
+  Brown  ext switch (silent)         Blue   ext alarm
+  Orange do-not-connect              Pink   do-not-connect
+
+WHY IT MATTERS
+--------------
+If A shows the SimNet is MATED to N2K, autopilot heading may already be on the
+bus -- which could also feed the IS15 true-wind fix -- and we'd re-plan the
+whole "get heading onto N2K" idea around what already exists. If CAPPED, the
+pilot is a true island and any heading bridge is net-new (and Milestone 2's
+NAC-2 + Precision-9 solves it permanently anyway).

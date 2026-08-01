@@ -442,15 +442,52 @@ fully recharge every day. As a result you will need to equalize."*
 
 | Parameter | Value |
 |---|---|
-| Voltage | **15.5–16.3 V** |
-| Duration | **6–8 hours** |
+| Voltage | **15.5–16.3 V** — but see the temperature table below |
+| Duration | **6–8 hours** (the manual says a flat 8) |
 | Precondition | A normal charge completed, batteries at float |
 | Repeats | **2–3 times** depending on sulfation |
 | Current | Not critical — 5–20 A typical |
 
+**The two Lifeline sources differ, and the manual is the more precise one.** The
+figures above are verbatim from the technical note. The
+[Technical Manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Lifeline-Technical-Manual.pdf)
+§5.5 calls the same operation a **Conditioning Charge** — *"an Equalizing Charge
+may be used to provide a Conditioning Charge for Lifeline batteries"* — and
+specifies **8 hours** at **2.58 VPC (15.5 V for a 12 V battery) at 77°F**, with
+the voltage **temperature-compensated** per its Table 5-2:
+
+| °F | V | °F | V |
+|---|---|---|---|
+| 30 | 16.27 | 77 | 15.48 |
+| 40 | 16.07 | 80 | 15.44 |
+| 50 | 15.89 | 90 | 15.32 |
+| 60 | 15.73 | 100 | 15.21 |
+| 70 | **15.58** | 110 | 15.12 |
+
+So the note's 15.5–16.3 V band is that curve flattened into a range. **Pick the
+voltage by battery temperature, not from anywhere in the band** — 16.3 V is the
+30°F figure, and applying it to a compartment at 70°F is a serious overcharge.
+At the **21°C / 70°F** the Magnum BTS reported, the figure is **15.58 V**.
+
+> ⚠️ **These are 12 V figures, and this bank is 6 V batteries.** Table 5-2 states:
+> *"For a 6 volt battery, divide the voltage by 2."* A series string of two 6 V
+> batteries takes the full 15.58 V across the pair — **7.79 V per battery**. Check
+> each battery against that, not against the string figure.
+
 > ⚠️ **Never on the assembled bank.** With string B at 6.02 / 6.66, applying 15.5 V
 > forces those two to divide it and **position 4 would go above 8 V.** Split the
 > strings first.
+
+**§5.9 independently indicates conditioning here.** The manual: *"If individual
+battery voltage readings during float charge vary by more than… 0.30 volt for 6V
+batteries… then a conditioning charge per Section 5.5 is recommended."* String B
+measured **0.75 V** apart — two and a half times that threshold.
+
+**Routine prevention, once the bank is healthy.** §5.5 also covers systems that
+rarely reach full charge — exactly this boat: *"a routine conditioning charge may
+[be] helpful in preventing capacity loss due to sulfation… every 3 weeks for 4
+hours… the optimum frequency will be between 2 and 4 weeks."* Shorter and more
+often than the recovery treatment.
 
 **On the Magnum:** it delivers 15.5 V — the bottom of the range — for **4 hours**,
 then returns to float automatically. It needs re-triggering to reach 6–8.

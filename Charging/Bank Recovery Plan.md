@@ -16,7 +16,7 @@ is string B scrap? See [DC Charging](https://github.com/hishma/svpacificloon/wik
 | **2** | **Split the strings** | Stops position 4 being driven above 6.6 V every cycle. **Precondition for everything below** |
 | **3** | **Rest 24 h, read both strings** | Does position 4 fall? Does position 3 rise? |
 | **4** | **Self-discharge test, several days** *(string B)* | **Sulfated or internally shorted?** |
-| **5** | **Equalize string A** — 15.5–16.3 V, 6–8 h | Can the sulfation be reversed? |
+| **5** | **Equalize string A** — 15.58 V at 70°F, 8 h (**7.79 V per battery**) | Can the sulfation be reversed? |
 | **6** | **Capacity test** | Does it deliver ~110 Ah? |
 
 ⚠️ **Never equalize the assembled bank** — 15.5 V across it would drive position 4
@@ -305,15 +305,22 @@ sulfation. A week for diagnosis is fine.
 
 ## Step 5 — Equalize string A
 
-**Only after Steps 2–4.** Lifeline's specification, from their technical note:
+**Only after Steps 2–4.** Lifeline publish two specifications. The technical note
+gives a band; the [Technical Manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Lifeline-Technical-Manual.pdf)
+§5.5 gives a temperature-compensated figure. **Use the manual's.**
 
 | | |
 |---|---|
-| Voltage | **15.5–16.3 V** |
-| Duration | **6–8 hours** |
+| Voltage — string of two 6 V | **15.58 V at 70°F** (Table 5-2; 15.48 at 77°F, 15.73 at 60°F) |
+| Voltage — **per 6 V battery** | **7.79 V** — *"for a 6 volt battery, divide the voltage by 2"* |
+| Duration | **8 hours** (the note says 6–8) |
 | Precondition | A normal charge completed, batteries **at float** |
 | Repeats | **2–3 times** depending on sulfation |
 | Current | Not critical — 5–20 A typical |
+
+The note's 15.5–16.3 V band is the temperature curve flattened. **16.3 V is its
+30°F value** — applying that to a compartment at 70°F would badly overcharge.
+Measure battery temperature and read the figure off the table.
 
 ### ⚠️ Before starting
 

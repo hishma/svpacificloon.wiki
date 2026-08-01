@@ -101,8 +101,10 @@ After a full charge cycle the bank **accepted only 1.5 A** — below the 2.2 A
 end-amps figure, so it takes no more charge — yet **rests at 12.68 V**, around
 82–85% SOC. *"A sulfated battery will be 'finished' charging, yet only have an OCV
 of 12.2–12.5 volts"* is Lifeline's own description. Roughly **66–79 Ah is locked up
-as hard sulfate**, and **Lifeline recommend equalizing their AGMs** — 15.5–16.3 V
-for 6–8 hours — to reverse exactly that.
+as hard sulfate**, and **Lifeline recommend equalizing their AGMs** to reverse
+exactly that — their technical note says 15.5–16.3 V for 6–8 hours, while the
+technical manual §5.5 is more precise: **8 hours at a temperature-compensated
+voltage — 15.58 V at 70°F**, and **halved for 6 V batteries, so 7.79 V each**.
 
 ⚠️ **But not on the assembled bank.** Position 4 still rests at 6.66 V, above what
 a 6 V AGM can hold unaided, so string A is still feeding string B. **Split the
@@ -216,10 +218,15 @@ the unmeasured height profile turns out more generous than assumed.
   before. **Each charge cycle is damaging position 4.**
 - **0.3 A residual draw** with everything off — 7.2 Ah/day, source unidentified.
 - **Equalization is on the table** — and an earlier note here saying otherwise was
-  wrong. Lifeline recommend **15.5–16.3 V for 6–8 hours** on their AGMs,
-  explicitly for sailing vessels that can't fully recharge daily. `AGM 1` is
-  therefore the right setting to keep. ⚠️ **But not until the strings are split** —
-  15.5 V across the present bank would drive position 4 above 8 V. See §9.7.
+  wrong. Lifeline recommend it on their AGMs, explicitly for sailing vessels that
+  can't fully recharge daily. **`AGM 1` is therefore the right setting to keep.**
+  Use the manual's temperature-compensated figure — **15.58 V at 70°F for 8
+  hours**, which is **7.79 V per 6 V battery** — not an arbitrary point in the
+  note's 15.5–16.3 V band; 16.3 V is its 30°F value. The manual's own §5.9
+  threshold independently indicates it: more than **0.30 V** of spread between 6 V
+  batteries calls for conditioning, and string B measured **0.75 V**.
+  ⚠️ **But not until the strings are split** — 15.5 V across the present bank
+  would drive position 4 above 8 V. See §9.7.
 - The Duo Charge still draws ~500 mA standby: 12 Ah/day, 5.5% of a 220 Ah bank
   every day the boat sits. The largest confirmed drain.
 - The inverter's **off-state** draw is unspecified in both manuals and unmeasured.

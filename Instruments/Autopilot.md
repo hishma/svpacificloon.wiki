@@ -72,9 +72,11 @@ The AC20/AP16 can *optionally* share data with instruments/plotters through:
 
 ### AT15 — SimNet ↔ NMEA 0183 bridge (for the IS15)
 
-- **0183 side:** the **fixed cable through the bulkhead** — *was* spliced into the IS15 heads' NMEA port **#4**, **now disconnected** (the IS15 moved onto the iKonvert). This side is dangling.
-- **SimNet side:** a **port/connector** → toward AP16 head **J3** and the SimNet run that reaches the N2K backbone (see §4). Still live.
-- It used to carry autopilot **heading → IS15**, and IS15 transducer data **→ autopilot** (for WIND/speed-aware steering).
+- **0183 side:** the **fixed cable through the bulkhead**, spliced into an IS15 head's NMEA port **#4** (set to listener). **Live** — this is the feed carrying depth and wind to the heads.
+- **SimNet side:** a **port/connector** → toward AP16 head **J3** and the SimNet run that reaches the N2K backbone (see §4). Live.
+- It converts modern N2K sensor data off the bridged SimNet into NMEA 0183 for the IS15: **`DPT` depth, `MWV` apparent wind (4 Hz), `HDG`/`HDT` heading, `VHW` speed**, plus nav sentences. Depth and wind are confirmed working on the boat.
+
+> **Both sides are load-bearing.** An earlier revision of this section described the 0183 side as disconnected and dangling, with the IS15 fed by the interim iKonvert. That is out of date: the iKonvert was **removed**, and the AT15 path is what restored IS15 depth and wind. See [IS15 Revival](https://github.com/hishma/svpacificloon/wiki/IS15-Revival) and §5 rule 3.
 
 ---
 

@@ -1,4 +1,4 @@
-Quick glossary of NMEA 0183 sentence codes. The **PL** column marks ones in play on Pacific Loon (iKonvert output, IS15 input, AIS, autopilot).
+Quick glossary of NMEA 0183 sentence codes. The **PL** column marks ones in play on Pacific Loon (AT15 output, IS15 input, AIS, autopilot).
 
 ## How to read a sentence
 
@@ -20,7 +20,7 @@ Match on the **3-letter sentence code**, not the talker — depth can arrive as 
 
 | Code | PL | Name | Meaning |
 |---|:---:|---|---|
-| `DPT` | ✓ | Depth of water | Depth relative to transducer, plus offset. The one the iKonvert sends and the IS15 prefers. |
+| `DPT` | ✓ | Depth of water | Depth relative to transducer, plus offset. The one the AT15 sends and the IS15 prefers. |
 | `DBT` | ✓ | Depth Below Transducer | Raw depth from the transducer face. |
 | `DBK` | | Depth Below Keel | |
 | `DBS` | | Depth Below Surface | Depth from the waterline. |
@@ -38,7 +38,7 @@ Match on the **3-letter sentence code**, not the talker — depth can arrive as 
 
 | Code | PL | Name | Meaning |
 |---|:---:|---|---|
-| `MWV` | ✓ | Wind Speed and Angle | Apparent **or** true (a field flags `R` or `T`). The wind sentence the iKonvert sends and the IS15 reads. |
+| `MWV` | ✓ | Wind Speed and Angle | Apparent **or** true (a field flags `R` or `T`). The wind sentence the AT15 sends and the IS15 reads. |
 | `MWD` | | Wind Direction and Speed | True wind, referenced to north. |
 | `VWR` | | Relative (apparent) wind | Angle + speed — older style. |
 | `VWT` | | True wind | Angle + speed — older style. |
@@ -94,7 +94,7 @@ Match on the **3-letter sentence code**, not the talker — depth can arrive as 
 |---|:---:|---|---|
 | `MTW` | ✓ | Mean Temperature of Water | The water-temp sentence. *(Not reaching the IS15 — the DST810 sends temp on a newer N2K PGN.)* |
 | `MTA` | | Air Temperature | |
-| `MDA` | ✓ | Meteorological Composite | Barometric pressure + air/water temp + wind, bundled. The iKonvert emits this too. |
+| `MDA` | ✓ | Meteorological Composite | Barometric pressure + air/water temp + wind, bundled. The interim iKonvert emitted this; it is not among the sentences the AT15 converts, and water temp does not reach the IS15. |
 | `MMB` | | Barometric pressure | |
 | `MHU` | | Relative humidity | |
 

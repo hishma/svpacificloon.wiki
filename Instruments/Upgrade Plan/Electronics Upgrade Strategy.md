@@ -66,9 +66,11 @@ Owner labor throughout, so these are essentially purchase costs. Ranges reflect 
 ### Interim — IS15 revival
 | Item | Cost |
 |---|---|
-| iKonvert ISO gateway | owned ($0) |
-| N2K tee + screened cable | ~$30–50 |
-| **Phase total** | **~$30–50** |
+| AT15 converter | already aboard ($0) |
+| Existing 0183 cable through the bulkhead | reused ($0) |
+| **Phase total** | **$0 — done** |
+
+*The original estimate budgeted an iKonvert gateway plus a tee and screened cable. Neither was needed: the boat's own AT15 and existing wiring did it, and the iKonvert fitted as an interim was removed as redundant.*
 
 ### Milestone 1 — Radar + Zeus2 to helm
 | Item | Cost |

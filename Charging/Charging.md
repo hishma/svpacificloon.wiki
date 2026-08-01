@@ -44,7 +44,7 @@ back negative.
 | [Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry) | Ready-to-send enquiry about upgrading inverter firmware Rev 1.8, with somewhere to record the answers |
 | [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) | **Step-by-step procedure** for splitting, testing and equalizing the existing bank — with decision points |
 | [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) | **Record** of the 30–31 July sessions — what was done, what was found, what's still outstanding |
-| *MC-612 programming procedure* | Field card for reprogramming the Balmar regulator, written to be read on a phone at the boat. ⚠️ **Not in the wiki** — not among the files added. |
+| [Regulator Programming](https://github.com/hishma/svpacificloon/wiki/Regulator-Programming) | Field card for reprogramming the Balmar MC-612, written to be read on a phone at the boat |
 | [Documentation Status](https://github.com/hishma/svpacificloon/wiki/Documentation-Status) | Which components we have manuals and specs for, which we don't, and what still needs identifying |
 | [Solar Shopping List](https://github.com/hishma/svpacificloon/wiki/Solar-Shopping-List) | Parts, what's on hand, what's pending |
 | [Solar Controller Wiring](https://github.com/hishma/svpacificloon/wiki/Solar-Controller-Wiring) | Where the MPPT output lands, fusing and placement rules |

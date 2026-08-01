@@ -590,7 +590,7 @@ output on alternator over-temperature.
 (factory ~75%) — which happens well before the batteries are full.
 
 **Corrections**, if the regulator is reprogrammed — procedure in
-the MC-612 programming field card (⚠️ **not in the wiki** — that file was not among those added):
+the [MC-612 programming field card](https://github.com/hishma/svpacificloon/wiki/Regulator-Programming):
 
 | Setting | Change to | Reason |
 |---|---|---|

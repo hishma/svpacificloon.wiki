@@ -44,6 +44,15 @@ Every folder has an index page **named after the folder**, sitting inside it: `I
 
 Keep it up when adding a folder — a folder with no index renders as an unclickable heading. The name must be the folder's, because that is what the generator matches on. (This is also why the old `Upgrade Plan/README.md` was renamed: three folders cannot all have a `README.md` index without colliding on `/wiki/README`.)
 
+```
+python3 _check-indexes.py                       # audit; exits 1 on drift
+python3 _check-indexes.py --scaffold "Folder"   # starter page for a new folder
+```
+
+The audit reports missing indexes, folder pages an index never links, and links to pages or assets that no longer exist. A page mentioned in prose as `` `some-page.md` `` but not linked counts as unlisted — usually a real gap.
+
+**Edit index pages by hand; never regenerate them.** Their value is the one-line description beside each entry — which page is authoritative, what supersedes what — and a generator would flatten that. Use the audit to find drift, then fix that line. Available repo-independently as the `wiki-folder-index` skill; this copy is vendored.
+
 ## Document hierarchy — which doc wins
 
 This matters more than the file layout, and is easy to get backwards:

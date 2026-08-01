@@ -8,7 +8,7 @@ Index for the upgrade plan. For the boat's system documentation as a whole, star
 
 ## Start here — the plan
 
-- **`pacific-loon-electronics-strategy.md`** *(here in Upgrade Plan)* — the phased upgrade plan (the *what and why*): interim IS15 depth revival → M1 radar + Zeus2 to helm → M2 autopilot upgrade → M3 retire IS15s. Budgets and sequencing.
+- [**Electronics Upgrade Strategy**](https://github.com/hishma/svpacificloon/wiki/pacific-loon-electronics-strategy) *(here in Upgrade Plan)* — the phased upgrade plan (the *what and why*): interim IS15 depth revival → M1 radar + Zeus2 to helm → M2 autopilot upgrade → M3 retire IS15s. Budgets and sequencing.
 
 ## System references (how the boat is wired) — living docs, in `../`
 
@@ -64,4 +64,4 @@ Index for the upgrade plan. For the boat's system documentation as a whole, star
 - 📐 **SVG diagrams** — stale; text docs are current.
 - 🗺️ **Big picture** — interim stage complete; Milestones 1–3 ahead (`pacific-loon-electronics-strategy.md`).
 
-*Convention: details live in topic docs (in `../`); this README and `pacific-loon-electronics-strategy.md` are the summaries. Update the relevant topic doc first, then reflect status here.*
+*Convention: details live in topic docs (in `../`); this index and the [strategy](https://github.com/hishma/svpacificloon/wiki/pacific-loon-electronics-strategy) are the summaries. Update the relevant topic doc first, then reflect status here.*

@@ -1,6 +1,6 @@
 The authoritative, living inventory of the NMEA 2000 network and attached devices. Built from device manuals and confirmed by boat tracing/testing. Items marked *TBC* still need confirmation.
 
-*Companion topic docs: `Autopilot.md` (autopilot detail + guardrails), `IS15 Revival.md` (how the IS15 depth/wind was restored), `PGN Source Map.md` (PGN → device map).*
+*Companion topic docs: [Autopilot](https://github.com/hishma/svpacificloon/wiki/Autopilot) (autopilot detail + guardrails), [IS15 Revival](https://github.com/hishma/svpacificloon/wiki/IS15-Revival) (how the IS15 depth/wind was restored), [PGN Source Map](https://github.com/hishma/svpacificloon/wiki/PGN-Source-Map) (PGN → device map).*
 
 ---
 
@@ -10,8 +10,8 @@ Pacific Loon runs a single **NMEA 2000 backbone** (SimNet is Navico's connector 
 
 There are two **legacy** Simrad sub-systems, and — importantly — **they are bridged to the modern bus:**
 
-- The **IS15 instrument system** — an **IS15 Transceiver** driving three IS15 cockpit heads (Wind, Multi, Combo) over Simrad **Roblink** (proprietary power+data). Its old analog depth transducer was replaced by the N2K DST810 (heads went dark). The heads now show **big-number depth (and wind)** again, fed from the modern N2K sensors through the **AT15** converter (see below and `IS15 Revival.md`).
-- The **autopilot** — an **AP16** control head + **AC20** computer + compass + rudder feedback + hydraulic drive, on Simrad's private **Robnet2** control network. The AP16 head also has a **SimNet** side. It is **not steerable by the Zeus2** (the old AC20 won't take N2K track control). See `Autopilot.md`.
+- The **IS15 instrument system** — an **IS15 Transceiver** driving three IS15 cockpit heads (Wind, Multi, Combo) over Simrad **Roblink** (proprietary power+data). Its old analog depth transducer was replaced by the N2K DST810 (heads went dark). The heads now show **big-number depth (and wind)** again, fed from the modern N2K sensors through the **AT15** converter (see below and [IS15 Revival](https://github.com/hishma/svpacificloon/wiki/IS15-Revival)).
+- The **autopilot** — an **AP16** control head + **AC20** computer + compass + rudder feedback + hydraulic drive, on Simrad's private **Robnet2** control network. The AP16 head also has a **SimNet** side. It is **not steerable by the Zeus2** (the old AC20 won't take N2K track control). See [Autopilot](https://github.com/hishma/svpacificloon/wiki/Autopilot).
 
 **The AT15 (SimNet ↔ NMEA 0183 converter, IS15-specific, P/N 24005944) is the link that ties it all together**, and it's now doing real work:
 
@@ -144,7 +144,7 @@ Fed via the **AT15 → head #4 → Roblink** path above. The IS15 accepts `DPT`/
 
 ![Pacific Loon legacy branch](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/pacific-loon-legacy-branch.svg)
 
-### Legacy — Autopilot (summary; full detail in `Autopilot.md`)
+### Legacy — Autopilot (summary; full detail in [Autopilot](https://github.com/hishma/svpacificloon/wiki/Autopilot))
 
 **Simrad AP16 head + AC20 computer**
 A self-contained pilot on **Robnet2** (AP16 head ↔ AC20 ↔ compass ↔ rudder feedback ↔ HLD350 drive) — steers by its own compass in AUTO. AP16 head ports: **J1/J2 = Robnet2** (J1 → AC20; J2 spare), **J3/J4 = SimNet** (J3 → AT15; J4 → **WR20** wireless remote, **dead**). Its **SimNet side is bridged to the modern N2K bus** (so its heading is on the bus and reaches the IS15 via the AT15) — but the Zeus2 still can't **steer** the old AC20. Milestone 2 replaces the AC20 (→ NAC-2). Draws nothing from the N2K bus as a LEN load (self-powered). **Location:** AP16 head + AT15 in the cockpit; AC20 at the nav station.
@@ -210,7 +210,7 @@ Five independent circuits from the 12V panel. The diagram below is `pacific-loon
 
 ## 6. Redundancy & "who's authoritative"
 
-- **Depth (128267):** **P79S**, **DST810**, and the **Zeus2** (rebroadcast). Two independent transducers = real redundancy, both confirmed live. The IS15 shows depth source `NMEA` (one source; SimNet supports source selection in principle, but in practice it just reports one — acceptable). Decide a primary and set offsets on the consumers (see `PGN Source Map.md`).
+- **Depth (128267):** **P79S**, **DST810**, and the **Zeus2** (rebroadcast). Two independent transducers = real redundancy, both confirmed live. The IS15 shows depth source `NMEA` (one source; SimNet supports source selection in principle, but in practice it just reports one — acceptable). Decide a primary and set offsets on the consumers (see [PGN Source Map](https://github.com/hishma/svpacificloon/wiki/PGN-Source-Map)).
 - **GPS / position:** **Vesper XB-8000** (dedicated GPS) and **Orca Core 2** (internal GPS). IC-M506 is a consumer.
 - **AIS:** **Vesper** (full transponder) and **IC-M506** (receive-only). Check the Zeus2 source setting to avoid double-plotting.
 - **Wind:** single source — CV7/WindyPlug. Now also displayed on the IS15 via the AT15 (apparent wind, 4 Hz).

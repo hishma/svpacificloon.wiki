@@ -1,4 +1,4 @@
-Which devices put which PGNs on Pacific Loon's N2K bus. Boat-specific; complements the generic `NMEA 2000 PGNs.md` and the `network-overview.md` inventory. Source handles match the **Model** column in the devices table at the bottom.
+Which devices put which PGNs on Pacific Loon's N2K bus. Boat-specific; complements the generic [NMEA 2000 PGNs](https://github.com/hishma/svpacificloon/wiki/NMEA-2000-PGNs) and the [Network Overview](https://github.com/hishma/svpacificloon/wiki/Network-Overview) inventory. Source handles match the **Model** column in the devices table at the bottom.
 
 Notes on the Source column:
 - **rebroadcast** = the Zeus2 re-emits processed data it received; not an original sensor.

@@ -33,7 +33,17 @@ Boat-specific: **no "Pacific Loon" prefix.** The whole wiki is about the boat, s
 
 The general rules — how hyphens and case are transformed, what breaks on a rename, converting an existing wiki — live in the `wiki-sidebar` skill, which also enforces the unique-basename requirement. Load it before renaming anything.
 
-After any rename: rewrite the internal links, regenerate the sidebar, and run `_check-indexes.py`.
+After any rename: rewrite the internal links, regenerate the sidebar, and run both checkers.
+
+## Cross-references between pages
+
+Pages link each other with **full `https://github.com/hishma/svpacificloon/wiki/<Basename>` URLs**. Relative links break — the wiki serves every page from a flat URL regardless of its folder, so `../Autopilot.md` resolves nowhere.
+
+```
+python3 _check-links.py    # dead links, bad anchors, unlinked mentions
+```
+
+It flags a page **named in prose as `` `Some Page.md` `` but never linked** — the common rot, since a rename rewrites URLs but leaves inline-code mentions naming a file that no longer exists, and a reader can't click them regardless. Referring to another page means linking it.
 
 ## Sidebar
 

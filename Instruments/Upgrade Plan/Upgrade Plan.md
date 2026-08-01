@@ -10,14 +10,14 @@ Index for the upgrade plan. For the boat's system documentation as a whole, star
 
 ## System references (how the boat is wired) — living docs, in `../`
 
-- **`../Network Overview.md`** — **the authoritative "current state"** of the N2K network, every device, LEN/power, DC circuits, redundancy, open items.
-- **`../Autopilot.md`** — the autopilot subsystem (AP16 head / AC20 computer): architecture, the confirmed SimNet↔N2K bridge, and **do-no-harm rules** for not degrading it.
-- **`../PGN Source Map.md`** — which device sources which NMEA 2000 PGN.
-- **`../Cable Labels.md`** — the N2K cable labeling scheme.
+- [**Network Overview**](https://github.com/hishma/svpacificloon/wiki/Network-Overview) — **the authoritative "current state"** of the N2K network, every device, LEN/power, DC circuits, redundancy, open items.
+- [**Autopilot**](https://github.com/hishma/svpacificloon/wiki/Autopilot) — the autopilot subsystem (AP16 head / AC20 computer): architecture, the confirmed SimNet↔N2K bridge, and **do-no-harm rules** for not degrading it.
+- [**PGN Source Map**](https://github.com/hishma/svpacificloon/wiki/PGN-Source-Map) — which device sources which NMEA 2000 PGN.
+- [**Cable Labels**](https://github.com/hishma/svpacificloon/wiki/Cable-Labels) — the N2K cable labeling scheme.
 
 ## Projects — in `../`
 
-- **`../IS15 Revival.md`** — restoring big-number **depth and wind** on the IS15 cockpit heads. **DONE** — via the boat's own **AT15** converter (reusing existing wiring), fed from the modern N2K sensors across the confirmed SimNet↔N2K bridge.
+- [**IS15 Revival**](https://github.com/hishma/svpacificloon/wiki/IS15-Revival) — restoring big-number **depth and wind** on the IS15 cockpit heads. **DONE** — via the boat's own **AT15** converter (reusing existing wiring), fed from the modern N2K sensors across the confirmed SimNet↔N2K bridge.
 
 ## Reference (printable) — in `../`
 
@@ -25,12 +25,12 @@ Index for the upgrade plan. For the boat's system documentation as a whole, star
 
 ## Protocol references (generic) — in `../`
 
-- **`../NMEA 0183 Sentences.md`** — NMEA 0183 sentence codes.
-- **`../NMEA 2000 PGNs.md`** — NMEA 2000 PGN glossary + how PGNs/instances work.
+- [**NMEA 0183 Sentences**](https://github.com/hishma/svpacificloon/wiki/NMEA-0183-Sentences) — NMEA 0183 sentence codes.
+- [**NMEA 2000 PGNs**](https://github.com/hishma/svpacificloon/wiki/NMEA-2000-PGNs) — NMEA 2000 PGN glossary + how PGNs/instances work.
 
 ## Diagrams (SVG) — ⚠️ known-stale, in `../`
 
-> ⚠️ **These predate the boat tracing and show the wrong legacy-branch picture.** Trust [`../Network Overview.md`](https://github.com/hishma/svpacificloon/wiki/Network-Overview) over them until redrawn. (Deliberately not updated — costly to redo.) They are embedded here for orientation only.
+> ⚠️ **These predate the boat tracing and show the wrong legacy-branch picture.** Trust [Network Overview](https://github.com/hishma/svpacificloon/wiki/Network-Overview) over them until redrawn. (Deliberately not updated — costly to redo.) They are embedded here for orientation only.
 
 **`../pacific-loon-network-topology.svg`** — what drops off the backbone, and what feeds what.
 
@@ -60,6 +60,6 @@ Index for the upgrade plan. For the boat's system documentation as a whole, star
 - ✅ **Autopilot ↔ N2K — resolved:** the autopilot's SimNet is **confirmed bridged** to the modern N2K bus (data), and it's now **load-bearing** (carries depth/wind to the IS15). The Zeus2 still can't *steer* the old AC20 — that's Milestone 2.
 - 🧹 **Nav-station cleanup** — a candidate: the removed iKonvert's wiring can go; **keep** the SimNet bridge and the AT15 (load-bearing).
 - 📐 **SVG diagrams** — stale; text docs are current.
-- 🗺️ **Big picture** — interim stage complete; Milestones 1–3 ahead (`Upgrade Strategy.md`).
+- 🗺️ **Big picture** — interim stage complete; Milestones 1–3 ahead ([Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/Upgrade-Strategy)).
 
 *Convention: details live in topic docs (in `../`); this index and the [strategy](https://github.com/hishma/svpacificloon/wiki/Upgrade-Strategy) are the summaries. Update the relevant topic doc first, then reflect status here.*

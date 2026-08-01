@@ -29,5 +29,5 @@ The terminators and the short tee-to-tee extension are physically self-evident a
 - `AIS-GPS` — the Vesper is the AIS transponder *and* the source of GPS position on the bus, so the label captures both (you'd want to find it when tracing "where's my GPS").
 - Scope: **N2K bus cables only.** Power feeds (except the N2K power drop), antennas, and the legacy Roblink branch are not labeled under this scheme.
 - Only 7 devices tee off the bus, but the backbone has capacity (two 4-way tees) — spare ports exist for future additions (e.g. the future integrated radar's N2K connection).
-- The **autopilot's SimNet is also tied to the backbone** via a bridge connector (SimNet↔Micro-C) — it's **load-bearing** (carries depth/wind to the IS15 via the AT15; see `network-overview.md`). Consider labeling it `SIMNET-BRIDGE` so it's identifiable when working on the bus.
+- The **autopilot's SimNet is also tied to the backbone** via a bridge connector (SimNet↔Micro-C) — it's **load-bearing** (carries depth/wind to the IS15 via the AT15; see [Network Overview](https://github.com/hishma/svpacificloon/wiki/Network-Overview)). Consider labeling it `SIMNET-BRIDGE` so it's identifiable when working on the bus.
 - This reference file records what each label should read — it's the authoritative backup if a physical label is ever lost or replaced.

@@ -1,4 +1,4 @@
-Quick glossary of NMEA 2000 **PGNs** (Parameter Group Numbers). Companion to `NMEA 0183 Sentences.md`.
+Quick glossary of NMEA 2000 **PGNs** (Parameter Group Numbers). Companion to [NMEA 0183 Sentences](https://github.com/hishma/svpacificloon/wiki/NMEA-0183-Sentences).
 
 ## How NMEA 2000 works (vs 0183)
 

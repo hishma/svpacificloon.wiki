@@ -111,7 +111,7 @@ The AC20/AP16 can *optionally* share data with instruments/plotters through:
 
 ## 6. Milestone 2 context
 
-The **AC20 is an older-generation (AC-series, Robnet2) computer** — it predates the clean NMEA 2000 track control of the NAC‑2/NAC‑3. So plotter-steering-the-pilot isn't a native capability, and **Milestone 2 is a genuine replacement** (AC20 + AP16 → **NAC‑2 + Precision‑9 compass + Triton² keypad**, reusing the HLD350 drive) — see `Upgrade Plan/Upgrade Strategy.md`. The dead wireless remote confirms the budget for a new **WR10** there.
+The **AC20 is an older-generation (AC-series, Robnet2) computer** — it predates the clean NMEA 2000 track control of the NAC‑2/NAC‑3. So plotter-steering-the-pilot isn't a native capability, and **Milestone 2 is a genuine replacement** (AC20 + AP16 → **NAC‑2 + Precision‑9 compass + Triton² keypad**, reusing the HLD350 drive) — see [Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/Upgrade-Strategy). The dead wireless remote confirms the budget for a new **WR10** there.
 
 Until then, anything we do with heading/nav should be **interim and reversible**, because the NAC‑2 puts heading on N2K natively and does route-steering properly and safely.
 

@@ -173,14 +173,38 @@ comparable to the SOC table in [DC Charging](https://github.com/hishma/svpacific
 - **Both strings read identically** because they are still paralleled — expected,
   and a reminder that no string-level conclusion is available until they are split.
 
-### ⚠️ Two instrument disagreements to resolve
+### ⭐ The 8.8 A is charge current — Finding 4 caught in the act
 
-**The 8.8 A is unattributed.** If that is *charge* current while the ME-RC reports
-`Full Charge`, it is **4× the 2.2 A acceptance criterion** for a 440 Ah bank — the
-charger declaring a full bank that by Lifeline's own definition is not full, which
-is Finding 2 caught in the act. If it is *discharge*, then 12.7 V under an 8.8 A
-load is a different measurement entirely and says little. **Record the sign next
-time.**
+**No negative sign on the Xantrex, so 8.8 A is flowing *into* the bank** while the
+ME-RC displays `Full Charge`.
+
+**Read carefully, this is not an acceptance-criterion failure.** Lifeline's 2.2 A
+figure applies to current taper *while the bank is held at absorption voltage*.
+At **12.7 V** the bank is nowhere near absorption, so accepting 8.8 A is normal
+physics — a drooped battery taking charge.
+
+**What it does confirm is the Battery Saver cycle in §1 Finding 4**, observed live:
+
+| Finding 4 predicts | Observed 1 Aug 13:00 |
+|---|---|
+| Charger floats, then switches off after four hours | — |
+| Bank droops to **~12.7 V** | Xantrex **12.7 V** |
+| Charger wakes and pushes current back in | **+8.8 A** |
+| Repeats, with no absorption cycle ever | ME-RC still says `Full Charge` |
+
+**The bank was sitting at 12.7 V after days on shore power.** That is the trap
+working exactly as documented: shore power maintains a sulfated bank in a shallow
+loop between float and 12.7 V, and never gives it the 3-hour absorption at 14.4 V
+that would let tail current fall to 2.2 A and reveal the true state.
+
+> **And `Full Charge` on the display while 8.8 A flows into a bank at 12.7 V is
+> the self-concealing property**, stated in Finding 4, now witnessed rather than
+> inferred. The panel reports a healthy maintained bank; the ammeter reports one
+> being refilled.
+
+**Worth capturing next:** how long the 8.8 A persists and what voltage it drives
+to. If it tapers while voltage stays near float rather than climbing to 14.4 V,
+that is the absorption-skip (Finding 2b) directly measured.
 
 **The two instruments disagree by 0.2 V** — ME-RC 12.9 against Xantrex 12.7, with
 the batteries themselves summing to 12.77. Worth knowing which to trust before

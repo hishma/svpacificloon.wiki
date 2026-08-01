@@ -107,6 +107,13 @@ that sulfated this bank while both charge sources appeared to work normally.
 **It is self-concealing.** The ME-RC shows `Float Charging`, which looks like a
 healthy bank being maintained rather than a starved one being refused.
 
+> ⭐ **Observed directly, 1 August 13:00.** After days on shore power the bank sat
+> at **12.7 V taking 8.8 A** — the wake-and-refill leg of this loop — while the
+> ME-RC displayed **`Full Charge`**. Predicted behaviour and concealing display,
+> both witnessed. See
+> [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions)
+> Session 3.
+
 **None of it is configuration.** The trap opens only when the hardware changes.
 Until then it must be worked around deliberately — see the standing rule in §8.
 

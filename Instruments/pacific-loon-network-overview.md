@@ -177,7 +177,9 @@ NMEA 2000 devices draw from the bus; total LEN must stay within supply capacity 
 
 ## 5. DC power distribution
 
-Five independent circuits from the 12V panel (see `pacific-loon-power-distribution.svg` — stale).
+Five independent circuits from the 12V panel. The diagram below is `pacific-loon-power-distribution.svg` — ⚠️ **stale**; the table is authoritative.
+
+![Pacific Loon DC power distribution](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/pacific-loon-power-distribution.svg)
 
 | Circuit | Feeds |
 |---|---|

@@ -32,8 +32,23 @@ Index for the boat's electronics documentation.
 
 ## Diagrams (SVG) — ⚠️ known-stale, in `../`
 
-- `../pacific-loon-network-topology.svg`, `../pacific-loon-n2k-physical.svg`, `../pacific-loon-legacy-branch.svg`, `../pacific-loon-power-distribution.svg`
-- **These predate the boat tracing and show the wrong legacy-branch picture.** Trust `../pacific-loon-network-overview.md` over them until redrawn. (Deliberately not updated — costly to redo.)
+> ⚠️ **These predate the boat tracing and show the wrong legacy-branch picture.** Trust [`../pacific-loon-network-overview.md`](https://github.com/hishma/svpacificloon/wiki/pacific-loon-network-overview) over them until redrawn. (Deliberately not updated — costly to redo.) They are embedded here for orientation only.
+
+**`../pacific-loon-network-topology.svg`** — what drops off the backbone, and what feeds what.
+
+![Pacific Loon NMEA 2000 network topology](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/pacific-loon-network-topology.svg)
+
+**`../pacific-loon-n2k-physical.svg`** — the backbone as actually run, terminator to terminator.
+
+![Pacific Loon NMEA 2000 physical backbone](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/pacific-loon-n2k-physical.svg)
+
+**`../pacific-loon-legacy-branch.svg`** — ⚠️ *the most wrong of the four; the AT15 path replaced this.*
+
+![Pacific Loon legacy branch](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/pacific-loon-legacy-branch.svg)
+
+**`../pacific-loon-power-distribution.svg`** — the five 12V panel circuits (also shown in [§5 of the network overview](https://github.com/hishma/svpacificloon/wiki/pacific-loon-network-overview#5-dc-power-distribution)).
+
+![Pacific Loon DC power distribution](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/pacific-loon-power-distribution.svg)
 
 ## Archive — here in `Upgrade Plan/archive/`
 

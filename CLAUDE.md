@@ -22,6 +22,25 @@ https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/pacific-
 
 SVGs are served as `image/svg+xml`, so `![alt](<raw url>)` embeds them inline in a page. That is how the four network diagrams are displayed. Raw URLs are also CDN-cached — a deleted file may keep returning 200 for a while; check `git ls-tree -r origin/master` for the truth.
 
+## Page naming — the filename *is* the title
+
+**GitHub renders a page title above the body, derived from the filename.** It replaces hyphens with spaces and preserves case. So `Network Overview.md` renders "Network Overview"; `pacific-loon-network-overview.md` would render "pacific loon network overview".
+
+Two rules follow, and every page here already obeys them:
+
+1. **Name the file the way the title should read** — Title Case, real spaces, no extension-style slug. `Cable Labels.md`, `NMEA 2000 PGNs.md`, `IS15 Revival.md`.
+2. **Do not put an `# H1` in the body.** GitHub already rendered the title; an H1 renders it a second time. Pages open on their lead paragraph and use `##` for their first section.
+
+Details worth knowing before naming a new page:
+
+- **Hyphens always become spaces**, so a hyphenated word cannot survive in a title — "Bring-Up" had to become `IS15 Bringup Checklist.md`. Pick a phrasing that doesn't need one.
+- **The URL is the basename with spaces turned into hyphens**: `PGN Source Map.md` → `/wiki/PGN-Source-Map`. Link with that full URL; see the flattening rules above.
+- **No "Pacific Loon" prefix.** The whole wiki is about the boat, so it reads as noise in the sidebar and the title. Titles are the short subject: `Autopilot`, not `Pacific Loon — Autopilot System`.
+- **Basenames are globally unique** (flattening, above), which the sidebar generator enforces.
+- If a title would have carried status the filename can't hold — "DONE", "superseded" — put it in the opening lines instead. `IS15 Revival.md` leads with `**Status: DONE.**` for exactly this reason.
+
+Renaming a page changes its URL. Old URLs do *not* 404 — GitHub silently redirects unknown wiki paths to Home — so nothing visibly breaks and stale links go unnoticed. After any rename, rewrite the internal links, regenerate the sidebar, and run `_check-indexes.py`.
+
 ## Sidebar
 
 `_Sidebar.md` is **generated — never hand-edit it.** After adding, renaming, or removing a page:
@@ -40,7 +59,7 @@ The same script is available repo-independently as the `wiki-sidebar` skill; thi
 
 Every folder has an index page **named after the folder**, sitting inside it: `Instruments/Instruments.md`, `Instruments/Upgrade Plan/Upgrade Plan.md`, `.../Archive/Archive.md`. The generator recognizes that convention and makes the folder heading itself a link to that page, rather than inert bold text.
 
-Keep it up when adding a folder — a folder with no index renders as an unclickable heading. The name must be the folder's, because that is what the generator matches on. (This is also why the old `Upgrade Plan/README.md` was renamed: three folders cannot all have a `README.md` index without colliding on `/wiki/README`.)
+Keep it up when adding a folder — a folder with no index renders as an unclickable heading. The name must be the folder's, because that is what the generator matches on. **Name folders in Title Case too**: the folder name is the sidebar heading, and it dictates the index page's filename and therefore its rendered title. (A case-only folder rename needs two `git mv`s through a temp name — the macOS filesystem is case-insensitive and rejects it in one step.) (This is also why the old `Upgrade Plan/README.md` was renamed: three folders cannot all have a `README.md` index without colliding on `/wiki/README`.)
 
 ```
 python3 _check-indexes.py                       # audit; exits 1 on drift

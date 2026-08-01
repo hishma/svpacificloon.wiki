@@ -92,17 +92,21 @@ The backbone as drawn, terminator to terminator (`pacific-loon-n2k-physical.svg`
 ### Sensors
 
 **Airmar P79S — Depth transducer (NMEA 2000 variant)**
+*Manuals: [P79S](https://github.com/hishma/svpacificloon/blob/main/manuals/Airmar%20P79S.pdf) · [installation](https://github.com/hishma/svpacificloon/blob/main/manuals/Airmar%20P79S%20Installation.pdf)*
 In-hull depth-only transducer with integrated N2K digitizer. Native Micro-C. Broadcasts Water Depth (PGN 128267). Power 9–16 VDC, <200 mA. **LEN 4.** No speed or temperature. Independent of the DST810 (separate hull location). **Location:** keel, aft.
 
 **Airmar DST810 — Smart multisensor (triducer)**
+*Manuals: [DST810](https://github.com/hishma/svpacificloon/blob/main/manuals/DST810.pdf) · [Airmar DST810](https://github.com/hishma/svpacificloon/blob/main/manuals/airmar-DST810.pdf)*
 Thru-hull, retractable. Native NMEA 2000, Micro-C. Provides **depth, speed-through-water, water temperature, and attitude (heel/trim)**. Broadcasts 128267 (depth), 128259 (speed), 130310/311/312 & 130316 (temp), 127257 (attitude), 128275 (log). Airmar CAST app (Bluetooth). Power 9–16 VDC, <200 mA. **LEN 3.** Replaced the IS15 system's old analog depth transducer. **Location:** keel, forward.
 
 **LCJ Capteurs CV7 + WindyPlug — Ultrasonic wind sensor + N2K interface**
+*Manuals: [CV7 user manual (EN)](https://github.com/hishma/svpacificloon/blob/main/manuals/LCJ-Capteurs_UserManual-CV7_ENG_18012021.pdf) · [installation (FR-EN)](https://github.com/hishma/svpacificloon/blob/main/manuals/Notice%20d%27installation%20et%20d%27utilisation%20des%20girouettes%20an%C3%A9mom%C3%A8tres%20LCJ%20Capteurs%20CV7%20%28FR-EN%29.pdf)*
 CV7 is a solid-state ultrasonic wind vane/anemometer (apparent wind), natively **NMEA 0183**; it reaches the N2K bus through the **WindyPlug** (0183→N2K gateway), which also adds a barometer + air-temp sensor. Puts wind (130306) + barometric pressure on the bus. **LEN 1.** **Location:** CV7 at the masthead; WindyPlug at the nav station.
 
 ### Navigation, AIS, gateways
 
 **B&G Zeus2 — Chartplotter / MFD (navigation hub)**
+*Manuals: [installation](https://github.com/hishma/svpacificloon/blob/main/manuals/Zeus2/ZEUS2_IM_EN_988-10604-002_w%20%281%29.pdf) · [operation](https://github.com/hishma/svpacificloon/blob/main/manuals/Zeus2/Zeus2-OM_EN_988-10599-004_w.pdf) · [software addenda by version](https://github.com/hishma/svpacificloon/blob/main/manuals/Zeus2)*
 The primary display and nav hub. NMEA 2000 (SimNet) + NMEA 0183.
 - *Receives:* AIS, wind, depth, environmental, direction, GNSS, waypoint/route data.
 - *Transmits:* 127237 (heading/track control), 127250 (vessel heading), 128267, 128259, 129025/026/029, 129283/284/285, 130306, and more.
@@ -110,6 +114,7 @@ The primary display and nav hub. NMEA 2000 (SimNet) + NMEA 0183.
 - **Power:** Circuit 3 via its own power wire (not a bus LEN load).
 
 **Vesper XB-8000 — Class B AIS transponder + gateway + WiFi**
+*Manuals: [XB-8000 install guide](https://github.com/hishma/svpacificloon/blob/main/manuals/Vesper%20XB-8000_InstallGuide.pdf) · [WatchMate iOS guide](https://github.com/hishma/svpacificloon/blob/main/manuals/Vesper%20WatchMate_Guide_iOS_180814.pdf) · [settings screenshots, 2021](https://github.com/hishma/svpacificloon/blob/main/manuals/Vesper%20AIS%20settings%20%28old%29)*
 Full transmit + receive Class B AIS, plus a multiplexer/gateway (N2K ↔ 0183 ↔ USB ↔ WiFi). Firmware 5.16.
 - **Dedicated external GPS antenna** (Class B rule). Puts position on the bus (129025/026/029/540).
 - 0183 ports: **OUT** 38400 baud (AIS), **IN** 4800 baud (heading sensor). *0183-in → N2K re-broadcast unconfirmed (moot now).*
@@ -118,14 +123,17 @@ Full transmit + receive Class B AIS, plus a multiplexer/gateway (N2K ↔ 0183 �
 - **Location:** unit at the nav station; antennas on the stern radar mast.
 
 **Orca Core 2 — Sailing computer + N2K↔WiFi/Ethernet gateway**
+*Manuals: [Orca guide](https://github.com/hishma/svpacificloon/blob/main/manuals/Orca/orca-guide%2B02_03_2026.pdf) · [Core 2 installation](https://github.com/hishma/svpacificloon/blob/main/manuals/Orca/How%20do%20I%20install%20the%20Orca%20Core%202%3F%20%7C%20Orca%20Help%20Center.pdf)*
 Bridges N2K to the Orca app over WiFi. Internal GPS + compass/attitude + sailing-computer features. Bus-powered (~200 mA → **LEN 4**). *Whether it broadcasts heading (127250) to N2K: TBC.* **Location:** nav station.
 
 **Icom IC-M506 — VHF/DSC radio with AIS receiver**
+*Manuals: [M506 manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Icom%20M506%20VHF%20Manual.pdf) · [NMEA 2000 supplement](https://github.com/hishma/svpacificloon/blob/main/manuals/Icom%20M506%20VHF%20NMEA2000.pdf)*
 VHF/DSC with a built-in AIS receiver (receive-only). NMEA 2000 + 0183. GPS **consumer** (for DSC), not a source. Transmits received AIS targets, DSC (129808), radio freq/mode/power (129799). **Power:** own supply on C2; LEN 0 (data-only). **Location:** unit at nav station; antenna at masthead.
 
 ### Legacy — IS15 instrument system
 
 **IS15 Transceiver — instrument-system hub**
+*Manuals: [IS15 general](https://github.com/hishma/svpacificloon/blob/main/manuals/Simrad%20IS15%20General%20Manual.pdf) · [instruments](https://github.com/hishma/svpacificloon/blob/main/manuals/Simrad%20IS15%20Instruments.pdf) · [setup](https://github.com/hishma/svpacificloon/blob/main/manuals/Simrad%20IS15%20setup.pdf) · [wind](https://github.com/hishma/svpacificloon/blob/main/manuals/Simrad%20IS15%20wind.pdf) · [sentence list](https://github.com/hishma/svpacificloon/blob/main/manuals/Simrad%20IS15%20Sentence%20List.pdf)*
 Analog transducers wired in (depth TB3, speed/temp TB2); it digitized them and drives the heads over **Roblink** (power+data). **No NMEA port** — NMEA 0183 lives only on the heads (connector #4). Its depth-transducer input is now **vacant** (old sounder → replaced by the N2K DST810). It still **powers the heads over Roblink**. **Self-powered; not an N2K bus load.** **Location:** *TBC* (box behind a panel).
 
 **AT15 converter — SimNet ↔ NMEA 0183 (IS15-specific), P/N 24005944** — *the active depth/wind bridge*
@@ -147,11 +155,13 @@ Fed via the **AT15 → head #4 → Roblink** path above. The IS15 accepts `DPT`/
 ### Legacy — Autopilot (summary; full detail in [Autopilot](https://github.com/hishma/svpacificloon/wiki/Autopilot))
 
 **Simrad AP16 head + AC20 computer**
+*Manuals: [AP16](https://github.com/hishma/svpacificloon/blob/main/manuals/Simrad%20AP16%20Manual.pdf) · [HLD350 MK2 drive](https://github.com/hishma/svpacificloon/blob/main/manuals/simrad_hld350_mk2.pdf) · [SimNet installation](https://github.com/hishma/svpacificloon/blob/main/manuals/Simrad-SimNet-Installation-Manual-bys.pdf)*
 A self-contained pilot on **Robnet2** (AP16 head ↔ AC20 ↔ compass ↔ rudder feedback ↔ HLD350 drive) — steers by its own compass in AUTO. AP16 head ports: **J1/J2 = Robnet2** (J1 → AC20; J2 spare), **J3/J4 = SimNet** (J3 → AT15; J4 → **WR20** wireless remote, **dead**). Its **SimNet side is bridged to the modern N2K bus** (so its heading is on the bus and reaches the IS15 via the AT15) — but the Zeus2 still can't **steer** the old AC20. Milestone 2 replaces the AC20 (→ NAC-2). Draws nothing from the N2K bus as a LEN load (self-powered). **Location:** AP16 head + AT15 in the cockpit; AC20 at the nav station.
 
 ### Standalone radar
 
 **Furuno M821 — Radar (standalone)**
+*Manual: [Furuno M841 MK2](https://github.com/hishma/svpacificloon/blob/main/manuals/Furuno%20M841%20MK2%20manual.pdf) — ⚠️ **model mismatch**: this doc is for the **M841**, the boat is documented as an **M821**. Confirm which is aboard (see §7).*
 Older self-contained radar, 17″ radome. Own display, scanner, power — **not integrated with anything.** **Power:** own breaker (Circuit 5).
 
 ### Clients
@@ -229,6 +239,7 @@ Five independent circuits from the 12V panel. The diagram below is `pacific-loon
 - **Does the Orca broadcast heading (127250)?** — for `pgn-sources` accuracy (the AC20 is the confirmed heading source either way).
 - **iPad apps in daily use** (WatchMate vs Orca).
 - **Backbone physical:** device order along the trunk, exactly two terminators, single power injection.
+- **Radar model — M821 or M841?** This document says **M821** throughout, but the only radar manual on file is for the **Furuno M841 MK2**. One of the two is wrong. Read the label on the display at the helm. (Same shape as the AT10/AT15 mix-up: a manual downloaded for the wrong model is easy to mistake for evidence.)
 
 *Resolved this round: the SimNet↔N2K bridge (confirmed), IS15 depth (via AT15), and the IS15 wind loose end (wind now displays via the AT15).*
 

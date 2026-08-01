@@ -26,6 +26,16 @@ Living documents, kept current.
 
 - [`is15-menu-cheat-sheet.txt`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/is15-menu-cheat-sheet.txt) — IS15 head button sequences (LL/LR): NMEA-in, Roblink-on, depth unit/offset, depth source. For configuring or re-configuring the heads.
 
+## Manuals
+
+Vendor PDFs live in the [main repo](https://github.com/hishma/svpacificloon/tree/main/manuals), not here — a wiki cannot render a PDF. They are linked **per device** from the [Network Overview](https://github.com/hishma/svpacificloon/wiki/Network-Overview) inventory and the [Autopilot](https://github.com/hishma/svpacificloon/wiki/Autopilot) page, which is where you'll actually want them.
+
+Three on file match no device aboard, and are kept only so the mistake isn't repeated:
+
+- [`AT10.pdf`](https://github.com/hishma/svpacificloon/blob/main/manuals/AT10.pdf) — downloaded in error. **There was never an AT10 aboard**; the converter is an AT15.
+- [`iKonvert Gateway.pdf`](https://github.com/hishma/svpacificloon/blob/main/manuals/iKonvert%20Gateway.pdf) — the interim gateway, since **removed** as redundant once the AT15 path was proven.
+- [`simrad_ad50.pdf`](https://github.com/hishma/svpacificloon/blob/main/manuals/simrad_ad50.pdf) — an AD50 display. Nothing in these docs mentions one; provenance unknown.
+
 ## Diagrams
 
 > ⚠️ **All four are known-stale.** They predate the boat tracing; `pacific-loon-legacy-branch.svg` shows wiring the AT15 path superseded. They are embedded in context throughout the [network overview](https://github.com/hishma/svpacificloon/wiki/Network-Overview) with the same warning. Deliberately not redrawn — costly.

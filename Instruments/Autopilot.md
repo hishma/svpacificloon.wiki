@@ -19,6 +19,8 @@ The autopilot is a **safety-critical, self-contained system**. Most of it lives 
 
 The compass is *the most important part of the system* — heading quality determines steering quality.
 
+**Manuals:** [AP16](https://github.com/hishma/svpacificloon/blob/main/manuals/Simrad%20AP16%20Manual.pdf) (the AC20 is documented inside it — see §3.20–3.23 for the NMEA ports) · [HLD350 MK2 drive](https://github.com/hishma/svpacificloon/blob/main/manuals/simrad_hld350_mk2.pdf) · [SimNet installation](https://github.com/hishma/svpacificloon/blob/main/manuals/Simrad-SimNet-Installation-Manual-bys.pdf) — the SimNet bus this pilot shares with the AT15.
+
 ---
 
 ## 2. Architecture — two layers (keep these straight)

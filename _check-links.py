@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Check every cross-reference between wiki pages.
+"""Check every cross-reference between the pages of a GitHub wiki repo.
 
-    python3 _check-links.py
+    python3 check_links.py [--repo PATH]
 
 Reports, for each page: links to pages or raw assets that do not exist, links
 to a heading anchor the target page does not have, relative links (which break,
@@ -16,13 +16,13 @@ Plumbing files are skipped -- CLAUDE.md deliberately names files as code.
 Exit status is 1 when anything is found.
 """
 
+import argparse
 import re
 import subprocess
 import sys
 import urllib.parse
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent
 PAGE_SUFFIXES = {".md", ".markdown"}
 SKIP = {"CLAUDE.md", "_Sidebar.md", "_Footer.md", "_Header.md"}
 
@@ -39,6 +39,16 @@ def anchor(text):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--repo", default=".", help="path inside the wiki repo")
+    args = ap.parse_args()
+
+    found = subprocess.run(["git", "-C", args.repo, "rev-parse",
+                            "--show-toplevel"], capture_output=True, text=True)
+    if found.returncode:
+        sys.exit(f"not a git repository: {args.repo} (pass --repo <wiki repo>)")
+    ROOT = Path(found.stdout.strip())
+
     out = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"],
                          capture_output=True, text=True, check=True).stdout
     files = [f for f in out.split("\0") if f]

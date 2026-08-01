@@ -1,0 +1,82 @@
+### [Home](https://github.com/hishma/svpacificloon/wiki/Home)
+
+- **Instruments**
+  - **Orca**
+    - [How do I install the Orca Core 2? | Orca Help Center](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Orca/How%20do%20I%20install%20the%20Orca%20Core%202%3F%20%7C%20Orca%20Help%20Center.pdf) `pdf`
+    - [orca-guide+02_03_2026](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Orca/orca-guide%2B02_03_2026.pdf) `pdf`
+  - **Upgrade Plan**
+    - **archive**
+      - [at10-field-check](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Upgrade%20Plan/archive/at10-field-check.txt) `txt`
+      - [at15-depth-test](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Upgrade%20Plan/archive/at15-depth-test.txt) `txt`
+      - [autopilot-data-field-check](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Upgrade%20Plan/archive/autopilot-data-field-check.txt) `txt`
+      - [is15-depth-bringup-checklist](https://github.com/hishma/svpacificloon/wiki/is15-depth-bringup-checklist)
+      - [is15-depth-display-summary](https://github.com/hishma/svpacificloon/wiki/is15-depth-display-summary)
+      - [is15-revival-plan](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Upgrade%20Plan/archive/is15-revival-plan.txt) `txt`
+      - [is15-wind-issue](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Upgrade%20Plan/archive/is15-wind-issue.txt) `txt`
+      - [spare-cable-trace-howto](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Upgrade%20Plan/archive/spare-cable-trace-howto.txt) `txt`
+    - [pacific-loon-electronics-strategy](https://github.com/hishma/svpacificloon/wiki/pacific-loon-electronics-strategy)
+    - [README](https://github.com/hishma/svpacificloon/wiki/README)
+  - **Vesper AIS settings (old)**
+    - [Screen Shot 2021-06-23 at 8.06.07 AM](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Vesper%20AIS%20settings%20%28old%29/Screen%20Shot%202021-06-23%20at%208.06.07%20AM.png) `png`
+    - [Screen Shot 2021-06-23 at 8.06.26 AM](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Vesper%20AIS%20settings%20%28old%29/Screen%20Shot%202021-06-23%20at%208.06.26%20AM.png) `png`
+    - [Screen Shot 2021-06-23 at 8.06.53 AM](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Vesper%20AIS%20settings%20%28old%29/Screen%20Shot%202021-06-23%20at%208.06.53%20AM.png) `png`
+    - [Screen Shot 2021-06-23 at 8.07.18 AM](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Vesper%20AIS%20settings%20%28old%29/Screen%20Shot%202021-06-23%20at%208.07.18%20AM.png) `png`
+    - [Screen Shot 2021-06-23 at 8.07.32 AM](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Vesper%20AIS%20settings%20%28old%29/Screen%20Shot%202021-06-23%20at%208.07.32%20AM.png) `png`
+    - [Screen Shot 2021-06-23 at 8.07.44 AM](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Vesper%20AIS%20settings%20%28old%29/Screen%20Shot%202021-06-23%20at%208.07.44%20AM.png) `png`
+  - **Zeus2**
+    - **v 18.2**
+      - [Zeus-Series_RTM18-2_ADD_01_EN_988-12207-001_2018-07-26](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Zeus2/v%2018.2/Zeus-Series_RTM18-2_ADD_01_EN_988-12207-001_2018-07-26.pdf) `pdf`
+    - **v 18.3**
+      - [Zeus-Series_RTM18-3_ADD_EN_988-12346-001_w](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Zeus2/v%2018.3/Zeus-Series_RTM18-3_ADD_EN_988-12346-001_w.pdf) `pdf`
+    - **v 2.0**
+      - [Zeus2_Zeus2-Glass-Helm_RTM2.0_ADD_EN_988-10880-001_w](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Zeus2/v%202.0/Zeus2_Zeus2-Glass-Helm_RTM2.0_ADD_EN_988-10880-001_w.pdf) `pdf`
+    - **v 3.0**
+      - [Zeus2_RTM3_ADD_EN_988-10944-001_w](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Zeus2/v%203.0/Zeus2_RTM3_ADD_EN_988-10944-001_w.pdf) `pdf`
+    - **v 3.5**
+      - [Zeus2_RTM3.5_ADD_EN_988-11032-001_w](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Zeus2/v%203.5/Zeus2_RTM3.5_ADD_EN_988-11032-001_w.pdf) `pdf`
+    - **v 3.6**
+      - [Zeus2_RTM3.6_ADD_EN_988-11135-001_w](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Zeus2/v%203.6/Zeus2_RTM3.6_ADD_EN_988-11135-001_w.pdf) `pdf`
+    - **v 4.0**
+      - [Zeus2_RTM4.0_ADD_EN_988-11184-001_w](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Zeus2/v%204.0/Zeus2_RTM4.0_ADD_EN_988-11184-001_w.pdf) `pdf`
+    - **v 4.5**
+      - [Zeus2_RTM4.5_ADD_EN_988-11527-001_w](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Zeus2/v%204.5/Zeus2_RTM4.5_ADD_EN_988-11527-001_w.pdf) `pdf`
+    - **v 4.6**
+      - [Zeus2_RTM4.6_ADD_EN_988-11800-001_w](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Zeus2/v%204.6/Zeus2_RTM4.6_ADD_EN_988-11800-001_w.pdf) `pdf`
+    - **v 59**
+      - [Zeus-Series_RTM59-ADD_01_EN_988-12017-001_w](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Zeus2/v%2059/Zeus-Series_RTM59-ADD_01_EN_988-12017-001_w.pdf) `pdf`
+    - [Zeus2-OM_EN_988-10599-004_w](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Zeus2/Zeus2-OM_EN_988-10599-004_w.pdf) `pdf`
+    - [ZEUS2_IM_EN_988-10604-002_w (1)](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Zeus2/ZEUS2_IM_EN_988-10604-002_w%20%281%29.pdf) `pdf`
+  - [Airmar P79S Installation](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Airmar%20P79S%20Installation.pdf) `pdf`
+  - [Airmar P79S](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Airmar%20P79S.pdf) `pdf`
+  - [airmar-DST810](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/airmar-DST810.pdf) `pdf`
+  - [AT10](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/AT10.pdf) `pdf`
+  - [DST810](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/DST810.pdf) `pdf`
+  - [Furuno M841 MK2 manual](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Furuno%20M841%20MK2%20manual.pdf) `pdf`
+  - [Icom M506 VHF Manual](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Icom%20M506%20VHF%20Manual.pdf) `pdf`
+  - [Icom M506 VHF NMEA2000](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Icom%20M506%20VHF%20NMEA2000.pdf) `pdf`
+  - [iKonvert Gateway](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/iKonvert%20Gateway.pdf) `pdf`
+  - [is15-menu-cheat-sheet](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/is15-menu-cheat-sheet.txt) `txt`
+  - [is15-revival-plan](https://github.com/hishma/svpacificloon/wiki/is15-revival-plan)
+  - [LCJ-Capteurs_UserManual-CV7_ENG_18012021](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/LCJ-Capteurs_UserManual-CV7_ENG_18012021.pdf) `pdf`
+  - [nmea-0183-sentence-reference](https://github.com/hishma/svpacificloon/wiki/nmea-0183-sentence-reference)
+  - [nmea-2000-pgn-reference](https://github.com/hishma/svpacificloon/wiki/nmea-2000-pgn-reference)
+  - [Notice d'installation et d'utilisation des girouettes anémomètres LCJ Capteurs CV7 (FR-EN)](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Notice%20d%27installation%20et%20d%27utilisation%20des%20girouettes%20an%C3%A9mom%C3%A8tres%20LCJ%20Capteurs%20CV7%20%28FR-EN%29.pdf) `pdf`
+  - [pacific-loon-autopilot](https://github.com/hishma/svpacificloon/wiki/pacific-loon-autopilot)
+  - [pacific-loon-cable-labels](https://github.com/hishma/svpacificloon/wiki/pacific-loon-cable-labels)
+  - [pacific-loon-legacy-branch](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/pacific-loon-legacy-branch.svg) `svg`
+  - [pacific-loon-n2k-physical](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/pacific-loon-n2k-physical.svg) `svg`
+  - [pacific-loon-network-overview](https://github.com/hishma/svpacificloon/wiki/pacific-loon-network-overview)
+  - [pacific-loon-network-topology](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/pacific-loon-network-topology.svg) `svg`
+  - [pacific-loon-pgn-sources](https://github.com/hishma/svpacificloon/wiki/pacific-loon-pgn-sources)
+  - [pacific-loon-power-distribution](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/pacific-loon-power-distribution.svg) `svg`
+  - [Simrad AP16 Manual](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Simrad%20AP16%20Manual.pdf) `pdf`
+  - [Simrad IS15 General Manual](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Simrad%20IS15%20General%20Manual.pdf) `pdf`
+  - [Simrad IS15 Instruments](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Simrad%20IS15%20Instruments.pdf) `pdf`
+  - [Simrad IS15 Sentence List](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Simrad%20IS15%20Sentence%20List.pdf) `pdf`
+  - [Simrad IS15 setup](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Simrad%20IS15%20setup.pdf) `pdf`
+  - [Simrad IS15 wind](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Simrad%20IS15%20wind.pdf) `pdf`
+  - [Simrad-SimNet-Installation-Manual-bys](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Simrad-SimNet-Installation-Manual-bys.pdf) `pdf`
+  - [simrad_ad50](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/simrad_ad50.pdf) `pdf`
+  - [simrad_hld350_mk2](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/simrad_hld350_mk2.pdf) `pdf`
+  - [Vesper WatchMate_Guide_iOS_180814](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Vesper%20WatchMate_Guide_iOS_180814.pdf) `pdf`
+  - [Vesper XB-8000_InstallGuide](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Instruments/Vesper%20XB-8000_InstallGuide.pdf) `pdf`

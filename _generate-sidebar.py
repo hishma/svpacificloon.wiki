@@ -3,16 +3,13 @@
 
 Run from anywhere:  python3 _generate-sidebar.py
 
-Two kinds of links come out of this, because GitHub treats the two kinds of
-files in a wiki repo very differently:
+Only markdown pages are listed. PDFs, SVGs, images and .txt live in the repo
+but are not wiki pages -- the wiki UI cannot render them, so they are left out
+and folders holding nothing else drop out of the tree with them.
 
-  *.md   These are wiki *pages*. GitHub flattens them -- a page stored at
-         "Instruments/Upgrade Plan/README.md" is served at /wiki/README,
-         with no directory in the URL. So page links use the basename only.
-
-  other  PDFs, SVGs, images, .txt, .docx are not pages; the wiki UI will not
-         render them. They are reachable only as raw blobs, and those URLs
-         *do* keep the full directory path.
+The nesting here is presentational. GitHub flattens wiki pages: one stored at
+"Instruments/Upgrade Plan/README.md" is served at /wiki/README, with no
+directory in the URL, so links use the basename alone.
 """
 
 import subprocess
@@ -23,7 +20,6 @@ OWNER = "hishma"
 REPO = "svpacificloon"
 
 WIKI = f"https://github.com/{OWNER}/{REPO}/wiki"
-RAW = f"https://raw.githubusercontent.com/wiki/{OWNER}/{REPO}"
 
 ROOT = Path(__file__).resolve().parent
 SIDEBAR = ROOT / "_Sidebar.md"
@@ -35,7 +31,7 @@ SKIP = {"_Sidebar.md", "_Footer.md", "_Header.md", "Home.md", ".gitignore",
 PAGE_SUFFIXES = {".md", ".markdown", ".rdoc", ".asciidoc", ".textile"}
 
 
-def tracked_files():
+def tracked_pages():
     out = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"],
                          capture_output=True, text=True, check=True).stdout
     for name in out.split("\0"):
@@ -44,17 +40,15 @@ def tracked_files():
             continue
         if any(part.startswith(".") for part in path.parts):
             continue
+        if path.suffix.lower() not in PAGE_SUFFIXES:
+            continue
         yield path
 
 
 def link(path: PurePosixPath) -> str:
-    """A markdown link for one file, keyed off whether it is a wiki page."""
-    label = path.stem
-    if path.suffix.lower() in PAGE_SUFFIXES:
-        slug = urllib.parse.quote(path.stem.replace(" ", "-"))
-        return f"[{label}]({WIKI}/{slug})"
-    href = "/".join(urllib.parse.quote(part) for part in path.parts)
-    return f"[{label}]({RAW}/{href}) `{path.suffix.lstrip('.')}`"
+    """A markdown link to the flattened wiki page for this file."""
+    slug = urllib.parse.quote(path.stem.replace(" ", "-"))
+    return f"[{path.stem}]({WIKI}/{slug})"
 
 
 def render(node, depth=0, lines=None):
@@ -73,7 +67,7 @@ def render(node, depth=0, lines=None):
 
 def main():
     root: dict = {}
-    for path in tracked_files():
+    for path in tracked_pages():
         node = root
         for part in path.parts[:-1]:
             node = node.setdefault(part, {})

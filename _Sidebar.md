@@ -12,6 +12,7 @@
   - [Documentation Status](https://github.com/hishma/svpacificloon/wiki/Documentation-Status)
   - [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs)
   - [LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options)
+  - [MC612 Programming Procedure](https://github.com/hishma/svpacificloon/wiki/MC612-Programming-Procedure)
   - [Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry)
 - **[Instruments](https://github.com/hishma/svpacificloon/wiki/Instruments)**
   - **[Upgrade Plan](https://github.com/hishma/svpacificloon/wiki/Upgrade-Plan)**

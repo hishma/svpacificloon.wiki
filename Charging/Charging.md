@@ -213,9 +213,9 @@ the unmeasured height profile turns out more generous than assumed.
 
 **Still outstanding on the boat, and cheap:**
 
-- **String B is not yet split.** Post-charge readings on 30 July show position 4
-  driven to **6.81 V** and position 3 at 6.06 — a 0.75 V split, wider than
-  before. **Each charge cycle is damaging position 4.**
+- **String B is not yet split, and position 4 is still climbing** — 6.66 V rested
+  on 31 July, **6.71 V on charge at 1 August 13:00**, against a 6.42–6.45 ceiling.
+  String B's spread is **0.66 V**, and **each charge cycle is damaging position 4.**
 - **0.3 A residual draw** with everything off — 7.2 Ah/day, source unidentified.
 - **Equalization is on the table** — and an earlier note here saying otherwise was
   wrong. Lifeline recommend it on their AGMs, explicitly for sailing vessels that

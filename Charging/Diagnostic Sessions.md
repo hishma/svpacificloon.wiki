@@ -133,6 +133,66 @@ The procedures it once contained have been executed.
 
 ---
 
+## ✅ Session 3 — Saturday 1 August 2026, ~13:00
+
+**Spot check, bank still assembled and on shore power.**
+
+### Instruments
+
+| Reads | Value |
+|---|---|
+| ME-RC | `Full Charge`, **12.9 V** |
+| Xantrex | **12.7 V · 8.8 A · 98.7%** |
+
+### Per-battery
+
+| Position | 1 Aug 13:00 | vs 31 Jul rest | Change |
+|---|---|---|---|
+| 1 | **6.43** | 6.39 | +0.04 |
+| 2 | **6.33** | 6.29 | +0.04 |
+| 3 | **6.05** | 6.02 | +0.03 |
+| 4 | **6.71** | 6.66 | **+0.05** |
+| **String A / String B** | **12.77 / 12.77** | 12.68 / 12.68 | +0.09 |
+
+**String A split 0.10 V · String B split 0.66 V**
+
+### What it shows
+
+**Nothing has changed in the diagnosis, and the imbalance has not improved.**
+Every battery reads a little higher than the 31 July rest set, consistent with
+being on charge rather than rested — these are not OCV figures and are not
+comparable to the SOC table in [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.3.
+
+- **Position 4 is still climbing** — 6.66 → **6.71 V**, further above the
+  6.42–6.45 ceiling a 6 V AGM can hold. Consistent with §1 Finding 1: string A is
+  feeding it, and every cycle drives it higher.
+- **String B's spread is 0.66 V** — **2.2× the 0.30 V** at which Lifeline §5.9
+  calls for a conditioning charge. Unchanged from 31 July's 0.64 V.
+- **String A remains tight at 0.10 V** and worth saving. Position 1 at 6.43 sits in
+  the 6.42–6.45 full-charge band.
+- **Both strings read identically** because they are still paralleled — expected,
+  and a reminder that no string-level conclusion is available until they are split.
+
+### ⚠️ Two instrument disagreements to resolve
+
+**The 8.8 A is unattributed.** If that is *charge* current while the ME-RC reports
+`Full Charge`, it is **4× the 2.2 A acceptance criterion** for a 440 Ah bank — the
+charger declaring a full bank that by Lifeline's own definition is not full, which
+is Finding 2 caught in the act. If it is *discharge*, then 12.7 V under an 8.8 A
+load is a different measurement entirely and says little. **Record the sign next
+time.**
+
+**The two instruments disagree by 0.2 V** — ME-RC 12.9 against Xantrex 12.7, with
+the batteries themselves summing to 12.77. Worth knowing which to trust before
+either is used to judge a charge cycle.
+
+**And 98.7% is not credible.** At 12.77 V the SOC table puts the bank near 90%, and
+the 31 July tail-current result showed it will not accept more charge while holding
+66–79 Ah as sulfate. This is the unresolved Xantrex convention noted in §4 — the
+shunt is reporting amp-hours returned, not capacity available.
+
+---
+
 ## Superseded
 
 **The clamp-meter and next-charge measurements** that were drafted here have moved

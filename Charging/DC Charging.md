@@ -46,6 +46,10 @@ sit at. Measured 31 July after a full charge and 24 hours' rest:
 
 **String A split 0.10 V · String B split 0.64 V**
 
+*Rechecked 1 August 13:00 on charge — 6.43 / 6.33 / 6.05 / **6.71**, strings
+12.77 / 12.77. Position 4 up another 0.05 V, string B's spread 0.66 V. See
+[Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) Session 3.*
+
 Position 4 cannot hold 6.66 V unaided — **string A is still feeding string B with
 everything disconnected.** Because the strings are paralleled, string B caps the
 whole bank, and the imbalance widens under charge.

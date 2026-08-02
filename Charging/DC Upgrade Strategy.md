@@ -130,9 +130,14 @@ ceiling every cycle, it has to happen whatever is decided, and it lives in §6 P
 - **A baseline common to every option**, so it discriminates between none of them:
   solar installed (already owned), the MC-TS-B moved from terminal #14 to #15, and
   the Magnum settings corrected
-- Usable capacity is AGM at **50% DoD** and LFP at **80%** — the latter confirmed
+- **Capacity is always compared as *usable* amp-hours — 220 for AGM, 320 for
+  lithium, a 45% increase.** AGM at **50% DoD**, LFP at **80%**, the latter confirmed
   against Victron's datasheet, which rates **2,500 cycles at 80% DoD** (3,000 at 70%,
-  5,000 at 50%), so it is a rating point rather than an aggressive assumption
+  5,000 at 50%)
+- **Never compare the nominal figures.** They point the opposite way — lithium is
+  400 Ah against AGM's 440 — because the depth-of-discharge limits differ by
+  chemistry. Nominal appears in this document only in specifications and engineering
+  calculations (end-amps, alternator sizing, recharge times), never as a comparison
 - Options **C2a–C2c are cumulative** — each includes the components of the row above
 
 | | Bank | Usable | vs 220 | Components | Upfront | Deferred | **10-yr** | **Per yr** | **$/usable Ah** |

@@ -139,23 +139,19 @@ sound plumbing above it may never see water.
 
 ### A — Epoch C12460A-A
 
+[Epoch 12V 460Ah V2 Elite LiFePO4 Battery | Heated & Victron Ready](https://www.epochbatteries.com/products/12v-460ah-v2-elite-lifepo4-battery)
+
 
 * Total cost: **$2,599.00**
 * Usable capacity: **368 Ah**
 * Cost Per Usable Ah: **$7.06**
 
-| | |
-|---|---|
-| Quantity | 1 · BMS and 400 A Class T included in the price |
-| Unit price | $2,599.00 |
-| Nominal capacity | 460 Ah |
-| Each unit | 20.86 × 8.65 × 12.06 in · 97.55 lb |
-| **Space required** | **20.86 W × 12.06 D × 8.65 H** side-mounted, plus a fabricated cradle |
-| Fit | ⚠️ **12.06 in depth against 11 in nominal** — needs the height profile |
-| BMS | Internal · Bluetooth · CAN-bus 500 kbit/s · DVCC |
-| Protection | Self-heating · IP67 · 400 A user-serviceable Class T |
-| Cycles · warranty | 4,000+ · 11 year |
 
+#### Verdict – _Contested_
+
+It wins on cost, capacity and ingress; it loses on failure mode, and its protection depends on the software layer these guidelines were written to avoid. **B is $425 more for two packs instead of one and hardware protection instead of choreography** — a judgement about how the system should fail, not about money.
+
+- ⚠️ **Pre-disconnect capability is unconfirmed, and it is the criterion that decides this option.** The spec sheet says "DVCC compatible", which does not distinguish the two cases that matter: a battery publishing charge and discharge *limits* to a GX **is** a pre-disconnect mechanism; one that only reports state of charge and alarms is not.
 
 
 #### Pros
@@ -175,14 +171,21 @@ battery-management system reduces current or disconnects the battery from chargi
 A permanent lead-acid sink on the alternator bus is therefore required.
 
 
+#### Specifications
 
-### Verdict – _Contested_
+| | |
+|---|---|
+| Quantity | 1 · BMS and 400 A Class T included in the price |
+| Unit price | $2,599.00 |
+| Nominal capacity | 460 Ah |
+| Each unit | 20.86 × 8.65 × 12.06 in · 97.55 lb |
+| **Space required** | **20.86 W × 12.06 D × 8.65 H** side-mounted, plus a fabricated cradle |
+| Fit | ⚠️ **12.06 in depth against 11 in nominal** — needs the height profile |
+| BMS | Internal · Bluetooth · CAN-bus 500 kbit/s · DVCC |
+| Protection | Self-heating · IP67 · 400 A user-serviceable Class T |
+| Cycles · warranty | 4,000+ · 11 year |
 
-It wins on cost, capacity and ingress; it loses on failure mode, and its protection depends on the software layer these guidelines were written to avoid. **B is $425 more for two packs instead of one and hardware protection instead of choreography** — a judgement about how the system should fail, not about money.
-
-- ⚠️ **Pre-disconnect capability is unconfirmed, and it is the criterion that decides this option.** The spec sheet says "DVCC compatible", which does not distinguish the two cases that matter: a battery publishing charge and discharge *limits* to a GX **is** a pre-disconnect mechanism; one that only reports state of charge and alarms is not.
-
-### Notes
+#### Notes
 
 - Fit is unverified. Side-mounted it is 8.65 in tall, comfortable — but 12.06 in deep
 against an 11 in nominal compartment, plus a fabricated cradle. The wedge may allow it
@@ -191,23 +194,17 @@ at that height; the profile is still unmeasured.
 
 ### B — Victron LFP Smart 200 Ah + Smart BMS 12/200  ⭐ recommended
 
+Datasheets: [LFP Smart battery](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-12%2C8-%26-25%2C6-Volt-lithium-iron-phosphate-batteries-Smart-EN.pdf) · [Smart BMS 12/200](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-Smart-BMS-12-200-EN.pdf)
+
 
 * Total cost: **$3,023.55**
 * Usable capacity: **320 Ah**
 * Cost Per Usable Ah: **$9.45**
 
-| | |
-|---|---|
-| Quantity | 2 batteries + 1 BMS |
-| Unit price | $1,405.31 each · BMS $212.93 |
-| Nominal capacity | 400 Ah |
-| Each unit | 12.64 W × 5.98 H × 9.33 D in |
-| **Space required** | **25.28 W × 9.33 D × 5.98 H**, plus the BMS at 65 × 120 × 340 mm |
-| Fit | ✅ **Generous** — 2.7 in of width and ~4 in of height to spare |
-| BMS | Separate · Bluetooth · **dedicated Alternator/Starter Batt+ port**, 100 A limit |
-| Protection | Battery IP22 · BMS IP65 · no heating |
-| Cycles · warranty | 2,500 at 80% DoD · 3,000 at 70% · 5,000 at 50% |
 
+#### Verdict – _Recommended_
+
+Neither the cheapest nor the largest, and chosen for two things price and capacity do not capture: protection that is designed out rather than mitigated, and the only fit that clears every axis with margin — so it does not depend on the unmeasured height profile.
 
 
 #### Pros
@@ -218,10 +215,9 @@ limiter, battery combiner and battery protector in one, with a dedicated
 Alternator/Starter Batt+ port giving current limiting and one-way flow, plus a
 pre-alarm contact. Victron describe it as letting you *safely connect any size 12 V
 alternator (and starter battery).*
-- The starter battery shares that node, so the permanent lead-acid sink every other
-option needs as a *mitigation* is inherent here.
-- **The only option that clears the envelope on every axis with room to spare**, so it
-does not depend on the unmeasured height profile.
+- **The permanent lead-acid sink is inherent**, not a mitigation — the starter battery
+shares that node by design, where every other option needs it wired deliberately.
+- **The only option that clears the envelope on every axis with room to spare.**
 - Established product rather than a current generation still shipping.
 
 #### Cons
@@ -236,14 +232,21 @@ degraded, which is why a $212.93 spare belongs in the offshore kit.
 - No NMEA 2000.
 
 
+#### Specifications
 
-### Verdict – _Recommended_
+| | |
+|---|---|
+| Quantity | 2 batteries + 1 BMS |
+| Unit price | $1,405.31 each · BMS $212.93 |
+| Nominal capacity | 400 Ah |
+| Each unit | 12.64 W × 5.98 H × 9.33 D in |
+| **Space required** | **25.28 W × 9.33 D × 5.98 H**, plus the BMS at 65 × 120 × 340 mm |
+| Fit | ✅ **Generous** — 2.7 in of width and ~4 in of height to spare |
+| BMS | Separate · Bluetooth · **dedicated Alternator/Starter Batt+ port**, 100 A limit |
+| Protection | Battery IP22 · BMS IP65 · no heating |
+| Cycles · warranty | 2,500 at 80% DoD · 3,000 at 70% · 5,000 at 50% |
 
-Neither the cheapest nor the largest, and chosen for two things price and capacity do
-not capture: protection that is designed out rather than mitigated, and the only fit
-that clears every axis with margin.
-
-### Notes
+#### Notes
 
 - The **100 A alternator port ceiling** is tight against a 120 A alternator on paper,
 but this one sustains 80–95 A, so it does not bind.
@@ -251,22 +254,17 @@ but this one sustains 80–95 A, so it does not bind.
 
 ### C — Victron Lithium NG 200 Ah + Lynx Smart BMS NG
 
+Datasheets: [Lithium NG battery](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-Lithium-NG-batteries-12%2C8V-25%2C6V-51%2C2V-EN-.pdf) · [Lynx Smart BMS NG](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-Lynx-Smart-BMS-NG-EN.pdf)
+
 
 * Total cost: **$3,691–3,904**
 * Usable capacity: **320 Ah**
 * Cost Per Usable Ah: **$11.53–12.20**
 
-| | |
-|---|---|
-| Quantity | 2 batteries + 1 BMS + 1–2 Lynx Distributors |
-| Unit price | $1,334.93 each · BMS $808.20 · distributors $212.93 each |
-| Nominal capacity | 400 Ah |
-| **Space required** | **26.86 W × 9.25 H** for the batteries, plus BMS and 1–2 distributors |
-| Fit | ⚠️ **Tight on both axes**, and the distributors need their own home |
-| BMS | Separate · **DVCC over CAN** · integrated shunt · native VE.Can and NMEA 2000 |
-| Protection | Battery IP65 · **BMS IP22** · no heating |
-| Maturity | Newer; some certifications listed as pending |
 
+#### Verdict – _Contested_
+
+Genuinely the better system for someone who wants integration. It loses on space and cost in a compartment where space has been the binding constraint throughout. **B's advantage over it is robustness, not sophistication** — B's protection does not depend on a signal arriving or a regulator responding.
 
 
 #### Pros
@@ -294,39 +292,38 @@ wants short heavy cables and therefore proximity to the batteries.
 - Protection is DVCC choreography rather than hardware.
 
 
+#### Specifications
 
-### Verdict – _Contested_
+| | |
+|---|---|
+| Quantity | 2 batteries + 1 BMS + 1–2 Lynx Distributors |
+| Unit price | $1,334.93 each · BMS $808.20 · distributors $212.93 each |
+| Nominal capacity | 400 Ah |
+| **Space required** | **26.86 W × 9.25 H** for the batteries, plus BMS and 1–2 distributors |
+| Fit | ⚠️ **Tight on both axes**, and the distributors need their own home |
+| BMS | Separate · **DVCC over CAN** · integrated shunt · native VE.Can and NMEA 2000 |
+| Protection | Battery IP65 · **BMS IP22** · no heating |
+| Maturity | Newer; some certifications listed as pending |
 
-Genuinely the better system for someone who wants integration. It loses on space and
-cost in a compartment where space has been the binding constraint throughout. **B's
-advantage over it is robustness, not sophistication** — B's protection does not depend
-on a signal arriving or a regulator responding.
+#### Notes
 
-### Notes
-
-- Verified against the Lynx Smart BMS NG datasheet and the NG BMS overview, both in
-this folder. `Lynx Smart BMS NG — M10` is the correct variant.
+- `Lynx Smart BMS NG — M10` is the correct variant.
 - If the height profile shows more room than assumed, this deserves a second look.
 
 
 ### D — Battle Born BBGC2H
+
+[Battle Born GC2 100 Ah 12 V heated LiFePO4](https://battlebornbatteries.com/)
 
 
 * Total cost: **$3,996.00** + freight on ~120 lb
 * Usable capacity: **320 Ah**
 * Cost Per Usable Ah: **$12.49**
 
-| | |
-|---|---|
-| Quantity | 4 |
-| Unit price | $999.00 each *(list; no local source identified)* |
-| Nominal capacity | 400 Ah |
-| Each unit | 10.31 × 7.28 × 11.02 in · GC2 case |
-| **Space required** | **29.12 W × 10.31 D × 11.02 H** — four abreast |
-| Fit | ⚠️ **29.12 in against 28 in nominal** — about an inch more than the bank in service |
-| BMS | **Internal to each battery — four independent** |
-| Protection | Self-heating · no pre-disconnect signal |
 
+#### Verdict – _Contested_
+
+Cheaper to dismiss on paper than in fact. It loses on cost and supply, against one certain benefit — redundancy — and one unverified one — heating. **Measure the compartment's winter low before treating that as settled.**
 
 
 #### Pros
@@ -344,20 +341,25 @@ merely a smaller one.
 lead-acid sink on the alternator bus — a one-time wiring decision, but a mitigation
 rather than something the hardware handles.
 - **No cell-level visibility** beyond basic, and no closed-loop path to the WS500.
-- **It fills the compartment.** At 29.12 × 10.31 × 11.02 in the four batteries use
-essentially all of both binding axes, leaving nothing for growth.
+- **It fills the compartment**, leaving nothing for growth.
 - **Manufacturer list pricing, and freight is not included.** Fisheries do not carry
 them and no local source has been identified yet.
 
 
+#### Specifications
 
-### Verdict – _Contested_
+| | |
+|---|---|
+| Quantity | 4 |
+| Unit price | $999.00 each *(list; no local source identified)* |
+| Nominal capacity | 400 Ah |
+| Each unit | 10.31 × 7.28 × 11.02 in · GC2 case |
+| **Space required** | **29.12 W × 10.31 D × 11.02 H** — four abreast |
+| Fit | ⚠️ **29.12 in against 28 in nominal** — about an inch more than the bank in service |
+| BMS | **Internal to each battery — four independent** |
+| Protection | Self-heating · no pre-disconnect signal |
 
-Cheaper to dismiss on paper than in fact. It loses on cost and supply, against one
-certain benefit — redundancy — and one unverified one — heating. **Measure the
-compartment's winter low before treating that as settled.**
-
-### Notes
+#### Notes
 
 - **Four fit.** The bank in service is four GC2-format Lifelines at roughly 10.87 in
 tall, so the envelope's 10 in figure is nominal and the wedge means real clearance
@@ -374,14 +376,10 @@ than the 220 usable in service today.
 * Usable capacity: **~240 Ah** *(cell dependent)*
 * Cost Per Usable Ah: **~$6.25–9.17**
 
-| | |
-|---|---|
-| Quantity | 4 prismatic cells + REC BMS |
-| Nominal capacity | ~300 Ah *(cell dependent)* |
-| **Space required** | Cell dependent — **best space efficiency of any option** |
-| BMS | REC · full cell-level visibility · pre-disconnect available |
-| Protection | Enclosure dependent · heating added yourself |
 
+#### Verdict – _Not pursued_
+
+The cheapest route per amp-hour, and the one that trades money for time and risk. It does not fit the stated preference for fewer boxes and less to understand.
 
 
 #### Pros
@@ -398,11 +396,15 @@ than the 220 usable in service today.
 - **Least capacity of the viable options** at ~240 usable Ah.
 
 
+#### Specifications
 
-### Verdict – _Not pursued_
-
-The cheapest route per amp-hour, and the one that trades money for time and risk. It
-does not fit the stated preference for fewer boxes and less to understand.
+| | |
+|---|---|
+| Quantity | 4 prismatic cells + REC BMS |
+| Nominal capacity | ~300 Ah *(cell dependent)* |
+| **Space required** | Cell dependent — **best space efficiency of any option** |
+| BMS | REC · full cell-level visibility · pre-disconnect available |
+| Protection | Enclosure dependent · heating added yourself |
 
 
 

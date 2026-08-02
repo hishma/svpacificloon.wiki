@@ -684,12 +684,6 @@ whether — and it converts a season of running into evidence while the diagnosi
 improve the system. A runs alongside with **nothing further to spend**, because its
 cost is already incurred — which is not the same as free.
 
-> ⬜ **The solar spend is not recorded anywhere in these documents.** Controllers,
-> panels, breakers and bus bar were bought before this costing began, so the figure
-> is missing rather than zero. Worth capturing on
-> [Solar Shopping List](https://github.com/hishma/svpacificloon/wiki/Solar-Shopping-List) if the receipts are to hand —
-> it belongs in any honest total for the charging system as a whole.
-
 | | | Cost |
 |---|---|---|
 | **A** | Solar — controllers and panels | **Already incurred** — spent, not free |

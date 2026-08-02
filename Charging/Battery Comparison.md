@@ -9,9 +9,12 @@ technical reasoning behind each option is in
 **Option B wins: 2 × Victron LFP Smart 200 Ah + Smart BMS 12/200 — $3,023.55 for
 400 Ah.**
 
-- **A (Epoch) and D (Battle Born) are out** — no pre-disconnect signal, which was
-  the discriminating criterion. Battle Born is also *more* expensive and probably
-  doesn't fit at 400 Ah
+- **A (Epoch) is out on cost and charge rate, not just the criterion.** Protecting
+  a signal-less pack means either a mitigation its own dealer warns about, or a
+  DC-DC that throttles the charge path — see below
+- **D (Battle Born) is out on capacity, and would be with a perfect BMS.** 200 Ah
+  nominal is ~160 usable against the 220 you have now, and it is the worst option
+  here per *usable* amp-hour
 - **C (Victron NG + Lynx) costs $667–880 more** for an IP22 BMS, two or three
   modules instead of one, and a tighter fit. Its ingress advantage largely
   evaporated once the BMS ratings were checked
@@ -170,8 +173,61 @@ cell sourcing risk and possible questions from a surveyor or insurer.
 
 ## Decision logic
 
-**If the pre-disconnect requirement stands** — and it has been the consistent theme —
-then A and D are out, and the choice is B, C or E.
+**A and D are out — but for different reasons, and neither is simply "the criterion
+said so".**
+
+### A — Epoch: the capacity advantage is unreachable
+
+A sealed drop-in has no alternator port, so load-dump protection has to come from
+somewhere else. There are only two places:
+
+| | Protection | Cost | Consequence |
+|---|---|---|---|
+| **Permanent lead-acid sink** | mitigation — start battery wired non-switchably to the alternator bus | ~$0 | Works only while nobody switches that battery away. **Epoch's own dealer advises capping charge at 13.8–13.9 V** *because* disconnection during direct alternator charging risks harmful spikes — which is them describing this exposure |
+| **DC-DC in front of the pack** | avoidance — alternator never sees the bank | **~$600** | At 460 Ah a single 50 A unit is ~9 hours from empty, so two are needed |
+
+**And that is what kills it.** The Epoch is chosen *for* capacity, and the safe way
+to charge it throttles the path that fills it. Replacing 200 Ah:
+
+| Charge path | Rate | Engine hours |
+|---|---|---|
+| Alternator direct — Smart BMS build | 80–95 A | **~2.2 h** |
+| One 50 A DC-DC | 50 A | ~4.0 h |
+| Two 50 A DC-DCs, ~$600 | 100 A | ~2.2 h |
+
+So it is double the engine hours, or ~$600 to arrive back where the alternator
+already was — **and slower charging is precisely this boat's diagnosed problem.**
+
+> **The Smart BMS 12/200 does the same job for $212.93**, structurally rather than by
+> discipline, with a 100 A ceiling that sits above the 80–95 A this alternator
+> sustains. Cheaper than the DC-DC route, and it costs no throughput. See
+> [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.3.
+
+### D — Battle Born: eliminated before the criterion is reached
+
+The same load-dump exposure applies, but it matters less: at 200 Ah a single 50 A
+converter is 0.25C, so Route B is genuinely viable at ~$150–300 rather than ~$600.
+
+**Battle Born is out on capacity instead.** 2 × 100 Ah is **200 Ah nominal, ~160
+usable, against the 220 usable in service today** — a 27% reduction, the same reason
+the single-battery LFP variant was struck from the strategy's track C. And per usable
+amp-hour it is the most expensive option here:
+
+| | System | Usable | Per usable Ah |
+|---|---|---|---|
+| Battle Born | ~$2,100–2,300 | 160 | **~$13.44** |
+| Smart BMS build | $3,023.55 | 320 | **$9.45** |
+
+*(The table's ~$10.75 for Battle Born is per nominal amp-hour. On usable it is
+~$13.44.)*
+
+**It would be out with a perfect BMS and free load-dump protection**, because you
+would be paying more per usable amp-hour to end up with less capacity than you have
+now.
+
+---
+
+So the choice is B, C or E.
 
 **Between those three:**
 

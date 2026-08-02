@@ -35,12 +35,12 @@ that *reveal* whether the bank now reaches full are not.
 
 *Ten-year figures, hardware only. Spares are a separate ~$600–750 decision.*
 **C3 costs less over ten years than the cheapest AGM path and carries 45% more
-usable capacity.** *Full comparison in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-option-c--what-to-replace-the-bank-with-costed-over-ten-years) §2.*
+usable capacity.** *Full comparison in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-track-c--replacing-the-bank-costed-over-ten-years) §2.*
 
-*Hardware only — labour, ABYC compliance and scheduling are tracked separately. The like-for-like comparison against AGM is in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-option-c--what-to-replace-the-bank-with-costed-over-ten-years) §2.*
+*Hardware only — labour, ABYC compliance and scheduling are tracked separately. The like-for-like comparison against AGM is in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-track-c--replacing-the-bank-costed-over-ten-years) §2.*
 
 **Not doing:** replacing with AGM. Costed over ten years in
-[DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-option-c--what-to-replace-the-bank-with-costed-over-ten-years) §2,
+[DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-track-c--replacing-the-bank-costed-over-ten-years) §2,
 two AGM banks come to **$3,505** against **$3,469** for lithium at 45% more usable
 capacity — so AGM is dearer *and* smaller, before any argument about chemistry.
 

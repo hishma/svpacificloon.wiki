@@ -10,19 +10,32 @@ and detail), [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/B
 
 ## TL;DR
 
-- **Split the bank now, then convert to lithium. Do not buy AGM** — costed in
-  §2: two AGM banks over ten years cost **more** than one lithium bank carrying 45%
-  more usable capacity, and 220 usable Ah is AGM's ceiling in this compartment
+**Three tracks. A and B happen regardless — only C is a decision.**
+
+| | Track | What it is | Cost |
+|---|---|---|---|
+| **A** | **Solar** | Two SmartSolar 75/10 and 145 W of panels, already bought. The only source aboard that terminates on tail current | **$0** |
+| **B1** | **Immediate work** | Split the strings, correct configurations, one relocated wire. **Gets the season finished** | **$0** |
+| **B2** | B1 + the monitor, optionally the regulator | Pulls forward what C2 and C3 buy anyway, and turns the season into evidence | $148.22 – $733.21 |
+| **C1** | Replace with AGM | 4 × GPL-4CT, nothing else changed | $3,505.36 over ten years |
+| **C2** | AGM + components | Monitor, regulator, charger/inverter, in tiers | $3,653.58 – $4,683.57 |
+| **C3** | **Lithium — recommended** | 2 × LFP Smart 200 Ah + BMS + charger/inverter | **$3,468.55** |
+
+*Ten-year figures, hardware only. A and B are detailed in §6, C is costed in §2.
+Spares are a separate ~$600–750 decision, §7.*
+
+- **C3 wins on both measures** — it costs less over ten years than the cheapest AGM
+  path and carries **45% more usable capacity**. 220 usable Ah is AGM's ceiling in
+  this compartment at any price
 - **The kit:** 2 × Victron LFP Smart 200 Ah + Smart BMS 12/200 · Wakespeed WS500 ·
   MultiPlus 12/1200/50-16 · BMV-712. Alternator direct to the bank through the BMS
-- **Phase 0, ~$1,000** — WS500, BMV-712, solar, battery platform.
-  All of it carries into the conversion unchanged
-- **Phase 0+, optional, ~$815** — bring the MultiPlus forward
-- **Phase 1, ~$4,200–4,500** — batteries, BMS and the inverter/charger
-- **~$5,200–5,500 in hardware** — Phase 0 plus Phase 1
-- **Spares, ~$600–750** — a separate decision, §7
-- **Your guidelines decided two things:** wariness of software complexity settles
-  Option B over C, and the WS500 over the Zeus
+- **Installed, C3 plus the monitor and regulator is ~$5,200–5,500** in hardware
+- **Your guidelines decided two things:** wariness of software complexity settles the
+  **Smart BMS build** over the Lynx NG build, and the WS500 over the Zeus
+
+> **A note on naming.** Tracks are **A, B, C**. The Victron battery architectures —
+> lettered B and C in [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison) — are called the
+> **Smart BMS build** and **Lynx NG build** here, so the two sets never collide.
 
 ---
 
@@ -65,10 +78,10 @@ questions in the other documents.
 
 | Guideline | What it decides |
 |---|---|
-| **Complexity and software dependence concern me** | **Option B over Option C**, decisively — see §4. Also **WS500 over Zeus** |
+| **Complexity and software dependence concern me** | The **Smart BMS build** over the Lynx NG build, decisively — see §4. Also **WS500 over Zeus** |
 | **Offshore and remote — maintenance is hard** | Favours hardware protection over CAN choreography, and devices with hardware fallbacks |
 | **Maintainability is prime** | **Replace the two unsupported instruments.** A Xantrex with no model number and an Ample Power monitor from a defunct vendor are liabilities |
-| **Space is at a premium** | **Sets the capacity ceiling — see below.** Also: Option B fits; Option C needs a busbar system and distributors |
+| **Space is at a premium** | **Sets the capacity ceiling — see below.** Also: the Smart BMS build fits; the Lynx NG build needs a busbar system and distributors |
 | **Power needs will grow** | The 145 W array will want expanding. The 75/10 controllers cap that (§5.9), but controllers are cheap and replaceable, so it is not a real constraint |
 | **Less motoring** | **The strongest single argument for lithium** — see §3 |
 | **Last boat, ~10 year horizon** | Do it once, properly. **Do not spend on AGM** — now costed rather than asserted, see §2 |
@@ -100,12 +113,12 @@ kit, and it is. But it cuts the other way too, and the plan should hold both:
 **This tension is independent of the chemistry decision.** The monitor, regulator and
 charger/inverter are wanted on every path in §2, so it cannot be used to argue for
 AGM or against lithium. It argues instead for **hardware interlocks over software
-choreography** wherever there is a choice — which is what settles Option B over C in
-§4, and the WS500 over the Zeus.
+choreography** wherever there is a choice — which is what settles the **Smart BMS
+build** over the Lynx NG build in §4, and the WS500 over the Zeus.
 
 ---
 
-## 2. Option C — what to replace the bank with, costed over ten years
+## 2. Track C — replacing the bank, costed over ten years
 
 *Splitting the bank is not an option here. It stops position 4 being driven above its
 ceiling every cycle, it has to happen whatever is decided, and it lives in §6 Phase 0.*
@@ -262,11 +275,11 @@ boat operates.
 
 ## 4. What the guidelines do to the battery choice
 
-The comparison document had Option B (LFP Smart + Smart BMS 12/200) ahead of
-Option C (NG + Lynx) on space and system cost. **The stated guidelines widen that
+The comparison document had the **Smart BMS build** (LFP Smart + Smart BMS 12/200)
+ahead of the **Lynx NG build** (NG + Lynx) on space and system cost. **The stated guidelines widen that
 gap considerably.**
 
-| | **B — LFP Smart + Smart BMS 12/200** | **C — NG + Lynx Smart BMS NG** |
+| | **Smart BMS build** — LFP Smart + Smart BMS 12/200 | **Lynx NG build** — NG + Lynx Smart BMS NG |
 |---|---|---|
 | Boxes to fit | **One BMS** | BMS + 1–2 distributors (+ GX for DVCC) |
 | Protection mechanism | **Hardware** — current limiting, contacts | CAN, DVCC, software choreography |
@@ -275,17 +288,19 @@ gap considerably.**
 | Offshore serviceability | Fewer parts, simpler diagnosis | More parts, more protocol |
 
 > **"Complexity concerns me, as does over-reliance on technology and software"
-> reads as a specification, and Option B meets it.** C is the better-integrated
-> system for someone who wants integration. B is the better system for someone
+> reads as a specification, and the Smart BMS build meets it.** The Lynx NG build is the better-integrated
+> system for someone who wants integration. The Smart BMS build is the better one for someone
 > who wants to understand it at 3 a.m. in a remote anchorage.
 
-**Recommendation: Option B**, and the guidelines make it a clearer call than cost
-alone did.
+**Recommendation: the Smart BMS build**, and the guidelines make it a clearer call
+than cost alone did. *(These are options B and C in
+[Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison) —
+named here rather than lettered, to keep them clear of tracks A, B and C.)*
 
 This is also where §1's robustness tension resolves. It doesn't choose between
 chemistries — the monitor, regulator and charger/inverter appear on every path in §2
-— but it does choose between *architectures*, and B is the one whose protection is
-hardware rather than choreography.
+— but it does choose between *architectures*, and the Smart BMS build is the one
+whose protection is hardware rather than choreography.
 
 ### Would waiting buy a better battery?
 
@@ -709,7 +724,7 @@ correctly and *engine* charges terminating correctly.
 >
 > **It also derisks the decision.** Any nasty surprise in that compartment surfaces
 > *months* before the conversion rather than with an electrician on the clock — and
-> if the space turns out more generous than assumed, Option C comes back into play
+> if the space turns out more generous than assumed, the Lynx NG build comes back into play
 > while there is still time to change course.
 
 > ### The battery monitor is worth pulling into Phase 0

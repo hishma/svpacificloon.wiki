@@ -29,7 +29,7 @@ profile.
 
 **This page assumes lithium and asks which one.** Whether lithium at all — against
 replacing the AGM bank, costed over ten years — is settled in
-[DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-option-c--what-to-replace-the-bank-with-costed-over-ten-years) §2.
+[DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-track-c--replacing-the-bank-costed-over-ten-years) §2.
 
 **Compare system cost, not battery cost.** Some options are complete in one box;
 others are a battery that cannot legally or safely operate without a BMS, contactors

@@ -150,7 +150,12 @@ ceiling every cycle, it has to happen whatever is decided, and it lives in §6 P
 | **C2a** | AGM | 220 | — | monitor | $1,900.90 | $1,752.68 | $3,653.58 | $365.36 | $16.61 |
 | **C2b** | AGM | 220 | — | monitor, regulator | $2,485.89 | $1,752.68 | $4,238.57 | $423.86 | $19.27 |
 | **C2c** | AGM | 220 | — | monitor, regulator, charger/inverter | $2,930.89 | $1,752.68 | $4,683.57 | $468.36 | $21.29 |
-| **C3** | 2 × LFP | 320 | **+45%** | BMS, charger/inverter, monitor, regulator | $4,201.76 | — | **$4,201.76** | $420.18 | **$13.13** |
+| **C3** | 2 × LFP | 320 | **+45%** | monitor, regulator, charger/inverter, **+ BMS** | $4,201.76 | — | **$4,201.76** | $420.18 | **$13.13** |
+
+***C2c and C3 carry the same three components.** The only differences between them
+are the bank and the BMS, which lithium requires and AGM does not — so that pair is
+a straight like-for-like, and C3 comes out $481.81 cheaper with 45% more usable
+capacity.*
 
 *A single LFP — 200 Ah nominal, 160 usable — would cost $2,063.24 and is the
 cheapest line available. It is **not a candidate**: it gives up **27% of the usable

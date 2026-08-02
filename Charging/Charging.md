@@ -9,10 +9,18 @@ below; this page is the orientation.
 hours of absorption yet rests at 12.68 V — roughly 66–79 Ah locked up as hard
 sulfate. Lifeline publish a procedure for reversing it.
 
-**The cause is now understood, and it's structural.** No charge source terminates
-on acceptance current, and the Magnum skips absorption entirely above 12.8 V —
-which motoring in for 30 minutes guarantees. **The bank has never had a path to a
-complete charge.**
+**The leading explanation is structural — but it is not proven.** No charge source
+terminates on acceptance current, and the Magnum skips absorption entirely above
+12.8 V, which motoring in for 30 minutes guarantees. On that account **the bank has
+never had a reliable path to a complete charge.**
+
+Against it: several of the contributing faults turned out to be configuration and
+wiring, already corrected for nothing — and **position 3 may simply be a bad unit**,
+which four years against a five-year warranty does not rule out. The evidence is
+separated three ways in
+[DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §1.
+It matters because buying components is a bet on the diagnosis, while the cheap items
+that *reveal* whether the bank now reaches full are not.
 
 **The plan:**
 
@@ -21,7 +29,9 @@ complete charge.**
 | **Now** | Millivolt test → split the strings → equalize string A |
 | **Phase 0**, owner, ~$1,000 | WS500 · BMV-712 · solar · battery platform |
 | **Phase 1**, hired, off-season | 2 × LFP Smart 200 Ah + Smart BMS 12/200 + MultiPlus |
-| **Total** | **~$8,500–10,000**, about $1,000/year over the horizon |
+| **Total** | **~$8,500–10,000** including labour, about $1,000/year over the horizon |
+
+*The hardware-only comparison against AGM — both chemistries costed on the same basis, labour excluded — is in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-what-to-replace-the-bank-with--costed-over-ten-years) §2.*
 
 **Not doing:** replacing with AGM. Costed over ten years in
 [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-what-to-replace-the-bank-with--costed-over-ten-years) §2,

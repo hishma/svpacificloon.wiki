@@ -19,7 +19,7 @@ and detail), [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/B
 | **B2** | B1 + the monitor, optionally the regulator | Pulls forward what C2 and C3 buy anyway, and turns the season into evidence | $148.22 – $733.21 |
 | **C1** | Replace with AGM | 4 × GPL-4CT, nothing else changed | $3,505.36 over ten years |
 | **C2** | AGM + components | Monitor, regulator, charger/inverter, in tiers | $3,653.58 – $4,683.57 |
-| **C3** | **Lithium — recommended** | 2 × LFP Smart 200 Ah + BMS + charger/inverter | **$3,468.55** |
+| **C3** | **Lithium — recommended** | 2 × LFP Smart 200 Ah + BMS + charger/inverter + monitor + regulator | **$4,201.76** |
 
 *Ten-year figures, hardware only. A and B are detailed in §6, C is costed in §2.
 Spares are a separate ~$600–750 decision, §7.*
@@ -141,7 +141,7 @@ ceiling every cycle, it has to happen whatever is decided, and it lives in §6 P
 | **C2a** | AGM | 220 | — | monitor | $1,900.90 | $1,752.68 | $3,653.58 | $365.36 | $16.61 |
 | **C2b** | AGM | 220 | — | monitor, regulator | $2,485.89 | $1,752.68 | $4,238.57 | $423.86 | $19.27 |
 | **C2c** | AGM | 220 | — | monitor, regulator, charger/inverter | $2,930.89 | $1,752.68 | $4,683.57 | $468.36 | $21.29 |
-| **C3** | 2 × LFP | 320 | **+45%** | BMS, charger/inverter | $3,468.55 | — | **$3,468.55** | $346.86 | **$10.84** |
+| **C3** | 2 × LFP | 320 | **+45%** | BMS, charger/inverter, monitor, regulator | $4,201.76 | — | **$4,201.76** | $420.18 | **$13.13** |
 
 *A single LFP — 200 Ah nominal, 160 usable — would cost $2,063.24 and is the
 cheapest line available. It is **not a candidate**: it gives up **27% of the usable
@@ -156,7 +156,7 @@ of which **two** is the maximum the compartment takes.*
 > Control accessories, cabling, fusing, spares and disposal are excluded because
 > every path needs them; **§6 budgets the installation and §7 the spares.**
 >
-> **Use §2 to choose a chemistry and §6 to decide what it costs.** §2's $3,468.55 and
+> **Use §2 to choose a chemistry and §6 to decide what it costs.** §2's $4,201.76 and
 > the ~$5,200–5,500 installation total are not the same kind of number.
 
 | Function | Part | Cost | Why |
@@ -168,47 +168,48 @@ of which **two** is the maximum the compartment takes.*
 
 ### What the numbers say
 
-**C3 costs less over ten years than doing the least.** $3,468.55 against
-$3,505.36 for bare AGM — while delivering **45% more usable capacity** at about a
-third lower unit cost. The extra capacity is not something you pay for; over the
-horizon it arrives at negative cost.
+**C3 beats the AGM options it is comparable with, and loses to the one it isn't.**
+
+| Against | 10-year | C3 is | Capacity |
+|---|---|---|---|
+| **C1** — bare AGM | $3,505.36 | **$696.40 more** | +45% |
+| **C2a** — + monitor | $3,653.58 | $548.18 more | +45% |
+| **C2b** — + regulator | $4,238.57 | **$36.81 less** | +45% |
+| **C2c** — + charger/inverter | $4,683.57 | **$481.81 less** | +45% |
+
+**C3 and C2b cost the same money** — $37 apart over a decade — and C3 carries 100
+more usable amp-hours for it. Against C2c it is $481.81 cheaper *and* larger.
+
+**C1 is genuinely the cheapest thing on the board**, and that should be said plainly
+rather than argued away. What it buys is the configuration that just failed: no
+monitor, so no way to see whether the bank reaches full; no regulator, so the
+alternator still terminates on field percentage; and the 12.8 V absorption skip
+untouched. **It is cheapest because it changes nothing.**
 
 **AGM gets worse as it gets better.** Every upgrade buys reliability rather than
-amp-hours, so the unit cost climbs $15.93 → $21.29 while capacity stays at 220. C2c spends more than any lithium option to keep the capability you already have.
+amp-hours, so the unit cost climbs $15.93 → $21.29 while capacity stays at 220 — and
+C2c ends up costing more than C3 for less.
 
-**AGM's sole financial advantage is deferral** — $1,752.68 pushed to year five.
-C3 has none, and the advantage is real: **against bare AGM, C3
-only has to beat a 0.43% real return to lose on present value.** On cash flow alone
-AGM wins almost regardless of the rate.
+**C3 has the lowest unit cost on the board at $13.13 per usable amp-hour**, against
+$15.93 for the cheapest AGM and $21.29 for the most equipped.
 
-That comparison is not like-for-like, though. **C3 carries no monitor and no
-regulator**, which C2b and C2c do — because the table prices only what each option
-*requires*, and the two chemistries require different things:
+**AGM's advantage is deferral** — $1,752.68 pushed to year five. Against C2b the
+break-even is **0.43%**, against C2c **6.6%**; against C1 and C2a there is none,
+because they are cheaper outright.
 
-| Component | Required by lithium? | Why |
+**What C3 includes, and why.** Only two of its four components are forced by the
+chemistry — the other two are a deliberate choice to build the system properly:
+
+| Component | Forced by lithium? | |
 |---|---|---|
 | **BMS** | ✅ **Yes** | The chemistry cannot run safely without one |
 | **charger/inverter** | ✅ **Yes** | The MS2012 at Rev 1.8 cannot produce LFP voltages |
-| **monitor** — BMV-712 | ❌ No | The Smart BMS reports cell voltages over Bluetooth |
-| **regulator** — WS500 | ❌ No | The MC-612 can reach LFP voltages (§12.2 — `Bu` 14.1–14.8, `Au` 13.5–14.8, `Fu` 13.0–13.8): not ideal, but it works. And the Smart BMS handles alternator load-dump in hardware |
+| **monitor** — BMV-712 | ❌ No | The Smart BMS reports cell voltages over Bluetooth. **Included anyway** — it retires two unsupported instruments and is the only way to see whether the bank reaches full |
+| **regulator** — WS500 | ❌ No | The MC-612 can reach LFP voltages (§12.2 — `Bu` 14.1–14.8, `Au` 13.5–14.8, `Fu` 13.0–13.8), and the Smart BMS handles load-dump in hardware. **Included anyway** — the alternator is this boat's main charge source and the MC-612 terminates on the wrong criterion |
 
-**So the asymmetry is elective against compulsory.** C2's three components are
-optional upgrades — nothing about AGM requires them either — while C3's two are
-unavoidable. Pairing C2c with C3 sets three electives against two compulsories.
-Adding the electives to C3 for a fair comparison:
-
-| | Components | Upfront | 10-yr | Per yr | $/usable Ah |
-|---|---|---|---|---|---|
-| **C3 + monitor, regulator** | BMS, charger/inverter, monitor, regulator | $4,201.76 | $4,201.76 | $420.18 | $13.13 |
-
-**Fully equipped, lithium at double the capacity still costs $481.81 less than C2c**
-and 62% of its unit cost — and there the break-even on AGM's deferral rises to
-**6.6% real**, which is an ordinary market return rather than a rounding error.
-
-> **So the deferral argument is entirely about what else you buy.** Compare bare
-> banks and AGM's cash-flow advantage is decisive; compare equally equipped systems
-> and it is marginal. §4 sets out why the rest of the frame argues against waiting in
-> either case.
+A lithium bank without them would cost **$3,468.55**. That configuration is not
+planned, so it is not in the table — but it is the number to reach for if the
+budget has to move.
 
 **The premium is systemic, not per-amp-hour.** Four GPL-4CTs drop into the existing
 system unchanged. Lithium cannot: the BMS is mandatory and the MS2012 at Rev 1.8
@@ -226,19 +227,19 @@ is worst precisely where this boat lives.
 > unaffected down to −20 °C, and §4 covers why heating was judged not to be a
 > differentiator, but the charge limit is real.
 
-**Verdict: C3.** Cheaper over the horizon than every AGM path, 45% more usable
-capacity, and the lowest cost per amp-hour on the board.
+**Verdict: C3.** Not the cheapest line — C1 is — but the cheapest *per usable
+amp-hour*, level with C2b on money while carrying 45% more capacity, and cheaper
+than C2c outright. The $696.40 it costs over C1 buys a monitor, a correct alternator
+regulator, a charger that does not skip absorption, and a bank that is not at its
+capacity ceiling on the day it is fitted.
 
 **The single-battery variant is rejected** despite being the cheapest line in the table: a single
 battery gives up **27% of the usable capacity the boat has today**, against a frame
 that expects demand to grow. It is in the table to show what lithium costs at
 today's capacity, not as a candidate.
 
-> **What §6 actually buys is C3 *plus the monitor and regulator*** — Phase 0
-> takes the BMV-712 and WS500, which C3 excludes because lithium does not
-> require them. In §2's terms that is the **$4,201.76** row, not $3,468.55. The two
-> figures answer different questions: C3 is the chemistry decision, and
-> $4,201.76 is the system this plan installs.
+> **§6 and §2 now describe the same system.** C3 includes the monitor and regulator,
+> so its $4,201.76 is what track C installs — no reconciliation needed.
 
 ---
 
@@ -320,7 +321,7 @@ The one argument for deferring that isn't just cash flow. Cells get cheaper and
 denser, so a bank bought in five years might be both.
 
 **On price, it doesn't close the gap.** Batteries and BMS are $3,023.55 of C3's
-$3,468.55 — most of the bill, so cell prices matter here more than they would against
+$4,201.76 — most of the bill, so cell prices matter here more than they would against
 the installation total. But a 30% fall saves roughly $900, and deferring costs an
 interim AGM bank at **$1,752.68**. The arithmetic doesn't reach.
 
@@ -917,7 +918,7 @@ how much they move the answer:
 ### 1. A horizon shorter than about five years — *this one reverses the verdict*
 
 Everything in §2 assumes ten years, which is what makes AGM a **double** purchase. On
-a five-year horizon it is bought once, and $1,752.68 against $3,468.55 decides it the
+a five-year horizon it is bought once, and $1,752.68 against $4,201.76 decides it the
 other way. **This is the only sensitivity that changes the chemistry**, and §1's
 "last boat, ~10 year horizon" is the assumption holding it in place. If that changes,
 re-run §2 before anything else.
@@ -950,8 +951,9 @@ that is worth depends entirely on what the options are compared *with*:
 
 | Comparison | Break-even real return |
 |---|---|
-| Bare AGM (C1) vs C3 | **0.43%** — AGM wins on present value at almost any rate |
-| Equally equipped (C2c vs C3 + monitor, regulator) | **6.6%** — an ordinary market return |
+| **C1 or C2a** vs C3 | none — they are cheaper outright, so no return justifies C3 on money alone |
+| **C2b** vs C3 | **0.43%** — near enough to a coin flip |
+| **C2c** vs C3 | **6.6%** — an ordinary market return |
 
 Below the relevant figure lithium wins outright; above it, deferral is defensible on
 finance alone. §4 sets out why the rest of the frame still argues against waiting.

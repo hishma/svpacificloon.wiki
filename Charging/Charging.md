@@ -31,11 +31,12 @@ that *reveal* whether the bank now reaches full are not.
 | **B2** | B1 + the monitor, optionally the regulator | Pulls forward what C2 and C3 buy anyway, and turns the season into evidence | $148.22 – $733.21 |
 | **C1** | Replace with AGM | 4 × GPL-4CT, no other change | $3,505.36 over ten years |
 | **C2** | AGM + components | Monitor, regulator, charger/inverter in tiers | $3,653.58 – $4,683.57 |
-| **C3** | **Lithium** | 2 × LFP Smart 200 Ah + BMS + charger/inverter | **$3,468.55** |
+| **C3** | **Lithium — recommended** | 2 × LFP Smart 200 Ah + BMS + charger/inverter + monitor + regulator | **$4,201.76** |
 
 *Ten-year figures, hardware only. Spares are a separate ~$600–750 decision.*
-**C3 costs less over ten years than the cheapest AGM path and carries 45% more
-usable capacity.** *Full comparison in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-track-c--replacing-the-bank-costed-over-ten-years) §2.*
+**C3 costs the same as C2b and less than C2c, while carrying 45% more usable
+capacity — and it has the lowest cost per usable amp-hour on the board.** C1 is
+cheaper outright, but it is the configuration that just failed. *Full comparison in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-track-c--replacing-the-bank-costed-over-ten-years) §2.*
 
 *Hardware only — labour, ABYC compliance and scheduling are tracked separately. The like-for-like comparison against AGM is in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-track-c--replacing-the-bank-costed-over-ten-years) §2.*
 

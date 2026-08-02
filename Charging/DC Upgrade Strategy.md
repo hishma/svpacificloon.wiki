@@ -41,9 +41,8 @@ Spares are a separate ~$600–750 decision, §7.*
 
 ## 1. The frame
 
-**Where the boat is.** The house bank is failing. Recovery is possible but a long
-shot. The corrections now being made are partly to rescue what remains and mostly to
-protect what replaces it.
+The house bank is failing, and recovery is a long shot. The corrections now being
+made are partly to rescue what remains and mostly to protect what replaces it.
 
 **Why it failed is not settled, and the plan should not pretend otherwise.** Chronic
 undercharging is the leading explanation, and §1 of

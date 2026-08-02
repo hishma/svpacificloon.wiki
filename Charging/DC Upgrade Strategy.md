@@ -17,11 +17,9 @@ and detail), [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/B
   MultiPlus 12/1200/50-16 · BMV-712. Alternator direct to the bank through the BMS
 - **Phase 0, owner-installed, ~$1,000** — WS500, BMV-712, solar, battery platform.
   All of it carries into the conversion unchanged
-- **Phase 0+, optional, ~$815** — bring the MultiPlus forward. Net cost after the
-  labour it saves is only ~$165–315
-- **Phase 1, hired for insurance, ~$4,200–4,500 + 15–25 hrs labour** — batteries and
-  BMS only, the narrowest possible scope
-- **~$8,500–10,000 all-in**, or about $1,000/year over the horizon
+- **Phase 0+, optional, ~$815** — bring the MultiPlus forward
+- **Phase 1, ~$4,200–4,500** — batteries, BMS and the inverter/charger
+- **~$5,800–6,250 in hardware**, spares included
 - **Your guidelines decided two things:** wariness of software complexity settles
   Option B over C, and the WS500 over the Zeus
 
@@ -54,8 +52,10 @@ tolerates the boat's actual usage rather than the one that depends on correcting
 exists. Then long-distance cruising: days at sail or anchor, limited shore power,
 limited solar, and **less motoring than now**.
 
-**When the work happens.** Not mid-season — there are trips booked and labour is
-scarce in summer. **Off-season, with a hired installer**, for insurance reasons.
+> **Out of scope in this document: labour, ABYC compliance, and scheduling.** Every
+> figure here is hardware. Who does the work, what the insurer and ABYC require, and
+> when it can happen are tracked separately — they change the cost and the calendar,
+> not the choice of components.
 
 ### The guidelines, and what each one decides
 
@@ -280,7 +280,7 @@ denser, so a bank bought in five years might be both.
 
 **On price, it doesn't close the gap.** Batteries and BMS are $3,023.55 of option 4's
 $3,468.55 — most of the bill, so cell prices matter here more than they would against
-a labour-inclusive total. But a 30% fall saves roughly $900, and deferring costs an
+a total that included labour. But a 30% fall saves roughly $900, and deferring costs an
 interim AGM bank at **$1,752.68**. The arithmetic doesn't reach.
 
 **On density, it is a real argument.** Space is the binding constraint (§1), and two
@@ -563,23 +563,14 @@ is trivial either way.*
 
 ## 6. The phased plan
 
-**Capability is not the constraint — insurance is.** All of this work is within
-owner competence; the lithium installation is hired **solely for insurance
-reasons**. So the split between phases is about *what is worth doing when*, not
-about what can be done.
+**The phases are ordered by dependency, not by difficulty.** Phase 0 is everything
+that helps the present bank *and* carries into the conversion unchanged, so none of
+it is wasted whichever way the battery decision goes. Phase 1 is the conversion
+itself. Phase 0+ is an optional early move of the inverter/charger.
 
-> ### Installer selection is itself a requirement
->
-> **Find someone who will let you be actively involved**, so you understand the
-> system well enough to maintain it. That is not a universal willingness — many
-> yards prefer to work unobserved — so it belongs in the selection criteria
-> alongside price and availability.
->
-> It also serves the **"maintainability is prime"** guideline more directly than
-> any component choice: being present at commissioning is how a system stops being
-> a black box. Pair it with the §12.10 practice of **recording every setting in
-> writing at commissioning** — a markdown file with each parameter and its value,
-> so a replacement device can be set to match years later.
+> **Record every setting in writing at commissioning** — a markdown file with each
+> parameter and its value, so a replacement device can be set to match years later.
+> It serves "maintainability is prime" more directly than any component choice.
 
 > ### Phase 0's physical work is one project, in one area
 >
@@ -623,7 +614,7 @@ about what can be done.
 > *Nothing gets mounted twice, and everything installed carries to lithium
 > unchanged.*
 
-### Phase 0 — owner, this season and autumn *(no hired labour, no disruption)*
+### Phase 0 — now *(carries into the conversion unchanged)*
 
 **Hardware cost: $733.21.** Fisheries Supply, 31 July 2026.
 
@@ -643,7 +634,7 @@ shunt sense wires, 14 ga wire, lugs and heat shrink for harness extensions, a
 **panel adapter or blank** where the Xantrex comes out, plus clamps, ties and
 terminal protection.*
 
-> **For $733 and owner labour, Phase 0 buys:** the alternator side of §1 fixed
+> **For $733, Phase 0 buys:** the alternator side of §1 fixed
 > (tail-current termination), trustworthy consumption data, two unsupported
 > instruments retired, a physical gauge retained, and the solar array finally
 > running. **All of it carries into the lithium conversion unchanged.**
@@ -664,9 +655,9 @@ terminal protection.*
 > ### Build the battery platform in Phase 0, not Phase 1
 >
 > The compartment floor follows the hull curve and the batteries go in
-> side-mounted, so a platform or cradle is needed. **Doing it yourself, in advance,
-> takes the single most under-quoted item out of the hired scope** — and it is the
-> part not visible until the old batteries are out.
+> side-mounted, so a platform or cradle is needed. **Build it in advance** — it is
+> the part not visible until the old batteries are out, so doing it early removes the
+> biggest unknown from the conversion.
 >
 > 1. **Measure** clear height at 8, 10, 12 and 14 in of depth
 > 2. **Design and build** for 2 × LFP Smart 200 Ah side-mounted —
@@ -706,13 +697,12 @@ that reverses, and it is one wire — or superseded entirely by the WS500.*
 *Not the base plan, and the 31 July reading did not force it — see the urgency note
 below. A defensible variant on its own merits.*
 
-**Move the MultiPlus, DMC and Cerbo into Phase 0, owner-installed.** They are not
-lithium-specific, so no insurance trigger, and the case rests on four things:
+**Move the MultiPlus, DMC and Cerbo into Phase 0.** They are not lithium-specific,
+and the case rests on three things:
 
 | | |
 |---|---|
 | **Panel work consolidates** | The BMV-712 needs the Xantrex hole resolved; the DMC needs a mounting position. **One session instead of two**, and panel work is fiddly |
-| **Hired scope shrinks** | Removes **3–4 hrs** from Phase 1 — **$500–650 back** at $160/hr |
 | **You learn it first** | Better to meet VEConfigure with an AGM bank than a new lithium one. Serves "maintain it myself" directly |
 | **The MS2012's faults are present now** | The stage-entry rule means some shore charges do nothing. The load-and-retry workaround exists because of it |
 
@@ -721,16 +711,13 @@ lithium-specific, so no insurance trigger, and the case rests on four things:
 | | |
 |---|---|
 | Hardware now | ~$815 — MultiPlus $445.29 + DMC $120.48 + Cerbo $249.45 |
-| Phase 0 total | ~$1,000 → **~$1,850** |
-| Less labour saved in Phase 1 | −$500–650 |
-| **Net cost of moving it forward** | **~$165–315** |
+| **Phase 0 total** | ~$1,000 → **~$1,850** |
 
-**Cost in disruption:** removing the MS2012 means **no AC and no shore charging**
-until the MultiPlus is in — a day or two. **Schedule it between trips**, not
-opportunistically. Allow 4–6 hours.
+⚠️ **Cost in disruption:** removing the MS2012 means **no AC and no shore charging**
+until the MultiPlus is in.
 
 > **What it leaves:** Phase 1 becomes **batteries and BMS only** — the narrowest
-> possible hired scope, the cheapest, and the least likely to go wrong.
+> possible scope, and the least likely to go wrong.
 
 > ### ⬜ Precondition: one measurement, and the rest is solvable
 >
@@ -769,7 +756,7 @@ therefore adequate for a 220 Ah string in the interim, and **Phase 0+ stays
 optional.** The 12.8 V absorption skip is unaffected by this and remains the reason
 the MultiPlus is eventually required.
 
-### Phase 1 — off-season, hired *(the lithium conversion)*
+### Phase 1 — the lithium conversion
 
 **Hardware: $4,133 priced, ~$4,200–4,500 realistic.** Full itemisation in
 [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs) §5a.
@@ -783,41 +770,6 @@ the MultiPlus is eventually required.
 | Disposal | $0 — Fisheries take the old batteries |
 | **Priced** | **$4,133.09** |
 | Cable, lugs, BMS link | ❓ |
-| **Labour** | **~15–25 hrs** — see below |
-
-#### Labour estimate
-
-*Scope-based, for judging quotes rather than budgeting.*
-
-| Task | Hours | Who |
-|---|---|---|
-| ~~Remove 4 AGMs, off the boat, disposal run~~ | — | **Owner** |
-| ~~Mount 2 LFP — platform, restraint~~ | — | **Owner, in Phase 0** |
-| Remove MS2012, ME-RC, Duo Charge | 2–3 | Hired |
-| Mount and wire the Smart BMS 12/200 | 2–3 | Hired |
-| Mount and wire the MultiPlus — AC and DC | 3–4 | Hired |
-| Class T, bus bars, cable fabrication and routing | 3–5 | Hired |
-| DMC and Cerbo — panel work, VE.Direct, VE.Bus | 2–4 | Hired |
-| Configuration and commissioning | 2–4 | Hired |
-| Testing, documentation, handover | 1–2 | Hired |
-| **Billed total** | **15–25 hrs** | |
-
-**Prep cable and lugs in advance** and it trends toward the lower end. **The hired
-scope is now purely electrical** — nothing heavy, nothing fabricated, nothing that
-needs discovering with an electrician on the clock.
-
-**At $160/hr: $2,400 – $4,000.**
-
-> **Every hour taken on yourself is worth $160.** The platform fabrication alone —
-> 3–6 hours — saves **$480–960**, and battery removal and the disposal run save
-> another **$320–480**. Owner participation on this job is worth roughly
-> **$800–1,400**, before counting the value of understanding the system you will
-> be maintaining offshore.
-
-> **A quote at 10 hours suggests something has been missed; one at 40 suggests
-> either access problems they have spotted and you have not, or padding.** Ask for
-> commissioning to be itemised separately — it is the part most often compressed,
-> and the part you most want done properly.
 
 | | Task |
 |---|---|
@@ -829,12 +781,10 @@ needs discovering with an electrician on the clock.
 | ⬜ | Reconfigure the WS500 to a LiFePO4 preset |
 | ⬜ | Reconfigure both MPPTs for LFP, **temperature compensation off** |
 
-> **The hired scope is narrower than it looked.** With the regulator and solar done
-> in Phase 0, the winter job reduces to the battery bank, the BMS, and the
-> inverter/charger. **The MultiPlus is not itself lithium-specific** — if you would
-> rather install it yourself, the hired scope could narrow further to just the bank
-> and BMS. Worth weighing against having one installer responsible for the whole
-> charging path.
+> **The scope is narrower than it looked.** With the regulator and solar done in
+> Phase 0, the conversion reduces to the battery bank, the BMS and the
+> inverter/charger — and the MultiPlus is not itself lithium-specific, so under
+> Phase 0+ it narrows further to just the bank and BMS.
 
 ### Deliberately not doing
 
@@ -861,7 +811,6 @@ needs discovering with an electrician on the clock.
   unmeasured, and it gates the battery choice
 - ⬜ **Vertical clearance** where the MultiPlus would mount — ~16 in
 - ⬜ **Sensata** on Rev 1.8 — could change §5.6 entirely
-- ⬜ Installer availability and quote — the labour cost is not yet in any document
 
 ---
 

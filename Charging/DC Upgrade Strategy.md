@@ -152,8 +152,27 @@ amp-hours, so the unit cost climbs $15.93 → $21.29 while capacity stays at 220
 2c spends more than any lithium option to keep the capability you already have.
 
 **AGM's sole financial advantage is deferral** — $1,752.68 pushed to year five.
-Options 3 and 4 have none. That advantage is worth having only if the money earns
-more elsewhere; against option 4 the break-even is a real return of roughly 6.6%.
+Options 3 and 4 have none, and the advantage is real: **against bare AGM, option 4
+only has to beat a 0.43% real return to lose on present value.** On cash flow alone
+AGM wins almost regardless of the rate.
+
+That comparison is not like-for-like, though. **Options 3 and 4 carry no monitor and
+no regulator**, which 2b and 2c do — lithium requires the BMS and charger, not the
+other two. Adding them for a fair pairing:
+
+| | Components | Upfront | 10-yr | Per yr | $/usable Ah |
+|---|---|---|---|---|---|
+| **3 + monitor, regulator** | BMS, charger/inverter, monitor, regulator | $2,796.45 | $2,796.45 | $279.65 | $17.48 |
+| **4 + monitor, regulator** | BMS, charger/inverter, monitor, regulator | $4,201.76 | $4,201.76 | $420.18 | $13.13 |
+
+**Fully equipped, lithium at double the capacity still costs $481.81 less than 2c**
+and 62% of its unit cost — and there the break-even on AGM's deferral rises to
+**6.6% real**, which is an ordinary market return rather than a rounding error.
+
+> **So the deferral argument is entirely about what else you buy.** Compare bare
+> banks and AGM's cash-flow advantage is decisive; compare equally equipped systems
+> and it is marginal. §4 sets out why the rest of the frame argues against waiting in
+> either case.
 
 **The premium is systemic, not per-amp-hour.** Four GPL-4CTs drop into the existing
 system unchanged. Lithium cannot: the BMS is mandatory and the MS2012 at Rev 1.8
@@ -872,11 +891,18 @@ lithium on cost regardless. What it changes is urgency, and one argument: it wou
 show that corrected configuration plus solar can deliver a full charge, weakening the
 case that AGM would fail early again — see §1.
 
-### 4. Money worth more than about 6.6% real
+### 4. What the deferred $1,752.68 could earn
 
-AGM's only financial advantage is deferring $1,752.68 to year five. Against option 4
-the break-even is roughly a 6.6% real return. Above that, deferral is defensible on
-finance alone — §4 sets out why the rest of the frame still argues against it.
+AGM's only financial advantage is pushing a bank purchase to year five, and how much
+that is worth depends entirely on what the options are compared *with*:
+
+| Comparison | Break-even real return |
+|---|---|
+| Bare AGM vs option 4 | **0.43%** — AGM wins on present value at almost any rate |
+| Equally equipped (2c vs option 4 + monitor, regulator) | **6.6%** — an ordinary market return |
+
+Below the relevant figure lithium wins outright; above it, deferral is defensible on
+finance alone. §4 sets out why the rest of the frame still argues against waiting.
 
 ---
 

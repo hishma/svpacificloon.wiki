@@ -139,10 +139,10 @@ sound plumbing above it may never see water.
 
 ### A — Epoch C12460A-A
 
-| | |
-|---|---|
-| **Total cost** | **$2,599.00** + cradle fabrication |
-| **Usable capacity** | **368 Ah** |
+
+* Total cost: **$2,599.00**
+* Usable capacity: **368 Ah**
+* Cost Per Usable Ah: **$7.06**
 
 | | |
 |---|---|
@@ -156,50 +156,45 @@ sound plumbing above it may never see water.
 | Protection | Self-heating · IP67 · 400 A user-serviceable Class T |
 | Cycles · warranty | 4,000+ · 11 year |
 
-> ⚠️ **Pre-disconnect capability is unconfirmed, and it is the criterion that decides
-> this option.** The spec sheet says "DVCC compatible", which does not distinguish the
-> two cases that matter: a battery publishing charge and discharge *limits* to a GX
-> **is** a pre-disconnect mechanism; one that only reports state of charge and alarms
-> is not.
->
-> **Question drafted and ready to send:**
-> [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry). Until it
-> is answered, treat this option as capable-but-unverified rather than as either
-> qualified or excluded.
 
-**The most capacity and the lowest cost per amp-hour here**, with the BMS and a 400 A
-Class T fuse in the price.
 
-**Three things stand against it.**
+#### Pros
 
-**Single pack, 97 lb.** 460 Ah in one box with no redundancy. One failure takes the
-whole house bank rather than degrading it.
+- **The most capacity and the lowest cost per amp-hour here**, with the BMS and a
+400 A Class T fuse included in the price.
 
-**Protection depends on DVCC through a GX** — CAN choreography rather than hardware,
+#### Cons
+
+- No redundancy.
+- Protection depends on DVCC through a GX — CAN choreography rather than hardware,
 and it makes a GX device mandatory rather than optional.
-
-**The alternator is not covered by it.** DVCC commands Victron charge sources; the
+- The alternator is not covered by it. DVCC commands Victron charge sources; the
 WS500 is not one, and no discrete output appears in the installation manual. §9.4 puts
 it on the installer: *"The charging system must remain stable and safe if the
 battery-management system reduces current or disconnects the battery from charging."*
 A permanent lead-acid sink on the alternator bus is therefore required.
 
-**Fit is unverified.** Side-mounted it is 8.65 in tall, comfortable — but **12.06 in
-deep against an 11 in nominal** compartment, plus a fabricated cradle. The wedge may
-allow it at that height; the profile is still unmeasured.
 
-> **Verdict: contested.** It wins on cost, capacity and ingress; it loses on failure
-> mode, and its protection depends on the software layer these guidelines were written
-> to avoid. **B is $425 more for two packs instead of one and hardware protection
-> instead of choreography** — a judgement about how the system should fail, not about
-> money.
+
+### Verdict – _Contested_
+
+It wins on cost, capacity and ingress; it loses on failure mode, and its protection depends on the software layer these guidelines were written to avoid. **B is $425 more for two packs instead of one and hardware protection instead of choreography** — a judgement about how the system should fail, not about money.
+
+- ⚠️ **Pre-disconnect capability is unconfirmed, and it is the criterion that decides this option.** The spec sheet says "DVCC compatible", which does not distinguish the two cases that matter: a battery publishing charge and discharge *limits* to a GX **is** a pre-disconnect mechanism; one that only reports state of charge and alarms is not.
+
+### Notes
+
+- Fit is unverified. Side-mounted it is 8.65 in tall, comfortable — but 12.06 in deep
+against an 11 in nominal compartment, plus a fabricated cradle. The wedge may allow it
+at that height; the profile is still unmeasured.
+
 
 ### B — Victron LFP Smart 200 Ah + Smart BMS 12/200  ⭐ recommended
 
-| | |
-|---|---|
-| **Total cost** | **$3,023.55** |
-| **Usable capacity** | **320 Ah** |
+
+* Total cost: **$3,023.55**
+* Usable capacity: **320 Ah**
+* Cost Per Usable Ah: **$9.45**
 
 | | |
 |---|---|
@@ -209,36 +204,57 @@ allow it at that height; the profile is still unmeasured.
 | Each unit | 12.64 W × 5.98 H × 9.33 D in |
 | **Space required** | **25.28 W × 9.33 D × 5.98 H**, plus the BMS at 65 × 120 × 340 mm |
 | Fit | ✅ **Generous** — 2.7 in of width and ~4 in of height to spare |
-| Ingress | Battery **IP22** · BMS **IP65** |
-| Heating | **None** |
-| Cycles | 2,500 at 80% DoD · 3,000 at 70% · 5,000 at 50% |
-| Comms | Bluetooth. **No DVCC** — the BMS uses ATC/ATD contacts, not CAN |
-| SOC | Needs a SmartShunt (~$150) for true SOC |
-| N2K | No |
-| Maturity | Established |
+| BMS | Separate · Bluetooth · **dedicated Alternator/Starter Batt+ port**, 100 A limit |
+| Protection | Battery IP22 · BMS IP65 · no heating |
+| Cycles · warranty | 2,500 at 80% DoD · 3,000 at 70% · 5,000 at 50% |
 
-**Load dump is solved in hardware, and this is the only option here that does it.**
+
+
+#### Pros
+
+- **Load dump is solved in hardware, and this is the only option here that does it.**
 The Smart BMS 12/200 is purpose-built for 12 V systems with an alternator: current
-limiter, battery combiner and battery protector in one, with a **dedicated
-Alternator/Starter Batt+ port** giving current limiting and one-way flow, plus a
+limiter, battery combiner and battery protector in one, with a dedicated
+Alternator/Starter Batt+ port giving current limiting and one-way flow, plus a
 pre-alarm contact. Victron describe it as letting you *safely connect any size 12 V
-alternator (and starter battery).* The starter battery shares that node, so the
-permanent lead-acid sink every other option needs as a *mitigation* is inherent here.
+alternator (and starter battery).*
+- The starter battery shares that node, so the permanent lead-acid sink every other
+option needs as a *mitigation* is inherent here.
+- **The only option that clears the envelope on every axis with room to spare**, so it
+does not depend on the unmeasured height profile.
+- Established product rather than a current generation still shipping.
 
-**Alternator ceiling: 100 A** with a 125 A fuse. Tight against a 120 A alternator on
-paper, but this one sustains 80–95 A, so it does not bind.
+#### Cons
 
-**The weaknesses are ingress, heating and redundancy.** IP22 is dust and drip only —
-acceptable in a dry settee locker, poor by marine standards. No heater. And **one BMS
-carries all current**: if it fails the bank is offline rather than degraded, which is
-why a $212.93 spare belongs in the offshore kit.
+- **IP22** on the batteries — dust and drip only. Acceptable in a dry settee locker,
+poor by marine standards.
+- **No heating.**
+- **One BMS carries all current.** If it fails the bank is offline rather than
+degraded, which is why a $212.93 spare belongs in the offshore kit.
+- **No DVCC** — the BMS uses ATC/ATD contacts rather than CAN.
+- True SOC needs a **SmartShunt (~$150)**; the BMS does not provide it.
+- No NMEA 2000.
+
+
+
+### Verdict – _Recommended_
+
+Neither the cheapest nor the largest, and chosen for two things price and capacity do
+not capture: protection that is designed out rather than mitigated, and the only fit
+that clears every axis with margin.
+
+### Notes
+
+- The **100 A alternator port ceiling** is tight against a 120 A alternator on paper,
+but this one sustains 80–95 A, so it does not bind.
+
 
 ### C — Victron Lithium NG 200 Ah + Lynx Smart BMS NG
 
-| | |
-|---|---|
-| **Total cost** | **$3,691–3,904** |
-| **Usable capacity** | **320 Ah** |
+
+* Total cost: **$3,691–3,904**
+* Usable capacity: **320 Ah**
+* Cost Per Usable Ah: **$11.53–12.20**
 
 | | |
 |---|---|
@@ -247,49 +263,58 @@ why a $212.93 spare belongs in the offshore kit.
 | Nominal capacity | 400 Ah |
 | **Space required** | **26.86 W × 9.25 H** for the batteries, plus BMS and 1–2 distributors |
 | Fit | ⚠️ **Tight on both axes**, and the distributors need their own home |
-| Ingress | Battery **IP65** · BMS **IP22** |
-| Heating | **None** |
-| Comms | **DVCC over CAN** · native VE.Can and **NMEA 2000** |
-| SOC | **Built in** — integrated shunt |
-| Alternator | **No port ceiling** — lands on a 500 A bus |
-| Extras | Contactor usable as main system switch · pre-charge circuit |
+| BMS | Separate · **DVCC over CAN** · integrated shunt · native VE.Can and NMEA 2000 |
+| Protection | Battery IP65 · **BMS IP22** · no heating |
 | Maturity | Newer; some certifications listed as pending |
 
-*Verified against the Lynx Smart BMS NG datasheet and the NG BMS overview, both in
-this folder. `Lynx Smart BMS NG — M10` is the correct variant.*
 
-**Genuinely the better-integrated system.** Native N2K on a boat that has and uses it,
-SOC built in, a contactor that can serve as the main system switch, a pre-charge
-circuit, and no 100 A alternator ceiling. Its Lynx relay commands the regulator
-*before* the contactor opens — a real pre-disconnect signal, and with a WS500 accepting
-a discrete disable input it is a documented path.
 
-**It costs $517–730 more than B** once B is given a SmartShunt for SOC parity, and it
-needs two or three modules mounted where B needs one — in a compartment whose batteries
-alone occupy 25 of 28 inches. **Space has been the binding constraint on this whole
-decision, and C consumes more of it.**
+#### Pros
 
-**Ingress does not favour it, despite the IP65 batteries.** Its mandatory BMS is IP22 —
-a step *down* from B's IP65 — and the NG line's alternatives (smallBMS NG, VE.Bus BMS
-NG) are IP20. The asymmetry would still tilt slightly to C, since batteries sit low
-where water arrives first while a BMS could be mounted higher — **except the Lynx
-cannot easily be moved.** The datasheet notes it *"is part of the Lynx Distribution
-System"*, a busbar architecture carrying full system current, which wants short heavy
-cables and therefore proximity to the batteries.
+- **The better-integrated system.** Native NMEA 2000 on a boat that has and uses it,
+SOC built in, a contactor usable as the main system switch, and a pre-charge circuit.
+- **A real pre-disconnect signal.** The Lynx relay commands the regulator *before* the
+contactor opens, and the WS500 accepts a discrete disable input, so it is a documented
+path.
+- **No alternator port ceiling** — it lands on a 500 A bus.
+- **IP65 batteries**, which sit low in the compartment where water arrives first.
+- Serviceable and modular.
 
-**B's advantage over it is robustness, not sophistication:** B's protection does not
-depend on a signal arriving or a regulator responding.
+#### Cons
 
-*If the compartment turns out to have more room than assumed — the height profile is
-still unmeasured — C deserves a second look.*
+- **$667–880 more than B**, or **$517–730** once B is given a SmartShunt for SOC
+parity.
+- **Two or three modules to mount where B needs one**, in a compartment whose
+batteries alone occupy 25 of 28 inches.
+- **The BMS is IP22** — a step *down* from B's IP65, and the NG line's alternatives
+(smallBMS NG, VE.Bus BMS NG) are IP20.
+- **The Lynx cannot easily be mounted higher.** Its datasheet notes it *"is part of the
+Lynx Distribution System"*, a busbar architecture carrying full system current, which
+wants short heavy cables and therefore proximity to the batteries.
+- Protection is DVCC choreography rather than hardware.
+
+
+
+### Verdict – _Contested_
+
+Genuinely the better system for someone who wants integration. It loses on space and
+cost in a compartment where space has been the binding constraint throughout. **B's
+advantage over it is robustness, not sophistication** — B's protection does not depend
+on a signal arriving or a regulator responding.
+
+### Notes
+
+- Verified against the Lynx Smart BMS NG datasheet and the NG BMS overview, both in
+this folder. `Lynx Smart BMS NG — M10` is the correct variant.
+- If the height profile shows more room than assumed, this deserves a second look.
 
 
 ### D — Battle Born BBGC2H
 
-| | |
-|---|---|
-| **Total cost** | **$3,996.00** + freight on ~120 lb |
-| **Usable capacity** | **320 Ah** |
+
+* Total cost: **$3,996.00** + freight on ~120 lb
+* Usable capacity: **320 Ah**
+* Cost Per Usable Ah: **$12.49**
 
 | | |
 |---|---|
@@ -302,64 +327,84 @@ still unmeasured — C deserves a second look.*
 | BMS | **Internal to each battery — four independent** |
 | Protection | Self-heating · no pre-disconnect signal |
 
-**Pricing is manufacturer list, and freight is not included.** Fisheries do not carry
-them and no local source has been identified yet — if one can be found, freight, lead
-time and warranty-by-freight all drop away.
 
-**Two genuine strengths.**
 
-**Heating**, which removes the +5 °C charge limit entirely. Against a compartment that
-"rarely drops below 40 °F" — 4.4 °C — that is a thinner margin than it reads.
+#### Pros
 
-**Four independent BMSs**, one per battery. Lose one and 240 usable Ah remain; the bank
-degrades rather than stopping. For offshore that is a different failure mode, not
+- **Heating**, which removes the +5 °C charge limit entirely. Against a compartment
+that "rarely drops below 40 °F" — 4.4 °C — that is a thinner margin than it reads.
+- **Four independent BMSs**, one per battery. Lose one and 240 usable Ah remain; the
+bank degrades rather than stopping. For offshore that is a different failure mode, not
 merely a smaller one.
+- Simplest install on the board — no separate BMS to mount or wire.
 
-**Two costs.**
+#### Cons
 
-**No pre-disconnect signal**, so load-dump protection falls back to a permanent
+- **No pre-disconnect signal**, so load-dump protection falls back to a permanent
 lead-acid sink on the alternator bus — a one-time wiring decision, but a mitigation
 rather than something the hardware handles.
-
-**No cell-level visibility** beyond basic, and no closed-loop path to the WS500.
-
-**It fills the compartment.** At 29.12 × 10.31 × 11.02 in the four batteries use
+- **No cell-level visibility** beyond basic, and no closed-loop path to the WS500.
+- **It fills the compartment.** At 29.12 × 10.31 × 11.02 in the four batteries use
 essentially all of both binding axes, leaving nothing for growth.
+- **Manufacturer list pricing, and freight is not included.** Fisheries do not carry
+them and no local source has been identified yet.
 
-**Fewer than four is not worth doing.** Two gives 200 Ah nominal, ~160 usable — less
+
+
+### Verdict – _Contested_
+
+Cheaper to dismiss on paper than in fact. It loses on cost and supply, against one
+certain benefit — redundancy — and one unverified one — heating. **Measure the
+compartment's winter low before treating that as settled.**
+
+### Notes
+
+- **Four fit.** The bank in service is four GC2-format Lifelines at roughly 10.87 in
+tall, so the envelope's 10 in figure is nominal and the wedge means real clearance
+varies with depth. Width is the binding dimension.
+- **Fewer than four is not worth doing.** Two gives 200 Ah nominal, ~160 usable — less
 than the 220 usable in service today.
+- If a local source is found, freight, lead time and warranty-by-freight all drop away.
 
----
-
-So the choice is B, C or E.
-
-**Between those three:**
-
-- **B** — the best balance of fit, cost and management, and **now the clear answer
-  rather than the likely one.** See below.
-- **C** — only if the Lynx has somewhere to live and true SOC is worth the premium.
-- **E** if you enjoy the build and want maximum control for minimum money.
 
 ### E — Component build
 
-| | |
-|---|---|
-| **Total cost** | **~$1,500–2,200** *(est.)* |
-| **Usable capacity** | **~240 Ah** *(cell dependent)* |
+
+* Total cost: **~$1,500–2,200** *(est.)*
+* Usable capacity: **~240 Ah** *(cell dependent)*
+* Cost Per Usable Ah: **~$6.25–9.17**
 
 | | |
 |---|---|
 | Quantity | 4 prismatic cells + REC BMS |
-| Nominal capacity | ~300 Ah |
+| Nominal capacity | ~300 Ah *(cell dependent)* |
 | **Space required** | Cell dependent — **best space efficiency of any option** |
 | BMS | REC · full cell-level visibility · pre-disconnect available |
 | Protection | Enclosure dependent · heating added yourself |
 
-Cheapest per amp-hour, best space efficiency, best visibility and control. The costs
-are real work — top-balancing, commissioning, enclosure, adding heating — plus cell
-sourcing risk and possible questions from a surveyor or insurer.
 
----
+
+#### Pros
+
+- **Cheapest per amp-hour** and the best space efficiency here.
+- **Full cell-level visibility and control**, with a pre-disconnect signal available.
+- Every parameter is yours to choose rather than inherited.
+
+#### Cons
+
+- **Real work** — top-balancing, commissioning, enclosure fabrication, adding heating.
+- **Cell sourcing risk**, and no single warranty behind the result.
+- **Possible questions from a surveyor or insurer** about a self-assembled bank.
+- **Least capacity of the viable options** at ~240 usable Ah.
+
+
+
+### Verdict – _Not pursued_
+
+The cheapest route per amp-hour, and the one that trades money for time and risk. It
+does not fit the stated preference for fewer boxes and less to understand.
+
+
 
 ## Decision logic
 

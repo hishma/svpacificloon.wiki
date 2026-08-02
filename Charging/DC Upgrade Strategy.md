@@ -14,7 +14,7 @@ and detail), [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/B
 
 | | Track | What it is | Cost |
 |---|---|---|---|
-| **A** | **Solar** | Two SmartSolar 75/10 and 145 W of panels, already bought. The only source aboard that terminates on tail current | **$0** |
+| **A** | **Solar** | Two SmartSolar 75/10 and 145 W of panels. The only source aboard that terminates on tail current | **Already incurred** |
 | **B1** | **Immediate work** | Split the strings, correct configurations, one relocated wire. **Gets the season finished** | **$0** |
 | **B2** | B1 + the monitor, optionally the regulator | Pulls forward what C2 and C3 buy anyway, and turns the season into evidence | $148.22 – $733.21 |
 | **C1** | Replace with AGM | 4 × GPL-4CT, nothing else changed | $3,505.36 over ten years |
@@ -615,7 +615,7 @@ almost nothing; C is the replacement question §2 costs.
 
 | | Track | What it is | Cost | Status |
 |---|---|---|---|---|
-| **A** | **Solar** | Two SmartSolar 75/10 and 145 W of panels, already bought. The only charge source aboard that terminates on tail current | **$0 — owned** | Near-term, details in [Solar](https://github.com/hishma/svpacificloon/wiki/Solar) |
+| **A** | **Solar** | Two SmartSolar 75/10 and 145 W of panels. The only charge source aboard that terminates on tail current | **Already incurred** | Near-term, details in [Solar](https://github.com/hishma/svpacificloon/wiki/Solar) |
 | **B** | **Immediate work** | Split the strings, correct configurations, fix what can be fixed. **Buys time and gets the season finished.** **B1** free · **B2** adds the monitor, and optionally the regulator | **$0 – $733.21** | Procedure in [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) |
 | **C** | **Replacement** | The house bank, and whichever components go with it — **C1**, **C2** or **C3** | $1,752.68 – $4,683.57 | **The open decision.** Costed in §2 |
 
@@ -681,11 +681,18 @@ whether — and it converts a season of running into evidence while the diagnosi
 ### B — immediate work, and A alongside it
 
 **The goal is to stop the damage and finish the season — get to November** — not to
-improve the system. A runs alongside at no cost, because everything for it is bought.
+improve the system. A runs alongside with **nothing further to spend**, because its
+cost is already incurred — which is not the same as free.
+
+> ⬜ **The solar spend is not recorded anywhere in these documents.** Controllers,
+> panels, breakers and bus bar were bought before this costing began, so the figure
+> is missing rather than zero. Worth capturing on
+> [Solar Shopping List](https://github.com/hishma/svpacificloon/wiki/Solar-Shopping-List) if the receipts are to hand —
+> it belongs in any honest total for the charging system as a whole.
 
 | | | Cost |
 |---|---|---|
-| **A** | Solar — both controllers and all panels already purchased | **$0** |
+| **A** | Solar — controllers and panels | **Already incurred** — spent, not free |
 | **B1** | Splitting, configuration, one relocated wire | **$0** |
 | **B2a** | B1 + **monitor** (BMV-712) | **$148.22** |
 | **B2b** | B1 + monitor and **regulator** (WS500) | **$733.21** |

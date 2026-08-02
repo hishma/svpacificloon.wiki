@@ -208,9 +208,10 @@ No" objection in the table above.
 > the -A states **DVCC** explicitly. A battery publishing charge and discharge limits
 > to a GX **is** the pre-disconnect mechanism.
 >
-> **Open question, and it is an email to Epoch rather than a document edit:** does the
-> V2 publish *charge-current limits* (true DVCC), or only report SOC and alarms? The
-> -A says DVCC; the V2 does not use the word. The criterion turns on exactly that.
+> **Open question — drafted and ready to send:** does the V2 publish *charge-current
+> limits* (true DVCC), or only report SOC and alarms? The -A says DVCC; the V2 does
+> not use the word. The criterion turns on exactly that. See
+> [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry).
 
 **Costed at the -A's real price, it is cheaper than C3 as a system:**
 

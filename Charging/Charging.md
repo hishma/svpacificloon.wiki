@@ -61,6 +61,7 @@ back negative.
 | [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs) | The **whole** conversion costed — regulator, shore charging, fusing, mounting — not just the battery slice |
 | [LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options) | The detailed reasoning behind the lithium decisions — alternatives considered, criteria applied. Reference, not a plan |
 | [Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry) | Ready-to-send enquiry about upgrading inverter firmware Rev 1.8, with somewhere to record the answers |
+| [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry) | Ready-to-send enquiry on whether the Epoch BMS publishes DVCC charge limits — the answer reopens or closes the battery choice |
 | [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) | **Step-by-step procedure** for splitting, testing and equalizing the existing bank — with decision points |
 | [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) | **Record** of the 30–31 July sessions — what was done, what was found, what's still outstanding |
 | [MC612 Programming Procedure](https://github.com/hishma/svpacificloon/wiki/MC612-Programming-Procedure) | Field card for reprogramming the Balmar MC-612, written to be read on a phone at the boat |

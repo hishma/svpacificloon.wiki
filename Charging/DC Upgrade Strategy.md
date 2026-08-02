@@ -181,9 +181,21 @@ C3 has none, and the advantage is real: **against bare AGM, C3
 only has to beat a 0.43% real return to lose on present value.** On cash flow alone
 AGM wins almost regardless of the rate.
 
-That comparison is not like-for-like, though. **C3 carries no monitor and
-no regulator**, which C2b and C2c do — lithium requires the BMS and charger, not the
-other two. Adding them for a fair pairing:
+That comparison is not like-for-like, though. **C3 carries no monitor and no
+regulator**, which C2b and C2c do — because the table prices only what each option
+*requires*, and the two chemistries require different things:
+
+| Component | Required by lithium? | Why |
+|---|---|---|
+| **BMS** | ✅ **Yes** | The chemistry cannot run safely without one |
+| **charger/inverter** | ✅ **Yes** | The MS2012 at Rev 1.8 cannot produce LFP voltages |
+| **monitor** — BMV-712 | ❌ No | The Smart BMS reports cell voltages over Bluetooth |
+| **regulator** — WS500 | ❌ No | The MC-612 can reach LFP voltages (§12.2 — `Bu` 14.1–14.8, `Au` 13.5–14.8, `Fu` 13.0–13.8): not ideal, but it works. And the Smart BMS handles alternator load-dump in hardware |
+
+**So the asymmetry is elective against compulsory.** C2's three components are
+optional upgrades — nothing about AGM requires them either — while C3's two are
+unavoidable. Pairing C2c with C3 sets three electives against two compulsories.
+Adding the electives to C3 for a fair comparison:
 
 | | Components | Upfront | 10-yr | Per yr | $/usable Ah |
 |---|---|---|---|---|---|

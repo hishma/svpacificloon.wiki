@@ -14,8 +14,8 @@ technical reasoning behind each option is in
   Against it: one 97 lb pack, no redundancy, and pre-disconnect that depends on DVCC
   through a GX. ⚠️ **Whether the BMS publishes charge limits is unconfirmed** — see
   [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry)
-- **D (Battle Born) reaches the same 400 Ah at four units, and loses on ~$972 plus
-  freight.** It buys heating and four independent BMSs; it costs the pre-disconnect
+- **D (Battle Born) reaches the same 400 Ah as 4 × 100 Ah batteries, and loses on
+  ~$972 plus freight.** It buys heating and four independent BMSs; it costs the pre-disconnect
   signal, cell visibility, and a supplier with no local presence. **See the section
   below before answering "can't you just use Battle Born?"**
 - **C (Victron NG + Lynx) costs $667–880 more** for an IP22 BMS, two or three
@@ -247,7 +247,7 @@ allow it at that height; the profile is still unmeasured.
 > instead of choreography** — a judgement about how the system should fail, not about
 > money.
 
-### D — Battle Born: 400 Ah at four units, and the answer to "can't you just use Battle Born?"
+### D — Battle Born: 4 × 100 Ah gives 400 Ah, and answers "can't you just use Battle Born?"
 
 **It comes down to about $1,000 and a temperature nobody has measured.**
 
@@ -309,7 +309,7 @@ on the Battle Born side.
 > heating stops being a nice-to-have and becomes the reason the bank doesn't charge in
 > spring.
 
-**At two rather than four** it is straightforwardly out: 200 Ah nominal, ~160 usable
+**At two batteries rather than four** it is straightforwardly out: 200 Ah nominal, ~160 usable
 against the 220 in service, at $13.13–14.38 per usable amp-hour. Less capacity than
 today, for more per amp-hour than any other option.
 

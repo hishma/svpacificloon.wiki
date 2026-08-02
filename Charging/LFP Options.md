@@ -101,7 +101,9 @@ Required mitigations:
   sink is what covers it.
 - The start battery needs its own charge path in this architecture — a small
   DC-DC or echo charger, since the Duo Charge is unusable against LFP resting
-  voltage.
+  voltage. **✅ Moot with the Smart BMS 12/200**, which was subsequently chosen: its
+  Alternator/Starter Batt+ port charges the start battery directly from the
+  alternator. See [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.3.
 
 *Route B — alternator to AGM start battery, DC-DC to LFP house*
 
@@ -136,9 +138,10 @@ temperature sensor is therefore not just preferable, it is the only route.
 - Wakespeed WS500 (replaces the MC-612, which becomes surplus)
 - Current shunt for the regulator
 - Alternator temperature sensor and battery temperature sensor
-- Small DC-DC or echo charger, 10–20 A, for the AGM start battery
+- ~~Small DC-DC or echo charger for the AGM start battery~~ — **not needed with the Smart BMS 12/200** (§5.3 of the strategy)
 - Permanent, non-switchable connection of the start battery to the alternator
-  output bus as a transient sink
+  output bus as a transient sink — **inherent with the Smart BMS 12/200**, where the
+  start battery shares the alternator node by design
 
 **Note on sequencing:** the §11 MC-612 corrections become moot under Route A,
 since the regulator is removed. Do them anyway — the current bank may run another

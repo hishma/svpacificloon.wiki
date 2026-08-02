@@ -51,7 +51,7 @@ Route A — alternator direct to the lithium bank (§12.2, §12.5).
 | **Alternator regulator — Wakespeed WS500** | 💲 **$584.99** *(Fisheries)* | §12.5 recommends it on regulation capability and service life; the stated wariness of software dependence confirms it (DIP-switch fallback). Replaces the MC-612, which becomes surplus. ⚠️ **Harness must match field polarity — P-type or N-type** |
 | Current shunt for the regulator | **$0** | **Shared with the BMV-712's shunt** — 500 A / 50 mV, the WS500's exact default. The WS500 ships without one and senses across it. *Verify the shared-shunt arrangement before committing* |
 | Alternator + battery temperature sensors | **$0** | **Zeus includes both**; WS500 includes them in its harness |
-| **DC-DC or echo charger, 10–20 A**, for the AGM start battery | ≈ | The Duo Charge is unusable against LFP resting voltage and is removed. Victron Orion XS is the obvious candidate |
+| ~~DC-DC or echo charger for the start battery~~ | **$0 — not needed** | ✅ **Confirmed from the Smart BMS 12/200 datasheet, 2 August 2026.** Its port is labelled **Alternator/Starter Batt+**: the alternator and start battery share that node, so the start battery is charged directly by the alternator and is *protected from excessive discharge*. The BMS passes one-way current into the lithium bank, limited to **100 A with a 125 A fuse** — comfortably above the 80–95 A this alternator sustains |
 | Alternator | **$0** | **Mahle AAK4855, 120 A** — new October 2025, retained |
 | Belt | **$0** | 6PK serpentine upgrade already fitted |
 
@@ -324,9 +324,10 @@ an appliance socket. Proper permanent installation to the existing outlets.
   starboard sub-section — 1920 W on that circuit. The galley and water heater stay
   upstream on the shore bus, unaffected. It would only matter if the whole panel
   ran through it, which it does not
-- **The 1 A starter-battery output is a maintainer, not a charger.** Useful on
-  shore power; **does not remove the need for a DC-DC** to charge the start battery
-  underway (§2)
+- **The 1 A starter-battery output is a maintainer, not a charger** — useful on
+  shore power only. Underway the start battery is charged **directly by the
+  alternator** through the Smart BMS's Alternator/Starter Batt+ port, so no DC-DC is
+  required
 - **Idle is 4 W in search mode against the Phoenix's 1 W in ECO** — about 6 Ah/day
   more. Real but minor, and it buys a hardwired install, a 50 A charger in the same
   box, shore pass-through, PowerAssist and a temperature sensor
@@ -666,10 +667,9 @@ exists to replace it with real numbers.
    largest single unknown, since §3 shrank
 2. **Shore charging, route 3c** — **MultiPlus 12/1200/50**. *Ask Sensata about
    Rev 1.8 first; route 3a may remove the line entirely*
-3. **DC-DC / echo charger** for the start battery
-4. **Option B's bus bars, fusing and contactor** — the numbers that decide how
+3. **Option B's bus bars, fusing and contactor** — the numbers that decide how
    real the B-vs-C gap actually is
-5. Class T fuse, cabling, mounting materials
+4. Class T fuse, cabling, mounting materials
 6. *Optional:* MultiPlus quote for route 3c, if pass-through on the starboard
    outlets is worth preserving after all
 

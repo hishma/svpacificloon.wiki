@@ -390,8 +390,20 @@ will grow."*
 | **Phase** | Program check now; removal at the conversion |
 
 > **This is a genuine simplification** — one device disappears with nothing taking
-> its place. Worth confirming with Victron at design time, but it is the documented
-> architecture.
+> its place.
+>
+> ✅ **Confirmed from the [Smart BMS 12/200 datasheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-Smart-BMS-12-200-EN.pdf), 2 August 2026.**
+> The port is labelled **Alternator/Starter Batt+**, and Victron state it *"lets you
+> safely connect any size 12 V alternator (and starter battery) through its dedicated
+> alternator connection"*, with the starter battery *"protected from excessive
+> discharge"*. Charge current into the lithium bank is limited to **100 A with a
+> 125 A fuse** — above the 80–95 A this alternator sustains, so the ceiling does not
+> bind.
+>
+> **Two consequences.** No DC-DC or echo charger is needed for the start battery, and
+> the permanent lead-acid load-dump sink comes for free — the start battery sits on
+> the alternator bus by construction rather than by a mitigation that has to be
+> remembered.
 
 ### 5.4 Alternator regulator
 

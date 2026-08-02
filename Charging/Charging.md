@@ -23,8 +23,10 @@ complete charge.**
 | **Phase 1**, hired, off-season | 2 × LFP Smart 200 Ah + Smart BMS 12/200 + MultiPlus |
 | **Total** | **~$8,500–10,000**, about $1,000/year over the horizon |
 
-**Not doing:** replacing with AGM. It would be all four batteries on a chemistry
-to be abandoned within a year or two.
+**Not doing:** replacing with AGM. Costed over ten years in
+[DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-what-to-replace-the-bank-with--costed-over-ten-years) §2,
+two AGM banks come to **$3,505** against **$3,469** for lithium at 45% more usable
+capacity — so AGM is dearer *and* smaller, before any argument about chemistry.
 
 **Three things still gate the battery order:** daily consumption, the compartment
 height profile, and — now answered — the inverter firmware revision, which came

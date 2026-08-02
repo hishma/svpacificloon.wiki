@@ -13,9 +13,9 @@ and §12 of [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Chargi
 | **Spares** — offshore kit | **$600–750** |
 | **Total** | **~$8,500–10,000** |
 
-**About $1,000/year over a ten-year horizon** — against roughly $4,000–5,000 for the
-AGM path, which would deliver 220 usable amp-hours instead of ~320 and keep the
-absorption tail.
+**About $1,000/year over a ten-year horizon**, labour included. *For the
+battery-and-components comparison with labour excluded — where lithium comes out
+below every AGM path — see [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-what-to-replace-the-bank-with--costed-over-ten-years) §2.*
 
 **Biggest remaining unknown: labour.** Everything else is quoted or $0.
 
@@ -583,10 +583,9 @@ inconvenient, not disabling.
 
 **Call it $8,500–10,000 all-in**, spread across two phases and two seasons.
 
-*Over a ten-year horizon that is **~$1,000/year** — against roughly $4,000–5,000
-for the AGM path over the same period, which would deliver 220 usable amp-hours
-instead of ~320, keep the absorption tail, and leave engine charging as
-inefficient as it is now.*
+*Over a ten-year horizon that is **~$1,000/year**, labour included. The
+like-for-like comparison against AGM — labour excluded, both chemistries costed on
+the same basis — is in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-what-to-replace-the-bank-with--costed-over-ten-years) §2.*
 
 **Labour is 30–45% of Phase 1.** Which is why the owner-side tasks matter
 financially as well as practically:

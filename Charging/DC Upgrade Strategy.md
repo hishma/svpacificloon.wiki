@@ -57,17 +57,75 @@ questions in the other documents.
 
 ---
 
-## 2. The four options
+## 2. What to replace the bank with — costed over ten years
 
-| | Option | Verdict |
-|---|---|---|
-| 1 | **Do nothing for now** | ❌ Position 4 is driven to 6.81 V on every charge cycle. Each one damages it further |
-| 2 | **Split the bank** — isolate string B, run on string A (220 Ah) | ✅ **Do this now.** Stops the damage, and the absorption fix already made is *complete* at 220 Ah |
-| 3 | **Replace the whole bank with AGM** | ❌ **Strategically wrong.** Lifeline prohibit mixing, so it is all four batteries — spent on a chemistry to be abandoned within 1–2 years. Only defensible if lithium were 5+ years away. It isn't |
-| 4 | **Upgrade to lithium** | ✅ **The destination.** Off-season, as one hired job |
+*Splitting the bank is not an option here. It stops position 4 being driven above its
+ceiling every cycle, it has to happen whatever is decided, and it lives in §6 Phase 0.*
 
-**So the answer is 2 now, 4 in the off-season** — and option 3 is the one to
-actively avoid.
+**How to read this table**
+
+- **Ten-year service horizon**, so the AGM options are purchased **twice**
+- **Labour is excluded** throughout
+- **A baseline common to every option**, so it discriminates between none of them:
+  solar installed (already owned), the MC-TS-B moved from terminal #14 to #15, and
+  the Magnum settings corrected
+- Usable capacity is AGM at **50% DoD** and LFP at **80%** — the latter confirmed
+  against Victron's datasheet, which rates **2,500 cycles at 80% DoD** (3,000 at 70%,
+  5,000 at 50%), so it is a rating point rather than an aggressive assumption
+- Options **2a–2c are cumulative** — each includes the components of the row above
+
+| | Bank | Usable | vs 220 | Components | Upfront | Deferred | **10-yr** | **Per yr** | **$/usable Ah** |
+|---|---|---|---|---|---|---|---|---|---|
+| **1** | AGM | 220 | — | none | $1,752.68 | $1,752.68 | $3,505.36 | $350.54 | $15.93 |
+| **2a** | AGM | 220 | — | monitor | $1,900.90 | $1,752.68 | $3,653.58 | $365.36 | $16.61 |
+| **2b** | AGM | 220 | — | monitor, regulator | $2,485.89 | $1,752.68 | $4,238.57 | $423.86 | $19.27 |
+| **2c** | AGM | 220 | — | monitor, regulator, charger/inverter | $2,930.89 | $1,752.68 | $4,683.57 | $468.36 | $21.29 |
+| **3** | 1 × LFP | 160 | **−27%** | BMS, charger/inverter | $2,063.24 | — | **$2,063.24** | $206.32 | $12.90 |
+| **4** | 2 × LFP | 320 | **+45%** | BMS, charger/inverter | $3,468.55 | — | **$3,468.55** | $346.86 | **$10.84** |
+
+*AGM is 4 × GPL-4CT at $438.17 each. Lithium is the LFP Smart 200 Ah at $1,405.31,
+of which **two** is the maximum the compartment takes.*
+
+| Function | Part | Cost | Why |
+|---|---|---|---|
+| **monitor** | Victron BMV-712 | $148.22 | Shows whether the bank actually reaches full; retires two unsupported instruments |
+| **regulator** | Wakespeed WS500 | $584.99 | Alternator terminates on tail current instead of field percentage |
+| **charger/inverter** | Victron MultiPlus 12/1200 | $445 | Removes the 12.8 V absorption skip and replaces the MS2012's inverter function. **Mandatory for lithium** — Rev 1.8 cannot reach LFP voltages |
+| **BMS** | Victron Smart BMS 12/200 | $212.93 | Required by the chemistry; provides the pre-disconnect signal |
+
+### What the numbers say
+
+**Option 4 costs less over ten years than doing the least.** $3,468.55 against
+$3,505.36 for bare AGM — while delivering **45% more usable capacity** at about a
+third lower unit cost. The extra capacity is not something you pay for; over the
+horizon it arrives at negative cost.
+
+**AGM gets worse as it gets better.** Every upgrade buys reliability rather than
+amp-hours, so the unit cost climbs $15.93 → $21.29 while capacity stays at 220. Option
+2c spends more than any lithium option to keep the capability you already have.
+
+**AGM's sole financial advantage is deferral** — $1,752.68 pushed to year five.
+Options 3 and 4 have none. That advantage is worth having only if the money earns
+more elsewhere; against option 4 the break-even is a real return of roughly 6.6%.
+
+**The premium is systemic, not per-amp-hour.** Four GPL-4CTs drop into the existing
+system unchanged. Lithium cannot: the BMS is mandatory and the MS2012 at Rev 1.8
+cannot produce LFP voltages, so the charger goes with it. That asymmetry — not the
+battery price — is what makes lithium *feel* expensive.
+
+**One effect sits outside the table.** Victron give round-trip efficiency as 92% for
+LFP against 80% for lead-acid, falling to *"50% or even less"* in the 70–100% SOC
+band — which is exactly where §1 Finding 4 says this boat operates. That is not
+capacity; it is engine hours and solar harvest that never reach the battery, and it
+is worst precisely where this boat lives.
+
+> ⚠️ **The one caveat against option 4.** LFP charge range is **+5 °C to +50 °C**.
+> "Rarely drops below 40 °F" is 4.4 °C — thinner margin than it sounds. Discharge is
+> unaffected down to −20 °C, and §4 covers why heating was judged not to be a
+> differentiator, but the charge limit is real.
+
+**Verdict: option 4.** Cheaper over the horizon than every AGM path, 45% more usable
+capacity, and the lowest cost per amp-hour on the board.
 
 ---
 

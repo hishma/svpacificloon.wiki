@@ -27,6 +27,10 @@ profile.
 
 ## How to read this
 
+**This page assumes lithium and asks which one.** Whether lithium at all — against
+replacing the AGM bank, costed over ten years — is settled in
+[DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-what-to-replace-the-bank-with--costed-over-ten-years) §2.
+
 **Compare system cost, not battery cost.** Some options are complete in one box;
 others are a battery that cannot legally or safely operate without a BMS, contactors
 and fusing. A $1,800 drop-in and a $1,300 component battery are not the same purchase.

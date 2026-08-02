@@ -35,7 +35,8 @@ def anchor(text):
     """Approximate GitHub's heading -> anchor slug."""
     text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)  # links keep their text
     text = re.sub(r"[^\w\s-]", "", text.strip().lower())
-    return re.sub(r"\s+", "-", text)
+    # GitHub converts each space individually, so a spaced em dash leaves "--".
+    return re.sub(r"\s", "-", text)
 
 
 def main():

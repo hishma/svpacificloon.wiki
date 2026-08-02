@@ -29,8 +29,25 @@ and detail), [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/B
 ## 1. The frame
 
 **Where the boat is.** The house bank is failing. Recovery is possible but a long
-shot. Chronic undercharging caused it, and the corrections now being made are
-partly to rescue what remains and mostly to protect what replaces it.
+shot. The corrections now being made are partly to rescue what remains and mostly to
+protect what replaces it.
+
+**Why it failed is not settled, and the plan should not pretend otherwise.** Chronic
+undercharging is the leading explanation, and §1 of
+[DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) sets out the
+mechanism. But the evidence separates into three kinds:
+
+| | |
+|---|---|
+| **Already corrected, at no cost** | `Batt AmpHrs` 400→1000 (absorption 90→180 min), the MC-TS-B on terminal #14 rather than #15, the Nanopulser removed, `Charge Rate` and `LowBattCutOut`. These were configuration and wiring, not component capability |
+| **Genuine component limits** | The Magnum skipping absorption entirely above 12.8 V, and the MC-612 terminating on field percentage rather than tail current. Neither is settable |
+| **Unfalsifiable** | **Position 3 may simply be a bad unit.** Four years against a five-year warranty is inside the range one bad battery explains without any systemic cause |
+
+**Two consequences.** Buying components is a bet on a diagnosis, so the cheapest
+items that *reveal* whether the bank now reaches full — the monitor, and the solar
+already owned — earn their place ahead of the ones that fix a presumed cause. And
+the failure may recur whatever is installed, which argues for the chemistry that
+tolerates the boat's actual usage rather than the one that depends on correcting it.
 
 **Where it's going.** Lithium, before retirement in 2–3 years, while income
 exists. Then long-distance cruising: days at sail or anchor, limited shore power,
@@ -49,11 +66,40 @@ questions in the other documents.
 | **Complexity and software dependence concern me** | **Option B over Option C**, decisively — see §4. Also **WS500 over Zeus** |
 | **Offshore and remote — maintenance is hard** | Favours hardware protection over CAN choreography, and devices with hardware fallbacks |
 | **Maintainability is prime** | **Replace the two unsupported instruments.** A Xantrex with no model number and an Ample Power monitor from a defunct vendor are liabilities |
-| **Space is at a premium** | Option B fits; Option C needs a busbar system and distributors |
-| **Power needs will grow** | The 145 W array will want expanding — and the 75/10 controllers cap that (§5.9) |
+| **Space is at a premium** | **Sets the capacity ceiling — see below.** Also: Option B fits; Option C needs a busbar system and distributors |
+| **Power needs will grow** | The 145 W array will want expanding. The 75/10 controllers cap that (§5.9), but controllers are cheap and replaceable, so it is not a real constraint |
 | **Less motoring** | **The strongest single argument for lithium** — see §3 |
-| **Last boat, ~10 year horizon** | Do it once, properly. **Do not spend on AGM** |
+| **Last boat, ~10 year horizon** | Do it once, properly. **Do not spend on AGM** — now costed rather than asserted, see §2 |
 | **Competent, but don't want to be overwhelmed** | Fewer boxes, fewer protocols, more hardware interlocks |
+
+### Space is the capacity ceiling, not a fitting problem
+
+Four GC2s already fill the 28 × 10 × 11 in envelope. **There is no version of this
+compartment that holds more lead** — 440 Ah nominal, 220 usable, is AGM's ceiling
+here on the day it is installed, at any price. Two LFP Smart 200s occupy 25.28 in of
+the width and 5.98 in of the 10 in height.
+
+So comparing equal amp-hours between the chemistries misses the point. The question
+is what the *same box* yields, and against "power needs will grow" AGM has no answer
+available. §2 costs that difference.
+
+### The robustness tension, both ways
+
+"Maintainability is prime" is written above as an argument for replacing unsupported
+kit, and it is. But it cuts the other way too, and the plan should hold both:
+
+- **For replacing:** a Xantrex with no model number and a monitor from a defunct
+  vendor cannot be diagnosed, parted or supported. That is a liability offshore.
+- **Against:** the old gear has run for well over a decade. Survival is evidence.
+  The modern replacements are easier to reason about but carry Bluetooth
+  configuration, firmware, and vendor dependence over a ten-year horizon — and
+  nothing guarantees they are still supportable at the end of it.
+
+**This tension is independent of the chemistry decision.** The monitor, regulator and
+charger/inverter are wanted on every path in §2, so it cannot be used to argue for
+AGM or against lithium. It argues instead for **hardware interlocks over software
+choreography** wherever there is a choice — which is what settles Option B over C in
+§4, and the WS500 over the Zeus.
 
 ---
 

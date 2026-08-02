@@ -363,28 +363,48 @@ sourcing risk and possible questions from a surveyor or insurer.
 
 ## Decision logic
 
-**B — Victron LFP Smart + Smart BMS 12/200, $3,023.55.**
+**B — Victron LFP Smart 200 Ah + Smart BMS 12/200, $3,023.55 for 320 usable Ah.**
 
-| | Total | Usable | Why not |
+| | Total | Usable | Per usable Ah |
 |---|---|---|---|
-| **A** Epoch | $2,599 | 368 Ah | 460 Ah in one box; protection depends on DVCC, unconfirmed |
-| **B** ⭐ | **$3,023.55** | 320 Ah | — |
-| **C** NG + Lynx | $3,691–3,904 | 320 Ah | $517–730 more than B with a SmartShunt; two or three modules where B needs one |
-| **D** Battle Born | $3,996 + freight | 320 Ah | $972 more; no pre-disconnect; no local source |
-| **E** Component build | ~$1,500–2,200 | ~240 Ah | Cheapest per amp-hour, and a project |
+| **A** Epoch | **$2,599** | **368 Ah** | **$7.06** |
+| **B** ⭐ | $3,023.55 | 320 Ah | $9.45 |
+| **C** NG + Lynx | $3,691–3,904 | 320 Ah | $11.53–12.20 |
+| **D** Battle Born | $3,996 + freight | 320 Ah | $12.49 |
+| **E** Component build | ~$1,500–2,200 | ~240 Ah | ~$6.25–9.17 |
 
-**B wins on space and system cost, not on architecture.** C is the better-integrated
-system and A is the better value; B is the one whose alternator protection is hardware
-rather than a signal that has to arrive, in the compartment that has constrained every
-part of this decision.
+**B is not the cheapest and does not hold the most capacity.** A beats it on both —
+$425 less for 48 more usable amp-hours. B is chosen for two things neither price nor
+capacity captures.
 
-**Each of the other three could displace it on a single unanswered question:**
+**Load-dump protection in hardware.** The Smart BMS's dedicated Alternator/Starter
+Batt+ port limits current and enforces one-way flow, so the alternator cannot be
+dropped. Every other option here relies on a signal arriving and a regulator
+responding, or on a permanent lead-acid sink wired and never disturbed. **B is the
+only one where the failure mode is designed out rather than mitigated.**
 
-- **A** — if Epoch confirm the BMS publishes charge limits
-  ([Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry))
-- **D** — if the compartment's winter low makes heating necessary, or a local supplier
-  is found
-- **C** — if the height profile shows more room than assumed
+**Fit with margin.** At 25.28 × 9.33 × 5.98 in it is the only option that clears the
+envelope on every axis with room to spare. A exceeds the nominal depth, D exceeds the
+nominal width, C is tight on both — and the height profile that would settle all three
+is still unmeasured. **B is the only choice that does not depend on that measurement.**
+
+**What each rival gives up to be cheaper or larger:**
+
+- **A** — 460 Ah in a single 97 lb box, so one failure takes the whole bank; and
+  protection that depends on DVCC through a GX, which is unconfirmed
+- **C** — $667–880 more raw, or $517–730 once B is given a SmartShunt for SOC parity,
+  and two or three modules to mount where B needs one
+- **D** — $972 more plus freight, no pre-disconnect signal, and no local source
+- **E** — cheapest per amp-hour, least capacity, and a build project with cell
+  sourcing risk
+
+**Any of three could displace B on one unanswered question:**
+
+| | Question | If it goes the other way |
+|---|---|---|
+| **A** | Does the BMS publish charge limits? ([Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry)) | Cheapest option, most capacity, and pre-disconnect satisfied |
+| **D** | How cold does the compartment get in winter? Can Battle Born be sourced locally? | Heating becomes necessary rather than optional, and freight drops away |
+| **C** | What is the height profile at depth? | Its tighter fit stops being a penalty |
 
 
 ## Not yet priced

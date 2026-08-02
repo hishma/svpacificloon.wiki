@@ -193,7 +193,7 @@ to charge it throttles the path that fills it. Replacing 200 Ah:
 |---|---|---|
 | Alternator direct — Smart BMS build | 80–95 A | **~2.2 h** |
 | One 50 A DC-DC | 50 A | ~4.0 h |
-| Two 50 A DC-DCs, ~$600 | 100 A | ~2.2 h |
+| Two 50 A DC-DCs, ~$600 | 100 A | ~2.0 h |
 
 So it is double the engine hours, or ~$600 to arrive back where the alternator
 already was — **and slower charging is precisely this boat's diagnosed problem.**
@@ -215,11 +215,11 @@ amp-hour it is the most expensive option here:
 
 | | System | Usable | Per usable Ah |
 |---|---|---|---|
-| Battle Born | ~$2,100–2,300 | 160 | **~$13.44** |
+| Battle Born | ~$2,100–2,300 | 160 | **$13.13–14.38** |
 | Smart BMS build | $3,023.55 | 320 | **$9.45** |
 
 *(The table's ~$10.75 for Battle Born is per nominal amp-hour. On usable it is
-~$13.44.)*
+$13.13–14.38.)*
 
 **It would be out with a perfect BMS and free load-dump protection**, because you
 would be paying more per usable amp-hour to end up with less capacity than you have

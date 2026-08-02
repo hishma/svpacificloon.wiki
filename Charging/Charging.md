@@ -27,7 +27,8 @@ that *reveal* whether the bank now reaches full are not.
 | | Track | What | Cost |
 |---|---|---|---|
 | **A** | **Solar** | Two SmartSolar 75/10 and 145 W of panels — the only source aboard that terminates on tail current | **$0 — owned** |
-| **B** | **Immediate work** | Split the strings, correct configurations, one relocated wire. **Gets the season finished** | **$0** |
+| **B1** | **Immediate work** | Split the strings, correct configurations, one relocated wire. **Gets the season finished** | **$0** |
+| **B2** | B1 + the monitor, optionally the regulator | Pulls forward what C2 and C3 buy anyway, and turns the season into evidence | $148.22 – $733.21 |
 | **C1** | Replace with AGM | 4 × GPL-4CT, no other change | $3,505.36 over ten years |
 | **C2** | AGM + components | Monitor, regulator, charger/inverter in tiers | $3,653.58 – $4,683.57 |
 | **C3** | **Lithium** | 2 × LFP Smart 200 Ah + BMS + charger/inverter | **$3,468.55** |

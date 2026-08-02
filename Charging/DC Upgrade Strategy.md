@@ -583,16 +583,17 @@ almost nothing; C is the replacement question §2 costs.
 | | Track | What it is | Cost | Status |
 |---|---|---|---|---|
 | **A** | **Solar** | Two SmartSolar 75/10 and 145 W of panels, already bought. The only charge source aboard that terminates on tail current | **$0 — owned** | Near-term, details in [Solar](https://github.com/hishma/svpacificloon/wiki/Solar) |
-| **B** | **Immediate work** | Split the strings, correct configurations, fix what can be fixed without buying anything. **Buys time and gets the season finished** | **~$0** | Procedure in [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) |
+| **B** | **Immediate work** | Split the strings, correct configurations, fix what can be fixed. **Buys time and gets the season finished.** **B1** free · **B2** adds the monitor, and optionally the regulator | **$0 – $733.21** | Procedure in [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) |
 | **C** | **Replacement** | The house bank, and whichever components go with it — **C1**, **C2** or **C3** | $1,752.68 – $4,683.57 | **The open decision.** Costed in §2 |
 
 **A and B are not a phase of C — they happen regardless**, and neither depends on
 which way C goes. That is what makes them safe to do now, while the diagnosis in §1
 is still unproven.
 
-**B deliberately buys nothing.** Anything that has to be purchased is a component
-upgrade, so it belongs to C2 or C3 where §2 prices it — not to the work that gets
-the boat to November.
+**B1 buys nothing; B2 pulls forward what C would buy anyway.** The monitor and
+regulator appear in both C2 and C3, so B2 changes *when* they are paid for, not
+whether — and it converts a season of running into evidence while the diagnosis in
+§1 is still open.
 
 > **Record every setting in writing at commissioning** — a markdown file with each
 > parameter and its value, so a replacement device can be set to match years later.
@@ -646,24 +647,40 @@ the boat to November.
 
 ### B — immediate work, and A alongside it
 
-**Cost: nothing that isn't already bought.** Everything here is a setting, a wire,
-or hardware sitting in the garage. The goal is to stop the damage and finish the
-season — **get to November** — not to improve the system.
+**The goal is to stop the damage and finish the season — get to November** — not to
+improve the system. A runs alongside at no cost, because everything for it is bought.
 
-| | |
-|---|---|
-| **A — solar** | **$0** — both controllers and all panels already purchased |
-| **B — immediate work** | **$0** — splitting, configuration, one relocated wire |
+| | | Cost |
+|---|---|---|
+| **A** | Solar — both controllers and all panels already purchased | **$0** |
+| **B1** | Splitting, configuration, one relocated wire | **$0** |
+| **B2a** | B1 + **monitor** (BMV-712) | **$148.22** |
+| **B2b** | B1 + monitor and **regulator** (WS500) | **$733.21** |
 
-> **The monitor and regulator are deliberately not here.** The BMV-712 ($148.22) and
-> WS500 ($584.99) would both help, and both carry into every future — but they are
-> purchases, which makes them **C2 or C3**, where §2 prices them. Keeping B free is
-> what makes it safe to do before the diagnosis is settled.
+### B1 or B2 — what the difference actually buys
+
+**B2 does not add to the ten-year cost.** The monitor and regulator are the same
+items C2 and C3 carry, so buying them now is *when* you pay, not *whether*. Under
+C3 they are wanted anyway; under C1 alone they would be new spending.
+
+**What B2a buys is the answer to §1's open question.** The diagnosis is unproven, so
+every remedy purchase is a bet — except the monitor, which pays off identically
+whether the diagnosis was right or wrong. It is what tells you, over a season,
+whether B1 plus solar actually gets the bank to full. That is the §9 sensitivity
+that decides how urgent C is.
+
+**B2b adds the alternator's termination.** Solar already supplies tail-current
+termination, but only when the sun is up, and the alternator is this boat's main
+charge source. The WS500 is the difference between *some* charges terminating
+correctly and *engine* charges terminating correctly.
+
+> **Recommended: B2a.** $148.22 to convert a season of running into evidence, on the
+> one item that cannot be wasted. B2b is defensible and carries forward equally —
+> it is simply four times the money for a gap that solar partly covers.
 >
-> ⚠️ **The consequence:** through this season the alternator still terminates on
-> field percentage rather than tail current, and consumption stays unmeasured except
-> by the existing instruments. **Solar is what covers the first gap** — it is the
-> only source aboard that terminates correctly, and it arrives at no cost.
+> ⚠️ **On B1 alone**, the alternator continues terminating on field percentage all
+> season and consumption stays unmeasured, so November arrives with the diagnosis no
+> better established than it is now.
 
 | | Task | Why now |
 |---|---|---|

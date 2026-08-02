@@ -133,24 +133,13 @@ ceiling every cycle, it has to happen whatever is decided, and it lives in §6 P
 *AGM is 4 × GPL-4CT at $438.17 each. Lithium is the LFP Smart 200 Ah at $1,405.31,
 of which **two** is the maximum the compartment takes.*
 
-> ⚠️ **These are comparison figures, not an installation budget.** The table prices
-> only what *differs between the chemistries*, so it deliberately omits everything
-> both paths need equally — cabling, fusing, GX monitoring, spares, disposal and
-> labour. "Charger/inverter" is the **MultiPlus alone at $445.29**, not the control
-> and monitoring around it. It reconciles to §6 like this:
+> ⚠️ **Major components only — this is a comparison, not a budget.** The table prices
+> the batteries, BMS, charger/inverter, monitor and regulator, and nothing else.
+> Control accessories, cabling, fusing, spares, disposal and labour are excluded
+> because every path needs them; **§6 budgets the whole installation.**
 >
-> | | |
-> |---|---|
-> | §2 option 4 | $3,468.55 |
-> | + DMC, Cerbo GX, MK3-USB | $430.96 |
-> | + cables, accessories, Class T fuse and block | $233.29 |
-> | **= §6 Phase 1, priced** | **$4,133.09** |
-> | + Phase 0 hardware — monitor and regulator | $733.21 |
-> | + Phase 0 incidentals, spares, labour | ~$3,650–5,150 |
-> | **= all-in** | **~$8,500–10,000** |
->
-> **Use §2 to choose a chemistry and §6 to budget.** Comparing §2's $3,468.55
-> against the $8,500–10,000 headline is comparing two different things.
+> **Use §2 to choose a chemistry and §6 to decide what it costs.** §2's $3,468.55 and
+> the $8,500–10,000 headline are not the same kind of number.
 
 | Function | Part | Cost | Why |
 |---|---|---|---|

@@ -12,9 +12,11 @@ technical reasoning behind each option is in
 - **A (Epoch) is out on cost and charge rate, not just the criterion.** Protecting
   a signal-less pack means either a mitigation its own dealer warns about, or a
   DC-DC that throttles the charge path — see below
-- **D (Battle Born) is out on capacity, and would be with a perfect BMS.** 200 Ah
-  nominal is ~160 usable against the 220 you have now, and it is the worst option
-  here per *usable* amp-hour
+- **D (Battle Born) is viable at four, and loses on ~$972 plus freight** — not on
+  the criterion. Four GC2s do fit, contrary to an earlier assessment, giving the same
+  400 Ah as B. It buys heating and four independent BMSs; it costs the pre-disconnect
+  signal, cell visibility, and a supplier with no local presence. **See the section
+  below before answering "can't you just use Battle Born?"**
 - **C (Victron NG + Lynx) costs $667–880 more** for an IP22 BMS, two or three
   modules instead of one, and a tighter fit. Its ingress advantage largely
   evaporated once the BMS ratings were checked
@@ -100,13 +102,13 @@ mine, not quotes. **Get current quotes before deciding anything on price.**
 
 | | **A — Epoch** | **B — Victron Smart + BMS 12/200** | **C — Victron NG + Lynx NG** | **D — Battle Born** | **E — Component build** |
 |---|---|---|---|---|---|
-| **Configuration** | 1 × C12460A V2-T | 2 × LFP Smart 200 Ah | 2 × NG 200 Ah | 2 × 100 Ah GC2 heated | 4 × prismatic cells + REC BMS |
-| **Capacity** | 460 Ah | 400 Ah | 400 Ah | 200 Ah | ~300 Ah (cell dependent) |
-| **Battery cost** | ~$1,790 | **$1,405.31 ea** | **$1,334.93 ea** | ~$1,008 ea | ~$500–800 total |
+| **Configuration** | 1 × C12460A V2-T | 2 × LFP Smart 200 Ah | 2 × NG 200 Ah | **4** × 100 Ah GC2 heated | 4 × prismatic cells + REC BMS |
+| **Capacity** | 460 Ah | 400 Ah | 400 Ah | **400 Ah** | ~300 Ah (cell dependent) |
+| **Battery cost** | ~$1,790 | **$1,405.31 ea** | **$1,334.93 ea** | **$999 ea** | ~$500–800 total |
 | **BMS cost** | Included | **$212.93** | **$808.20** (Lynx NG 500 A) | Included | ~$500–700 |
 | **Other components** | Cradle fabrication | Fusing | **1–2 Lynx Distributors @ $212.93** | — | Contactor, Class-T, enclosure, heating |
-| **System total** | **~$1,800–2,100** *(est.)* | **$3,023.55** | **$3,691–3,904** | **~$2,100–2,300** *(est.)* | **~$1,500–2,200** *(est.)* |
-| **Per amp-hour** | ~$4.13 | **$7.56** | $9.23–9.76 | ~$10.75 | ~$5–7 |
+| **System total** | **~$1,800–2,100** *(est.)* | **$3,023.55** | **$3,691–3,904** | **$3,996** *(+ freight)* | **~$1,500–2,200** *(est.)* |
+| **Per amp-hour** | ~$4.13 | **$7.56** | $9.23–9.76 | $9.99 | ~$5–7 |
 | **Fits envelope?** | Side-mounted only, cradle required | **Yes — excellent**, 5.98 in high on sides | Yes, tight at 26.9 in wide | Yes, easily | Yes — best space efficiency |
 | **Heated** | **Yes** | No | No | Yes | Add yourself |
 | **Pre-disconnect signal** | **No** | **Yes** | **Yes** | **No** | **Yes** |
@@ -114,7 +116,7 @@ mine, not quotes. **Get current quotes before deciding anything on price.**
 | **Ingress protection** | IP67 | **IP22** | IP65 | Not rated | Enclosure dependent |
 | **Serviceable** | No (V2-T fuse only) | No | **Yes** | No | **Yes** |
 | **Closed-loop with Zeus** | Likely (VE.Can) | Via GX | Via GX | No | Yes (REC listed) |
-| **Redundancy** | Single pack | 2 packs | 2 packs | 2 packs | Single string |
+| **Redundancy** | Single pack | 2 packs, **1 BMS** | 2 packs, 1 BMS | **4 packs, 4 BMSs** | Single string |
 | **Effort** | Low + cradle | Medium | Medium | **Lowest** | **Highest** |
 
 ---
@@ -159,10 +161,10 @@ Lynx *"is part of the Lynx Distribution System"*, and the datasheet's own worked
 example adds **two Lynx Distributors** and a GX device. Costed as a system rather than
 a box, C is **$667–880 more than B**.
 
-**D — Battle Born.** Simplest and lowest effort, heated, excellent support. But 200 Ah
-is the floor rather than an improvement, there is no pre-disconnect signal, and per-Ah
-it is the most expensive option here. Reasonable only if the management requirement is
-abandoned.
+**D — Battle Born.** Simplest and lowest effort, heated, excellent support, and at
+**four** units it reaches the same 400 Ah as B with four independent BMSs instead of
+one. The costs are the pre-disconnect signal, cell-level visibility, ~$972 plus
+freight, and no local supplier. Fully worked below.
 
 **E — Component build.** Cheapest per amp-hour, best space efficiency, best visibility
 and control, and REC is on the Zeus compatibility list so closed-loop is available.
@@ -203,27 +205,74 @@ already was — **and slower charging is precisely this boat's diagnosed problem
 > sustains. Cheaper than the DC-DC route, and it costs no throughput. See
 > [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.3.
 
-### D — Battle Born: eliminated before the criterion is reached
+### D — Battle Born: viable at four, and priced for the question you'll be asked
 
-The same load-dump exposure applies, but it matters less: at 200 Ah a single 50 A
-converter is 0.25C, so Route B is genuinely viable at ~$150–300 rather than ~$600.
+**"Can't you just use Battle Born?" is a reasonable question and deserves a real
+answer rather than a criterion.** Assessed properly, it comes down to about $1,000
+and a temperature nobody has measured.
 
-**Battle Born is out on capacity instead.** 2 × 100 Ah is **200 Ah nominal, ~160
-usable, against the 220 usable in service today** — a 27% reduction, the same reason
-the single-battery LFP variant was struck from the strategy's track C. And per usable
-amp-hour it is the most expensive option here:
+**Four fit.** An earlier assessment said the golf-cart format was *"around 11 in tall
+and fails the 10 in limit outright."* **That is wrong** — the bank in service today is
+four GC2-format Lifelines at roughly 10.87 in tall. The envelope's 10 in figure is
+nominal, and the wedge means real clearance varies with depth.
 
-| | System | Usable | Per usable Ah |
-|---|---|---|---|
-| Battle Born | ~$2,100–2,300 | 160 | **$13.13–14.38** |
-| Smart BMS build | $3,023.55 | 320 | **$9.45** |
+| | Battle Born GC2 | Lifeline GPL-4CT *(installed)* |
+|---|---|---|
+| Length | 10.31 in | ~10.28 in |
+| Width | **7.28 in** | ~7.06 in |
+| Height | 11.02 in | ~10.87 in |
 
-*(The table's ~$10.75 for Battle Born is per nominal amp-hour. On usable it is
-$13.13–14.38.)*
+Width is the binding dimension, and it compounds: **4 × 7.28 = 29.12 in** against
+4 × 7.06 = 28.24 in for what is installed — roughly an inch more than the present
+bank. The owner assesses that as accommodatable. *(GPL-4CT figures are published
+spec; confirm against the batteries themselves.)*
 
-**It would be out with a perfect BMS and free load-dump protection**, because you
-would be paying more per usable amp-hour to end up with less capacity than you have
-now.
+**At four it matches C3 on capacity — 400 Ah nominal, 320 usable:**
+
+| | 4 × Battle Born BBGC2H | C3 — Smart BMS build |
+|---|---|---|
+| Batteries | $3,996.00 *(4 × $999, list)* | $2,810.62 |
+| BMS | none — internal to each battery | $212.93 |
+| Charger, monitor, regulator | $1,178.21 | $1,178.21 |
+| **System** | **$5,174.21** | **$4,201.76** |
+| **Per usable Ah** | **$16.17** | **$13.13** |
+
+**The gap is $972.45, and that is the floor.** Shipping on ~120 lb of lithium is not
+included, and the bases differ — Victron is Fisheries pricing with an account
+discount, Battle Born is manufacturer list. **Fisheries do not carry Battle Born and
+no local supplier is known**, so freight, lead time and warranty-by-freight all land
+on the Battle Born side.
+
+**What the $972 buys — both real:**
+
+- **Heating**, which removes the **+5 °C charge limit** that is currently the only
+  caveat standing against C3. The compartment "rarely drops below 40 °F" — 4.4 °C, a
+  thinner margin than it reads.
+- **Four independent BMSs.** The spares list calls the single Smart BMS *"the single
+  point of failure… if it fails the house bank is offline, not degraded"* — which is
+  why a $212.93 spare is carried. Four drop-ins degrade instead: lose one and 240
+  usable Ah remain. For offshore that is a different failure mode, not a smaller one.
+
+**What it costs:**
+
+- **No pre-disconnect signal.** Load-dump protection falls back to the permanent
+  lead-acid sink — a one-time wiring decision rather than an ongoing discipline, but
+  still a mitigation where the Smart BMS is architectural.
+- **No cell-level visibility** beyond basic, and no closed-loop path to the WS500.
+- **It fills the compartment.** The Victron pair uses 25.28 of 28 in and 5.98 of ~11
+  in; four Battle Borns use essentially all of both.
+
+> **Verdict: C3 stays, but not by much, and not for the reason previously given.**
+> Battle Born is cheaper to dismiss on paper than in fact. It loses on $972 plus
+> freight to a supplier with no local presence, against one certain benefit
+> (redundancy) and one unverified one (heating). **Measure the compartment's winter
+> low before treating that as settled** — if charging is ever blocked below 5 °C,
+> heating stops being a nice-to-have and becomes the reason the bank doesn't charge in
+> spring.
+
+**At two rather than four** it is straightforwardly out: 200 Ah nominal, ~160 usable
+against the 220 in service, at $13.13–14.38 per usable amp-hour. Less capacity than
+today, for more per amp-hour than any other option.
 
 ---
 

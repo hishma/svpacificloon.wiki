@@ -804,12 +804,14 @@ sealed drop-in protecting itself by opening internal FETs, with no pre-disconnec
 output and limited cell-level visibility — the same objection as the Epoch, with less
 capability. No closed-loop path to either regulator.
 
-*Fit note:* the Group 31-format 100 Ah units (roughly 12.75 × 6.87 × 8.95 in) work well
-— two side by side is about 25.5 in wide, 6.87 in deep, 8.95 in tall, comfortably
-inside the envelope at 200 Ah. Reaching 400 Ah would need a second row in the deeper,
-lower part of the wedge and is unlikely to clear. The golf-cart form factors are around
-11 in tall and fail the 10 in limit outright. So it also caps lower on capacity than the
-Victron options. *Verify dimensions against current models.*
+*Fit note — corrected 2 August 2026.* This previously said the golf-cart form factors
+"fail the 10 in limit outright" at around 11 in tall. **That is wrong**: the bank in
+service is four GC2-format Lifelines at roughly 10.87 in, so the envelope's 10 in
+figure is nominal and the wedge means clearance varies with depth. The **BBGC2H is
+10.31 × 7.28 × 11.02 in**, and four fit — 400 Ah, matching the Victron options rather
+than capping below them. Width is the binding dimension at 4 × 7.28 = 29.12 in against
+28.24 for the present bank. Full costing in
+[Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison).
 
 **Conclusion: it does not win on any axis already articulated.** Relax the
 pre-disconnect requirement and the Epoch beats it on comms, cell data, capacity density

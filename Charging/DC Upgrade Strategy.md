@@ -15,7 +15,7 @@ and detail), [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/B
   more usable capacity, and 220 usable Ah is AGM's ceiling in this compartment
 - **The kit:** 2 × Victron LFP Smart 200 Ah + Smart BMS 12/200 · Wakespeed WS500 ·
   MultiPlus 12/1200/50-16 · BMV-712. Alternator direct to the bank through the BMS
-- **Phase 0, owner-installed, ~$1,000** — WS500, BMV-712, solar, battery platform.
+- **Phase 0, ~$1,000** — WS500, BMV-712, solar, battery platform.
   All of it carries into the conversion unchanged
 - **Phase 0+, optional, ~$815** — bring the MultiPlus forward
 - **Phase 1, ~$4,200–4,500** — batteries, BMS and the inverter/charger
@@ -202,6 +202,17 @@ is worst precisely where this boat lives.
 **Verdict: option 4.** Cheaper over the horizon than every AGM path, 45% more usable
 capacity, and the lowest cost per amp-hour on the board.
 
+**Option 3 is rejected** despite being the cheapest line in the table: a single
+battery gives up **27% of the usable capacity the boat has today**, against a frame
+that expects demand to grow. It is in the table to show what lithium costs at
+today's capacity, not as a candidate.
+
+> **What §6 actually buys is option 4 *plus the monitor and regulator*** — Phase 0
+> takes the BMV-712 and WS500, which option 4 excludes because lithium does not
+> require them. In §2's terms that is the **$4,201.76** row, not $3,468.55. The two
+> figures answer different questions: option 4 is the chemistry decision, and
+> $4,201.76 is the system this plan installs.
+
 ---
 
 ## 3. Why lithium serves the retirement plan specifically
@@ -308,13 +319,13 @@ lithium path, and which phase it belongs to.
 | | |
 |---|---|
 | **Now** | 4 × Lifeline GPL-4CT, 6 V AGM, 440 Ah, 2S2P. Installed May 2022. **Position 3 failing, position 4 damaged** |
-| **Option 2** | Split — run on string A, ~220 Ah (110 usable) |
-| **Option 4** | **2 × Victron LFP Smart 200 Ah = 400 Ah.** Side-mounted, 25.28 × 5.98 in |
+| **Interim** | Split — run on string A, ~220 Ah (110 usable) |
+| **Replacement** | **2 × Victron LFP Smart 200 Ah = 400 Ah** — §2 option 4. Side-mounted, 25.28 × 5.98 in |
 | **Phase** | Split **now**; replace at the conversion |
 
-*Capacity note: 400 Ah LFP with ~80% usable is roughly **320 Ah usable against
-220 Ah** from the current bank at 50% DoD. Nearly a 50% increase in real capacity,
-which addresses "power needs will grow."*
+*Capacity note: 400 Ah LFP at ~80% usable is **320 Ah usable against 220 Ah** from
+the current bank at 50% DoD — a **45%** increase, which is what answers "power needs
+will grow."*
 
 ### 5.2 Start battery
 

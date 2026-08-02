@@ -14,10 +14,9 @@ technical reasoning behind each option is in
   Against it: one 97 lb pack, no redundancy, and pre-disconnect that depends on DVCC
   through a GX. ⚠️ **Whether the BMS publishes charge limits is unconfirmed** — see
   [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry)
-- **D (Battle Born) reaches the same 400 Ah as 4 × 100 Ah batteries, and loses on
-  ~$972 plus freight.** It buys heating and four independent BMSs; it costs the pre-disconnect
-  signal, cell visibility, and a supplier with no local presence. **See the section
-  below before answering "can't you just use Battle Born?"**
+- **D (Battle Born) reaches the same 400 Ah / 320 usable with 4 × 100 Ah batteries,
+  at $972 more in total system cost** plus freight. It buys heating and four
+  independent BMSs; it costs the pre-disconnect signal and cell-level visibility
 - **C (Victron NG + Lynx) costs $667–880 more** for an IP22 BMS, two or three
   modules instead of one, and a tighter fit. Its ingress advantage largely
   evaporated once the BMS ratings were checked
@@ -101,19 +100,19 @@ mine, not quotes. **Get current quotes before deciding anything on price.**
 | | **A — Epoch** | **B — Victron Smart + BMS 12/200** | **C — Victron NG + Lynx NG** | **D — Battle Born** | **E — Component build** |
 |---|---|---|---|---|---|
 | **Configuration** | 1 × **C12460A-A** (V2-T) | 2 × LFP Smart 200 Ah | 2 × NG 200 Ah | **4** × 100 Ah GC2 heated | 4 × prismatic cells + REC BMS |
-| **Capacity** | 460 Ah | 400 Ah | 400 Ah | **400 Ah** | ~300 Ah (cell dependent) |
+| **Capacity — nominal** | 460 Ah | 400 Ah | 400 Ah | 400 Ah | ~300 Ah (cell dependent) |
+| **Capacity — usable** | **368 Ah** | **320 Ah** | **320 Ah** | **320 Ah** | ~240 Ah |
 | **Battery cost** | **$2,599.00** | **$1,405.31 ea** | **$1,334.93 ea** | **$999 ea** | ~$500–800 total |
 | **BMS cost** | Included | **$212.93** | **$808.20** (Lynx NG 500 A) | Included | ~$500–700 |
 | **Other components** | Cradle fabrication | Fusing | **1–2 Lynx Distributors @ $212.93** | — | Contactor, Class-T, enclosure, heating |
 | **System total** | **$2,599** + cradle | **$3,023.55** | **$3,691–3,904** | **$3,996** *(+ freight)* | **~$1,500–2,200** *(est.)* |
-| **Per amp-hour** | **$5.65** | **$7.56** | $9.23–9.76 | $9.99 | ~$5–7 |
+| **Per usable Ah — battery + BMS** | **$7.06** | **$9.45** | $11.53–12.20 | $12.49 | ~$6.25–9.17 |
 | **Fits envelope?** | Side-mounted only, cradle required | **Yes — excellent**, 5.98 in high on sides | Yes, tight at 26.9 in wide | Yes, easily | Yes — best space efficiency |
 | **Heated** | **Yes** | No | No | Yes | Add yourself |
 | **Pre-disconnect signal** | ⚠️ **See below — the "No" is probably wrong** | **Yes** | **Yes** | **No** | **Yes** |
 | **Cell-level visibility** | Bluetooth | Bluetooth | Bluetooth + integrated shunt | No | Full |
 | **Ingress protection** | IP67 | **IP22** | IP65 | Not rated | Enclosure dependent |
 | **Serviceable** | **Class T user-serviceable** on the -A | No | **Yes** | No | **Yes** |
-| **Closed-loop with Zeus** | Likely (VE.Can) | Via GX | Via GX | No | Yes (REC listed) |
 | **Redundancy** | Single pack | 2 packs, **1 BMS** | 2 packs, 1 BMS | **4 packs, 4 BMSs** | Single string |
 | **Effort** | Low + cradle | Medium | Medium | **Lowest** | **Highest** |
 
@@ -163,7 +162,7 @@ a box, C is **$667–880 more than B**.
 **D — Battle Born.** Simplest and lowest effort, heated, excellent support, and at
 **four** units it reaches the same 400 Ah as B with four independent BMSs instead of
 one. The costs are the pre-disconnect signal, cell-level visibility, ~$972 plus
-freight, and no local supplier. Fully worked below.
+freight, and a supplier not yet sourced locally. Fully worked below.
 
 **E — Component build.** Cheapest per amp-hour, best space efficiency, best visibility
 and control, and REC is on the Zeus compatibility list so closed-loop is available.
@@ -243,9 +242,10 @@ allow it at that height; the profile is still unmeasured.
 > instead of choreography** — a judgement about how the system should fail, not about
 > money.
 
-### D — Battle Born: 4 × 100 Ah gives 400 Ah, and answers "can't you just use Battle Born?"
+### D — Battle Born: 4 × 100 Ah for 400 Ah / 320 usable
 
-**It comes down to about $1,000 and a temperature nobody has measured.**
+**It comes down to about $1,000 in total system cost and a temperature nobody has
+measured.**
 
 **Four fit.** The bank in service is four GC2-format Lifelines at roughly 10.87 in
 tall, so the envelope's 10 in figure is nominal and the wedge means real clearance
@@ -274,9 +274,9 @@ spec; confirm against the batteries themselves.)*
 
 **The gap is $972.45, and that is the floor.** Shipping on ~120 lb of lithium is not
 included, and the bases differ — Victron is Fisheries pricing with an account
-discount, Battle Born is manufacturer list. **Fisheries do not carry Battle Born and
-no local supplier is known**, so freight, lead time and warranty-by-freight all land
-on the Battle Born side.
+discount, Battle Born is manufacturer list. **Fisheries do not carry them and no
+local source has been identified yet** — if one can be found, freight and
+warranty-by-freight drop away and the gap narrows.
 
 **What the $972 buys — both real:**
 
@@ -299,7 +299,7 @@ on the Battle Born side.
 
 > **Verdict: B stays, but not by much.** Battle Born is cheaper to dismiss on paper
 > than in fact. It loses on $972 plus
-> freight to a supplier with no local presence, against one certain benefit
+> freight, against one certain benefit
 > (redundancy) and one unverified one (heating). **Measure the compartment's winter
 > low before treating that as settled** — if charging is ever blocked below 5 °C,
 > heating stops being a nice-to-have and becomes the reason the bank doesn't charge in
@@ -428,20 +428,4 @@ primary problem, and a dry locker with sound plumbing above it may never see wat
 
 1. Daily amp-hour consumption from the Xantrex
 2. Clear height at 12 in of depth, and narrowest hatch dimension
-3. ~~MS2012 inverter software revision~~ — **ANSWERED 30 July 2026: Rev 1.8.**
-   That is below Level 1 on the MS2012 compatibility table (L1 needs ≥ Rev 2.6),
-   so the `Custom` battery type is unavailable and **the LFP voltages
-   (14.2 / 13.5 V) cannot be set on this inverter/charger.**
-
-   > **Budget consequence: the MS2012 does not carry over.** Every option below
-   > now also needs either a replacement inverter/charger, or — more likely given
-   > the location has no room to grow — **unbundling into a separate shore charger
-   > and a small inverter.** That cost is not in the table below and should be
-   > added before comparing totals.
-
-   *One email before treating it as final: ask Sensata whether Rev 1.8 can be
-   upgraded (MS §3.10). Expect factory service or no.*
-4. A real quote on the Smart BMS 12/200 — the least certain figure in the table
-5. Written confirmation from the chosen vendor on side mounting, if applicable
-6. Confirmation from ARCO and the battery maker that their CAN implementations
-   actually interoperate
+3. Written confirmation from the chosen vendor on side mounting, if applicable

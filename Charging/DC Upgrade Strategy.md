@@ -10,8 +10,9 @@ and detail), [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/B
 
 ## TL;DR
 
-- **Split the bank now, convert to lithium off-season. Do not buy AGM** — it would
-  be all four batteries spent on a chemistry to be abandoned within a year or two
+- **Split the bank now, convert to lithium off-season. Do not buy AGM** — costed in
+  §2: two AGM banks over ten years cost **more** than one lithium bank carrying 45%
+  more usable capacity, and 220 usable Ah is AGM's ceiling in this compartment
 - **The kit:** 2 × Victron LFP Smart 200 Ah + Smart BMS 12/200 · Wakespeed WS500 ·
   MultiPlus 12/1200/50-16 · BMV-712. Alternator direct to the bank through the BMS
 - **Phase 0, owner-installed, ~$1,000** — WS500, BMV-712, solar, battery platform.
@@ -420,9 +421,11 @@ point.*
 > ❌ **No battery temperature sensor.** LFP wants compensation *off* and the BMS
 > handles over-temperature; fitting one would reintroduce what you don't want.
 
-**Why not now:** the charging deficiency on a split bank is already fixed, the
-3c/3d choice benefits from Friday's reading, and a mid-season swap costs downtime
-during booked trips. See the cost sheet's timing note.
+**Why not now:** the charging deficiency on a split bank is already fixed, and a
+mid-season swap costs downtime during booked trips. The 31 July reading that the
+3c/3d choice was waiting on is in — the `Batt AmpHrs` change took effect, absorption
+now runs 180 minutes ([Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) Session 2) — so the MS2012 is
+adequate meanwhile and there is no reason to rush. See the cost sheet's timing note.
 
 > ### The case is broader than "it can't do LFP"
 >
@@ -620,7 +623,8 @@ terminal protection.*
 
 | | Task | Why now |
 |---|---|---|
-| ⬜ | **Finish the diagnosis** — Friday's readings, weekend consumption log | Gates everything below |
+| ✅ | **Diagnostic readings** — 30 July, 31 July and 1 August ([Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions)) | Done. `Batt AmpHrs` confirmed at 180 min; tail current 1.5 A |
+| ⬜ | **Consumption log** | **Still the top blocking item** for sizing anything |
 | ⬜ | **Split the bank** — isolate string B (§9.1) | Stops the damage to position 4 |
 | ⬜ | **Install the solar** — everything is bought | Chemistry-agnostic, and the only tail-current-capable source |
 | ⭐ | **Install the Wakespeed WS500** | **Fixes the alternator side of §1.** Carries to lithium with a DIP-switch change — no rework |
@@ -672,8 +676,8 @@ that reverses, and it is one wire — or superseded entirely by the WS500.*
 
 ### Phase 0+ — an option: bring the inverter/charger forward
 
-*Not the base plan. A defensible variant, and Friday's reading may make it the
-obvious one.*
+*Not the base plan, and the 31 July reading did not force it — see the urgency note
+below. A defensible variant on its own merits.*
 
 **Move the MultiPlus, DMC and Cerbo into Phase 0, owner-installed.** They are not
 lithium-specific, so no insurance trigger, and the case rests on four things:
@@ -731,10 +735,12 @@ opportunistically. Allow 4–6 hours.
 > vents, and where the extra 2.23 in is taken from — can be settled when the
 > cardboard template goes up, before ordering.
 
-⚠️ **Friday may also decide the urgency.** If the `Batt AmpHrs` change **did not
-take effect** — absorption still ending near 90 minutes — the MS2012 is inadequate
-even for a 220 Ah string and this stops being optional. **Know that before
-ordering.**
+✅ **The urgency question is answered.** The `Batt AmpHrs` change **did** take
+effect — absorption confirmed at **180 minutes, exactly** on 31 July, with tail
+current tapering to 1.5 A ([Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) Session 2). The MS2012 is
+therefore adequate for a 220 Ah string in the interim, and **Phase 0+ stays
+optional.** The 12.8 V absorption skip is unaffected by this and remains the reason
+the MultiPlus is eventually required.
 
 ### Phase 1 — off-season, hired *(the lithium conversion)*
 
@@ -805,20 +811,23 @@ needs discovering with an electrician on the clock.
 
 ### Deliberately not doing
 
-- **Option 3 — a new AGM bank.** All four batteries, on a chemistry to be
-  abandoned within 1–2 years
-- **Option 1 — nothing.** Position 4 degrades on every cycle
+- **A new AGM bank.** Costed in §2: two banks over ten years come to more than one
+  lithium bank carrying 45% more usable capacity
+- **Leaving the bank assembled.** Position 4 degrades on every cycle
 - **Buying the MultiPlus mid-season.** No charging deficiency remains on a split
-  bank, and the decision improves with Friday's data
+  bank, and the 31 July reading confirmed the MS2012 is adequate in the interim
 
 ---
 
 ## 7. What still gates each phase
 
 **Phase 0:**
-- Friday's tail-current reading — is string A worth keeping, and did the
-  `Batt AmpHrs` change take effect?
-- Weekend consumption log — **the top blocking item for sizing anything**
+- ✅ `Batt AmpHrs` — took effect, 180 minutes confirmed exact (31 July)
+- ✅ Tail current — 1.5 A on the assembled bank, below the 2.2 A criterion for 440 Ah
+- ⬜ **Is string A worth keeping?** Not yet answerable — it needs the split, then a
+  rest, then equalization. Its spread is a healthy 0.10 V so far
+  ([Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) Session 3)
+- ⬜ Consumption log — **the top blocking item for sizing anything**
 
 **Phase 1:**
 - ⬜ **Compartment height profile** at 8, 10, 12 and 14 in of depth. Still

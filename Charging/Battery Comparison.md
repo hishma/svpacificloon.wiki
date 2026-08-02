@@ -9,24 +9,19 @@ technical reasoning behind each option is in
 **Option B wins: 2 × Victron LFP Smart 200 Ah + Smart BMS 12/200 — $3,023.55 for
 400 Ah.**
 
-- **A (Epoch) is no longer eliminated by the criterion, and it is cheaper than B.**
-  Two models — **C12460A** and **C12460A-A** — differing only by a user-serviceable
-  Class T fuse and cycle life. At $2,599 the -A is **$424.55 below C3 with 15% more
-  usable capacity**. It loses on failure mode: one 97 lb pack, no redundancy, and
-  protection that depends on DVCC. ⚠️ **The table's "no pre-disconnect signal" is
-  probably wrong** — both models advertise Victron BMS CAN and GX integration
-- **D (Battle Born) is viable at four, and loses on ~$972 plus freight** — not on
-  the criterion. Four GC2s do fit, contrary to an earlier assessment, giving the same
-  400 Ah as B. It buys heating and four independent BMSs; it costs the pre-disconnect
+- **A (Epoch C12460A-A) is the cheapest system with the most capacity, and loses on
+  failure mode.** At $2,599 it is **$424.55 below B with 15% more usable capacity**.
+  Against it: one 97 lb pack, no redundancy, and pre-disconnect that depends on DVCC
+  through a GX. ⚠️ **Whether the BMS publishes charge limits is unconfirmed** — see
+  [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry)
+- **D (Battle Born) reaches the same 400 Ah at four units, and loses on ~$972 plus
+  freight.** It buys heating and four independent BMSs; it costs the pre-disconnect
   signal, cell visibility, and a supplier with no local presence. **See the section
   below before answering "can't you just use Battle Born?"**
 - **C (Victron NG + Lynx) costs $667–880 more** for an IP22 BMS, two or three
   modules instead of one, and a tighter fit. Its ingress advantage largely
   evaporated once the BMS ratings were checked
 - **E (component build)** is cheapest per amp-hour but is a project
-- **Two earlier conclusions were wrong and are corrected below:** ingress was not
-  "the strongest argument for C", and both BMS price estimates were roughly double
-  reality
 
 **Still open before ordering:** daily consumption, and the compartment height
 profile.
@@ -155,12 +150,12 @@ removable cover for service, an integrated shunt giving true SOC, native VE.Can 
 **NMEA 2000**, a built-in contactor usable as the main system switch, and a pre-charge
 circuit that removes the need for external pre-charging on the inverter.
 
-*Corrected 30 July 2026:* the Lynx is **not** mandatory in the strict sense — the NG
+The Lynx is **not** mandatory in the strict sense — the NG
 line also works with **smallBMS NG** and **VE.Bus BMS NG**. But neither has a system
 connection or an alternator port, so for Route A the Lynx is the practical choice.
 Both alternatives are **IP20**; the Lynx is **IP22**.
 
-Real pricing came in well under the earlier ~$1,561 estimate at **$808.20** — but the
+Real pricing is **$808.20** — but the
 Lynx *"is part of the Lynx Distribution System"*, and the datasheet's own worked
 example adds **two Lynx Distributors** and a GX device. Costed as a system rather than
 a box, C is **$667–880 more than B**.
@@ -182,36 +177,32 @@ cell sourcing risk and possible questions from a surveyor or insurer.
 **A and D are out — but for different reasons, and neither is simply "the criterion
 said so".**
 
-### A — Epoch: two models, and the elimination needs revisiting
+### A — Epoch: cheapest system, most capacity, single point of failure
 
-**There are two, and they are nearly the same battery.**
+**The model is the C12460A-A** (Elite Series V2-T), $2,599. An older **C12460A**
+(Elite V2) exists at 3,500 cycles with a non-serviceable internal fuse; the -A is
+preferred on both counts, and its only regressions — 210 A charge against 230 A, and
+a 14.52 V ceiling against 14.6 V — are irrelevant against an alternator delivering
+80–95 A.
 
-| | **C12460A** (Elite V2) | **C12460A-A** (Elite V2-T) |
-|---|---|---|
-| Capacity · size · weight | 460 Ah · 20.86 × 8.65 × 12.06 in · 97 lb | **identical** |
-| Self-heating · IP67 · warranty | Yes · Yes · 11 yr | Yes · Yes · 11 yr |
-| CAN | 500 kbit/s Victron comms, **BMS CAN + GX integration** | 500 kbit/s, **DVCC compatible** |
-| Cycles | 3,500+ | **4,000+** |
-| Internal fuse | 400 A, UL60691, internal | **400 A Class T, user-serviceable** |
-| Max cont. charge | 230 A | 210 A |
-| Charge V / BMS cutoff | 14.6 V | 14.52 V |
-| Price | not recorded | **$2,599.00** |
+| | C12460A-A |
+|---|---|
+| Capacity | 460 Ah · 368 usable |
+| Dimensions · weight | 20.86 × 8.65 × 12.06 in · 97.55 lb |
+| Cycles · warranty | 4,000+ · 11 year |
+| Protection | Self-heating · IP67 · 400 A user-serviceable Class T |
+| Comms | Bluetooth · CAN-bus 500 kbit/s · DVCC compatible |
 
-**The -T is a fuse and cycle-life revision, not a new architecture.** Its substantive
-gain is that the Class T becomes user-serviceable, which answers the "serviceable:
-No" objection in the table above.
-
-> ⚠️ **The pre-disconnect verdict looks wrong, and it was the sole reason for
-> elimination.** The table marks Epoch "No" while separately crediting it with
-> "Closed-loop with Zeus: likely (VE.Can)" — those contradict. The *original* V2
-> already advertises **BMS CAN + GX integration** over 500 kbit/s Victron comms, and
-> the -A states **DVCC** explicitly. A battery publishing charge and discharge limits
-> to a GX **is** the pre-disconnect mechanism.
+> ⚠️ **Pre-disconnect capability is unconfirmed, and it is the criterion that decides
+> this option.** The spec sheet says "DVCC compatible", which does not distinguish the
+> two cases that matter: a battery publishing charge and discharge *limits* to a GX
+> **is** a pre-disconnect mechanism; one that only reports state of charge and alarms
+> is not.
 >
-> **Open question — drafted and ready to send:** does the V2 publish *charge-current
-> limits* (true DVCC), or only report SOC and alarms? The -A says DVCC; the V2 does
-> not use the word. The criterion turns on exactly that. See
-> [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry).
+> **Question drafted and ready to send:**
+> [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry). Until it
+> is answered, treat this option as capable-but-unverified rather than as either
+> qualified or excluded.
 
 **Costed at the -A's real price, it is cheaper than C3 as a system:**
 
@@ -225,9 +216,8 @@ No" objection in the table above.
 | Usable | **368 Ah** | 320 Ah |
 | **Per usable Ah** | **$10.26** | $13.13 |
 
-**$424.55 cheaper with 15% more usable capacity** — and the earlier "~$1,790 (est.)"
-was 31% below the real price, so the old figure flattered it in a way the true one
-does not need to.
+**$424.55 cheaper with 15% more usable capacity**, at a real quoted price rather
+than an estimate.
 
 **Three things stand against it, and they are not small.**
 
@@ -251,22 +241,19 @@ remains unique to it.
 deep against an 11 in nominal** compartment, plus a fabricated cradle. The wedge may
 allow it at that height; the profile is still unmeasured.
 
-> **Verdict: genuinely contested, and no longer eliminated by criterion.** It wins on
-> cost, capacity and ingress; it loses on failure mode and on depending for its
-> protection on the software layer these guidelines were written to avoid. **C3 is
-> $425 more for two packs instead of one and hardware protection instead of
-> choreography** — a judgement about how the system should fail, not about money.
+> **Verdict: contested.** It wins on cost, capacity and ingress; it loses on failure
+> mode, and its protection depends on the software layer these guidelines were written
+> to avoid. **B is $425 more for two packs instead of one and hardware protection
+> instead of choreography** — a judgement about how the system should fail, not about
+> money.
 
-### D — Battle Born: viable at four, and priced for the question you'll be asked
+### D — Battle Born: 400 Ah at four units, and the answer to "can't you just use Battle Born?"
 
-**"Can't you just use Battle Born?" is a reasonable question and deserves a real
-answer rather than a criterion.** Assessed properly, it comes down to about $1,000
-and a temperature nobody has measured.
+**It comes down to about $1,000 and a temperature nobody has measured.**
 
-**Four fit.** An earlier assessment said the golf-cart format was *"around 11 in tall
-and fails the 10 in limit outright."* **That is wrong** — the bank in service today is
-four GC2-format Lifelines at roughly 10.87 in tall. The envelope's 10 in figure is
-nominal, and the wedge means real clearance varies with depth.
+**Four fit.** The bank in service is four GC2-format Lifelines at roughly 10.87 in
+tall, so the envelope's 10 in figure is nominal and the wedge means real clearance
+varies with depth.
 
 | | Battle Born GC2 | Lifeline GPL-4CT *(installed)* |
 |---|---|---|
@@ -314,8 +301,8 @@ on the Battle Born side.
 - **It fills the compartment.** The Victron pair uses 25.28 of 28 in and 5.98 of ~11
   in; four Battle Borns use essentially all of both.
 
-> **Verdict: C3 stays, but not by much, and not for the reason previously given.**
-> Battle Born is cheaper to dismiss on paper than in fact. It loses on $972 plus
+> **Verdict: B stays, but not by much.** Battle Born is cheaper to dismiss on paper
+> than in fact. It loses on $972 plus
 > freight to a supplier with no local presence, against one certain benefit
 > (redundancy) and one unverified one (heating). **Measure the compartment's winter
 > low before treating that as settled** — if charging is ever blocked below 5 °C,
@@ -356,13 +343,9 @@ in this folder. `Lynx Smart BMS NG — M10` confirmed as the correct variant.*
 | **Fit in the locker** | Side-mounted, **25.28 in × 5.98 in high** — generous | **26.86 in wide × 9.25 in tall** — tight on both axes |
 | **Maturity** | Established | Newer, some certifications listed as pending |
 
-**Two corrections to earlier revisions of this document:**
-
-1. **Ingress was called "the strongest remaining argument for C over B."** It is not.
-   The Smart BMS 12/200 is IP65 and the Lynx Smart BMS NG is IP22 — and the NG line's
-   alternative BMSes (smallBMS NG, VE.Bus BMS NG) are IP20. Neither option yields a
-   sealed system.
-2. **An intermediate revision claimed C's alternator handling was weaker.** Withdrawn.
+**Ingress does not favour C.** The Smart BMS 12/200 is IP65 and the Lynx Smart BMS NG
+is IP22 — and the NG line's alternative BMSes (smallBMS NG, VE.Bus BMS NG) are IP20.
+Neither option yields a sealed system.
    The Lynx's relay commanding the regulator *before* the contactor opens is precisely
    the pre-disconnect signal §12.4 asks for, and with a WS500 or Zeus — both of which
    accept a discrete disable input — it is a documented path. **B's advantage is
@@ -422,9 +405,8 @@ are:
 | **B** | LFP Smart — **IP22** | Smart BMS 12/200 — **IP65** |
 | **C** | NG — **IP65** | **Lynx Smart BMS — IP22** |
 
-**Neither option is a sealed system.** Earlier revisions called ingress "the strongest
-remaining argument for C over B." It is not — Option C's mandatory BMS is a step
-*down* from what Option B uses.
+**Neither option is a sealed system**, and C's mandatory BMS is a step *down* on
+ingress from what B uses.
 
 **The asymmetry still tilts slightly to C**, because batteries must sit low in the
 compartment where water arrives first, while a BMS can in principle be mounted higher.

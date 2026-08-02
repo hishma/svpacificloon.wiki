@@ -9,9 +9,12 @@ technical reasoning behind each option is in
 **Option B wins: 2 × Victron LFP Smart 200 Ah + Smart BMS 12/200 — $3,023.55 for
 400 Ah.**
 
-- **A (Epoch) is out on cost and charge rate, not just the criterion.** Protecting
-  a signal-less pack means either a mitigation its own dealer warns about, or a
-  DC-DC that throttles the charge path — see below
+- **A (Epoch) is no longer eliminated by the criterion, and it is cheaper than B.**
+  Two models — **C12460A** and **C12460A-A** — differing only by a user-serviceable
+  Class T fuse and cycle life. At $2,599 the -A is **$424.55 below C3 with 15% more
+  usable capacity**. It loses on failure mode: one 97 lb pack, no redundancy, and
+  protection that depends on DVCC. ⚠️ **The table's "no pre-disconnect signal" is
+  probably wrong** — both models advertise Victron BMS CAN and GX integration
 - **D (Battle Born) is viable at four, and loses on ~$972 plus freight** — not on
   the criterion. Four GC2s do fit, contrary to an earlier assessment, giving the same
   400 Ah as B. It buys heating and four independent BMSs; it costs the pre-disconnect
@@ -102,19 +105,19 @@ mine, not quotes. **Get current quotes before deciding anything on price.**
 
 | | **A — Epoch** | **B — Victron Smart + BMS 12/200** | **C — Victron NG + Lynx NG** | **D — Battle Born** | **E — Component build** |
 |---|---|---|---|---|---|
-| **Configuration** | 1 × C12460A V2-T | 2 × LFP Smart 200 Ah | 2 × NG 200 Ah | **4** × 100 Ah GC2 heated | 4 × prismatic cells + REC BMS |
+| **Configuration** | 1 × **C12460A-A** (V2-T) | 2 × LFP Smart 200 Ah | 2 × NG 200 Ah | **4** × 100 Ah GC2 heated | 4 × prismatic cells + REC BMS |
 | **Capacity** | 460 Ah | 400 Ah | 400 Ah | **400 Ah** | ~300 Ah (cell dependent) |
-| **Battery cost** | ~$1,790 | **$1,405.31 ea** | **$1,334.93 ea** | **$999 ea** | ~$500–800 total |
+| **Battery cost** | **$2,599.00** | **$1,405.31 ea** | **$1,334.93 ea** | **$999 ea** | ~$500–800 total |
 | **BMS cost** | Included | **$212.93** | **$808.20** (Lynx NG 500 A) | Included | ~$500–700 |
 | **Other components** | Cradle fabrication | Fusing | **1–2 Lynx Distributors @ $212.93** | — | Contactor, Class-T, enclosure, heating |
-| **System total** | **~$1,800–2,100** *(est.)* | **$3,023.55** | **$3,691–3,904** | **$3,996** *(+ freight)* | **~$1,500–2,200** *(est.)* |
-| **Per amp-hour** | ~$4.13 | **$7.56** | $9.23–9.76 | $9.99 | ~$5–7 |
+| **System total** | **$2,599** + cradle | **$3,023.55** | **$3,691–3,904** | **$3,996** *(+ freight)* | **~$1,500–2,200** *(est.)* |
+| **Per amp-hour** | **$5.65** | **$7.56** | $9.23–9.76 | $9.99 | ~$5–7 |
 | **Fits envelope?** | Side-mounted only, cradle required | **Yes — excellent**, 5.98 in high on sides | Yes, tight at 26.9 in wide | Yes, easily | Yes — best space efficiency |
 | **Heated** | **Yes** | No | No | Yes | Add yourself |
-| **Pre-disconnect signal** | **No** | **Yes** | **Yes** | **No** | **Yes** |
+| **Pre-disconnect signal** | ⚠️ **See below — the "No" is probably wrong** | **Yes** | **Yes** | **No** | **Yes** |
 | **Cell-level visibility** | Bluetooth | Bluetooth | Bluetooth + integrated shunt | No | Full |
 | **Ingress protection** | IP67 | **IP22** | IP65 | Not rated | Enclosure dependent |
-| **Serviceable** | No (V2-T fuse only) | No | **Yes** | No | **Yes** |
+| **Serviceable** | **Class T user-serviceable** on the -A | No | **Yes** | No | **Yes** |
 | **Closed-loop with Zeus** | Likely (VE.Can) | Via GX | Via GX | No | Yes (REC listed) |
 | **Redundancy** | Single pack | 2 packs, **1 BMS** | 2 packs, 1 BMS | **4 packs, 4 BMSs** | Single string |
 | **Effort** | Low + cradle | Medium | Medium | **Lowest** | **Highest** |
@@ -123,10 +126,11 @@ mine, not quotes. **Get current quotes before deciding anything on price.**
 
 ## What the money actually buys
 
-**A — Epoch.** Cheapest route to large capacity, and the only single-box option that
-is both heated and high-capacity. The cost is architectural: no pre-disconnect signal,
-sealed and unserviceable, and it needs a fabricated cradle because it only fits on its
-side.
+**A — Epoch.** Cheapest route to large capacity, the only single-box option that is
+both heated and high-capacity, and — at the real price of $2,599 for the **-A** — a
+cheaper system than B. The cost is architectural: a single pack with no redundancy,
+pre-disconnect that depends on DVCC through a GX, and a fabricated cradle because it
+only fits on its side. Fully worked below, including the two model variants.
 
 ⚠️ **Important caveat found in dealer guidance:** at least one Epoch dealer advises
 setting maximum charge voltage to **13.8–13.9 V rather than 14.2 V**, specifically to
@@ -178,32 +182,79 @@ cell sourcing risk and possible questions from a surveyor or insurer.
 **A and D are out — but for different reasons, and neither is simply "the criterion
 said so".**
 
-### A — Epoch: the capacity advantage is unreachable
+### A — Epoch: two models, and the elimination needs revisiting
 
-A sealed drop-in has no alternator port, so load-dump protection has to come from
-somewhere else. There are only two places:
+**There are two, and they are nearly the same battery.**
 
-| | Protection | Cost | Consequence |
-|---|---|---|---|
-| **Permanent lead-acid sink** | mitigation — start battery wired non-switchably to the alternator bus | ~$0 | Works only while nobody switches that battery away. **Epoch's own dealer advises capping charge at 13.8–13.9 V** *because* disconnection during direct alternator charging risks harmful spikes — which is them describing this exposure |
-| **DC-DC in front of the pack** | avoidance — alternator never sees the bank | **~$600** | At 460 Ah a single 50 A unit is ~9 hours from empty, so two are needed |
-
-**And that is what kills it.** The Epoch is chosen *for* capacity, and the safe way
-to charge it throttles the path that fills it. Replacing 200 Ah:
-
-| Charge path | Rate | Engine hours |
+| | **C12460A** (Elite V2) | **C12460A-A** (Elite V2-T) |
 |---|---|---|
-| Alternator direct — Smart BMS build | 80–95 A | **~2.2 h** |
-| One 50 A DC-DC | 50 A | ~4.0 h |
-| Two 50 A DC-DCs, ~$600 | 100 A | ~2.0 h |
+| Capacity · size · weight | 460 Ah · 20.86 × 8.65 × 12.06 in · 97 lb | **identical** |
+| Self-heating · IP67 · warranty | Yes · Yes · 11 yr | Yes · Yes · 11 yr |
+| CAN | 500 kbit/s Victron comms, **BMS CAN + GX integration** | 500 kbit/s, **DVCC compatible** |
+| Cycles | 3,500+ | **4,000+** |
+| Internal fuse | 400 A, UL60691, internal | **400 A Class T, user-serviceable** |
+| Max cont. charge | 230 A | 210 A |
+| Charge V / BMS cutoff | 14.6 V | 14.52 V |
+| Price | not recorded | **$2,599.00** |
 
-So it is double the engine hours, or ~$600 to arrive back where the alternator
-already was — **and slower charging is precisely this boat's diagnosed problem.**
+**The -T is a fuse and cycle-life revision, not a new architecture.** Its substantive
+gain is that the Class T becomes user-serviceable, which answers the "serviceable:
+No" objection in the table above.
 
-> **The Smart BMS 12/200 does the same job for $212.93**, structurally rather than by
-> discipline, with a 100 A ceiling that sits above the 80–95 A this alternator
-> sustains. Cheaper than the DC-DC route, and it costs no throughput. See
-> [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.3.
+> ⚠️ **The pre-disconnect verdict looks wrong, and it was the sole reason for
+> elimination.** The table marks Epoch "No" while separately crediting it with
+> "Closed-loop with Zeus: likely (VE.Can)" — those contradict. The *original* V2
+> already advertises **BMS CAN + GX integration** over 500 kbit/s Victron comms, and
+> the -A states **DVCC** explicitly. A battery publishing charge and discharge limits
+> to a GX **is** the pre-disconnect mechanism.
+>
+> **Open question, and it is an email to Epoch rather than a document edit:** does the
+> V2 publish *charge-current limits* (true DVCC), or only report SOC and alarms? The
+> -A says DVCC; the V2 does not use the word. The criterion turns on exactly that.
+
+**Costed at the -A's real price, it is cheaper than C3 as a system:**
+
+| | Epoch C12460A-A | C3 — Smart BMS build |
+|---|---|---|
+| Battery | $2,599.00 | $2,810.62 |
+| BMS | **included** | $212.93 |
+| Class T fuse | **included**, 400 A user-serviceable | $130.43 *(Phase 1 BOM)* |
+| Charger, monitor, regulator | $1,178.21 | $1,178.21 |
+| **System** | **$3,777.21** | **$4,201.76** |
+| Usable | **368 Ah** | 320 Ah |
+| **Per usable Ah** | **$10.26** | $13.13 |
+
+**$424.55 cheaper with 15% more usable capacity** — and the earlier "~$1,790 (est.)"
+was 31% below the real price, so the old figure flattered it in a way the true one
+does not need to.
+
+**Three things stand against it, and they are not small.**
+
+**Single pack, 97 lb.** 460 Ah in one box with no redundancy. One failure takes the
+entire house bank rather than degrading it — the exact opposite of the argument that
+makes four Battle Borns interesting, and the strongest reason to hesitate.
+
+**DVCC is the architecture the guidelines reject.** Its pre-disconnect capability is
+CAN choreography through a GX — the same thing that lost the Lynx NG build the §4
+comparison on complexity grounds. It also makes the **Cerbo mandatory** rather than a
+discretionary box.
+
+**The alternator is not covered.** DVCC commands Victron sources; the WS500 is not
+one, and no discrete output appears in the installation manual. §9.4 puts it on the
+installer: *"The charging system must remain stable and safe if the
+battery-management system reduces current or disconnects the battery from charging."*
+So the permanent lead-acid sink stays required — the Smart BMS's architectural answer
+remains unique to it.
+
+**Fit is unverified.** Side-mounted it is 8.65 in tall, comfortable — but **12.06 in
+deep against an 11 in nominal** compartment, plus a fabricated cradle. The wedge may
+allow it at that height; the profile is still unmeasured.
+
+> **Verdict: genuinely contested, and no longer eliminated by criterion.** It wins on
+> cost, capacity and ingress; it loses on failure mode and on depending for its
+> protection on the software layer these guidelines were written to avoid. **C3 is
+> $425 more for two packs instead of one and hardware protection instead of
+> choreography** — a judgement about how the system should fail, not about money.
 
 ### D — Battle Born: viable at four, and priced for the question you'll be asked
 

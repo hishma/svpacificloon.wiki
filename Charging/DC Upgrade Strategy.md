@@ -65,10 +65,15 @@ tolerates the boat's actual usage rather than the one that depends on correcting
 exists. Then long-distance cruising: days at sail or anchor, limited shore power,
 limited solar, and **less motoring than now**.
 
-> **Out of scope in this document: labour, ABYC compliance, and scheduling.** Every
-> figure here is hardware. Who does the work, what the insurer and ABYC require, and
-> when it can happen are tracked separately — they change the cost and the calendar,
-> not the choice of components.
+> **Out of scope here: labour, ABYC compliance, and scheduling.** Every figure is
+> hardware, which keeps the options comparable. They are tracked separately — but
+> not because they are independent. ABYC requirements could dictate fusing, cabling
+> or mounting; who does the work could rule a configuration in or out; and prices and
+> availability move.
+>
+> **Read the figures as a basis for choosing a direction, not as a quote.** They are
+> good enough to decide between AGM and lithium, and they will change as the work is
+> specified and done.
 
 ### The guidelines, and what each one decides
 

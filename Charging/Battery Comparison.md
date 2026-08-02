@@ -97,32 +97,45 @@ mine, not quotes. **Get current quotes before deciding anything on price.**
 
 ## The comparison
 
-| | **A — Epoch** | **B — Victron Smart + BMS 12/200** | **C — Victron NG + Lynx NG** | **D — Battle Born** | **E — Component build** |
+*At a glance. Full specifications, space required and assessment for each are in
+**The options** below — this table does not repeat them.*
+
+| | **A — Epoch** | **B — Victron Smart** ⭐ | **C — Victron NG + Lynx** | **D — Battle Born** | **E — Component build** |
 |---|---|---|---|---|---|
-| **Configuration** | 1 × **C12460A-A** (V2-T) | 2 × LFP Smart 200 Ah | 2 × NG 200 Ah | **4** × 100 Ah GC2 heated | 4 × prismatic cells + REC BMS |
-| **Capacity — nominal** | 460 Ah | 400 Ah | 400 Ah | 400 Ah | ~300 Ah (cell dependent) |
-| **Capacity — usable** | **368 Ah** | **320 Ah** | **320 Ah** | **320 Ah** | ~240 Ah |
-| **Battery cost** | **$2,599.00** | **$1,405.31 ea** | **$1,334.93 ea** | **$999 ea** | ~$500–800 total |
-| **BMS cost** | Included | **$212.93** | **$808.20** (Lynx NG 500 A) | Included | ~$500–700 |
-| **Other components** | Cradle fabrication | Fusing | **1–2 Lynx Distributors @ $212.93** | — | Contactor, Class-T, enclosure, heating |
-| **System total** | **$2,599** + cradle | **$3,023.55** | **$3,691–3,904** | **$3,996** *(+ freight)* | **~$1,500–2,200** *(est.)* |
-| **Per usable Ah — battery + BMS** | **$7.06** | **$9.45** | $11.53–12.20 | $12.49 | ~$6.25–9.17 |
-| **Fits envelope?** | Side-mounted only, cradle required | **Yes — excellent**, 5.98 in high on sides | Yes, tight at 26.9 in wide | Yes, easily | Yes — best space efficiency |
-| **Heated** | **Yes** | No | No | Yes | Add yourself |
-| **Pre-disconnect signal** | ⚠️ **See below — the "No" is probably wrong** | **Yes** | **Yes** | **No** | **Yes** |
-| **Cell-level visibility** | Bluetooth | Bluetooth | Bluetooth + integrated shunt | No | Full |
-| **Ingress protection** | IP67 | **IP22** | IP65 | Not rated | Enclosure dependent |
-| **Serviceable** | **Class T user-serviceable** on the -A | No | **Yes** | No | **Yes** |
-| **Redundancy** | Single pack | 2 packs, **1 BMS** | 2 packs, 1 BMS | **4 packs, 4 BMSs** | Single string |
-| **Effort** | Low + cradle | Medium | Medium | **Lowest** | **Highest** |
+| **Configuration** | 1 × C12460A-A | 2 × LFP Smart 200 + BMS | 2 × NG 200 + Lynx BMS | 4 × 100 Ah GC2 heated | 4 × prismatic + REC BMS |
+| **Usable capacity** | **368 Ah** | 320 Ah | 320 Ah | 320 Ah | ~240 Ah |
+| **Total** | **$2,599** + cradle | **$3,023.55** | $3,691–3,904 | $3,996 + freight | ~$1,500–2,200 *(est.)* |
+| **Per usable Ah** | **$7.06** | $9.45 | $11.53–12.20 | $12.49 | ~$6.25–9.17 |
+| **Fits the envelope** | ⚠️ 12.06 in deep vs 11 nominal | ✅ **Generous** | ⚠️ Tight both axes | ⚠️ 29.12 in wide vs 28 nominal | Best efficiency |
+| **Heated** | Yes | No | No | Yes | Add yourself |
+| **Pre-disconnect** | ⚠️ Unconfirmed — DVCC claimed | Hardware, no signal needed | Yes, Lynx relay | No | Yes |
+| **Redundancy** | 1 pack, 1 BMS | 2 packs, **1 BMS** | 2 packs, 1 BMS | **4 packs, 4 BMSs** | 1 string |
 
 ---
 
+
 ## The options
 
-*Envelope: **28 in W × 10 in H × 11 in D** nominal, wedge-shaped — more depth and less
+**The compartment, which applies to every option below.**
+
+**Envelope: 28 in W × 10 in H × 11 in D nominal**, wedge-shaped — more depth and less
 height as you go back. The bank in service is four GC2 Lifelines at roughly 10.87 in
-tall, so the 10 in figure is nominal rather than a hard ceiling.*
+tall, so the 10 in figure is nominal rather than a hard ceiling. **The height profile
+at depth is still unmeasured**, and it gates three of the five options.
+
+**Temperature.** The compartment sits at or below the waterline, so it tracks the
+surrounding water rather than cabin air. Local water rarely drops below **40 °F** —
+which is **4.4 °C, just under the 5 °C LFP charge threshold**, closer than "rarely
+below" suggests. But the failure mode is benign: only *charging* is blocked, discharge
+runs to −20 °C, and with shore power and cabin heat it is recoverable in hours. **So
+heating is a convenience here rather than a requirement** — which is what keeps the
+unheated Victron options in contention.
+
+**Ingress.** Dry in normal service — the photograph confirms it — but any ingress event
+puts water at battery level. **No option here yields a sealed system**: the ratings run
+opposite ways between battery and BMS, and the details are in each section. In a
+genuine flooding event the batteries are not the primary problem, and a dry locker with
+sound plumbing above it may never see water.
 
 ### A — Epoch C12460A-A
 
@@ -193,7 +206,7 @@ allow it at that height; the profile is still unmeasured.
 > instead of choreography** — a judgement about how the system should fail, not about
 > money.
 
-### B — Victron LFP Smart 200 Ah + Smart BMS 12/200
+### B — Victron LFP Smart 200 Ah + Smart BMS 12/200  ⭐ recommended
 
 | | |
 |---|---|
@@ -202,22 +215,31 @@ allow it at that height; the profile is still unmeasured.
 | **Total** | **$3,023.55** |
 | Capacity | 400 Ah nominal · **320 usable** |
 | Each unit | 12.64 W × 5.98 H × 9.33 D in |
-| **Space required** | **25.28 W × 9.33 D × 5.98 H** side-mounted, plus the BMS at 65 × 120 × 340 mm |
+| **Space required** | **25.28 W × 9.33 D × 5.98 H**, plus the BMS at 65 × 120 × 340 mm |
 | Fit | ✅ **Generous** — 2.7 in of width and ~4 in of height to spare |
-| BMS | Separate · Bluetooth · **dedicated Alternator/Starter Batt+ port**, 100 A limit |
-| Protection | IP22 · no heating |
-| Cycles · warranty | 2,500 at 80% DoD · Victron standard |
+| Ingress | Battery **IP22** · BMS **IP65** |
+| Heating | **None** |
+| Cycles | 2,500 at 80% DoD · 3,000 at 70% · 5,000 at 50% |
+| Comms | Bluetooth. **No DVCC** — the BMS uses ATC/ATD contacts, not CAN |
+| SOC | Needs a SmartShunt (~$150) for true SOC |
+| N2K | No |
+| Maturity | Established |
 
-The best fit and, for this boat, the best-matched management. The Smart BMS 12/200 is
-**purpose-built for 12 V systems with an alternator**: current limiter, battery
-combiner and battery protector in one, with a dedicated alternator connection giving
-current limiting and one-way flow, and a pre-alarm contact. Victron describe it as
-letting you *safely connect any size 12 V alternator.* **That solves load dump in
-hardware rather than by mitigation**, and it is the only option here that does.
+**Load dump is solved in hardware, and this is the only option here that does it.**
+The Smart BMS 12/200 is purpose-built for 12 V systems with an alternator: current
+limiter, battery combiner and battery protector in one, with a **dedicated
+Alternator/Starter Batt+ port** giving current limiting and one-way flow, plus a
+pre-alarm contact. Victron describe it as letting you *safely connect any size 12 V
+alternator (and starter battery).* The starter battery shares that node, so the
+permanent lead-acid sink every other option needs as a *mitigation* is inherent here.
 
-Weak points are **IP22** — dust and drip only, acceptable in a dry settee locker but
-poor by marine standards — **no heating**, and **one BMS carrying all current**, which
-is the single point of failure a $212.93 spare is carried against.
+**Alternator ceiling: 100 A** with a 125 A fuse. Tight against a 120 A alternator on
+paper, but this one sustains 80–95 A, so it does not bind.
+
+**The weaknesses are ingress, heating and redundancy.** IP22 is dust and drip only —
+acceptable in a dry settee locker, poor by marine standards. No heater. And **one BMS
+carries all current**: if it fails the bank is offline rather than degraded, which is
+why a $212.93 spare belongs in the offshore kit.
 
 ### C — Victron Lithium NG 200 Ah + Lynx Smart BMS NG
 
@@ -227,15 +249,44 @@ is the single point of failure a $212.93 spare is carried against.
 | Unit price | $1,334.93 each · BMS $808.20 · distributors $212.93 each |
 | **Total** | **$3,691–3,904** |
 | Capacity | 400 Ah nominal · **320 usable** |
-| **Space required** | **26.86 W × 9.25 H** for the batteries, plus BMS and 1–2 distributors mounted separately |
-| Fit | ⚠️ **Tight on both axes**, and the distributors need somewhere to live |
-| BMS | Separate · **DVCC over CAN**, integrated shunt, true SOC |
-| Protection | Batteries IP65 · **BMS IP22** |
+| **Space required** | **26.86 W × 9.25 H** for the batteries, plus BMS and 1–2 distributors |
+| Fit | ⚠️ **Tight on both axes**, and the distributors need their own home |
+| Ingress | Battery **IP65** · BMS **IP22** |
+| Heating | **None** |
+| Comms | **DVCC over CAN** · native VE.Can and **NMEA 2000** |
+| SOC | **Built in** — integrated shunt |
+| Alternator | **No port ceiling** — lands on a 500 A bus |
+| Extras | Contactor usable as main system switch · pre-charge circuit |
+| Maturity | Newer; some certifications listed as pending |
 
-Everything B does, plus IP65 batteries, a serviceable modular system, native
-**NMEA 2000**, a built-in contactor usable as the main system switch, and a pre-charge
-circuit. It costs $667–880 more, needs two or three modules where B needs one, and its
-protection is DVCC choreography rather than hardware.
+*Verified against the Lynx Smart BMS NG datasheet and the NG BMS overview, both in
+this folder. `Lynx Smart BMS NG — M10` is the correct variant.*
+
+**Genuinely the better-integrated system.** Native N2K on a boat that has and uses it,
+SOC built in, a contactor that can serve as the main system switch, a pre-charge
+circuit, and no 100 A alternator ceiling. Its Lynx relay commands the regulator
+*before* the contactor opens — a real pre-disconnect signal, and with a WS500 accepting
+a discrete disable input it is a documented path.
+
+**It costs $517–730 more than B** once B is given a SmartShunt for SOC parity, and it
+needs two or three modules mounted where B needs one — in a compartment whose batteries
+alone occupy 25 of 28 inches. **Space has been the binding constraint on this whole
+decision, and C consumes more of it.**
+
+**Ingress does not favour it, despite the IP65 batteries.** Its mandatory BMS is IP22 —
+a step *down* from B's IP65 — and the NG line's alternatives (smallBMS NG, VE.Bus BMS
+NG) are IP20. The asymmetry would still tilt slightly to C, since batteries sit low
+where water arrives first while a BMS could be mounted higher — **except the Lynx
+cannot easily be moved.** The datasheet notes it *"is part of the Lynx Distribution
+System"*, a busbar architecture carrying full system current, which wants short heavy
+cables and therefore proximity to the batteries.
+
+**B's advantage over it is robustness, not sophistication:** B's protection does not
+depend on a signal arriving or a regulator responding.
+
+*If the compartment turns out to have more room than assumed — the height profile is
+still unmeasured — C deserves a second look.*
+
 
 ### D — Battle Born BBGC2H
 
@@ -328,111 +379,29 @@ sourcing risk and possible questions from a surveyor or insurer.
 
 ## Decision logic
 
-**B is the answer.** A is cheaper with more capacity but puts 460 Ah in one box and
-depends on DVCC for its protection. D matches B's capacity with heating and four
-independent BMSs, at $972 more plus freight. C costs $667–880 more than B for a
-tighter fit and software choreography in place of hardware. E is the cheapest per
-amp-hour and the most work.
+**B — Victron LFP Smart + Smart BMS 12/200, $3,023.55.**
 
-**The three that could displace B**, each on a single unanswered question: **A** if
-Epoch confirm the BMS publishes charge limits; **D** if the compartment's winter low
-makes heating necessary, or a local supplier is found; **C** if IP65 batteries matter
-more than module count.
+| | Total | Usable | Why not |
+|---|---|---|---|
+| **A** Epoch | $2,599 | 368 Ah | 460 Ah in one box; protection depends on DVCC, unconfirmed |
+| **B** ⭐ | **$3,023.55** | 320 Ah | — |
+| **C** NG + Lynx | $3,691–3,904 | 320 Ah | $517–730 more than B with a SmartShunt; two or three modules where B needs one |
+| **D** Battle Born | $3,996 + freight | 320 Ah | $972 more; no pre-disconnect; no local source |
+| **E** Component build | ~$1,500–2,200 | ~240 Ah | Cheapest per amp-hour, and a project |
 
-### B vs C — settled on real prices and datasheets
+**B wins on space and system cost, not on architecture.** C is the better-integrated
+system and A is the better value; B is the one whose alternator protection is hardware
+rather than a signal that has to arrive, in the compartment that has constrained every
+part of this decision.
 
-*Verified against the Lynx Smart BMS NG datasheet and the NG BMS overview, both in
-this folder. `Lynx Smart BMS NG — M10` confirmed as the correct variant.*
+**Each of the other three could displace it on a single unanswered question:**
 
-| | B — LFP Smart + Smart BMS 12/200 | C — NG + Lynx Smart BMS NG |
-|---|---|---|
-| **System cost, 400 Ah** | **$3,023.55** | $3,691–3,904 |
-| **Ingress** | IP22 battery / **IP65 BMS** | **IP65 battery** / IP22 BMS |
-| **Alternator capacity** | **100 A port ceiling** — tight against a 120 A alternator | **No ceiling** — lands on a 500 A busbar |
-| **Alternator protection** | Dedicated input with **hardware current limiting**; starter battery permanently on the alternator bus | **Programmable relay controls the regulator via its ignition cable**, with *"Alternator ATC mode for safe alternator disconnection before battery disconnects"* |
-| **True SOC** | Needs a SmartShunt (~$150) | **Built in** |
-| **N2K** | No | **Native VE.Can + NMEA 2000** |
-| **DVCC with a GX** | **No** — the Smart BMS 12/200 uses ATC/ATD contacts, not CAN | **Yes** — the intended architecture. *So a GX bought for BMS control is a C cost; one bought for solar, VRM and N2K is neutral* |
-| **Extras** | — | Contactor as main system switch, pre-charge circuit, DVCC with a GX |
-| **Modules to mount** | **One**, 65 × 120 × 340 mm | BMS + **1–2 Lynx Distributors** |
-| **Fit in the locker** | Side-mounted, **25.28 in × 5.98 in high** — generous | **26.86 in wide × 9.25 in tall** — tight on both axes |
-| **Maturity** | Established | Newer, some certifications listed as pending |
+- **A** — if Epoch confirm the BMS publishes charge limits
+  ([Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry))
+- **D** — if the compartment's winter low makes heating necessary, or a local supplier
+  is found
+- **C** — if the height profile shows more room than assumed
 
-**Ingress does not favour C.** The Smart BMS 12/200 is IP65 and the Lynx Smart BMS NG
-is IP22 — and the NG line's alternative BMSes (smallBMS NG, VE.Bus BMS NG) are IP20.
-Neither option yields a sealed system.
-   The Lynx's relay commanding the regulator *before* the contactor opens is precisely
-   the pre-disconnect signal §12.4 asks for, and with a WS500 or Zeus — both of which
-   accept a discrete disable input — it is a documented path. **B's advantage is
-   robustness, not sophistication:** its protection does not depend on a signal
-   arriving or a regulator responding.
-
-**Conclusion: B**, on **space and system cost** rather than on architecture.
-
-C is a genuinely better-integrated system — native N2K on a boat that has and uses
-it, SOC built in, a contactor as main switch, and no 100 A alternator ceiling. But it
-costs **$517–730 more** once B is given a SmartShunt for parity, and it needs two or
-three modules mounted where B needs one, in a compartment whose batteries alone
-occupy 25 of 28 inches. **Space has been the binding constraint on this entire
-decision, and C is the option that consumes more of it.**
-
-*If the compartment turns out to have more room than assumed — the height profile is
-still unmeasured — C deserves a second look.*
-
-**If the requirement is negotiable**, A is the value leader and the only heated
-high-capacity single box — accept the cradle, the 13.8 V workaround, and mitigate the
-load dump with a permanent lead-acid sink on the alternator bus.
-
-### Heating
-
-The compartment sits at or below the waterline, so its temperature is dominated by
-surrounding water rather than cabin air. Local water rarely drops below 40 °F, the boat
-winters in a marina on shore power, and the cabin can be heated during cold snaps.
-
-Two honest qualifications:
-
-- **40 °F is 4.4 °C, just below the 5 °C charge threshold.** It is closer than "rarely
-  below" suggests, so occasional excursions are plausible.
-- **But the failure mode is benign.** Only *charging* is blocked; discharge runs to
-  −20 °C. Hitting the limit means the bank temporarily won't accept charge — an
-  inconvenience you would see reported by the BMS, not damage. With shore power and
-  cabin heat available, it is recoverable in hours.
-
-**Consequence: the heater stops being a differentiator.** Epoch loses its main
-advantage over the Victron options, and **B becomes the front-runner.**
-
-### Ingress
-
-*Revised 30 July 2026 against Victron's BMS overview datasheet.*
-
-A compartment at or below the waterline is dry in normal service — the photograph
-confirms it — but any ingress event puts water at battery level. The battery ratings
-are:
-
-- **Victron Smart: IP22.** Dust and dripping water only.
-- **Victron NG: IP65.** Sealed against dust, withstands low-pressure jets.
-- **Epoch: IP67.** Immersion rated.
-
-**But the BMS ratings run the other way, and that was missed:**
-
-| | Batteries | BMS |
-|---|---|---|
-| **B** | LFP Smart — **IP22** | Smart BMS 12/200 — **IP65** |
-| **C** | NG — **IP65** | **Lynx Smart BMS — IP22** |
-
-**Neither option is a sealed system**, and C's mandatory BMS is a step *down* on
-ingress from what B uses.
-
-**The asymmetry still tilts slightly to C**, because batteries must sit low in the
-compartment where water arrives first, while a BMS can in principle be mounted higher.
-**Except the Lynx cannot easily be moved:** the datasheet notes it *"is part of the
-Lynx Distribution System"* — a busbar architecture carrying full system current, which
-wants short heavy cables and therefore proximity to the batteries.
-
-Counterpoint that still stands: in a genuine flooding event the batteries are not the
-primary problem, and a dry locker with sound plumbing above it may never see water.
-
----
 
 ## Not yet priced
 

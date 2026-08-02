@@ -19,7 +19,8 @@ and detail), [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/B
   All of it carries into the conversion unchanged
 - **Phase 0+, optional, ~$815** — bring the MultiPlus forward
 - **Phase 1, ~$4,200–4,500** — batteries, BMS and the inverter/charger
-- **~$5,800–6,250 in hardware**, spares included
+- **~$5,200–5,500 in hardware** — Phase 0 plus Phase 1
+- **Spares, ~$600–750** — a separate decision, §7
 - **Your guidelines decided two things:** wariness of software complexity settles
   Option B over C, and the WS500 over the Zeus
 
@@ -796,7 +797,33 @@ the MultiPlus is eventually required.
 
 ---
 
-## 7. What still gates each phase
+## 7. Spares
+
+**A separate decision from the installation**, and one that turns on how far the
+boat goes from a chandlery rather than on the chemistry. Full reasoning and part
+numbers in [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs) §5b.
+
+| Item | Cost | Why |
+|---|---|---|
+| **MC-612 + harness — kept, not sold** | **$0** | ⭐ **The best spare on the list.** An external regulator has no internal fallback: if the WS500 fails there is *no* alternator charging. The MC-612 is proven and already wired for this alternator |
+| **Spare Smart BMS 12/200** | **$212.93** | **The single point of failure.** All current passes through it — if it fails the bank is offline, not degraded |
+| 6PK serpentine belts × 2–3 | ≈$50–100 | Consumable, no substitute available offshore |
+| Fuse set — Class T, ANLs, ATCs, MRBFs | ≈$150–200 | Including a spare `B/S 5119` |
+| WS500 temperature sensors | ≈$50–100 | Alternator and battery |
+| VE.Direct and RJ45 cables | ≈$40 | Proprietary connectors, not improvised |
+| **Total** | **~$600–750** | |
+
+**Deliberately not carried:** a spare alternator — bulky, expensive, and the Mahle
+AAK4855 is a common Beta/Iskra unit. A spare BMV-712 — losing monitoring is
+inconvenient, not disabling.
+
+> **The $0 line is the important one.** Keeping the MC-612 rather than selling it
+> removes the worst single-point failure in the alternator path for nothing, and it
+> is the only spare that matters before leaving coastal waters.
+
+---
+
+## 8. What still gates each phase
 
 **Phase 0:**
 - ✅ `Batt AmpHrs` — took effect, 180 minutes confirmed exact (31 July)
@@ -814,7 +841,7 @@ the MultiPlus is eventually required.
 
 ---
 
-## 8. What would change this plan
+## 9. What would change this plan
 
 Now that §2 is costed rather than asserted, the sensitivities are known. In order of
 how much they move the answer:

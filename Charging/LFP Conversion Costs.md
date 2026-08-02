@@ -7,20 +7,15 @@ and §12 of [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Chargi
 
 | | Amount |
 |---|---|
-| **Phase 0** — owner-installed *(WS500, BMV-712, solar, platform)* | **~$1,000** |
-| **Phase 1** — hardware *(batteries, BMS, MultiPlus, control, fusing)* | **$4,133 quoted, ~$4,200–4,500 realistic** |
-| **Phase 1** — labour, 15–25 hrs @ $160 | **$2,400–4,000** |
-| **Spares** — offshore kit | **$600–750** |
-| **Total** | **~$8,500–10,000** |
+| **Phase 0** *(WS500, BMV-712, solar, platform)* | **~$1,000** |
+| **Phase 1** *(batteries, BMS, MultiPlus, control, fusing)* | **$4,133 quoted, ~$4,200–4,500 realistic** |
+| **Installation total** | **~$5,200–5,500** |
+| **Spares** — offshore kit, a separate decision (§5b) | **$600–750** |
+| **With spares** | **~$5,800–6,250** |
 
-**About $1,000/year over a ten-year horizon**, labour included. *For the
-battery-and-components comparison with labour excluded — where lithium comes out
-below every AGM path — see [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-what-to-replace-the-bank-with--costed-over-ten-years) §2.*
-
-**Biggest remaining unknown: labour.** Everything else is quoted or $0.
-
-**Owner-side tasks are worth ~$800–1,400** — battery platform fabrication, removal
-and the disposal run.
+**Hardware only. Labour, ABYC compliance and scheduling are out of scope here**, as
+they are in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) — they change the
+cost and the calendar, not the choice of components. Everything below is quoted or $0.
 
 ---
 
@@ -412,7 +407,6 @@ is the only route that puts the §1 criterion on shore power.
 |---|---|---|
 | **GX device** (Cerbo GX) | ≈ $400–500 | **Monitoring value is neutral between B and C** — both MPPTs, the MultiPlus, VRM remote access, and NMEA 2000 output onto the existing displays. **Control value is C-only:** DVCC works with the Lynx Smart BMS NG but *not* with the Smart BMS 12/200, which uses ATC/ATD contacts rather than CAN. See §3 |
 | **Victron BMV-712** | 💲 **$148.22** *(Fisheries)* | Shunt **and** display head in one. Retires the Xantrex **and** the Ample Power monitor (aux input carries start-battery voltage), feeds the MPPTs over VE.Smart, and **provides the shunt the WS500 senses across**. See [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.8 |
-| Labour | ❓ | If not doing it yourself |
 
 ---
 
@@ -511,16 +505,6 @@ VE.Direct connectors cannot be extended.*
 > *Weight note: 4 × AGM at ~264 lb out, 2 × LFP at ~88 lb in — **roughly 175 lb
 > permanently removed**, most of it low in the boat.*
 
-### F. Labour
-
-| | |
-|---|---|
-| Hired installation — **insurance requirement, lithium only** | ❓ **The largest unquoted item on this sheet** |
-
-*Scope could narrow: the MultiPlus is not itself lithium-specific, so it could be
-owner-installed with the hired work limited to the bank and BMS. Weigh against
-having one installer responsible for the whole charging path.*
-
 ---
 
 ### Phase 1 running total
@@ -542,9 +526,8 @@ having one installer responsible for the whole charging path.*
 | Battery cable, lugs, heat shrink | ❓ |
 | Bus bars — **may reuse existing** | ❓ |
 | Battery mounting and restraint | ❓ |
-| **Labour** — hired, insurance requirement | ❓ **the largest remaining unknown** |
 
-**So Phase 1 hardware lands near $4,200–4,500**, with labour on top.
+**So Phase 1 hardware lands near $4,200–4,500.**
 
 ## 5b. Spares
 
@@ -570,42 +553,23 @@ inconvenient, not disabling.
 
 ### Whole project
 
-*Labour assumed at **$160/hr**, 15–25 billed hours — see
-[DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) for the task breakdown.*
+**Hardware only.** Labour, ABYC compliance and scheduling are tracked separately.
 
 | | Low | High |
 |---|---|---|
-| **Phase 0** — owner-installed, hardware + consumables | $1,000 | $1,000 |
-| **Phase 1** — hardware | $4,350 | $4,550 |
-| **Phase 1** — labour, 15–25 hrs @ $160 | $2,400 | $4,000 |
-| **Spares** — offshore kit | $600 | $750 |
-| **Total** | **~$8,350** | **~$10,300** |
+| **Phase 0** — hardware and consumables | $1,000 | $1,000 |
+| **Phase 1** — hardware | $4,200 | $4,500 |
+| **Installation total** | **$5,200** | **$5,500** |
+| **Spares** — offshore kit, a separate decision (§5b) | $600 | $750 |
+| **With spares** | **~$5,800** | **~$6,250** |
 
-**Call it $8,500–10,000 all-in**, spread across two phases and two seasons.
-
-*Over a ten-year horizon that is **~$1,000/year**, labour included. The
-like-for-like comparison against AGM — labour excluded, both chemistries costed on
-the same basis — is in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-what-to-replace-the-bank-with--costed-over-ten-years) §2.*
-
-**Labour is 30–45% of Phase 1.** Which is why the owner-side tasks matter
-financially as well as practically:
-
-| Task taken on yourself | Saved |
-|---|---|
-| Battery platform fabrication, 3–6 hrs | **$480–960** |
-| Battery removal and disposal run, 2–3 hrs | **$320–480** |
-| Cable and lug prep in advance | Trends the estimate to the low end |
-| **Total** | **~$800–1,400** |
-
-*Before counting the value of understanding a system you will be maintaining a
-long way from a marine electrician.*
+*The like-for-like comparison against AGM, both chemistries on this same basis, is
+in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-what-to-replace-the-bank-with--costed-over-ten-years) §2.*
 
 **What to chase next:**
 
-1. **Labour.** The biggest unknown, and it sets the schedule as well as the budget
-2. **Cable, lugs and mounting** — needs the install design, so it comes with the
-   installer conversation
-3. **The BMS → MultiPlus link** — settle at design time; it may be two wires
+1. **Cable, lugs and mounting** — needs the install design
+2. **The BMS → MultiPlus link** — settle at design time; it may be two wires
 
 ---
 

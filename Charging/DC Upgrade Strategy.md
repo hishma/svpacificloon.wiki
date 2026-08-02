@@ -105,7 +105,7 @@ choreography** wherever there is a choice — which is what settles Option B ove
 
 ---
 
-## 2. What to replace the bank with — costed over ten years
+## 2. Option C — what to replace the bank with, costed over ten years
 
 *Splitting the bank is not an option here. It stops position 4 being driven above its
 ceiling every cycle, it has to happen whatever is decided, and it lives in §6 Phase 0.*
@@ -120,16 +120,20 @@ ceiling every cycle, it has to happen whatever is decided, and it lives in §6 P
 - Usable capacity is AGM at **50% DoD** and LFP at **80%** — the latter confirmed
   against Victron's datasheet, which rates **2,500 cycles at 80% DoD** (3,000 at 70%,
   5,000 at 50%), so it is a rating point rather than an aggressive assumption
-- Options **2a–2c are cumulative** — each includes the components of the row above
+- Options **C2a–C2c are cumulative** — each includes the components of the row above
 
 | | Bank | Usable | vs 220 | Components | Upfront | Deferred | **10-yr** | **Per yr** | **$/usable Ah** |
 |---|---|---|---|---|---|---|---|---|---|
-| **1** | AGM | 220 | — | none | $1,752.68 | $1,752.68 | $3,505.36 | $350.54 | $15.93 |
-| **2a** | AGM | 220 | — | monitor | $1,900.90 | $1,752.68 | $3,653.58 | $365.36 | $16.61 |
-| **2b** | AGM | 220 | — | monitor, regulator | $2,485.89 | $1,752.68 | $4,238.57 | $423.86 | $19.27 |
-| **2c** | AGM | 220 | — | monitor, regulator, charger/inverter | $2,930.89 | $1,752.68 | $4,683.57 | $468.36 | $21.29 |
-| **3** | 1 × LFP | 160 | **−27%** | BMS, charger/inverter | $2,063.24 | — | **$2,063.24** | $206.32 | $12.90 |
-| **4** | 2 × LFP | 320 | **+45%** | BMS, charger/inverter | $3,468.55 | — | **$3,468.55** | $346.86 | **$10.84** |
+| **C1** | AGM | 220 | — | none | $1,752.68 | $1,752.68 | $3,505.36 | $350.54 | $15.93 |
+| **C2a** | AGM | 220 | — | monitor | $1,900.90 | $1,752.68 | $3,653.58 | $365.36 | $16.61 |
+| **C2b** | AGM | 220 | — | monitor, regulator | $2,485.89 | $1,752.68 | $4,238.57 | $423.86 | $19.27 |
+| **C2c** | AGM | 220 | — | monitor, regulator, charger/inverter | $2,930.89 | $1,752.68 | $4,683.57 | $468.36 | $21.29 |
+| **C3** | 2 × LFP | 320 | **+45%** | BMS, charger/inverter | $3,468.55 | — | **$3,468.55** | $346.86 | **$10.84** |
+
+*A single LFP — 200 Ah nominal, 160 usable — would cost $2,063.24 and is the
+cheapest line available. It is **not a candidate**: it gives up **27% of the usable
+capacity the boat has today**, against a frame that expects demand to grow. Listed
+only to show what lithium costs at present capacity.*
 
 *AGM is 4 × GPL-4CT at $438.17 each. Lithium is the LFP Smart 200 Ah at $1,405.31,
 of which **two** is the maximum the compartment takes.*
@@ -151,30 +155,28 @@ of which **two** is the maximum the compartment takes.*
 
 ### What the numbers say
 
-**Option 4 costs less over ten years than doing the least.** $3,468.55 against
+**C3 costs less over ten years than doing the least.** $3,468.55 against
 $3,505.36 for bare AGM — while delivering **45% more usable capacity** at about a
 third lower unit cost. The extra capacity is not something you pay for; over the
 horizon it arrives at negative cost.
 
 **AGM gets worse as it gets better.** Every upgrade buys reliability rather than
-amp-hours, so the unit cost climbs $15.93 → $21.29 while capacity stays at 220. Option
-2c spends more than any lithium option to keep the capability you already have.
+amp-hours, so the unit cost climbs $15.93 → $21.29 while capacity stays at 220. C2c spends more than any lithium option to keep the capability you already have.
 
 **AGM's sole financial advantage is deferral** — $1,752.68 pushed to year five.
-Options 3 and 4 have none, and the advantage is real: **against bare AGM, option 4
+C3 has none, and the advantage is real: **against bare AGM, C3
 only has to beat a 0.43% real return to lose on present value.** On cash flow alone
 AGM wins almost regardless of the rate.
 
-That comparison is not like-for-like, though. **Options 3 and 4 carry no monitor and
-no regulator**, which 2b and 2c do — lithium requires the BMS and charger, not the
+That comparison is not like-for-like, though. **C3 carries no monitor and
+no regulator**, which C2b and C2c do — lithium requires the BMS and charger, not the
 other two. Adding them for a fair pairing:
 
 | | Components | Upfront | 10-yr | Per yr | $/usable Ah |
 |---|---|---|---|---|---|
-| **3 + monitor, regulator** | BMS, charger/inverter, monitor, regulator | $2,796.45 | $2,796.45 | $279.65 | $17.48 |
-| **4 + monitor, regulator** | BMS, charger/inverter, monitor, regulator | $4,201.76 | $4,201.76 | $420.18 | $13.13 |
+| **C3 + monitor, regulator** | BMS, charger/inverter, monitor, regulator | $4,201.76 | $4,201.76 | $420.18 | $13.13 |
 
-**Fully equipped, lithium at double the capacity still costs $481.81 less than 2c**
+**Fully equipped, lithium at double the capacity still costs $481.81 less than C2c**
 and 62% of its unit cost — and there the break-even on AGM's deferral rises to
 **6.6% real**, which is an ordinary market return rather than a rounding error.
 
@@ -194,23 +196,23 @@ band — which is exactly where §1 Finding 4 says this boat operates. That is n
 capacity; it is engine hours and solar harvest that never reach the battery, and it
 is worst precisely where this boat lives.
 
-> ⚠️ **The one caveat against option 4.** LFP charge range is **+5 °C to +50 °C**.
+> ⚠️ **The one caveat against C3.** LFP charge range is **+5 °C to +50 °C**.
 > "Rarely drops below 40 °F" is 4.4 °C — thinner margin than it sounds. Discharge is
 > unaffected down to −20 °C, and §4 covers why heating was judged not to be a
 > differentiator, but the charge limit is real.
 
-**Verdict: option 4.** Cheaper over the horizon than every AGM path, 45% more usable
+**Verdict: C3.** Cheaper over the horizon than every AGM path, 45% more usable
 capacity, and the lowest cost per amp-hour on the board.
 
-**Option 3 is rejected** despite being the cheapest line in the table: a single
+**The single-battery variant is rejected** despite being the cheapest line in the table: a single
 battery gives up **27% of the usable capacity the boat has today**, against a frame
 that expects demand to grow. It is in the table to show what lithium costs at
 today's capacity, not as a candidate.
 
-> **What §6 actually buys is option 4 *plus the monitor and regulator*** — Phase 0
-> takes the BMV-712 and WS500, which option 4 excludes because lithium does not
+> **What §6 actually buys is C3 *plus the monitor and regulator*** — Phase 0
+> takes the BMV-712 and WS500, which C3 excludes because lithium does not
 > require them. In §2's terms that is the **$4,201.76** row, not $3,468.55. The two
-> figures answer different questions: option 4 is the chemistry decision, and
+> figures answer different questions: C3 is the chemistry decision, and
 > $4,201.76 is the system this plan installs.
 
 ---
@@ -290,7 +292,7 @@ hardware rather than choreography.
 The one argument for deferring that isn't just cash flow. Cells get cheaper and
 denser, so a bank bought in five years might be both.
 
-**On price, it doesn't close the gap.** Batteries and BMS are $3,023.55 of option 4's
+**On price, it doesn't close the gap.** Batteries and BMS are $3,023.55 of C3's
 $3,468.55 — most of the bill, so cell prices matter here more than they would against
 the installation total. But a 30% fall saves roughly $900, and deferring costs an
 interim AGM bank at **$1,752.68**. The arithmetic doesn't reach.
@@ -320,7 +322,7 @@ lithium path, and which phase it belongs to.
 |---|---|
 | **Now** | 4 × Lifeline GPL-4CT, 6 V AGM, 440 Ah, 2S2P. Installed May 2022. **Position 3 failing, position 4 damaged** |
 | **Interim** | Split — run on string A, ~220 Ah (110 usable) |
-| **Replacement** | **2 × Victron LFP Smart 200 Ah = 400 Ah** — §2 option 4. Side-mounted, 25.28 × 5.98 in |
+| **Replacement** | **2 × Victron LFP Smart 200 Ah = 400 Ah** — §2 option C3. Side-mounted, 25.28 × 5.98 in |
 | **Phase** | Split **now**; replace at the conversion |
 
 *Capacity note: 400 Ah LFP at ~80% usable is **320 Ah usable against 220 Ah** from
@@ -573,18 +575,34 @@ is trivial either way.*
 
 ---
 
-## 6. The phased plan
+## 6. The action plan — A, B, C
 
-**The phases are ordered by dependency, not by difficulty.** Phase 0 is everything
-that helps the present bank *and* carries into the conversion unchanged, so none of
-it is wasted whichever way the battery decision goes. Phase 1 is the conversion
-itself. Phase 0+ is an optional early move of the inverter/charger.
+**Three tracks, and only C is a decision.** A and B are already settled and cost
+almost nothing; C is the replacement question §2 costs.
+
+| | Track | What it is | Cost | Status |
+|---|---|---|---|---|
+| **A** | **Solar** | Two SmartSolar 75/10 and 145 W of panels, already bought. The only charge source aboard that terminates on tail current | **$0 — owned** | Near-term, details in [Solar](https://github.com/hishma/svpacificloon/wiki/Solar) |
+| **B** | **Immediate work** | Split the strings, correct configurations, fix what can be fixed without buying anything. **Buys time and gets the season finished** | **~$0** | Procedure in [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) |
+| **C** | **Replacement** | The house bank, and whichever components go with it — **C1**, **C2** or **C3** | $1,752.68 – $4,683.57 | **The open decision.** Costed in §2 |
+
+**A and B are not a phase of C — they happen regardless**, and neither depends on
+which way C goes. That is what makes them safe to do now, while the diagnosis in §1
+is still unproven.
+
+**B deliberately buys nothing.** Anything that has to be purchased is a component
+upgrade, so it belongs to C2 or C3 where §2 prices it — not to the work that gets
+the boat to November.
 
 > **Record every setting in writing at commissioning** — a markdown file with each
 > parameter and its value, so a replacement device can be set to match years later.
 > It serves "maintainability is prime" more directly than any component choice.
 
-> ### Phase 0's physical work is one project, in one area
+> **Record every setting in writing at commissioning** — a markdown file with each
+> parameter and its value, so a replacement device can be set to match years later.
+> It serves "maintainability is prime" more directly than any component choice.
+
+> ### C's physical work is one project, in one area
 >
 > The MC-612 panel hosts the Balmar units, both MPPTs are going there, **and the
 > shunt is in the same general location.** So the WS500, the SmartShunt and the
@@ -626,30 +644,26 @@ itself. Phase 0+ is an optional early move of the inverter/charger.
 > *Nothing gets mounted twice, and everything installed carries to lithium
 > unchanged.*
 
-### Phase 0 — now *(carries into the conversion unchanged)*
+### B — immediate work, and A alongside it
 
-**Hardware cost: $733.21.** Fisheries Supply, 31 July 2026.
+**Cost: nothing that isn't already bought.** Everything here is a setting, a wire,
+or hardware sitting in the garage. The goal is to stop the damage and finish the
+season — **get to November** — not to improve the system.
 
-| Item | Price |
+| | |
 |---|---|
-| Wakespeed WS500 | **$584.99** |
-| Victron BMV-712 | **$148.22** |
-| Solar | **$0 — everything already purchased** |
-| Shunt for the WS500 | **$0 — shared with the BMV's** |
-| **Hardware total** | **$733.21** |
-| Consumables and incidentals | ≈ $150–270 |
-| **Realistic all-in** | **~$1,000** |
+| **A — solar** | **$0** — both controllers and all panels already purchased |
+| **B — immediate work** | **$0** — splitting, configuration, one relocated wire |
 
-*Incidentals: a **3 A ATC fuse and sealed holder** for the WS500's battery sense
-wire (specified in its manual), **twisted-pair instrument cable** to extend the
-shunt sense wires, 14 ga wire, lugs and heat shrink for harness extensions, a
-**panel adapter or blank** where the Xantrex comes out, plus clamps, ties and
-terminal protection.*
-
-> **For $733, Phase 0 buys:** the alternator side of §1 fixed
-> (tail-current termination), trustworthy consumption data, two unsupported
-> instruments retired, a physical gauge retained, and the solar array finally
-> running. **All of it carries into the lithium conversion unchanged.**
+> **The monitor and regulator are deliberately not here.** The BMV-712 ($148.22) and
+> WS500 ($584.99) would both help, and both carry into every future — but they are
+> purchases, which makes them **C2 or C3**, where §2 prices them. Keeping B free is
+> what makes it safe to do before the diagnosis is settled.
+>
+> ⚠️ **The consequence:** through this season the alternator still terminates on
+> field percentage rather than tail current, and consumption stays unmeasured except
+> by the existing instruments. **Solar is what covers the first gap** — it is the
+> only source aboard that terminates correctly, and it arrives at no cost.
 
 | | Task | Why now |
 |---|---|---|
@@ -657,11 +671,10 @@ terminal protection.*
 | ⬜ | **Consumption log** | **Still the top blocking item** for sizing anything |
 | ⬜ | **Split the bank** — isolate string B (§9.1) | Stops the damage to position 4 |
 | ⬜ | **Install the solar** — everything is bought | Chemistry-agnostic, and the only tail-current-capable source |
-| ⭐ | **Install the Wakespeed WS500** | **Fixes the alternator side of §1.** Carries to lithium with a DIP-switch change — no rework |
-| ⬜ | **Move the MC-TS-B lead from #14 to #15** | Restores cold-weather compensation for autumn *(moot if the WS500 goes in first — it brings its own sensing)* |
+
+| ⬜ | **Move the MC-TS-B lead from #14 to #15** | Restores cold-weather compensation the alternator has never had. One wire, $0 |
 | ⬜ | **Set the Duo Charge to program #6 (AGM)** if it isn't | It has been running a lead-acid profile into an AGM start battery |
 | ⬜ | Trace the 0.3 A residual draw | 7.2 Ah/day, source unknown |
-| ⭐ | **Consider bringing the battery monitor forward** — BMV-712 | See below |
 | ⭐ | **Measure the compartment height profile, then build the battery platform** | See below |
 
 > ### Build the battery platform in Phase 0, not Phase 1
@@ -704,7 +717,7 @@ terminal protection.*
 *None of this is wasted under the lithium path. The MC-TS-B lead is the only item
 that reverses, and it is one wire — or superseded entirely by the WS500.*
 
-### Phase 0+ — an option: bring the inverter/charger forward
+### C, brought forward — an option on the inverter/charger
 
 *Not the base plan, and the 31 July reading did not force it — see the urgency note
 below. A defensible variant on its own merits.*
@@ -768,7 +781,7 @@ therefore adequate for a 220 Ah string in the interim, and **Phase 0+ stays
 optional.** The 12.8 V absorption skip is unaffected by this and remains the reason
 the MultiPlus is eventually required.
 
-### Phase 1 — the lithium conversion
+### C3 — the lithium conversion
 
 **Hardware: $4,133 priced, ~$4,200–4,500 realistic.** Full itemisation in
 [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs) §5a.
@@ -893,8 +906,8 @@ that is worth depends entirely on what the options are compared *with*:
 
 | Comparison | Break-even real return |
 |---|---|
-| Bare AGM vs option 4 | **0.43%** — AGM wins on present value at almost any rate |
-| Equally equipped (2c vs option 4 + monitor, regulator) | **6.6%** — an ordinary market return |
+| Bare AGM (C1) vs C3 | **0.43%** — AGM wins on present value at almost any rate |
+| Equally equipped (C2c vs C3 + monitor, regulator) | **6.6%** — an ordinary market return |
 
 Below the relevant figure lithium wins outright; above it, deferral is defensible on
 finance alone. §4 sets out why the rest of the frame still argues against waiting.

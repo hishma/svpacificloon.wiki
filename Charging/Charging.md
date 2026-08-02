@@ -32,10 +32,10 @@ that *reveal* whether the bank now reaches full are not.
 | **Installation total** | **~$5,200–5,500** |
 | **Spares**, a separate decision | $600–750 |
 
-*Hardware only — labour, ABYC compliance and scheduling are tracked separately. The like-for-like comparison against AGM is in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-what-to-replace-the-bank-with--costed-over-ten-years) §2.*
+*Hardware only — labour, ABYC compliance and scheduling are tracked separately. The like-for-like comparison against AGM is in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-option-c--what-to-replace-the-bank-with-costed-over-ten-years) §2.*
 
 **Not doing:** replacing with AGM. Costed over ten years in
-[DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-what-to-replace-the-bank-with--costed-over-ten-years) §2,
+[DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-option-c--what-to-replace-the-bank-with-costed-over-ten-years) §2,
 two AGM banks come to **$3,505** against **$3,469** for lithium at 45% more usable
 capacity — so AGM is dearer *and* smaller, before any argument about chemistry.
 

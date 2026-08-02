@@ -564,7 +564,7 @@ inconvenient, not disabling.
 | **With spares** | **~$5,800** | **~$6,250** |
 
 *The like-for-like comparison against AGM, both chemistries on this same basis, is
-in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-what-to-replace-the-bank-with--costed-over-ten-years) §2.*
+in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-option-c--what-to-replace-the-bank-with-costed-over-ten-years) §2.*
 
 **What to chase next:**
 

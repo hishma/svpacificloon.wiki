@@ -179,13 +179,9 @@ said so".**
 
 ### A — Epoch: cheapest system, most capacity, single point of failure
 
-**The model is the C12460A-A** (Elite Series V2-T), $2,599. An older **C12460A**
-(Elite V2) exists at 3,500 cycles with a non-serviceable internal fuse; the -A is
-preferred on both counts, and its only regressions — 210 A charge against 230 A, and
-a 14.52 V ceiling against 14.6 V — are irrelevant against an alternator delivering
-80–95 A.
+**Epoch C12460A-A**, Elite Series V2-T — **$2,599**.
 
-| | C12460A-A |
+| | |
 |---|---|
 | Capacity | 460 Ah · 368 usable |
 | Dimensions · weight | 20.86 × 8.65 × 12.06 in · 97.55 lb |

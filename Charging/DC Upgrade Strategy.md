@@ -194,6 +194,28 @@ maintenance problem.
 **A small array does proportionally more.** Every amp-hour the panels make goes
 in, rather than being wasted trying to complete a tail the array cannot sustain.
 
+### Why this section carries more weight than it looks
+
+**It answers §1's uncertainty.** If the cause of the four-year failure isn't settled
+— configuration, usage, or a bad cell — then the safest choice is the chemistry that
+tolerates how this boat is actually used rather than the one that depends on
+correcting it. Every property above is a tolerance: no tail to complete, no penalty
+for sitting part-charged, no wasted solar. **Lithium doesn't need the diagnosis to be
+right.**
+
+**It is what the upfront difference buys.** §2 shows lithium costing *less* over ten
+years, so there is no premium to justify at the horizon — but there is one today,
+about $1,716 against the cheapest AGM. This section is what that money is for.
+
+**And a fourth property, from Victron's datasheet, that the §2 table deliberately
+excludes:** round-trip efficiency is **92% for LFP against 80% for lead-acid**, and
+lead-acid falls to *"50% or even less"* in the **70–100% SOC band**. That is exactly
+the band §1 Finding 4 of
+[DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) says this
+boat lives in. It isn't capacity, so it isn't in the cost table — it is engine hours
+and solar harvest that never reach the battery, and it is worst precisely where this
+boat operates.
+
 ---
 
 ## 4. What the guidelines do to the battery choice
@@ -217,6 +239,33 @@ gap considerably.**
 
 **Recommendation: Option B**, and the guidelines make it a clearer call than cost
 alone did.
+
+This is also where §1's robustness tension resolves. It doesn't choose between
+chemistries — the monitor, regulator and charger/inverter appear on every path in §2
+— but it does choose between *architectures*, and B is the one whose protection is
+hardware rather than choreography.
+
+### Would waiting buy a better battery?
+
+The one argument for deferring that isn't just cash flow. Cells get cheaper and
+denser, so a bank bought in five years might be both.
+
+**On price, it doesn't close the gap.** Batteries and BMS are $3,023.55 of option 4's
+$3,468.55 — most of the bill, so cell prices matter here more than they would against
+a labour-inclusive total. But a 30% fall saves roughly $900, and deferring costs an
+interim AGM bank at **$1,752.68**. The arithmetic doesn't reach.
+
+**On density, it is a real argument.** Space is the binding constraint (§1), and two
+LFP Smart 200s use only 5.98 in of the 10 in height. Higher-density cells are the one
+thing waiting buys that money cannot buy today.
+
+**Two things weigh against it.** §1 commits to converting *"while income exists"*, and
+deferring moves the largest expenditure past retirement. And the low-capacity years
+would land in the cruising years, when demand is highest.
+
+**Conclusion: don't wait.** The density argument is genuine but speculative; the
+$1,752.68 for an interim bank is certain, and it buys capacity you'd hold at the AGM
+ceiling for five years.
 
 ---
 

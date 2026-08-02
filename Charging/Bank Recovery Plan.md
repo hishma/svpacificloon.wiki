@@ -339,7 +339,7 @@ Measure battery temperature and read the figure off the table.
 2. [ ] **Hold `ON/OFF CHARGER` for about 5 seconds** until the display reads
        `Equalizing`
 3. [ ] It runs **4 hours at 15.5 V**, then returns to float automatically
-4. [ ] **Re-trigger** to reach Lifeline's 6–8 hours
+4. [ ] **Re-trigger once** to reach the manual's **8 hours**
 5. [ ] Monitor **case temperature** throughout. Stop if any battery gets hot
 6. [ ] Record current periodically: ______ A
 
@@ -364,9 +364,15 @@ Measure battery temperature and read the figure off the table.
 | **String A** | 12.68 | ______ |
 
 3. [ ] **Next charge: record the tail current** at 30 min, 1 h, 2 h, 2 h 50 m
-4. [ ] **Capacity test** — discharge at a known steady load, counting amp-hours,
-       until string A reaches 50% (≈12.1 V under light load). **Close to 110 Ah
-       delivered means the pair is serviceable**
+4. [ ] **Capacity test.** Two versions — run whichever is practical:
+       - **Boat-practical:** discharge at a known steady load, counting amp-hours,
+         until string A reaches 50% (≈12.1 V under light load). **Close to 110 Ah
+         delivered means the pair is serviceable**
+       - **Lifeline's own** ([manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Lifeline-Technical-Manual.pdf) §5.8): stabilize at 68–86°F for
+         24 h, full charge, then discharge at a **constant 25 A until 10.5 V**
+         (5.25 V per 6 V battery) and compare the minutes against the published 25 A
+         reserve rating. **Under 80% → condition again and retest. Under 50% →
+         replace.** Stricter, and it needs a 25 A load you can hold steady
 
 ### Interpretation
 
@@ -378,6 +384,14 @@ Measure battery temperature and read the figure off the table.
 
 *End-amps for a 220 Ah string is **~1.1 A**, half the 2.2 A figure used for the
 full bank.*
+
+> ⚠️ **The 12.85 V pass mark is looser than Lifeline's own.** The manual's FAQ 9
+> gives fully charged as **2.17 V/cell or higher — 13.0 V for a 12 V battery** after
+> at least 4 hours' rest, "regardless of the battery temperature." The 12.85 V here
+> comes from the SOC table in
+> [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.3. A
+> string resting at 12.85 would pass this step and still fall short of the manual's
+> definition — worth knowing before calling the bank recovered.
 
 ---
 

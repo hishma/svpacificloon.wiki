@@ -22,15 +22,19 @@ separated three ways in
 It matters because buying components is a bet on the diagnosis, while the cheap items
 that *reveal* whether the bank now reaches full are not.
 
-**The plan:**
+**The plan — three tracks, and only C is a decision:**
 
-| | |
-|---|---|
-| **Now** | Millivolt test → split the strings → equalize string A |
-| **Phase 0**, ~$1,000 | WS500 · BMV-712 · solar · battery platform |
-| **Phase 1**, ~$4,200–4,500 | 2 × LFP Smart 200 Ah + Smart BMS 12/200 + MultiPlus |
-| **Installation total** | **~$5,200–5,500** |
-| **Spares**, a separate decision | $600–750 |
+| | Track | What | Cost |
+|---|---|---|---|
+| **A** | **Solar** | Two SmartSolar 75/10 and 145 W of panels — the only source aboard that terminates on tail current | **$0 — owned** |
+| **B** | **Immediate work** | Split the strings, correct configurations, one relocated wire. **Gets the season finished** | **$0** |
+| **C1** | Replace with AGM | 4 × GPL-4CT, no other change | $3,505.36 over ten years |
+| **C2** | AGM + components | Monitor, regulator, charger/inverter in tiers | $3,653.58 – $4,683.57 |
+| **C3** | **Lithium** | 2 × LFP Smart 200 Ah + BMS + charger/inverter | **$3,468.55** |
+
+*Ten-year figures, hardware only. Spares are a separate ~$600–750 decision.*
+**C3 costs less over ten years than the cheapest AGM path and carries 45% more
+usable capacity.** *Full comparison in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-option-c--what-to-replace-the-bank-with-costed-over-ten-years) §2.*
 
 *Hardware only — labour, ABYC compliance and scheduling are tracked separately. The like-for-like comparison against AGM is in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-option-c--what-to-replace-the-bank-with-costed-over-ten-years) §2.*
 

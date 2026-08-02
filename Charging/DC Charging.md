@@ -133,7 +133,7 @@ answer it is all four.
 
 ---
 
-## 2. Current state and immediate actions
+## 2. Current state
 
 **Done 30–31 July 2026:**
 
@@ -143,24 +143,18 @@ answer it is all four.
 - ✅ `Charge Rate` → 100% · `LowBattCutOut` → 11.0 V
 - ✅ Full charge cycle observed with tail current captured (§4)
 
-**Next — the sequenced procedure is in
-[Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan):**
+**Still unknown, and the analysis cannot close without it:**
 
-1. **Millivolt drop test** while the bank is assembled and charging
-2. **Split the strings** — stops position 4 being driven up every cycle
-3. **Rest 24 h**, read both strings independently
-4. **Self-discharge test** over several days on string B
-5. **Equalize string A**
-6. **Capacity test**
-
-**Still outstanding:**
-
-- **Move the MC-TS-B lead from #14 to #15** (§6.2)
-- **Trace the 0.3 A residual draw** (§8)
 - **Compartment height profile** — the last untouched battery-order blocker
-- **Contact Sensata** about Rev 1.8 ([Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry))
-- **Email Lifeline** for a custom equalizing routine
-- **Daily consumption** — the top blocking input for battery sizing
+- **Daily consumption** — the top blocking input for sizing anything
+- **Is string A worth keeping?** Needs the split, a rest, then equalization
+- **Source of the 0.3 A residual draw** — 7.2 Ah/day, untraced
+- **Sensata on Rev 1.8** ([Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry))
+
+> **This document is the analysis: what the system is, and what is wrong with it.**
+> What to do about it — solar, the immediate work, and the replacement decision — is
+> [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §6, tracks **A**, **B** and **C**.
+> The step-by-step bank procedure is [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan).
 
 ---
 
@@ -934,6 +928,10 @@ pass through the shunt. If any bypass it, consumption is under-counted.
 ---
 
 ## 8. Ongoing practice
+
+*Operational habit rather than diagnosis — how to run the system as it stands. It
+belongs with track **B** in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §6, and is
+kept here because it follows directly from the measurements above.*
 
 > ## ⚠️ Standing rule — the shore charge only works if the bank is low enough
 >

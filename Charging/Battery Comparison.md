@@ -141,10 +141,14 @@ sound plumbing above it may never see water.
 
 | | |
 |---|---|
-| **Quantity** | **1** |
+| **Total cost** | **$2,599.00** + cradle fabrication |
+| **Usable capacity** | **368 Ah** |
+
+| | |
+|---|---|
+| Quantity | 1 · BMS and 400 A Class T included in the price |
 | Unit price | $2,599.00 |
-| **Total** | **$2,599.00** — BMS and 400 A Class T included |
-| Capacity | 460 Ah nominal · **368 usable** |
+| Nominal capacity | 460 Ah |
 | Each unit | 20.86 × 8.65 × 12.06 in · 97.55 lb |
 | **Space required** | **20.86 W × 12.06 D × 8.65 H** side-mounted, plus a fabricated cradle |
 | Fit | ⚠️ **12.06 in depth against 11 in nominal** — needs the height profile |
@@ -163,38 +167,22 @@ sound plumbing above it may never see water.
 > is answered, treat this option as capable-but-unverified rather than as either
 > qualified or excluded.
 
-**Costed at the -A's real price, it is cheaper than C3 as a system:**
+**The most capacity and the lowest cost per amp-hour here**, with the BMS and a 400 A
+Class T fuse in the price.
 
-| | Epoch C12460A-A | C3 — Smart BMS build |
-|---|---|---|
-| Battery | $2,599.00 | $2,810.62 |
-| BMS | **included** | $212.93 |
-| Class T fuse | **included**, 400 A user-serviceable | $130.43 *(Phase 1 BOM)* |
-| Charger, monitor, regulator | $1,178.21 | $1,178.21 |
-| **System** | **$3,777.21** | **$4,201.76** |
-| Usable | **368 Ah** | 320 Ah |
-| **Per usable Ah** | **$10.26** | $13.13 |
-
-**$424.55 cheaper with 15% more usable capacity**, at a real quoted price rather
-than an estimate.
-
-**Three things stand against it, and they are not small.**
+**Three things stand against it.**
 
 **Single pack, 97 lb.** 460 Ah in one box with no redundancy. One failure takes the
-entire house bank rather than degrading it — the exact opposite of the argument that
-makes four Battle Borns interesting, and the strongest reason to hesitate.
+whole house bank rather than degrading it.
 
-**DVCC is the architecture the guidelines reject.** Its pre-disconnect capability is
-CAN choreography through a GX — the same thing that lost the Lynx NG build the §4
-comparison on complexity grounds. It also makes the **Cerbo mandatory** rather than a
-discretionary box.
+**Protection depends on DVCC through a GX** — CAN choreography rather than hardware,
+and it makes a GX device mandatory rather than optional.
 
-**The alternator is not covered.** DVCC commands Victron sources; the WS500 is not
-one, and no discrete output appears in the installation manual. §9.4 puts it on the
-installer: *"The charging system must remain stable and safe if the
+**The alternator is not covered by it.** DVCC commands Victron charge sources; the
+WS500 is not one, and no discrete output appears in the installation manual. §9.4 puts
+it on the installer: *"The charging system must remain stable and safe if the
 battery-management system reduces current or disconnects the battery from charging."*
-So the permanent lead-acid sink stays required — the Smart BMS's architectural answer
-remains unique to it.
+A permanent lead-acid sink on the alternator bus is therefore required.
 
 **Fit is unverified.** Side-mounted it is 8.65 in tall, comfortable — but **12.06 in
 deep against an 11 in nominal** compartment, plus a fabricated cradle. The wedge may
@@ -210,10 +198,14 @@ allow it at that height; the profile is still unmeasured.
 
 | | |
 |---|---|
-| **Quantity** | **2 batteries + 1 BMS** |
+| **Total cost** | **$3,023.55** |
+| **Usable capacity** | **320 Ah** |
+
+| | |
+|---|---|
+| Quantity | 2 batteries + 1 BMS |
 | Unit price | $1,405.31 each · BMS $212.93 |
-| **Total** | **$3,023.55** |
-| Capacity | 400 Ah nominal · **320 usable** |
+| Nominal capacity | 400 Ah |
 | Each unit | 12.64 W × 5.98 H × 9.33 D in |
 | **Space required** | **25.28 W × 9.33 D × 5.98 H**, plus the BMS at 65 × 120 × 340 mm |
 | Fit | ✅ **Generous** — 2.7 in of width and ~4 in of height to spare |
@@ -245,10 +237,14 @@ why a $212.93 spare belongs in the offshore kit.
 
 | | |
 |---|---|
-| **Quantity** | **2 batteries + 1 BMS + 1–2 Lynx Distributors** |
+| **Total cost** | **$3,691–3,904** |
+| **Usable capacity** | **320 Ah** |
+
+| | |
+|---|---|
+| Quantity | 2 batteries + 1 BMS + 1–2 Lynx Distributors |
 | Unit price | $1,334.93 each · BMS $808.20 · distributors $212.93 each |
-| **Total** | **$3,691–3,904** |
-| Capacity | 400 Ah nominal · **320 usable** |
+| Nominal capacity | 400 Ah |
 | **Space required** | **26.86 W × 9.25 H** for the batteries, plus BMS and 1–2 distributors |
 | Fit | ⚠️ **Tight on both axes**, and the distributors need their own home |
 | Ingress | Battery **IP65** · BMS **IP22** |
@@ -292,62 +288,46 @@ still unmeasured — C deserves a second look.*
 
 | | |
 |---|---|
-| **Quantity** | **4** |
+| **Total cost** | **$3,996.00** + freight on ~120 lb |
+| **Usable capacity** | **320 Ah** |
+
+| | |
+|---|---|
+| Quantity | 4 |
 | Unit price | $999.00 each *(list; no local source identified)* |
-| **Total** | **$3,996.00** + freight on ~120 lb |
-| Capacity | 400 Ah nominal · **320 usable** |
+| Nominal capacity | 400 Ah |
 | Each unit | 10.31 × 7.28 × 11.02 in · GC2 case |
 | **Space required** | **29.12 W × 10.31 D × 11.02 H** — four abreast |
 | Fit | ⚠️ **29.12 in against 28 in nominal** — about an inch more than the bank in service |
 | BMS | **Internal to each battery — four independent** |
 | Protection | Self-heating · no pre-disconnect signal |
 
-**At four it matches C3 on capacity — 400 Ah nominal, 320 usable:**
+**Pricing is manufacturer list, and freight is not included.** Fisheries do not carry
+them and no local source has been identified yet — if one can be found, freight, lead
+time and warranty-by-freight all drop away.
 
-| | 4 × Battle Born BBGC2H | C3 — Smart BMS build |
-|---|---|---|
-| Batteries | $3,996.00 *(4 × $999, list)* | $2,810.62 |
-| BMS | none — internal to each battery | $212.93 |
-| Charger, monitor, regulator | $1,178.21 | $1,178.21 |
-| **System** | **$5,174.21** | **$4,201.76** |
-| **Per usable Ah** | **$16.17** | **$13.13** |
+**Two genuine strengths.**
 
-**The gap is $972.45, and that is the floor.** Shipping on ~120 lb of lithium is not
-included, and the bases differ — Victron is Fisheries pricing with an account
-discount, Battle Born is manufacturer list. **Fisheries do not carry them and no
-local source has been identified yet** — if one can be found, freight and
-warranty-by-freight drop away and the gap narrows.
+**Heating**, which removes the +5 °C charge limit entirely. Against a compartment that
+"rarely drops below 40 °F" — 4.4 °C — that is a thinner margin than it reads.
 
-**What the $972 buys — both real:**
+**Four independent BMSs**, one per battery. Lose one and 240 usable Ah remain; the bank
+degrades rather than stopping. For offshore that is a different failure mode, not
+merely a smaller one.
 
-- **Heating**, which removes the **+5 °C charge limit** that is currently the only
-  caveat standing against C3. The compartment "rarely drops below 40 °F" — 4.4 °C, a
-  thinner margin than it reads.
-- **Four independent BMSs.** The spares list calls the single Smart BMS *"the single
-  point of failure… if it fails the house bank is offline, not degraded"* — which is
-  why a $212.93 spare is carried. Four drop-ins degrade instead: lose one and 240
-  usable Ah remain. For offshore that is a different failure mode, not a smaller one.
+**Two costs.**
 
-**What it costs:**
+**No pre-disconnect signal**, so load-dump protection falls back to a permanent
+lead-acid sink on the alternator bus — a one-time wiring decision, but a mitigation
+rather than something the hardware handles.
 
-- **No pre-disconnect signal.** Load-dump protection falls back to the permanent
-  lead-acid sink — a one-time wiring decision rather than an ongoing discipline, but
-  still a mitigation where the Smart BMS is architectural.
-- **No cell-level visibility** beyond basic, and no closed-loop path to the WS500.
-- **It fills the compartment.** The Victron pair uses 25.28 of 28 in and 5.98 of ~11
-  in; four Battle Borns use essentially all of both.
+**No cell-level visibility** beyond basic, and no closed-loop path to the WS500.
 
-> **Verdict: B stays, but not by much.** Battle Born is cheaper to dismiss on paper
-> than in fact. It loses on $972 plus
-> freight, against one certain benefit
-> (redundancy) and one unverified one (heating). **Measure the compartment's winter
-> low before treating that as settled** — if charging is ever blocked below 5 °C,
-> heating stops being a nice-to-have and becomes the reason the bank doesn't charge in
-> spring.
+**It fills the compartment.** At 29.12 × 10.31 × 11.02 in the four batteries use
+essentially all of both binding axes, leaving nothing for growth.
 
-**At two batteries rather than four** it is straightforwardly out: 200 Ah nominal, ~160 usable
-against the 220 in service, at $13.13–14.38 per usable amp-hour. Less capacity than
-today, for more per amp-hour than any other option.
+**Fewer than four is not worth doing.** Two gives 200 Ah nominal, ~160 usable — less
+than the 220 usable in service today.
 
 ---
 
@@ -364,9 +344,13 @@ So the choice is B, C or E.
 
 | | |
 |---|---|
-| **Quantity** | 4 prismatic cells + REC BMS |
-| **Total** | **~$1,500–2,200** *(est.)* |
-| Capacity | ~300 Ah nominal · **~240 usable** *(cell dependent)* |
+| **Total cost** | **~$1,500–2,200** *(est.)* |
+| **Usable capacity** | **~240 Ah** *(cell dependent)* |
+
+| | |
+|---|---|
+| Quantity | 4 prismatic cells + REC BMS |
+| Nominal capacity | ~300 Ah |
 | **Space required** | Cell dependent — **best space efficiency of any option** |
 | BMS | REC · full cell-level visibility · pre-disconnect available |
 | Protection | Enclosure dependent · heating added yourself |

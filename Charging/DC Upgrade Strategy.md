@@ -829,16 +829,47 @@ needs discovering with an electrician on the clock.
 
 ---
 
-## 8. The one thing that would change this plan
+## 8. What would change this plan
 
-**If Friday shows string A is genuinely healthy** — resting near 12.85 V, tail
-current tapering to ~1.1 A — then a recovered 220 Ah bank plus new solar might
-carry the boat comfortably through to a *later* conversion, closer to retirement.
-That would buy time, not change direction.
+Now that §2 is costed rather than asserted, the sensitivities are known. In order of
+how much they move the answer:
 
-**If it shows string A is also compromised**, the conversion moves up the calendar
-rather than waiting, because 110 usable amp-hours will not carry a season of the
-sailing described.
+### 1. A horizon shorter than about five years — *this one reverses the verdict*
 
-Either way the destination is the same and the sequence is unchanged. Only the
-timing of Phase 1 moves.
+Everything in §2 assumes ten years, which is what makes AGM a **double** purchase. On
+a five-year horizon it is bought once, and $1,752.68 against $3,468.55 decides it the
+other way. **This is the only sensitivity that changes the chemistry**, and §1's
+"last boat, ~10 year horizon" is the assumption holding it in place. If that changes,
+re-run §2 before anything else.
+
+### 2. The usable-capacity figures
+
+The 220 and 320 Ah figures drive cost per amp-hour more than any price in the table.
+AGM at 50% DoD is convention rather than a limit; LFP at 80% is a Victron rating
+point (2,500 cycles). Push AGM to 60% or LFP down to 70% and the unit-cost gap
+narrows appreciably — though the direction survives across the whole plausible range.
+**Daily consumption and the compartment height profile are the two measurements that
+would settle it**, and both are still outstanding.
+
+### 3. What the split reveals about string A
+
+Friday's and Saturday's readings are in: string A holds a **0.10 V** spread and looks
+worth saving; string B is at **0.66 V**, over twice the 0.30 V at which Lifeline call
+for conditioning. The remaining test is string A **after** the split — rested, then
+equalized, then capacity-tested.
+
+A healthy string A does **not** change the chemistry verdict, since §2 favours
+lithium on cost regardless. What it changes is urgency, and one argument: it would
+show that corrected configuration plus solar can deliver a full charge, weakening the
+case that AGM would fail early again — see §1.
+
+### 4. Money worth more than about 6.6% real
+
+AGM's only financial advantage is deferring $1,752.68 to year five. Against option 4
+the break-even is roughly a 6.6% real return. Above that, deferral is defensible on
+finance alone — §4 sets out why the rest of the frame still argues against it.
+
+---
+
+**None of these change the destination**, and three of the four change only timing.
+Only a materially shorter horizon changes the chemistry.

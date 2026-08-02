@@ -388,7 +388,7 @@ full bank.*
 | **Step 1** | A joint reads >25 mV | **Fix it and re-test the whole bank.** The diagnosis may change entirely |
 | **Step 4** | Position 3 self-discharges | **String B is scrap.** Don't attempt equalization on it |
 | **Step 4** | Position 3 holds steady | Consider equalizing string B separately, after string A |
-| **Step 6** | String A recovers | Run on it to the conversion. Phase 1 stays off-season |
+| **Step 6** | String A recovers | Run on it until the conversion |
 | **Step 6** | String A doesn't recover | **110 usable amp-hours will not carry a season.** Bring the conversion forward |
 
 ---

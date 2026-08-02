@@ -10,7 +10,7 @@ and detail), [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/B
 
 ## TL;DR
 
-- **Split the bank now, convert to lithium off-season. Do not buy AGM** — costed in
+- **Split the bank now, then convert to lithium. Do not buy AGM** — costed in
   §2: two AGM banks over ten years cost **more** than one lithium bank carrying 45%
   more usable capacity, and 220 usable Ah is AGM's ceiling in this compartment
 - **The kit:** 2 × Victron LFP Smart 200 Ah + Smart BMS 12/200 · Wakespeed WS500 ·
@@ -136,11 +136,11 @@ of which **two** is the maximum the compartment takes.*
 
 > ⚠️ **Major components only — this is a comparison, not a budget.** The table prices
 > the batteries, BMS, charger/inverter, monitor and regulator, and nothing else.
-> Control accessories, cabling, fusing, spares, disposal and labour are excluded
-> because every path needs them; **§6 budgets the whole installation.**
+> Control accessories, cabling, fusing, spares and disposal are excluded because
+> every path needs them; **§6 budgets the installation and §7 the spares.**
 >
 > **Use §2 to choose a chemistry and §6 to decide what it costs.** §2's $3,468.55 and
-> the $8,500–10,000 headline are not the same kind of number.
+> the ~$5,200–5,500 installation total are not the same kind of number.
 
 | Function | Part | Cost | Why |
 |---|---|---|---|
@@ -281,7 +281,7 @@ denser, so a bank bought in five years might be both.
 
 **On price, it doesn't close the gap.** Batteries and BMS are $3,023.55 of option 4's
 $3,468.55 — most of the bill, so cell prices matter here more than they would against
-a total that included labour. But a 30% fall saves roughly $900, and deferring costs an
+the installation total. But a 30% fall saves roughly $900, and deferring costs an
 interim AGM bank at **$1,752.68**. The arithmetic doesn't reach.
 
 **On density, it is a real argument.** Space is the binding constraint (§1), and two
@@ -310,7 +310,7 @@ lithium path, and which phase it belongs to.
 | **Now** | 4 × Lifeline GPL-4CT, 6 V AGM, 440 Ah, 2S2P. Installed May 2022. **Position 3 failing, position 4 damaged** |
 | **Option 2** | Split — run on string A, ~220 Ah (110 usable) |
 | **Option 4** | **2 × Victron LFP Smart 200 Ah = 400 Ah.** Side-mounted, 25.28 × 5.98 in |
-| **Phase** | Split **now**; replace **off-season** |
+| **Phase** | Split **now**; replace at the conversion |
 
 *Capacity note: 400 Ah LFP with ~80% usable is roughly **320 Ah usable against
 220 Ah** from the current bank at 50% DoD. Nearly a 50% increase in real capacity,
@@ -332,7 +332,7 @@ which addresses "power needs will grow."*
 | **Now** | Balmar DDC-12/24 Digital Duo Charge, 30 A. ~500 mA standby draw. Charges start battery from house bank |
 | **AGM path** | Set battery program to **#6 AGM** (§11.3). Fit a toggle for the standby draw |
 | **Lithium path** | ⚠️ **Removed, not replaced.** The Smart BMS 12/200 has a **dedicated alternator input**: the alternator feeds the start battery directly, and the BMS current-limits what passes to the lithium bank while blocking reverse current. **No combiner needed.** Shore-side top-up comes from the MultiPlus's **1 A starter output** |
-| **Phase** | Program check now; removal **off-season** |
+| **Phase** | Program check now; removal at the conversion |
 
 > **This is a genuine simplification** — one device disappears with nothing taking
 > its place. Worth confirming with Victron at design time, but it is the documented

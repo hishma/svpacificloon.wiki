@@ -27,11 +27,12 @@ that *reveal* whether the bank now reaches full are not.
 | | |
 |---|---|
 | **Now** | Millivolt test → split the strings → equalize string A |
-| **Phase 0**, owner, ~$1,000 | WS500 · BMV-712 · solar · battery platform |
-| **Phase 1**, hired, off-season | 2 × LFP Smart 200 Ah + Smart BMS 12/200 + MultiPlus |
-| **Total** | **~$8,500–10,000** including labour, about $1,000/year over the horizon |
+| **Phase 0**, ~$1,000 | WS500 · BMV-712 · solar · battery platform |
+| **Phase 1**, ~$4,200–4,500 | 2 × LFP Smart 200 Ah + Smart BMS 12/200 + MultiPlus |
+| **Installation total** | **~$5,200–5,500** |
+| **Spares**, a separate decision | $600–750 |
 
-*The hardware-only comparison against AGM — both chemistries costed on the same basis, labour excluded — is in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-what-to-replace-the-bank-with--costed-over-ten-years) §2.*
+*Hardware only — labour, ABYC compliance and scheduling are tracked separately. The like-for-like comparison against AGM is in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-what-to-replace-the-bank-with--costed-over-ten-years) §2.*
 
 **Not doing:** replacing with AGM. Costed over ten years in
 [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-what-to-replace-the-bank-with--costed-over-ten-years) §2,
@@ -79,7 +80,7 @@ for string A. Because the strings are paralleled, string B caps the whole bank �
 and **the imbalance widens under charge, so every cycle damages position 4
 further.**
 
-**But the root cause is systemic, not the battery.** No charge source on the boat
+**But the leading explanation is systemic rather than the battery** — with the caveat above that it is not proven. No charge source on the boat
 terminates absorption on acceptance current. The MC-612 terminates on field
 percentage and holds absorption at 14.18 V against a 14.4 V requirement; the
 Magnum terminates on a 1.5-hour timer that turns out to be a *derived* value, not

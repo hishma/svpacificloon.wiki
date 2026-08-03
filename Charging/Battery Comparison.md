@@ -116,12 +116,21 @@ the battery and its BMS only.
 | **Epoch** | Included | ~$149 | **Mandatory** for DVCC | Cradle fabrication |
 | **Battle Born GC2** | Included | ~$149 | Optional | — |
 
-**The DC-DC is the one people miss.** The Duo Charge currently keeps the start battery
-topped up, and it is **unusable against LFP resting voltage** — so it comes out. The
-Smart BMS 12/200 replaces it for free: Victron state it *"has a dedicated alternator
-input… it will current limit the alternator supply and block reverse current from the
-lithium battery into the starter battery."* The start battery sits on that node and is
-charged directly by the alternator.
+**The DC-DC is the one people miss.** The Duo Charge currently charges the start
+battery from the house bank, deciding when to run by **sensing house voltage — awake
+above 13 V, asleep below** ([DDC-12/24
+manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/SUP-0202-Digital-Duo-Charge-DDC-1224-Installation-and-Operation-Manual-REV.B.pdf)).
+A lithium bank sits above 13 V from full down to nearly empty, so **it would never
+sleep.** Balmar's alternative — moving its ON/OFF wire to the regulator's ignition
+circuit — would fix that, but there is no reason to: the Smart BMS 12/200 makes it
+redundant, at no extra cost, because the BMS is already in the total.
+
+Victron state the BMS *"has a dedicated alternator input… it will current limit the
+alternator supply and block reverse current from the lithium battery into the starter
+battery"*, and that input activates *"when the alternator is running, and the starter
+battery has reached a sufficient voltage"* — **the start battery shares that terminal
+and is charged directly by the alternator, first**
+([BMS overview](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-BMS-overview-EN.pdf)).
 
 **Every other option needs the start battery's charge path put back** — an Orion-Tr
 Smart 12/12-18 at **$149.02**, or the Orion XS 12/12-50 at $301.46. The Lynx datasheet

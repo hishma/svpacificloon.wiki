@@ -41,11 +41,6 @@ profile.
 replacing the AGM bank, costed over ten years — is settled in
 [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-track-c--replacing-the-bank-costed-over-ten-years) §2.
 
-**Compare system cost, not battery cost.** Some options are complete in one box;
-others are a battery that cannot legally or safely operate without a separate BMS,
-contactors and fusing. Every total on this page is for the working system, and the
-cheapest battery does not win any of them.
-
 **Requirements being tested against:**
 
 | Requirement | Detail |
@@ -61,18 +56,19 @@ cheapest battery does not win any of them.
 | **Redundancy** | **Graded A–F** — see the section below |
 | **Price** | **Graded A–F** — see the section below |
 
----
+**Compare system cost, not battery cost.** Some options are complete in one box;
+others are a battery that cannot legally or safely operate without a separate BMS,
+contactors and fusing. Every total on this page is for the working system, and the
+cheapest battery does not win any of them.
 
-## Additional components
+### Additional components
 
-**No option here is just a battery.** Converting to lithium affects the entire DC
-charging system.
+**No option here is just a battery** — converting to lithium affects the whole DC
+charging system. Some of what follows is required by the chemistry whatever you buy;
+some depends on which battery. **None of it is in the per-option totals**, which cover
+the battery and its BMS only.
 
-Some of what follows is required by the chemistry whatever you buy; some depends on
-which battery. **None of it is in the per-option totals**, which cover the battery and
-its BMS only.
-
-### Needed by all
+#### Needed by all
 
 | | Cost | Why |
 |---|---|---|
@@ -82,7 +78,7 @@ its BMS only.
 | Class T fuse, cabling, mounting | — | Some batteries include the fuse; see below |
 | Battery platform | — | The compartment floor follows the hull curve |
 
-### Needed only by specific batteries
+#### Needed only by specific batteries
 
 | | External BMS | **DC-DC for the start battery** | GX device | Also |
 |---|---|---|---|---|
@@ -108,7 +104,7 @@ option it is wiring you must do and never undo — free, but a step that can be 
 
 ---
 
-## What this bank is for
+## Goals
 
 **The criteria are not generic; they come from how the boat will be used.** The fuller
 statement, including what each guideline settles elsewhere, is in

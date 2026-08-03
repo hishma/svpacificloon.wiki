@@ -316,6 +316,8 @@ sound plumbing above it may never see water.
 
 [Epoch 12V 460Ah V2 Elite LiFePO4 Battery | Heated & Victron Ready](https://www.epochbatteries.com/products/12v-460ah-v2-elite-lifepo4-battery)
 
+Datasheets: [C12460A-A quick spec sheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/epoch_C12460A-A_quick_spec_sheet.pdf) · [Elite Series V2-T installation manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Elite_Series_V2-T_Installation_Manual.pdf)
+
 
 * Total cost: **$2,599.00**
 * Usable capacity: **368 Ah**
@@ -599,6 +601,8 @@ Smart's 320, with a single BMS dropping redundancy to F. It is better on ingress
 ### Battle Born BBGC3H — 270 Ah GC3
 
 [270 Ah 12 V GC3 LiFePO4](https://battlebornbatteries.com/products/270ah-12v-lifepo4-deep-cycle-gc3-battery?variant=52065055998233)
+
+Datasheets: [BBGC3 data sheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/BBGC3_Data_Sheet.pdf) · [BBGC3 manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/BBGC3_Manual.pdf)
 
 
 * Total cost: **not obtained** — eliminated on fit before price matters

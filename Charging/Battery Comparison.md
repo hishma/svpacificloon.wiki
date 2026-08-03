@@ -479,7 +479,7 @@ wants short heavy cables and therefore proximity to the batteries.
 
 #### Verdict – _Contested_
 
-Cheaper to dismiss on paper than in fact. It loses on cost and supply, against one certain benefit — redundancy — and one unverified one — heating. **Measure the compartment's winter low before treating that as settled.**
+Cheaper to dismiss on paper than in fact — $972 more, delivered, against one certain benefit (redundancy) and one unverified one (heating). **Measure the compartment's winter low before treating that as settled.**
 
 
 #### Pros
@@ -498,8 +498,6 @@ lead-acid sink on the alternator bus — a one-time wiring decision, but a mitig
 rather than something the hardware handles.
 - **No cell-level visibility** beyond basic, and no closed-loop path to the WS500.
 - **It fills the compartment**, leaving nothing for growth.
-- **No local source.** Fisheries do not carry them, so lead time and warranty returns
-run through the manufacturer. Shipping itself is free.
 
 
 #### Specifications
@@ -507,7 +505,7 @@ run through the manufacturer. Shipping itself is free.
 | | |
 |---|---|
 | Quantity | 4 |
-| Unit price | $999.00 each *(list; no local source identified)* |
+| Unit price | $999.00 each · **shipping free** |
 | Nominal capacity | 400 Ah |
 | Each unit | 10.31 × 7.28 × 11.02 in · GC2 case |
 | **Space required** | **29.12 W × 10.31 D × 11.02 H** — four abreast |
@@ -526,8 +524,6 @@ tall, so the envelope's 10 in figure is nominal and the wedge means real clearan
 varies with depth. Width is the binding dimension.
 - **Fewer than four is not worth doing.** Two gives 200 Ah nominal, ~160 usable — less
 than the 220 usable in service today.
-- **Shipping is free from Battle Born**, so the absence of a local source costs lead
-time and return convenience rather than money.
 - **The larger [GC3 at 270 Ah](https://battlebornbatteries.com/products/270ah-12v-lifepo4-deep-cycle-gc3-battery?variant=52065055998233)
 does not fit, and this is settled rather than open.** At **22.83 L × 7.09 W × 13.15 H
 in** the best orientation lays it along the width, giving a comfortable 7.09 in of
@@ -693,7 +689,7 @@ measurement.**
   protection that depends on DVCC through a GX, which is unconfirmed
 - **Victron NG** — $667–880 more raw, or $517–730 at SmartShunt parity, and two or
   three modules to mount where one is needed
-- **Battle Born** — $972 more, no pre-disconnect signal, and no local source
+- **Battle Born** — $972 more, and no pre-disconnect signal
 - **Component build** — cheapest per amp-hour, least capacity, and a build project
   with cell sourcing risk
 

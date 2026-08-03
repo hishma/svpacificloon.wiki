@@ -46,26 +46,12 @@ and fusing. A $1,800 drop-in and a $1,300 component battery are not the same pur
 | Management | Cell-level visibility, known thresholds, **pre-disconnect signal**, observable balancing |
 | Climate | Charging below 5 °C is blocked unless heated — PNW winter, boat on shore power |
 | Regulator | Wakespeed WS500 |
-| **Load-dump protection** | **Graded A–F, see below** |
+| **Load-dump protection** | **Graded A–F** — see the section below |
+| **Envelope fit** | **Graded A–F** — see the section below |
+| **Maturity** | **Graded A–F** — see the section below |
+| **Redundancy** | **Graded A–F** — see the section below |
+| **Price** | **Graded A–F** — see the section below |
 
-> ### Load-dump protection — the grading
->
-> Load dump is an **alternator** problem: if the BMS opens while the alternator is
-> charging, the field is still energised and output voltage spikes. No regulator
-> reacts fast enough to a millisecond transient. Shore chargers and MPPTs are
-> regulated switch-mode supplies that simply stop, so they do not earn a grade.
->
-> | Grade | Meaning |
-> |---|---|
-> | **A** | **Designed out** — the alternator path cannot be abruptly opened. Nothing to wire, nothing to remember |
-> | **B** | **Signalled** — the BMS warns the regulator before opening, by a documented path |
-> | **C** | **Unconfirmed** — capability claimed, but nothing proven to reach the alternator regulator |
-> | **F** | **None** — the option brings nothing of its own |
->
-> **A permanent lead-acid battery on the alternator bus protects any option**, and it
-> costs only wiring. **The grade is what the option brings before that is added** — so
-> an F is not unsafe, it is entirely dependent on a mitigation that must be wired and
-> never undone.
 
 **Pricing caution.** Figures below are indicative retail sourced during research,
 mixed currencies and dealers, and this market moves quickly. Marked estimates are
@@ -115,6 +101,126 @@ mine, not quotes. **Get current quotes before deciding anything on price.**
 
 ---
 
+## Load-dump protection
+
+**What it is.** Load dump is an **alternator** problem. If the BMS opens while the
+alternator is charging, the field is still energised and output voltage spikes — and
+**no regulator reacts fast enough to a millisecond transient.** The damage runs from
+alternator diode failure to harm on the DC bus, which here means the AIS, the VHF, the
+NMEA 2000 devices and the plotter.
+
+Shore chargers and MPPTs are regulated switch-mode supplies that simply stop when their
+load disappears, so they raise no equivalent risk and earn no grade.
+
+**When it happens.** With conservative voltage margin — charging to 14.2 V against a
+14.5 V cutoff — a high-voltage disconnect should not occur in normal service. **The
+realistic trigger is the cold-charge block:** motoring on a cold morning with a cold
+pack is exactly a disconnect during alternator charging, and no amount of voltage
+discipline prevents it.
+
+| Grade | Meaning |
+|---|---|
+| **A** | **Designed out** — the alternator path cannot be abruptly opened. Nothing to wire, nothing to remember |
+| **B** | **Signalled** — the BMS warns the regulator before opening, by a documented path. Depends on the signal arriving and the regulator responding |
+| **C** | **Unconfirmed** — capability claimed, but nothing proven to reach the alternator regulator |
+| **F** | **None** — the option brings nothing of its own |
+
+**An F is not unsafe.** A permanent lead-acid battery on the alternator bus absorbs the
+transient whatever the BMS does, and it protects *any* option for the cost of wiring.
+**The grade is what the option brings before that is added.** An F means the
+installation depends entirely on that sink being wired correctly and never switched
+away — a one-time decision, but one a future rewire could undo without anyone noticing.
+
+---
+
+## Envelope fit
+
+**The compartment is the binding constraint on this whole decision**, and its **height
+profile at depth is still unmeasured**. The nominal envelope is **28 in W × 10 in H ×
+11 in D**, wedge-shaped — more depth and less height as you go back. The bank in
+service is four GC2 Lifelines at roughly 10.87 in tall, so the 10 in figure is nominal
+rather than a hard ceiling.
+
+| Grade | Meaning |
+|---|---|
+| **A** | **Clears every axis with margin** — does not depend on the height profile |
+| **B** | **Fits, but tight** on one or more axes, or needs modules mounted elsewhere |
+| **C** | **Exceeds a nominal dimension** — viable only if the measurement goes the right way |
+| **F** | **Does not fit** |
+
+**A C is not a rejection.** Every C here is within about an inch of nominal, and the
+wedge means real clearance varies with depth. But **width does not vary with the
+wedge** — an option over on width needs the compartment to be wider than 28 in, where
+one over on depth may simply need to sit lower.
+
+---
+
+## Maturity
+
+**Why it is a criterion.** This is the last boat, on a ten-year horizon, going
+long-distance cruising. What matters is not whether a product is new but whether it
+will still be **supportable, certified and buyable** at the end of that — and whether a
+failure offshore has a vendor behind it.
+
+| Grade | Meaning |
+|---|---|
+| **A** | **Established product, long-track-record vendor** — proven in service, certifications complete |
+| **B** | **Current generation, complete certification**, but a newer product or a younger vendor |
+| **C** | **New product line with certifications listed as pending**, or limited service history |
+| **F** | **No vendor behind the result** — self-assembled, no single warranty |
+
+**Newer is not automatically worse**, and it cuts both ways: the newest options here
+also carry the longest warranties. What the grade penalises is *unproven* — a
+certification still pending, or a product line too new to have a service history.
+
+---
+
+## Redundancy
+
+**The question is what happens when one thing fails**, five hundred miles from a
+chandlery. Not whether a failure is likely, but whether it costs you capacity or costs
+you the bank.
+
+| Grade | Meaning |
+|---|---|
+| **A** | **Independent packs, independent BMSs** — one failure degrades capacity; the bank keeps working |
+| **B** | **Multiple packs, shared BMS** — a pack failure degrades, but the BMS is a single point of failure. A carried spare converts that from a stoppage into a delay |
+| **C** | **Multiple packs, shared component that cannot practically be spared** |
+| **F** | **Single point of failure throughout** — any failure takes the whole bank |
+
+**This is where the spares kit earns its place.** On a B, all current passes through
+one BMS: if it fails the bank is offline rather than degraded. A **$212.93 spare Smart
+BMS** is the cheapest insurance on the boat, and it is why that item sits in the
+offshore kit rather than the maybe pile.
+
+**An F cannot be spared away.** Carrying a second 460 Ah pack is not a plan.
+
+---
+
+## Price
+
+**Graded on cost per *usable* amp-hour, not on total**, because the options do not
+deliver the same capacity. A cheaper bank that holds less is not cheaper per unit of
+what you actually use.
+
+| Grade | Cost per usable Ah |
+|---|---|
+| **A** | under $8 |
+| **B** | $8 – $10 |
+| **C** | $10 – $12.50 |
+| **F** | over $12.50 |
+
+**Bases are not identical, and it matters at the margins.** The Victron figures are
+Fisheries pricing with an account discount; Epoch and Battle Born are manufacturer
+list. Freight is excluded throughout, which understates the options with no local
+source — **Battle Born grades C at $12.49 and crosses into F at around $200 of
+freight.**
+
+Totals still matter for the cheque you write, and they are on each option. This grade
+answers a different question: **what does an amp-hour cost you here?**
+
+---
+
 ## The comparison
 
 *At a glance. Full specifications, space required and assessment for each are in
@@ -126,10 +232,12 @@ mine, not quotes. **Get current quotes before deciding anything on price.**
 | **Usable capacity** | **368 Ah** | 320 Ah | 320 Ah | 320 Ah | ~240 Ah |
 | **Total** | **$2,599** + cradle | **$3,023.55** | $3,691–3,904 | $3,996 + freight | ~$1,500–2,200 *(est.)* |
 | **Per usable Ah** | **$7.06** | $9.45 | $11.53–12.20 | $12.49 | ~$6.25–9.17 |
-| **Fits the envelope** | ⚠️ 12.06 in deep vs 11 nominal | ✅ **Generous** | ⚠️ Tight both axes | ⚠️ 29.12 in wide vs 28 nominal | Best efficiency |
+| **Envelope fit** | **C** — 12.06 in deep vs 11 | **A** — generous | **B** — tight both axes | **C** — 29.12 in wide vs 28 | **A** — built to fit |
+| **Maturity** | **B** — younger vendor | **A** — established | **C** — certs pending | **A** — earliest quality brand | **F** — self-assembled |
+| **Redundancy** | **F** — 1 pack, 1 BMS | **B** — 2 packs, 1 BMS | **B** — 2 packs, 1 BMS | **A** — 4 packs, 4 BMSs | **F** — 1 string |
+| **Price** | **A** — $7.06/Ah | **B** — $9.45/Ah | **C** — $11.53–12.20/Ah | **C** — $12.49/Ah | **A** — ~$6.25–9.17/Ah *(est.)* |
 | **Heated** | Yes | No | No | Yes | Add yourself |
 | **Load-dump protection** | **C** — unconfirmed | **A** — designed out | **B** — Lynx relay signals | **F** — none of its own | **B** — REC signal |
-| **Redundancy** | 1 pack, 1 BMS | 2 packs, **1 BMS** | 2 packs, 1 BMS | **4 packs, 4 BMSs** | 1 string |
 
 ---
 
@@ -165,6 +273,11 @@ sound plumbing above it may never see water.
 * Total cost: **$2,599.00**
 * Usable capacity: **368 Ah**
 * Cost Per Usable Ah: **$7.06**
+* Load-dump protection: **C**
+* Envelope fit: **C**
+* Maturity: **B**
+* Redundancy: **F**
+* Price: **A**
 
 
 #### Verdict – _Contested_
@@ -200,11 +313,14 @@ A permanent lead-acid sink on the alternator bus is therefore required.
 | Nominal capacity | 460 Ah |
 | Each unit | 20.86 × 8.65 × 12.06 in · 97.55 lb |
 | **Space required** | **20.86 W × 12.06 D × 8.65 H** side-mounted, plus a fabricated cradle |
-| Fit | ⚠️ **12.06 in depth against 11 in nominal** — needs the height profile |
+| **Envelope fit** | **C** — 12.06 in depth against 11 in nominal. The wedge may allow it at 8.65 in tall; needs the height profile |
 | BMS | Internal · Bluetooth · CAN-bus 500 kbit/s · DVCC |
 | **Load-dump protection** | **C** — DVCC would reach Victron sources, but the WS500 is not one and no discrete output is documented |
 | Protection | Self-heating · IP67 · 400 A user-serviceable Class T |
 | Cycles · warranty | 4,000+ · 11 year |
+| **Maturity** | **B** — certifications complete (UL1973 pack, UL1642 / UL9540A cells, IEC 62619), but a younger vendor than Victron or Battle Born |
+| **Redundancy** | **F** — 460 Ah in one 97 lb box with one internal BMS. Any failure takes the whole bank, and a spare pack is not a plan |
+| **Price** | **A** — $7.06 per usable Ah, the lowest firm figure here |
 
 #### Notes
 
@@ -221,6 +337,11 @@ Datasheets: [LFP Smart battery](https://github.com/hishma/svpacificloon/blob/mai
 * Total cost: **$3,023.55**
 * Usable capacity: **320 Ah**
 * Cost Per Usable Ah: **$9.45**
+* Load-dump protection: **A**
+* Envelope fit: **A**
+* Maturity: **A**
+* Redundancy: **B**
+* Price: **B**
 
 
 #### Verdict – _Recommended_
@@ -262,11 +383,14 @@ degraded, which is why a $212.93 spare belongs in the offshore kit.
 | Nominal capacity | 400 Ah |
 | Each unit | 12.64 W × 5.98 H × 9.33 D in |
 | **Space required** | **25.28 W × 9.33 D × 5.98 H**, plus the BMS at 65 × 120 × 340 mm |
-| Fit | ✅ **Generous** — 2.7 in of width and ~4 in of height to spare |
+| **Envelope fit** | **A** — 2.7 in of width and ~4 in of height to spare. The only option that does not depend on the height profile |
 | BMS | Separate · Bluetooth · **dedicated Alternator/Starter Batt+ port**, 100 A limit |
 | **Load-dump protection** | **A** — the alternator port limits current and enforces one-way flow, so the path cannot be dropped |
 | Protection | Battery IP22 · BMS IP65 · no heating |
 | Cycles · warranty | 2,500 at 80% DoD · 3,000 at 70% · 5,000 at 50% |
+| **Maturity** | **A** — established product line from a vendor with a long track record |
+| **Redundancy** | **B** — 2 packs, 1 BMS. Lose a pack and 160 usable Ah remain; lose the BMS and the bank is offline. A $212.93 spare makes that a delay |
+| **Price** | **B** — $9.45 per usable Ah |
 
 #### Notes
 
@@ -282,6 +406,11 @@ Datasheets: [Lithium NG battery](https://github.com/hishma/svpacificloon/blob/ma
 * Total cost: **$3,691–3,904**
 * Usable capacity: **320 Ah**
 * Cost Per Usable Ah: **$11.53–12.20**
+* Load-dump protection: **B**
+* Envelope fit: **B**
+* Maturity: **C**
+* Redundancy: **B**
+* Price: **C**
 
 
 #### Verdict – _Contested_
@@ -322,11 +451,13 @@ wants short heavy cables and therefore proximity to the batteries.
 | Unit price | $1,334.93 each · BMS $808.20 · distributors $212.93 each |
 | Nominal capacity | 400 Ah |
 | **Space required** | **26.86 W × 9.25 H** for the batteries, plus BMS and 1–2 distributors |
-| Fit | ⚠️ **Tight on both axes**, and the distributors need their own home |
+| **Envelope fit** | **B** — 26.86 in of 28 wide, tight on both axes, and the distributors need mounting elsewhere |
 | BMS | Separate · **DVCC over CAN** · integrated shunt · native VE.Can and NMEA 2000 |
 | **Load-dump protection** | **B** — the Lynx relay commands the regulator before the contactor opens |
 | Protection | Battery IP65 · **BMS IP22** · no heating |
-| Maturity | Newer; some certifications listed as pending |
+| **Maturity** | **C** — mature vendor, but a new product line with some certifications listed as pending |
+| **Redundancy** | **B** — 2 packs, 1 BMS. Same structure as B, at $808.20 to spare rather than $212.93 |
+| **Price** | **C** — $11.53–12.20 per usable Ah |
 
 #### Notes
 
@@ -342,6 +473,11 @@ wants short heavy cables and therefore proximity to the batteries.
 * Total cost: **$3,996.00** + freight on ~120 lb
 * Usable capacity: **320 Ah**
 * Cost Per Usable Ah: **$12.49**
+* Load-dump protection: **F**
+* Envelope fit: **C**
+* Maturity: **A**
+* Redundancy: **A**
+* Price: **C**
 
 
 #### Verdict – _Contested_
@@ -378,10 +514,13 @@ them and no local source has been identified yet.
 | Nominal capacity | 400 Ah |
 | Each unit | 10.31 × 7.28 × 11.02 in · GC2 case |
 | **Space required** | **29.12 W × 10.31 D × 11.02 H** — four abreast |
-| Fit | ⚠️ **29.12 in against 28 in nominal** — about an inch more than the bank in service |
+| **Envelope fit** | **C** — 29.12 in against 28 in nominal, about an inch more than the bank in service. **Width does not vary with the wedge** |
 | BMS | **Internal to each battery — four independent** |
 | **Load-dump protection** | **F** — no signal of any kind; entirely dependent on the lead-acid sink |
 | Protection | Self-heating · no pre-disconnect signal |
+| **Maturity** | **A** — one of the earliest quality drop-in brands, US-assembled, strong support reputation, long warranty from a firm likely still to exist |
+| **Redundancy** | **A** — 4 packs, 4 independent BMSs. Lose one and 240 usable Ah remain; the bank degrades rather than stopping |
+| **Price** | **C** — $12.49 per usable Ah, and **F once freight is added** |
 
 #### Notes
 
@@ -399,6 +538,11 @@ than the 220 usable in service today.
 * Total cost: **~$1,500–2,200** *(est.)*
 * Usable capacity: **~240 Ah** *(cell dependent)*
 * Cost Per Usable Ah: **~$6.25–9.17**
+* Load-dump protection: **B**
+* Envelope fit: **A** — built to fit
+* Maturity: **F**
+* Redundancy: **F**
+* Price: **A**
 
 
 #### Verdict – _Not pursued_
@@ -427,9 +571,13 @@ The cheapest route per amp-hour, and the one that trades money for time and risk
 | Quantity | 4 prismatic cells + REC BMS |
 | Nominal capacity | ~300 Ah *(cell dependent)* |
 | **Space required** | Cell dependent — **best space efficiency of any option** |
+| **Envelope fit** | **A** — built to the compartment rather than fitted into it |
 | BMS | REC · full cell-level visibility · pre-disconnect available |
 | **Load-dump protection** | **B** — REC provides a pre-disconnect output and is regulator-compatible |
 | Protection | Enclosure dependent · heating added yourself |
+| **Maturity** | **F** — no single vendor or warranty behind the assembled result |
+| **Redundancy** | **F** — a single series string. One cell or the BMS takes the whole bank |
+| **Price** | **A** — ~$6.25–9.17 per usable Ah, the lowest here, but estimated rather than quoted |
 
 
 

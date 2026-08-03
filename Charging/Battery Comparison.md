@@ -6,19 +6,29 @@ technical reasoning behind each option is in
 
 ## TL;DR
 
-**Victron LFP Smart 200 Ah + Smart BMS 12/200 wins — $3,023.55 for 320 usable Ah.**
+**Victron LFP Smart 200 Ah + Smart BMS 12/200 — $3,023.55 for 320 usable Ah.** It
+grades **A** on load-dump protection, envelope fit and maturity, **B** on redundancy
+and price. It is neither the cheapest nor the largest, and it is chosen for the first
+two: it is the only option whose alternator failure mode is designed out rather than
+mitigated, and the only one that clears the compartment on every axis with margin.
 
-- **Epoch C12460A-A is the cheapest system with the most capacity, and loses on
-  failure mode.** At $2,599 it is **$424.55 below the Victron Smart with 15% more
-  usable capacity**. Against it: one 97 lb pack, no redundancy, and pre-disconnect
-  that depends on DVCC through a GX. ⚠️ **Whether the BMS publishes charge limits is
-  unconfirmed** — see
+- **Epoch C12460A-A — cheaper, bigger, and one box.** $2,599 for 368 usable Ah:
+  $424.55 less than the Victron for 48 more amp-hours, and the lowest cost per usable
+  amp-hour on the board at $7.06. Against it, 460 Ah in a single 97 lb pack graded
+  **F** on redundancy, and load-dump protection graded **C** because it depends on
+  DVCC reaching the charge sources through a GX. ⚠️ **Whether the BMS publishes charge
+  limits is unconfirmed** — see
   [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry)
-- **Battle Born reaches the same 400 Ah / 320 usable with 4 × 100 Ah batteries, at
-  $972 more in total system cost.** It buys heating and four independent
-  BMSs; it costs the pre-disconnect signal and cell-level visibility
-- **Victron NG + Lynx costs $667–880 more** for an IP22 BMS, two or three modules
-  instead of one, and a tighter fit
+- **Victron Lithium NG + Lynx Smart BMS NG — the same 320 usable Ah for $667–880
+  more.** Protection is signalled rather than designed out (**B**), the BMS is IP22,
+  it is two or three modules where one will do, and its certifications are still
+  pending (**C** on maturity)
+- **Battle Born BBGC2H — $972 more, and the only grade A on redundancy.** Four
+  independent 100 Ah batteries, four BMSs, heating included. It grades **F** on
+  load-dump — no signal of any kind — so the permanent lead-acid sink carries the
+  whole burden
+- **Battle Born BBGC3H — does not fit**, at 13.15 in deep against an 11 in
+  compartment in any orientation, and one pack holds 216 usable Ah
 
 **Still open before ordering:** daily consumption, and the compartment height
 profile.
@@ -32,8 +42,9 @@ replacing the AGM bank, costed over ten years — is settled in
 [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-track-c--replacing-the-bank-costed-over-ten-years) §2.
 
 **Compare system cost, not battery cost.** Some options are complete in one box;
-others are a battery that cannot legally or safely operate without a BMS, contactors
-and fusing. A $1,800 drop-in and a $1,300 component battery are not the same purchase.
+others are a battery that cannot legally or safely operate without a separate BMS,
+contactors and fusing. Every total on this page is for the working system, and the
+cheapest battery does not win any of them.
 
 **Requirements being tested against:**
 

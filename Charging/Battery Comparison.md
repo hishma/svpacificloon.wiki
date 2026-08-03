@@ -15,7 +15,7 @@ technical reasoning behind each option is in
   unconfirmed** — see
   [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry)
 - **Battle Born reaches the same 400 Ah / 320 usable with 4 × 100 Ah batteries, at
-  $972 more in total system cost** plus freight. It buys heating and four independent
+  $972 more in total system cost.** It buys heating and four independent
   BMSs; it costs the pre-disconnect signal and cell-level visibility
 - **Victron NG + Lynx costs $667–880 more** for an IP22 BMS, two or three modules
   instead of one, and a tighter fit
@@ -211,9 +211,7 @@ what you actually use.
 
 **Bases are not identical, and it matters at the margins.** The Victron figures are
 Fisheries pricing with an account discount; Epoch and Battle Born are manufacturer
-list. Freight is excluded throughout, which understates the options with no local
-source — **Battle Born grades C at $12.49 and crosses into F at around $200 of
-freight.**
+list. **Battle Born ship free**, so their figure is delivered.
 
 Totals still matter for the cheque you write, and they are on each option. This grade
 answers a different question: **what does an amp-hour cost you here?**
@@ -225,18 +223,18 @@ answers a different question: **what does an amp-hour cost you here?**
 *At a glance. Full specifications, space required and assessment for each are in
 **The options** below — this table does not repeat them.*
 
-| | **Epoch** | **Victron Smart** ⭐ | **Victron NG + Lynx** | **Battle Born** | **Component build** |
-|---|---|---|---|---|---|
-| **Configuration** | 1 × C12460A-A | 2 × LFP Smart 200 + BMS | 2 × NG 200 + Lynx BMS | 4 × 100 Ah GC2 heated | 4 × prismatic + REC BMS |
-| **Usable capacity** | **368 Ah** | 320 Ah | 320 Ah | 320 Ah | ~240 Ah |
-| **Total** | **$2,599** + cradle | **$3,023.55** | $3,691–3,904 | $3,996 + freight | ~$1,500–2,200 *(est.)* |
-| **Per usable Ah** | **$7.06** | $9.45 | $11.53–12.20 | $12.49 | ~$6.25–9.17 |
-| **Envelope fit** | **C** — 12.06 in deep vs 11 | **A** — generous | **B** — tight both axes | **C** — 29.12 in wide vs 28 | **A** — built to fit |
-| **Maturity** | **B** — younger vendor | **A** — established | **C** — certs pending | **A** — earliest quality brand | **F** — self-assembled |
-| **Redundancy** | **F** — 1 pack, 1 BMS | **B** — 2 packs, 1 BMS | **B** — 2 packs, 1 BMS | **A** — 4 packs, 4 BMSs | **F** — 1 string |
-| **Price** | **A** — $7.06/Ah | **B** — $9.45/Ah | **C** — $11.53–12.20/Ah | **C** — $12.49/Ah | **A** — ~$6.25–9.17/Ah *(est.)* |
-| **Heated** | Yes | No | No | Yes | Add yourself |
-| **Load-dump protection** | **C** — unconfirmed | **A** — designed out | **B** — Lynx relay signals | **F** — none of its own | **B** — REC signal |
+| | **Epoch** | **Victron Smart** ⭐ | **Victron NG + Lynx** | **Battle Born GC2** | **Battle Born GC3** | **Component build** |
+|---|---|---|---|---|---|---|
+| **Configuration** | 1 × C12460A-A | 2 × LFP Smart 200 + BMS | 2 × NG 200 + Lynx BMS | 4 × 100 Ah GC2 heated | 1 × 270 Ah GC3 heated | 4 × prismatic + REC BMS |
+| **Usable capacity** | **368 Ah** | 320 Ah | 320 Ah | 320 Ah | 216 Ah | ~240 Ah |
+| **Total** | **$2,599** + cradle | **$3,023.55** | $3,691–3,904 | $3,996 | not obtained | ~$1,500–2,200 *(est.)* |
+| **Per usable Ah** | **$7.06** | $9.45 | $11.53–12.20 | $12.49 | n/a | ~$6.25–9.17 |
+| **Envelope fit** | **C** — 12.06 in deep vs 11 | **A** — generous | **B** — tight both axes | **C** — 29.12 in wide vs 28 | **F** — 13.15 in deep vs 11 | **A** — built to fit |
+| **Maturity** | **B** — younger vendor | **A** — established | **C** — certs pending | **A** — earliest quality brand | **A** — same vendor | **F** — self-assembled |
+| **Redundancy** | **F** — 1 pack, 1 BMS | **B** — 2 packs, 1 BMS | **B** — 2 packs, 1 BMS | **A** — 4 packs, 4 BMSs | **F** — 1 pack, 1 BMS | **F** — 1 string |
+| **Price** | **A** — $7.06/Ah | **B** — $9.45/Ah | **C** — $11.53–12.20/Ah | **C** — $12.49/Ah | n/a | **A** — ~$6.25–9.17/Ah *(est.)* |
+| **Heated** | Yes | No | No | Yes | Yes | Add yourself |
+| **Load-dump protection** | **C** — unconfirmed | **A** — designed out | **B** — Lynx relay signals | **F** — none of its own | **F** — none of its own | **B** — REC signal |
 
 ---
 
@@ -464,12 +462,12 @@ wants short heavy cables and therefore proximity to the batteries.
 - If the height profile shows more room than assumed, this deserves a second look.
 
 
-### Battle Born BBGC2H
+### Battle Born BBGC2H — 100 Ah GC2
 
 [Battle Born GC2 100 Ah 12 V heated LiFePO4](https://battlebornbatteries.com/)
 
 
-* Total cost: **$3,996.00** + freight on ~120 lb
+* Total cost: **$3,996.00** — Battle Born ship free
 * Usable capacity: **320 Ah**
 * Cost Per Usable Ah: **$12.49**
 * Load-dump protection: **F**
@@ -500,8 +498,8 @@ lead-acid sink on the alternator bus — a one-time wiring decision, but a mitig
 rather than something the hardware handles.
 - **No cell-level visibility** beyond basic, and no closed-loop path to the WS500.
 - **It fills the compartment**, leaving nothing for growth.
-- **Manufacturer list pricing, and freight is not included.** Fisheries do not carry
-them and no local source has been identified yet.
+- **No local source.** Fisheries do not carry them, so lead time and warranty returns
+run through the manufacturer. Shipping itself is free.
 
 
 #### Specifications
@@ -519,7 +517,7 @@ them and no local source has been identified yet.
 | Protection | Self-heating · no pre-disconnect signal |
 | **Maturity** | **A** — one of the earliest quality drop-in brands, US-assembled, strong support reputation, long warranty from a firm likely still to exist |
 | **Redundancy** | **A** — 4 packs, 4 independent BMSs. Lose one and 240 usable Ah remain; the bank degrades rather than stopping |
-| **Price** | **C** — $12.49 per usable Ah, and **F once freight is added** |
+| **Price** | **C** — $12.49 per usable Ah. **Battle Born ship free**, so this is the delivered figure |
 
 #### Notes
 
@@ -528,7 +526,86 @@ tall, so the envelope's 10 in figure is nominal and the wedge means real clearan
 varies with depth. Width is the binding dimension.
 - **Fewer than four is not worth doing.** Two gives 200 Ah nominal, ~160 usable — less
 than the 220 usable in service today.
-- If a local source is found, freight, lead time and warranty-by-freight all drop away.
+- **Shipping is free from Battle Born**, so the absence of a local source costs lead
+time and return convenience rather than money.
+- **The larger [GC3 at 270 Ah](https://battlebornbatteries.com/products/270ah-12v-lifepo4-deep-cycle-gc3-battery?variant=52065055998233)
+does not fit, and this is settled rather than open.** At **22.83 L × 7.09 W × 13.15 H
+in** the best orientation lays it along the width, giving a comfortable 7.09 in of
+height but **13.15 in of depth against 11 in nominal** — twice the Epoch's overage.
+Two is impossible in any orientation: side by side is 45.66 in against 28 in of width,
+stacked is 14.18 in against ~11 in of height. **And one is not enough** — 270 Ah is
+216 usable at the 80% convention used here, against the 220 usable in service today.
+Even taking Battle Born's 100% usable claim at face value, 270 sits below the Victron
+Smart's 320, with a single BMS dropping redundancy to F. It is better on ingress
+(IP65 against the GC2's unrated) and cycles (3,000–5,000), and neither compensates.
+
+
+### Battle Born BBGC3H — 270 Ah GC3
+
+[270 Ah 12 V GC3 LiFePO4](https://battlebornbatteries.com/products/270ah-12v-lifepo4-deep-cycle-gc3-battery?variant=52065055998233)
+
+
+* Total cost: **not obtained** — eliminated on fit before price matters
+* Usable capacity: **216 Ah** at the 80% convention · 270 Ah at Battle Born's 100% claim
+* Cost Per Usable Ah: **n/a**
+* Load-dump protection: **F**
+* Envelope fit: **F**
+* Maturity: **A**
+* Redundancy: **F**
+* Price: **n/a**
+
+
+#### Verdict – _Does not fit_
+
+**Only one fits, and one is not enough.** The best orientation lays the 22.83 in along
+the compartment width, giving a comfortable 7.09 in of height — but **13.15 in of
+depth against 11 in nominal**, twice the Epoch's overage. Two is impossible in any
+orientation. And a single unit gives **216 usable Ah at the convention used here,
+against the 220 in service today** — so even if the depth were available, it would be
+a downgrade.
+
+
+#### Pros
+
+- **IP65**, where the GC2 is unrated.
+- **3,000–5,000 cycles**, against the GC2's rating.
+- Heated, and from the same vendor as the GC2 — so maturity is unchanged.
+- Fewer, larger boxes would mean less cabling and fewer connections, if it fitted.
+
+#### Cons
+
+- **Does not fit.** 13.15 in of depth against an 11 in nominal compartment.
+- **One unit is a capacity downgrade** — 216 usable against 220 in service.
+- **Single pack, single BMS** — redundancy collapses from the GC2 configuration's four
+independent BMSs to one.
+- Same missing pre-disconnect signal as the GC2.
+
+
+#### Specifications
+
+| | |
+|---|---|
+| Quantity | 1 — two do not fit in any orientation |
+| Nominal capacity | 270 Ah |
+| Each unit | **22.83 L × 7.09 W × 13.15 H in** · 80.8 lb |
+| **Space required** | **22.83 W × 13.15 D × 7.09 H** in the best orientation |
+| **Envelope fit** | **F** — 13.15 in depth against 11 in nominal. Side by side is 45.66 in against 28 in of width; stacked is 14.18 in against ~11 in of height |
+| BMS | Internal · optional Dragonfly IntelLigence communication |
+| **Load-dump protection** | **F** — no pre-disconnect signal, as with the GC2 |
+| Protection | Heating activated at ~35 °F internal · **IP65** |
+| **Maturity** | **A** — same vendor and track record as the GC2 |
+| **Redundancy** | **F** — one pack, one BMS |
+| Cycles | 3,000–5,000 |
+| Charge | 135 A max · 0.5C recommended · 100 min absorption per 270 Ah |
+
+#### Notes
+
+- Recorded so the question does not return. **The GC2 at four units remains the only
+Battle Born configuration worth costing.**
+- If the compartment turns out to have **13.15 in of clear depth** at 7 in of height,
+this reopens — but one unit would still be a capacity downgrade, so it would need two,
+and two do not fit.
+
 
 
 ### Component build
@@ -589,7 +666,7 @@ The cheapest route per amp-hour, and the one that trades money for time and risk
 | **Epoch** | **$2,599** | **368 Ah** | **$7.06** |
 | **Victron Smart** ⭐ | $3,023.55 | 320 Ah | $9.45 |
 | **Victron NG** | $3,691–3,904 | 320 Ah | $11.53–12.20 |
-| **Battle Born** | $3,996 + freight | 320 Ah | $12.49 |
+| **Battle Born GC2** | $3,996 | 320 Ah | $12.49 |
 | **Component build** | ~$1,500–2,200 | ~240 Ah | ~$6.25–9.17 |
 
 **It is not the cheapest and does not hold the most capacity.** The Epoch beats it on
@@ -616,8 +693,7 @@ measurement.**
   protection that depends on DVCC through a GX, which is unconfirmed
 - **Victron NG** — $667–880 more raw, or $517–730 at SmartShunt parity, and two or
   three modules to mount where one is needed
-- **Battle Born** — $972 more plus freight, no pre-disconnect signal, and no local
-  source
+- **Battle Born** — $972 more, no pre-disconnect signal, and no local source
 - **Component build** — cheapest per amp-hour, least capacity, and a build project
   with cell sourcing risk
 
@@ -626,7 +702,7 @@ measurement.**
 | | Question | If it goes the other way |
 |---|---|---|
 | **Epoch** | Does the BMS publish charge limits? ([Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry)) | Cheapest option, most capacity, and pre-disconnect satisfied |
-| **Battle Born** | How cold does the compartment get in winter? Can it be sourced locally? | Heating becomes necessary rather than optional, and freight drops away |
+| **Battle Born** | How cold does the compartment get in winter? | Heating becomes necessary rather than optional |
 | **Victron NG** | What is the height profile at depth? | Its tighter fit stops being a penalty |
 
 

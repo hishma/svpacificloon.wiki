@@ -524,7 +524,7 @@ but no starter port, and its datasheet names the Orion XS as the companion charg
 
 ### Battle Born BBGC2H — 100 Ah GC2
 
-[Battle Born GC2 100 Ah 12 V heated LiFePO4](https://battlebornbatteries.com/)
+[100Ah 12V GC2 Heated LiFePO4 Deep Cycle Battery Kit — BBGC2H-1KIT](https://battlebornbatteries.com/product/12v-gc2-lifepo4-heated-battery-kit/)
 
 
 * Total cost: **$3,996.00** — Battle Born ship free
@@ -565,7 +565,7 @@ rather than something the hardware handles.
 | | |
 |---|---|
 | Quantity | 4 |
-| Unit price | $999.00 each · **shipping free** |
+| Unit price | $999.00 each · **shipping free**. ⚠️ **That is a sale price against a $1,149.00 list** — at list the four come to $4,596, or **$14.36 per usable Ah, a grade F** |
 | Nominal capacity | 400 Ah |
 | Each unit | 10.31 × 7.28 × 11.02 in · GC2 case |
 | **Space required** | **29.12 W × 10.31 D × 11.02 H** — four abreast |

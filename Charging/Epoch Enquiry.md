@@ -93,7 +93,7 @@ to match.
 | 3 — alternator architecture | | |
 | 4 — side mounting and warranty | | |
 
-**Then update:** the pre-disconnect row and the A column in
+**Then update:** the load-dump protection grade and the Epoch section in
 [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison),
 and — if the answer reopens the choice — the verdict in
 [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §2.

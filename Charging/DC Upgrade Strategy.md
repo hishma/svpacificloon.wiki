@@ -33,9 +33,10 @@ Spares are a separate ~$600–750 decision, §7.*
 - **Your guidelines decided two things:** wariness of software complexity settles the
   **Smart BMS build** over the Lynx NG build, and the WS500 over the Zeus
 
-> **A note on naming.** Tracks are **A, B, C**. The Victron battery architectures —
-> lettered B and C in [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison) — are called the
-> **Smart BMS build** and **Lynx NG build** here, so the two sets never collide.
+> **A note on naming.** Tracks are **A, B, C**. The two Victron battery architectures
+> are called the **Smart BMS build** — LFP Smart 200 Ah + Smart BMS 12/200 — and the
+> **Lynx NG build** — Lithium NG 200 Ah + Lynx Smart BMS NG. Both are costed in
+> [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison).
 
 ---
 
@@ -320,9 +321,10 @@ gap considerably.**
 > who wants to understand it at 3 a.m. in a remote anchorage.
 
 **Recommendation: the Smart BMS build**, and the guidelines make it a clearer call
-than cost alone did. *(These are options B and C in
-[Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison) —
-named here rather than lettered, to keep them clear of tracks A, B and C.)*
+than cost alone did. *(Both architectures are costed against the other candidates in
+[Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison),
+where they appear as Victron LFP Smart 200 Ah + Smart BMS 12/200 and Victron Lithium
+NG 200 Ah + Lynx Smart BMS NG.)*
 
 This is also where §1's robustness tension resolves. It doesn't choose between
 chemistries — the monitor, regulator and charger/inverter appear on every path in §2

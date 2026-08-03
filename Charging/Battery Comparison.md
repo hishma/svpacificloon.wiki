@@ -2,7 +2,6 @@ Companion to [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charg
 technical reasoning behind each option is in
 [LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options).
 
----
 
 ## TL;DR
 
@@ -33,7 +32,6 @@ mitigated, and the only one that clears the compartment on every axis with margi
 **Still open before ordering:** daily consumption, and the compartment height
 profile.
 
----
 
 ## Goals
 
@@ -65,11 +63,10 @@ anchor in the dark.
 *Envelope fit* is the exception: it comes from the boat, not the plan, and it does not
 negotiate.
 
----
 
 ## How to read this
 
-**This page assumes lithium and asks which one.** Whether lithium at all — against
+**This document assumes lithium and asks which one.** Whether lithium at all — against
 replacing the AGM bank, costed over ten years — is settled in
 [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-track-c--replacing-the-bank-costed-over-ten-years) §2.
 
@@ -90,7 +87,7 @@ replacing the AGM bank, costed over ten years — is settled in
 
 **Compare system cost, not battery cost.** Some options are complete in one box;
 others are a battery that cannot legally or safely operate without a separate BMS,
-contactors and fusing. Every total on this page is for the working system, and the
+contactors and fusing. Every total in this document is for the working system, and the
 cheapest battery does not win any of them.
 
 ### Additional components
@@ -134,9 +131,7 @@ names the Orion XS as its companion, which is Victron confirming the same thing.
 BMS, because the start battery already shares the alternator node. On every other
 option it is wiring you must do and never undo — free, but a step that can be lost.
 
----
-
-## Criteria
+## Selection criteria
 
 **Five things separate these options; everything else they share.** Each is graded
 **A–F** so the options can be compared on it directly, and each section below defines
@@ -147,6 +142,8 @@ the option's own section, next to the evidence for it.
 — in wiring, in a workaround, or in accepting a failure mode — not a reason the option
 is off the table. Only *Envelope fit* can end an option outright, because a battery
 that does not physically fit cannot be bought.
+
+---
 
 ### Load-dump protection
 
@@ -261,7 +258,6 @@ what you actually use.
 Fisheries pricing with an account discount; Epoch and Battle Born are manufacturer
 list. **Battle Born ship free**, so their figure is delivered.
 
----
 
 ## The comparison
 
@@ -280,8 +276,6 @@ list. **Battle Born ship free**, so their figure is delivered.
 | **Redundancy** | **F** — 1 pack, 1 BMS | **B** — 2 packs, 1 BMS | **B** — 2 packs, 1 BMS | **A** — 4 packs, 4 BMSs | **F** — 1 pack, 1 BMS |
 | **Price** | **A** — $7.06/Ah | **B** — $9.45/Ah | **C** — $11.53–12.20/Ah | **C** — $12.49/Ah | n/a |
 | **Heated** | Yes | No | No | Yes | Yes |
-
----
 
 
 ## The batteries

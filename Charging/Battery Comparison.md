@@ -45,7 +45,27 @@ and fusing. A $1,800 drop-in and a $1,300 component battery are not the same pur
 | Envelope | 28 in W × 10 in H × 11 in D nominal, wedge-shaped (more depth, less height as you go deeper) |
 | Management | Cell-level visibility, known thresholds, **pre-disconnect signal**, observable balancing |
 | Climate | Charging below 5 °C is blocked unless heated — PNW winter, boat on shore power |
-| Regulator | ARCO Zeus or Wakespeed WS500 (see §12.5) |
+| Regulator | Wakespeed WS500 |
+| **Load-dump protection** | **Graded A–F, see below** |
+
+> ### Load-dump protection — the grading
+>
+> Load dump is an **alternator** problem: if the BMS opens while the alternator is
+> charging, the field is still energised and output voltage spikes. No regulator
+> reacts fast enough to a millisecond transient. Shore chargers and MPPTs are
+> regulated switch-mode supplies that simply stop, so they do not earn a grade.
+>
+> | Grade | Meaning |
+> |---|---|
+> | **A** | **Designed out** — the alternator path cannot be abruptly opened. Nothing to wire, nothing to remember |
+> | **B** | **Signalled** — the BMS warns the regulator before opening, by a documented path |
+> | **C** | **Unconfirmed** — capability claimed, but nothing proven to reach the alternator regulator |
+> | **F** | **None** — the option brings nothing of its own |
+>
+> **A permanent lead-acid battery on the alternator bus protects any option**, and it
+> costs only wiring. **The grade is what the option brings before that is added** — so
+> an F is not unsafe, it is entirely dependent on a mitigation that must be wired and
+> never undone.
 
 **Pricing caution.** Figures below are indicative retail sourced during research,
 mixed currencies and dealers, and this market moves quickly. Marked estimates are
@@ -100,7 +120,7 @@ mine, not quotes. **Get current quotes before deciding anything on price.**
 *At a glance. Full specifications, space required and assessment for each are in
 **The options** below — this table does not repeat them.*
 
-| | **A — Epoch** | **B — Victron Smart** ⭐ | **C — Victron NG + Lynx** | **D — Battle Born** | **E — Component build** |
+| | **A — Epoch	** | **B — Victron Smart** ⭐ | **C — Victron NG + Lynx** | **D — Battle Born** | **E — Component build** |
 |---|---|---|---|---|---|
 | **Configuration** | 1 × C12460A-A | 2 × LFP Smart 200 + BMS | 2 × NG 200 + Lynx BMS | 4 × 100 Ah GC2 heated | 4 × prismatic + REC BMS |
 | **Usable capacity** | **368 Ah** | 320 Ah | 320 Ah | 320 Ah | ~240 Ah |
@@ -108,7 +128,7 @@ mine, not quotes. **Get current quotes before deciding anything on price.**
 | **Per usable Ah** | **$7.06** | $9.45 | $11.53–12.20 | $12.49 | ~$6.25–9.17 |
 | **Fits the envelope** | ⚠️ 12.06 in deep vs 11 nominal | ✅ **Generous** | ⚠️ Tight both axes | ⚠️ 29.12 in wide vs 28 nominal | Best efficiency |
 | **Heated** | Yes | No | No | Yes | Add yourself |
-| **Pre-disconnect** | ⚠️ Unconfirmed — DVCC claimed | Hardware, no signal needed | Yes, Lynx relay | No | Yes |
+| **Load-dump protection** | **C** — unconfirmed | **A** — designed out | **B** — Lynx relay signals | **F** — none of its own | **B** — REC signal |
 | **Redundancy** | 1 pack, 1 BMS | 2 packs, **1 BMS** | 2 packs, 1 BMS | **4 packs, 4 BMSs** | 1 string |
 
 ---
@@ -182,6 +202,7 @@ A permanent lead-acid sink on the alternator bus is therefore required.
 | **Space required** | **20.86 W × 12.06 D × 8.65 H** side-mounted, plus a fabricated cradle |
 | Fit | ⚠️ **12.06 in depth against 11 in nominal** — needs the height profile |
 | BMS | Internal · Bluetooth · CAN-bus 500 kbit/s · DVCC |
+| **Load-dump protection** | **C** — DVCC would reach Victron sources, but the WS500 is not one and no discrete output is documented |
 | Protection | Self-heating · IP67 · 400 A user-serviceable Class T |
 | Cycles · warranty | 4,000+ · 11 year |
 
@@ -243,6 +264,7 @@ degraded, which is why a $212.93 spare belongs in the offshore kit.
 | **Space required** | **25.28 W × 9.33 D × 5.98 H**, plus the BMS at 65 × 120 × 340 mm |
 | Fit | ✅ **Generous** — 2.7 in of width and ~4 in of height to spare |
 | BMS | Separate · Bluetooth · **dedicated Alternator/Starter Batt+ port**, 100 A limit |
+| **Load-dump protection** | **A** — the alternator port limits current and enforces one-way flow, so the path cannot be dropped |
 | Protection | Battery IP22 · BMS IP65 · no heating |
 | Cycles · warranty | 2,500 at 80% DoD · 3,000 at 70% · 5,000 at 50% |
 
@@ -302,6 +324,7 @@ wants short heavy cables and therefore proximity to the batteries.
 | **Space required** | **26.86 W × 9.25 H** for the batteries, plus BMS and 1–2 distributors |
 | Fit | ⚠️ **Tight on both axes**, and the distributors need their own home |
 | BMS | Separate · **DVCC over CAN** · integrated shunt · native VE.Can and NMEA 2000 |
+| **Load-dump protection** | **B** — the Lynx relay commands the regulator before the contactor opens |
 | Protection | Battery IP65 · **BMS IP22** · no heating |
 | Maturity | Newer; some certifications listed as pending |
 
@@ -357,6 +380,7 @@ them and no local source has been identified yet.
 | **Space required** | **29.12 W × 10.31 D × 11.02 H** — four abreast |
 | Fit | ⚠️ **29.12 in against 28 in nominal** — about an inch more than the bank in service |
 | BMS | **Internal to each battery — four independent** |
+| **Load-dump protection** | **F** — no signal of any kind; entirely dependent on the lead-acid sink |
 | Protection | Self-heating · no pre-disconnect signal |
 
 #### Notes
@@ -404,6 +428,7 @@ The cheapest route per amp-hour, and the one that trades money for time and risk
 | Nominal capacity | ~300 Ah *(cell dependent)* |
 | **Space required** | Cell dependent — **best space efficiency of any option** |
 | BMS | REC · full cell-level visibility · pre-disconnect available |
+| **Load-dump protection** | **B** — REC provides a pre-disconnect output and is regulator-compatible |
 | Protection | Enclosure dependent · heating added yourself |
 
 
@@ -424,11 +449,12 @@ The cheapest route per amp-hour, and the one that trades money for time and risk
 $425 less for 48 more usable amp-hours. B is chosen for two things neither price nor
 capacity captures.
 
-**Load-dump protection in hardware.** The Smart BMS's dedicated Alternator/Starter
-Batt+ port limits current and enforces one-way flow, so the alternator cannot be
-dropped. Every other option here relies on a signal arriving and a regulator
-responding, or on a permanent lead-acid sink wired and never disturbed. **B is the
-only one where the failure mode is designed out rather than mitigated.**
+**Load-dump protection, grade A — the only one on the board.** The Smart BMS's
+dedicated Alternator/Starter Batt+ port limits current and enforces one-way flow, so
+the alternator cannot be dropped. C and E grade **B**, relying on a signal arriving and
+a regulator responding; A grades **C**, unconfirmed; D grades **F** and depends
+entirely on the lead-acid sink. **B is the only option where the failure mode is
+designed out rather than mitigated.**
 
 **Fit with margin.** At 25.28 × 9.33 × 5.98 in it is the only option that clears the
 envelope on every axis with room to spare. A exceeds the nominal depth, D exceeds the

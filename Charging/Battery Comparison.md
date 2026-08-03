@@ -100,6 +100,49 @@ mine, not quotes. **Get current quotes before deciding anything on price.**
 
 ---
 
+## What lithium requires beyond the battery
+
+**No option here is just a battery.** Some of what follows is required by the
+chemistry whatever you buy; some depends on which battery. **None of it is in the
+per-option totals**, which cover the battery and its BMS only.
+
+### Needed on every lithium path
+
+| | Cost | Why |
+|---|---|---|
+| **Charger/inverter** — MultiPlus 12/1200 | **$445** | The MS2012 at firmware Rev 1.8 cannot produce LFP voltages. **Mandatory** |
+| **Alternator regulator** — WS500 | $584.99 | The MC-612 *can* reach LFP voltages but terminates on field percentage. Wanted, not strictly required |
+| **Battery monitor** — BMV-712 | $148.22 | Not required by the chemistry. Retires two unsupported instruments |
+| Class T fuse, cabling, mounting | — | Some batteries include the fuse; see below |
+| Battery platform | — | The compartment floor follows the hull curve |
+
+### Needed only by specific batteries
+
+| | External BMS | **DC-DC for the start battery** | GX device | Also |
+|---|---|---|---|---|
+| **Victron Smart** | $212.93 | **Not needed** | Optional | — |
+| **Victron NG + Lynx** | $808.20 + distributors | ~$149 | Needed for DVCC | — |
+| **Epoch** | Included | ~$149 | **Mandatory** for DVCC | Cradle fabrication |
+| **Battle Born GC2** | Included | ~$149 | Optional | — |
+| **Component build** | ~$500–700 (REC) | ~$149 | Optional | Enclosure, heating |
+
+**The DC-DC is the one people miss.** The Duo Charge currently keeps the start battery
+topped up, and it is **unusable against LFP resting voltage** — so it comes out. The
+Smart BMS 12/200 replaces it for free: Victron state it *"has a dedicated alternator
+input… it will current limit the alternator supply and block reverse current from the
+lithium battery into the starter battery."* The start battery sits on that node and is
+charged directly by the alternator.
+
+**Every other option needs the start battery's charge path put back** — an Orion-Tr
+Smart 12/12-18 at **$149.02**, or the Orion XS 12/12-50 at $301.46. The Lynx datasheet
+names the Orion XS as its companion, which is Victron confirming the same thing.
+
+**The permanent lead-acid sink follows the same pattern.** It is inherent on the Smart
+BMS, because the start battery already shares the alternator node. On every other
+option it is wiring you must do and never undo — free, but a step that can be lost.
+
+---
+
 ## Load-dump protection
 
 **What it is.** Load dump is an **alternator** problem. If the BMS opens while the
@@ -321,6 +364,8 @@ A permanent lead-acid sink on the alternator bus is therefore required.
 
 #### Notes
 
+- **Needs a DC-DC for the start battery**, ~$149 — see *What lithium requires beyond
+the battery*.
 - Fit is unverified. Side-mounted it is 8.65 in tall, comfortable — but 12.06 in deep
 against an 11 in nominal compartment, plus a fabricated cradle. The wedge may allow it
 at that height; the profile is still unmeasured.
@@ -391,6 +436,8 @@ degraded, which is why a $212.93 spare belongs in the offshore kit.
 
 #### Notes
 
+- **No DC-DC needed.** The start battery is charged directly through the alternator
+port, which is worth ~$149 against every other option.
 - The **100 A alternator port ceiling** is tight against a 120 A alternator on paper,
 but this one sustains 80–95 A, so it does not bind.
 
@@ -458,6 +505,8 @@ wants short heavy cables and therefore proximity to the batteries.
 
 #### Notes
 
+- **Needs a DC-DC for the start battery**, ~$149 — the Lynx has an alternator ATC mode
+but no starter port, and its datasheet names the Orion XS as the companion charger.
 - `Lynx Smart BMS NG — M10` is the correct variant.
 - If the height profile shows more room than assumed, this deserves a second look.
 
@@ -519,6 +568,8 @@ rather than something the hardware handles.
 
 #### Notes
 
+- **Needs a DC-DC for the start battery**, ~$149 — see *What lithium requires beyond
+the battery*.
 - **Four fit.** The bank in service is four GC2-format Lifelines at roughly 10.87 in
 tall, so the envelope's 10 in figure is nominal and the wedge means real clearance
 varies with depth. Width is the binding dimension.

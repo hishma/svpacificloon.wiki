@@ -108,6 +108,38 @@ option it is wiring you must do and never undo — free, but a step that can be 
 
 ---
 
+## What this bank is for
+
+**The criteria are not generic; they come from how the boat will be used.** The fuller
+statement, including what each guideline settles elsewhere, is in
+[DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#1-the-frame) §1.
+
+**A ten-year service window, on the last boat.** Whatever goes in should still be
+working at the end of it. This is not a purchase to revisit in three years, which is
+why *Maturity* is graded — a product line too new to have a service history is a
+ten-year bet on the vendor as much as on the battery.
+
+**The usage profile is changing**, from weekend and day sailing to extended cruising:
+days at anchor, limited shore power, limited solar, and **less motoring than now**. The
+bank stops being topped up between outings and starts being cycled daily. That is what
+makes *usable* amp-hours the unit that matters, and why *Price* is graded per usable
+amp-hour rather than on the cheque.
+
+**Remote, and a long way from support.** A failure gets diagnosed and worked around,
+not handed to a dealer. That is what *Redundancy* asks — whether one failure costs you
+capacity or costs you the bank — and it is why *Load-dump protection* rewards a
+hardware interlock over a signal that has to arrive and be acted on.
+
+**Usability and reliability outrank capability.** Complexity and dependence on software
+are a stated concern, so the better-integrated system is not automatically the better
+one. Fewer boxes, fewer protocols, and failure modes that can be reasoned about at
+anchor in the dark.
+
+*Envelope fit* is the exception: it comes from the boat, not the plan, and it does not
+negotiate.
+
+---
+
 ## Criteria
 
 **Five things separate these options; everything else they share.** Each is graded

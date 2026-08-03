@@ -52,13 +52,16 @@ and fusing. A $1,800 drop-in and a $1,300 component battery are not the same pur
 
 ---
 
-## What lithium requires beyond the battery
+## Additional components
 
-**No option here is just a battery.** Some of what follows is required by the
-chemistry whatever you buy; some depends on which battery. **None of it is in the
-per-option totals**, which cover the battery and its BMS only.
+**No option here is just a battery.** Converting to lithium affects the entire DC
+charging system.
 
-### Needed on every lithium path
+Some of what follows is required by the chemistry whatever you buy; some depends on
+which battery. **None of it is in the per-option totals**, which cover the battery and
+its BMS only.
+
+### Needed by all
 
 | | Cost | Why |
 |---|---|---|
@@ -94,10 +97,12 @@ option it is wiring you must do and never undo — free, but a step that can be 
 
 ---
 
-## Load-dump protection
+## Criteria
 
-**What it is.** Load dump is an **alternator** problem. If the BMS opens while the
-alternator is charging, the field is still energised and output voltage spikes — and
+### Load-dump protection
+
+Load dump is an **alternator** problem. If the BMS opens while the alternator is
+charging, the field is still energised and output voltage spikes — and
 **no regulator reacts fast enough to a millisecond transient.** The damage runs from
 alternator diode failure to harm on the DC bus, which here means the AIS, the VHF, the
 NMEA 2000 devices and the plotter.
@@ -126,7 +131,7 @@ away — a one-time decision, but one a future rewire could undo without anyone 
 
 ---
 
-## Envelope fit
+### Envelope fit
 
 **The compartment is the binding constraint on this whole decision**, and its **height
 profile at depth is still unmeasured**. The nominal envelope is **28 in W × 10 in H ×
@@ -148,7 +153,7 @@ one over on depth may simply need to sit lower.
 
 ---
 
-## Maturity
+### Maturity
 
 **Why it is a criterion.** This is the last boat, on a ten-year horizon, going
 long-distance cruising. What matters is not whether a product is new but whether it
@@ -168,7 +173,7 @@ certification still pending, or a product line too new to have a service history
 
 ---
 
-## Redundancy
+### Redundancy
 
 **The question is what happens when one thing fails**, five hundred miles from a
 chandlery. Not whether a failure is likely, but whether it costs you capacity or costs
@@ -190,7 +195,7 @@ offshore kit rather than the maybe pile.
 
 ---
 
-## Price
+### Price
 
 **Graded on cost per *usable* amp-hour, not on total**, because the options do not
 deliver the same capacity. A cheaper bank that holds less is not cheaper per unit of
@@ -207,15 +212,12 @@ what you actually use.
 Fisheries pricing with an account discount; Epoch and Battle Born are manufacturer
 list. **Battle Born ship free**, so their figure is delivered.
 
-Totals still matter for the cheque you write, and they are on each option. This grade
-answers a different question: **what does an amp-hour cost you here?**
-
 ---
 
 ## The comparison
 
 *At a glance. Full specifications, space required and assessment for each are in
-**The options** below — this table does not repeat them.*
+**The batteries** below — this table does not repeat them.*
 
 | | **Epoch** | **Victron Smart** ⭐ | **Victron NG + Lynx** | **Battle Born GC2** | **Battle Born GC3** |
 |---|---|---|---|---|---|
@@ -233,7 +235,7 @@ answers a different question: **what does an amp-hour cost you here?**
 ---
 
 
-## The options
+## The batteries
 
 **The compartment, which applies to every option below.**
 
@@ -255,6 +257,8 @@ puts water at battery level. **No option here yields a sealed system**: the rati
 opposite ways between battery and BMS, and the details are in each section. In a
 genuine flooding event the batteries are not the primary problem, and a dry locker with
 sound plumbing above it may never see water.
+
+---
 
 ### Epoch C12460A-A
 
@@ -315,12 +319,12 @@ A permanent lead-acid sink on the alternator bus is therefore required.
 
 #### Notes
 
-- **Needs a DC-DC for the start battery**, ~$149 — see *What lithium requires beyond
-the battery*.
+- **Needs a DC-DC for the start battery**, ~$149 — see *Additional components*.
 - Fit is unverified. Side-mounted it is 8.65 in tall, comfortable — but 12.06 in deep
 against an 11 in nominal compartment, plus a fabricated cradle. The wedge may allow it
 at that height; the profile is still unmeasured.
 
+---
 
 ### Victron LFP Smart 200 Ah + Smart BMS 12/200  ⭐ recommended
 
@@ -392,6 +396,7 @@ port, which is worth ~$149 against every other option.
 - The **100 A alternator port ceiling** is tight against a 120 A alternator on paper,
 but this one sustains 80–95 A, so it does not bind.
 
+---
 
 ### Victron Lithium NG 200 Ah + Lynx Smart BMS NG
 
@@ -461,6 +466,7 @@ but no starter port, and its datasheet names the Orion XS as the companion charg
 - `Lynx Smart BMS NG — M10` is the correct variant.
 - If the height profile shows more room than assumed, this deserves a second look.
 
+---
 
 ### Battle Born BBGC2H — 100 Ah GC2
 
@@ -519,8 +525,7 @@ rather than something the hardware handles.
 
 #### Notes
 
-- **Needs a DC-DC for the start battery**, ~$149 — see *What lithium requires beyond
-the battery*.
+- **Needs a DC-DC for the start battery**, ~$149 — see *Additional components*.
 - **Four fit.** The bank in service is four GC2-format Lifelines at roughly 10.87 in
 tall, so the envelope's 10 in figure is nominal and the wedge means real clearance
 varies with depth. Width is the binding dimension.
@@ -537,6 +542,7 @@ Even taking Battle Born's 100% usable claim at face value, 270 sits below the Vi
 Smart's 320, with a single BMS dropping redundancy to F. It is better on ingress
 (IP65 against the GC2's unrated) and cycles (3,000–5,000), and neither compensates.
 
+---
 
 ### Battle Born BBGC3H — 270 Ah GC3
 
@@ -657,11 +663,3 @@ depend on that measurement.**
   with signal outputs. Premium; request a quote against the envelope.
 - **Discover** with Lynx II BMS — explicitly Zeus-compatible; worth a quote.
 - **Mastervolt MLI Ultra**, **MG Energy**, **Relion LT** — see §12.9.
-
----
-
-## Before ordering anything
-
-1. Daily amp-hour consumption from the Xantrex
-2. Clear height at 12 in of depth, and narrowest hatch dimension
-3. Written confirmation from the chosen vendor on side mounting, if applicable

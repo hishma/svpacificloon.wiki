@@ -103,13 +103,13 @@ the battery and its BMS only.
 |---|---|---|
 | **Charger/inverter** — MultiPlus 12/1200 | **$445** | The MS2012 at firmware Rev 1.8 cannot produce LFP voltages. **Mandatory** |
 | **Alternator regulator** — WS500 | $584.99 | The MC-612 *can* reach LFP voltages but terminates on field percentage. Wanted, not strictly required |
-| **Battery monitor** — BMV-712 | $148.22 | Not required by the chemistry. Retires two unsupported instruments |
+| **Battery monitor** — [BMV-712](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-BMV-712-Smart-EN.pdf) | $148.22 | Not required by the chemistry. Retires two unsupported instruments |
 | Class T fuse, cabling, mounting | — | Some batteries include the fuse; see below |
 | Battery platform | — | The compartment floor follows the hull curve |
 
 #### Needed only by specific batteries
 
-| | External BMS | **DC-DC for the start battery** | GX device | Also |
+| | External BMS | **DC-DC for the start battery** | [GX device](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-Cerbo-GX-GX-Touch-EN.pdf) | Also |
 |---|---|---|---|---|
 | **Victron Smart** | $212.93 | **Not needed** | Optional | — |
 | **Victron NG + Lynx** | $808.20 + distributors | ~$149 | Needed for DVCC | — |
@@ -132,9 +132,11 @@ battery has reached a sufficient voltage"* — **the start battery shares that t
 and is charged directly by the alternator, first**
 ([BMS overview](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-BMS-overview-EN.pdf)).
 
-**Every other option needs the start battery's charge path put back** — an Orion-Tr
-Smart 12/12-18 at **$149.02**, or the Orion XS 12/12-50 at $301.46. The Lynx datasheet
-names the Orion XS as its companion, which is Victron confirming the same thing.
+**Every other option needs the start battery's charge path put back** — an [Orion-Tr
+Smart 12/12-18](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-Orion-Tr-Smart-DC-DC-chargers-isolated-250-400W-EN-.pdf) at
+**$149.02**, or the [Orion XS 12/12-50](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-Orion-XS-DC-DC-battery-charger-EN.pdf)
+at $301.46. The Lynx datasheet names the Orion XS as its companion, which is Victron
+confirming the same thing.
 
 **The permanent lead-acid sink follows the same pattern.** It is inherent on the Smart
 BMS, because the start battery already shares the alternator node. On every other
@@ -526,6 +528,8 @@ but no starter port, and its datasheet names the Orion XS as the companion charg
 
 [100Ah 12V GC2 Heated LiFePO4 Deep Cycle Battery Kit — BBGC2H-1KIT](https://battlebornbatteries.com/product/12v-gc2-lifepo4-heated-battery-kit/)
 
+Datasheets: [BBGC2 data sheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/BBGC2_Data_Sheet.pdf) · [BBGC2 manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/BBGC2_Manual.pdf) · [integrated heating guide](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Integrated_Heating_Instruction_Guide.pdf)
+
 
 * Total cost: **$3,996.00** — Battle Born ship free
 * Usable capacity: **320 Ah**
@@ -567,12 +571,13 @@ rather than something the hardware handles.
 | Quantity | 4 |
 | Unit price | $999.00 each · **shipping free**. ⚠️ **That is a sale price against a $1,149.00 list** — at list the four come to $4,596, or **$14.36 per usable Ah, a grade F** |
 | Nominal capacity | 400 Ah |
-| Each unit | 10.31 × 7.28 × 11.02 in · GC2 case |
+| Each unit | 10.31 × 7.28 × 11.02 in · GC2 case · **mountable in any orientation** |
 | **Space required** | **29.12 W × 10.31 D × 11.02 H** — four abreast |
 | **Envelope fit** | **C** — 29.12 in against 28 in nominal, about an inch more than the bank in service. **Width does not vary with the wedge** |
 | BMS | **Internal to each battery — four independent** |
 | **Load-dump protection** | **F** — no signal of any kind; entirely dependent on the lead-acid sink |
-| Protection | Self-heating · no pre-disconnect signal |
+| Protection | Self-heating from ~35 °F internal · low-temp charge cutoff · no pre-disconnect signal |
+| Cycles | 3,000–5,000 · 100 A continuous, 200 A surge for 30 s |
 | **Maturity** | **A** — one of the earliest quality drop-in brands, US-assembled, strong support reputation, long warranty from a firm likely still to exist |
 | **Redundancy** | **A** — 4 packs, 4 independent BMSs. Lose one and 240 usable Ah remain; the bank degrades rather than stopping |
 | **Price** | **C** — $12.49 per usable Ah. **Battle Born ship free**, so this is the delivered figure |

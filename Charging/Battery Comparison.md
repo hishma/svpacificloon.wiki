@@ -19,7 +19,6 @@ technical reasoning behind each option is in
   BMSs; it costs the pre-disconnect signal and cell-level visibility
 - **Victron NG + Lynx costs $667–880 more** for an IP22 BMS, two or three modules
   instead of one, and a tighter fit
-- **The component build** is cheapest per amp-hour but is a project
 
 **Still open before ordering:** daily consumption, and the compartment height
 profile.
@@ -51,53 +50,6 @@ and fusing. A $1,800 drop-in and a $1,300 component battery are not the same pur
 | **Redundancy** | **Graded A–F** — see the section below |
 | **Price** | **Graded A–F** — see the section below |
 
-
-**Pricing caution.** Figures below are indicative retail sourced during research,
-mixed currencies and dealers, and this market moves quickly. Marked estimates are
-mine, not quotes. **Get current quotes before deciding anything on price.**
-
-> ### Real prices — Fisheries Supply, 30 July 2026
->
-> | Item | **Actual** |
-> |---|---|
-> | LFP Smart 12.8 V 200 Ah | **$1,405.31** |
-> | Lithium NG 12.8 V 200 Ah | **$1,334.93** |
-> | Smart BMS 12/200 | **$212.93** |
-> | Lynx Smart BMS NG 500 A (M10) | **$808.20** |
-> | Lynx Smart BMS NG 1000 A (M10) | **$1,077.08** |
-> | Lynx DC Distributor 1000 A (M10) | **$212.93** |
->
-> **System totals — 400 Ah either way:**
->
-> | | **Victron Smart** | **Victron NG, 1 dist.** | **Victron NG, 2 dist.** |
-> |---|---|---|---|
-> | Batteries × 2 | $2,810.62 | $2,669.86 | $2,669.86 |
-> | BMS | $212.93 | $808.20 | $808.20 |
-> | Distributors | — | $212.93 | $425.86 |
-> | **Total** | **$3,023.55** | **$3,690.99** | **$3,903.92** |
-> | **vs Victron Smart** | — | **+$667** | **+$880** |
-> | **Per Ah** | **$7.56** | $9.23 | $9.76 |
->
-> *The Lynx datasheet's own worked example uses **two** distributors — one for the
-> paralleled batteries, one for inverter/charger, loads and chargers.*
->
-> **Against the estimates in this document:** the Victron Smart total was forecast at
-> $2,700–3,400 and came in at **$3,024** — sound. The Victron NG was forecast at
-> $4,000–5,000+ and came in at **$3,691–3,904** — the Lynx was overpriced by
-> roughly half. The battery estimates were good; **both BMS estimates were wrong.**
->
-> **Add ~$150 to the Victron Smart for a SmartShunt** if true SOC matters — the NG
-> has it built in. That brings it to ~$3,174 and narrows the gap to **$517–730**.
->
-> **500 A is the right Lynx size** — worst case here is ~95 A alternator plus a
-> 100 A charger plus loads. The 1000 A unit is unnecessary.
->
-> **A GX device** (Cerbo GX, ~$400–500) is optional for both: the NG needs one only for
-> DVCC closed-loop, and Bluetooth works standalone. It lands on both options
-> equally, so it does not shift the comparison — though the Rev 1.8 finding makes
-> a Victron inverter/charger more likely, which would bring one into the plan
-> regardless.
-
 ---
 
 ## What lithium requires beyond the battery
@@ -124,7 +76,6 @@ per-option totals**, which cover the battery and its BMS only.
 | **Victron NG + Lynx** | $808.20 + distributors | ~$149 | Needed for DVCC | — |
 | **Epoch** | Included | ~$149 | **Mandatory** for DVCC | Cradle fabrication |
 | **Battle Born GC2** | Included | ~$149 | Optional | — |
-| **Component build** | ~$500–700 (REC) | ~$149 | Optional | Enclosure, heating |
 
 **The DC-DC is the one people miss.** The Duo Charge currently keeps the start battery
 topped up, and it is **unusable against LFP resting voltage** — so it comes out. The
@@ -266,18 +217,18 @@ answers a different question: **what does an amp-hour cost you here?**
 *At a glance. Full specifications, space required and assessment for each are in
 **The options** below — this table does not repeat them.*
 
-| | **Epoch** | **Victron Smart** ⭐ | **Victron NG + Lynx** | **Battle Born GC2** | **Battle Born GC3** | **Component build** |
-|---|---|---|---|---|---|---|
-| **Configuration** | 1 × C12460A-A | 2 × LFP Smart 200 + BMS | 2 × NG 200 + Lynx BMS | 4 × 100 Ah GC2 heated | 1 × 270 Ah GC3 heated | 4 × prismatic + REC BMS |
-| **Usable capacity** | **368 Ah** | 320 Ah | 320 Ah | 320 Ah | 216 Ah | ~240 Ah |
-| **Total** | **$2,599** + cradle | **$3,023.55** | $3,691–3,904 | $3,996 | not obtained | ~$1,500–2,200 *(est.)* |
-| **Per usable Ah** | **$7.06** | $9.45 | $11.53–12.20 | $12.49 | n/a | ~$6.25–9.17 |
-| **Envelope fit** | **C** — 12.06 in deep vs 11 | **A** — generous | **B** — tight both axes | **C** — 29.12 in wide vs 28 | **F** — 13.15 in deep vs 11 | **A** — built to fit |
-| **Maturity** | **B** — younger vendor | **A** — established | **C** — certs pending | **A** — earliest quality brand | **A** — same vendor | **F** — self-assembled |
-| **Redundancy** | **F** — 1 pack, 1 BMS | **B** — 2 packs, 1 BMS | **B** — 2 packs, 1 BMS | **A** — 4 packs, 4 BMSs | **F** — 1 pack, 1 BMS | **F** — 1 string |
-| **Price** | **A** — $7.06/Ah | **B** — $9.45/Ah | **C** — $11.53–12.20/Ah | **C** — $12.49/Ah | n/a | **A** — ~$6.25–9.17/Ah *(est.)* |
-| **Heated** | Yes | No | No | Yes | Yes | Add yourself |
-| **Load-dump protection** | **C** — unconfirmed | **A** — designed out | **B** — Lynx relay signals | **F** — none of its own | **F** — none of its own | **B** — REC signal |
+| | **Epoch** | **Victron Smart** ⭐ | **Victron NG + Lynx** | **Battle Born GC2** | **Battle Born GC3** |
+|---|---|---|---|---|---|
+| **Configuration** | 1 × C12460A-A | 2 × LFP Smart 200 + BMS | 2 × NG 200 + Lynx BMS | 4 × 100 Ah GC2 heated | 1 × 270 Ah GC3 heated |
+| **Usable capacity** | **368 Ah** | 320 Ah | 320 Ah | 320 Ah | 216 Ah |
+| **Total** | **$2,599** + cradle | **$3,023.55** | $3,691–3,904 | $3,996 | not obtained |
+| **Per usable Ah** | **$7.06** | $9.45 | $11.53–12.20 | $12.49 | n/a |
+| **Load-dump protection** | **C** — unconfirmed | **A** — designed out | **B** — Lynx relay signals | **F** — none of its own | **F** — none of its own |
+| **Envelope fit** | **C** — 12.06 in deep vs 11 | **A** — generous | **B** — tight both axes | **C** — 29.12 in wide vs 28 | **F** — 13.15 in deep vs 11 |
+| **Maturity** | **B** — younger vendor | **A** — established | **C** — certs pending | **A** — earliest quality brand | **A** — same vendor |
+| **Redundancy** | **F** — 1 pack, 1 BMS | **B** — 2 packs, 1 BMS | **B** — 2 packs, 1 BMS | **A** — 4 packs, 4 BMSs | **F** — 1 pack, 1 BMS |
+| **Price** | **A** — $7.06/Ah | **B** — $9.45/Ah | **C** — $11.53–12.20/Ah | **C** — $12.49/Ah | n/a |
+| **Heated** | Yes | No | No | Yes | Yes |
 
 ---
 
@@ -655,55 +606,6 @@ and two do not fit.
 
 
 
-### Component build
-
-
-* Total cost: **~$1,500–2,200** *(est.)*
-* Usable capacity: **~240 Ah** *(cell dependent)*
-* Cost Per Usable Ah: **~$6.25–9.17**
-* Load-dump protection: **B**
-* Envelope fit: **A** — built to fit
-* Maturity: **F**
-* Redundancy: **F**
-* Price: **A**
-
-
-#### Verdict – _Not pursued_
-
-The cheapest route per amp-hour, and the one that trades money for time and risk. It does not fit the stated preference for fewer boxes and less to understand.
-
-
-#### Pros
-
-- **Cheapest per amp-hour** and the best space efficiency here.
-- **Full cell-level visibility and control**, with a pre-disconnect signal available.
-- Every parameter is yours to choose rather than inherited.
-
-#### Cons
-
-- **Real work** — top-balancing, commissioning, enclosure fabrication, adding heating.
-- **Cell sourcing risk**, and no single warranty behind the result.
-- **Possible questions from a surveyor or insurer** about a self-assembled bank.
-- **Least capacity of the viable options** at ~240 usable Ah.
-
-
-#### Specifications
-
-| | |
-|---|---|
-| Quantity | 4 prismatic cells + REC BMS |
-| Nominal capacity | ~300 Ah *(cell dependent)* |
-| **Space required** | Cell dependent — **best space efficiency of any option** |
-| **Envelope fit** | **A** — built to the compartment rather than fitted into it |
-| BMS | REC · full cell-level visibility · pre-disconnect available |
-| **Load-dump protection** | **B** — REC provides a pre-disconnect output and is regulator-compatible |
-| Protection | Enclosure dependent · heating added yourself |
-| **Maturity** | **F** — no single vendor or warranty behind the assembled result |
-| **Redundancy** | **F** — a single series string. One cell or the BMS takes the whole bank |
-| **Price** | **A** — ~$6.25–9.17 per usable Ah, the lowest here, but estimated rather than quoted |
-
-
-
 ## Decision logic
 
 **Victron LFP Smart 200 Ah + Smart BMS 12/200 — $3,023.55 for 320 usable Ah.**
@@ -714,7 +616,7 @@ The cheapest route per amp-hour, and the one that trades money for time and risk
 | **Victron Smart** ⭐ | $3,023.55 | 320 Ah | $9.45 |
 | **Victron NG** | $3,691–3,904 | 320 Ah | $11.53–12.20 |
 | **Battle Born GC2** | $3,996 | 320 Ah | $12.49 |
-| **Component build** | ~$1,500–2,200 | ~240 Ah | ~$6.25–9.17 |
+| **Battle Born GC3** | not obtained | 216 Ah | n/a |
 
 **It is not the cheapest and does not hold the most capacity.** The Epoch beats it on
 both — $425 less for 48 more usable amp-hours. It is chosen for two things neither
@@ -722,17 +624,16 @@ price nor capacity captures.
 
 **Load-dump protection, grade A — the only one on the board.** The Smart BMS's
 dedicated Alternator/Starter Batt+ port limits current and enforces one-way flow, so
-the alternator cannot be dropped. The Victron NG and the component build grade **B**,
-relying on a signal arriving and a regulator responding; the Epoch grades **C**,
-unconfirmed; Battle Born grades **F** and depends entirely on the lead-acid sink. **It is the only option where the failure mode is
-designed out rather than mitigated.**
+the alternator cannot be dropped. The Victron NG grades **B**, relying on a signal
+arriving and a regulator responding; the Epoch grades **C**, unconfirmed; Battle Born
+grades **F** and depends entirely on the lead-acid sink. **It is the only option where
+the failure mode is designed out rather than mitigated.**
 
 **Fit with margin.** At 25.28 × 9.33 × 5.98 in it is the only option that clears the
 envelope on every axis with room to spare. The Epoch exceeds the nominal depth, Battle
 Born the nominal width, the Victron NG is tight on both — and the height profile that
-would settle all three
-is still unmeasured. **It is the only choice that does not depend on that
-measurement.**
+would settle all three is still unmeasured. **It is the only choice that does not
+depend on that measurement.**
 
 **What each rival gives up to be cheaper or larger:**
 
@@ -741,8 +642,6 @@ measurement.**
 - **Victron NG** — $667–880 more raw, or $517–730 at SmartShunt parity, and two or
   three modules to mount where one is needed
 - **Battle Born** — $972 more, and no pre-disconnect signal
-- **Component build** — cheapest per amp-hour, least capacity, and a build project
-  with cell sourcing risk
 
 **Any of three could displace it on one unanswered question:**
 
@@ -751,7 +650,6 @@ measurement.**
 | **Epoch** | Does the BMS publish charge limits? ([Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry)) | Cheapest option, most capacity, and pre-disconnect satisfied |
 | **Battle Born** | How cold does the compartment get in winter? | Heating becomes necessary rather than optional |
 | **Victron NG** | What is the height profile at depth? | Its tighter fit stops being a penalty |
-
 
 ## Not yet priced
 

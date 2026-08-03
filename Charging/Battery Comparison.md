@@ -110,6 +110,16 @@ option it is wiring you must do and never undo — free, but a step that can be 
 
 ## Criteria
 
+**Five things separate these options; everything else they share.** Each is graded
+**A–F** so the options can be compared on it directly, and each section below defines
+what its grades mean — the scales are not interchangeable. Every grade also appears in
+the option's own section, next to the evidence for it.
+
+**Grades rank, they do not disqualify.** An F is a real cost to be paid somewhere else
+— in wiring, in a workaround, or in accepting a failure mode — not a reason the option
+is off the table. Only *Envelope fit* can end an option outright, because a battery
+that does not physically fit cannot be bought.
+
 ### Load-dump protection
 
 Load dump is an **alternator** problem. If the BMS opens while the alternator is

@@ -1,4 +1,14 @@
-Draft, 2 August 2026. Sent: ______  ·  Reply: ______
+Draft, 2 August 2026. **✅ Sent 3 August · Replied 4 August 2026.**
+
+> ## ⭐ The answer to question 1 is **yes**
+>
+> *"When DVCC is enabled and the Epoch battery is selected as the controlling BMS,
+> the BMS publishes the charge and discharge limits."*
+>
+> **By the criterion set out below, that makes the Epoch a live contender again** —
+> the pre-disconnect requirement that eliminated the sealed drop-ins is one it meets.
+> **The remaining objections are judgements, not disqualifications**, and they still
+> favour Option B. See the assessment after the answers table.
 
 **Why this matters:** at $2,599 the **C12460A-A** is **$424.55 below the recommended
 build with 15% more usable capacity**, and the only thing standing between it and
@@ -88,12 +98,57 @@ to match.
 
 | Question | Answer | Date |
 |---|---|---|
-| 1 — CCL/DCL publishing | | |
-| 2 — discrete output | | |
-| 3 — alternator architecture | | |
-| 4 — side mounting and warranty | | |
+| **1 — CCL/DCL publishing** | **⭐ YES.** *"When DVCC is enabled and the Epoch battery is selected as the controlling BMS, the BMS publishes the charge and discharge limits."* | 4 Aug 2026 |
+| **2 — discrete output** | **No.** *"There is not a discrete output that signals that charging is about to stop. It will not communicate with the Wakespeed, only the Cerbo."* | 4 Aug 2026 |
+| **3 — alternator architecture** | **None offered.** *"We do not have a recommended architecture for alternator charging. That is up to a professional electrician."* An integration article was attached — see the caveat below | 4 Aug 2026 |
+| **4 — side mounting and warranty** | **Approved, with a condition.** *"You can mount the battery on its side. If you do so, I recommend that you use anti-shock/anti-vibration material under the battery because the side of the case is not as strong as the base."* Warranty *"decided on a case-by-case basis."* | 4 Aug 2026 |
 
-**Then update:** the load-dump protection grade and the Epoch section in
-[Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison),
-and — if the answer reopens the choice — the verdict in
-[DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §2.
+---
+
+## What the reply actually settles
+
+**Q1 satisfies the criterion.** This page pre-registered the test — *"if it publishes
+charge-current limits, the pre-disconnect criterion is satisfied"* — and it does. **So
+the Epoch meets the requirement that eliminated the sealed drop-ins.**
+
+**⭐ The WS500 end holds up too.** Its manual documents **code 62** — *"a CAN status
+has been received that the battery has reached its upper limit, but not yet
+disconnecting; charging should stop"* — and **code 93**, *"device has lost the DVCC
+lock, reverting back to non-DVCC mode."* **A pre-disconnect signal and DVCC support,
+both documented.** Detail in
+[LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options) §12.2.
+
+### But three things move against it
+
+| | |
+|---|---|
+| **A Cerbo becomes mandatory** | Q2 rules out any direct path — the GX is the *only* route to pre-disconnect behaviour. The comparison prices the Epoch at ~$1,800–2,100 **without one**. Option B needs no GX at all, because the Smart BMS 12/200 acts in hardware |
+| **The protection is a software chain** | Two CAN buses at different speeds, a crossover cable, terminators, and a GX in the middle. **WS500 codes 91 and 93 exist precisely because that chain breaks** — the fallback is documented because it is needed. Option B's alternator never loses its load, by wiring |
+| **Epoch will not stand behind an architecture** | *"Up to a professional electrician"*, with case-by-case warranty, against Victron's documented Route A. Manual §9.4 already put load-dump tolerance on the installer; the reply confirms it stays there |
+
+> ⚠️ **On the attached article.** *Epoch Elite – Victron – Wakespeed System
+> Integration* describes **3 × 460 Ah (1380 Ah) and a 160 A alternator** — not this
+> boat, which is one battery and a 120 A Mahle. It also carries signs of being
+> AI-drafted (a stray `$\rightarrow$` LaTeX artifact, a "Plaintext" label). **Useful
+> as an architecture sketch, not as a specification** — and Epoch's own covering email
+> disclaims having a recommended architecture at all.
+>
+> Its substantive claim is sound and matches the manual: set the WS500 to
+> CAN-directed mode, DVCC on, SVS and SCS on, with LiFePO4 fallback settings and an
+> alternator temperature limit.
+
+### Verdict
+
+**Option B stays recommended — on hardware-versus-software load-dump protection, GX
+cost, and manufacturer support, not on the Epoch failing the pre-disconnect test.**
+Against the stated guideline
+*"complexity and software dependence concern me"*, a chain with two documented
+sync-loss failure modes is the thing being avoided.
+
+**Still unverified:** whether a Cerbo re-publishes DVCC limits in the RV-C form the
+WS500 expects. Wakespeed's *Communication and Configuration guide* would settle it and
+is not in the repo.
+
+**Q4 is a genuine gain regardless** — side mounting is approved, so the Epoch's
+envelope problem is smaller than assumed, at the cost of anti-vibration material
+under the case.

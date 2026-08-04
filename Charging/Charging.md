@@ -173,8 +173,17 @@ $2,700–3,400 for 400 Ah, and the best fit in the envelope: side-mounted they
 stand 5.98 in high against 10 in available, 25.28 in of the 28 in width.
 
 The pre-disconnect signal — a BMS that commands charge sources to stand down
-rather than opening a contactor unannounced — was the criterion that eliminated
-the sealed drop-ins. Then two later findings reshuffled the rest:
+rather than opening a contactor unannounced — eliminated **Battle Born**, which has
+no such mechanism.
+
+**Epoch meet the criterion**: their BMS publishes charge and discharge limits under
+DVCC, confirmed by Epoch on 4 August. They stay second on other grounds — **no
+discrete output, so a Cerbo is mandatory**, protection is a two-bus CAN chain with
+documented sync-loss fallbacks where the Smart BMS 12/200 cannot drop the alternator
+by wiring, and Epoch decline to recommend an alternator architecture. See
+[Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry).
+
+Two later findings reshuffled the rest:
 
 - **Heating stopped being a differentiator.** The compartment sits at or below the
   waterline, local water rarely drops below 40 °F, the boat winters on shore
@@ -251,9 +260,9 @@ the unmeasured height profile turns out more generous than assumed.
   on 31 July, **6.71 V on charge at 1 August 13:00**, against a 6.42–6.45 ceiling.
   String B's spread is **0.66 V**, and **each charge cycle is damaging position 4.**
 - **0.3 A residual draw** with everything off — 7.2 Ah/day, source unidentified.
-- **Equalization is on the table** — and an earlier note here saying otherwise was
-  wrong. Lifeline recommend it on their AGMs, explicitly for sailing vessels that
-  can't fully recharge daily. **`AGM 1` is therefore the right setting to keep.**
+- **Conditioning is on the table.** Lifeline recommend it on their AGMs, explicitly
+  for sailing vessels that can't fully recharge daily. **`AGM 1` is therefore the
+  right setting to keep.**
   Use the manual's temperature-compensated figure — **15.58 V at 70°F for 8
   hours**, which is **7.79 V per 6 V battery** — not an arbitrary point in the
   note's 15.5–16.3 V band; 16.3 V is its 30°F value. The manual's own §5.9

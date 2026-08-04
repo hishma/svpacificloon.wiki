@@ -56,14 +56,13 @@ mechanism. But the evidence separates into three kinds:
 | **Genuine component limits** | The Magnum skipping absorption entirely above 12.8 V, and the MC-612 terminating on field percentage rather than tail current. Neither is settable |
 | **Unfalsifiable** | **Position 3 may simply be a bad unit.** Four years against a five-year warranty is inside the range one bad battery explains without any systemic cause |
 
-> **⭐ New, 4 August: the strongest objection to the systemic account has been
-> answered.** That objection was *"if the charging was inadequate, why did the
-> previous bank last fifteen years on the same equipment?"* — and it is fatal if it
-> stands. **In 2022 refrigeration was converted from an engine pulley onto the house
-> bank**, in the same refit that installed the current batteries. Depth of discharge
-> rose sharply; the charge regime was never re-specified. Same charger since 2009,
-> same regulator, same settings — **the single variable is refrigeration.** Timeline
-> and comparison in
+> **⭐ The obvious objection to the systemic account is answered.** That objection is
+> *"if the charging was inadequate, why did the previous bank last fifteen years on
+> the same equipment?"* — and it would be fatal if it stood. **In 2022 refrigeration
+> was converted from an engine pulley onto the house bank**, in the same refit that
+> installed the current batteries. Depth of discharge rose sharply; the charge regime
+> was never re-specified. Same charger since 2009, same regulator, same settings —
+> **the single variable is refrigeration.** Timeline and comparison in
 > [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §9.
 >
 > **This strengthens the middle row without emptying the third.** Position 3 may

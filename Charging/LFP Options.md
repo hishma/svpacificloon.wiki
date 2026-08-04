@@ -18,10 +18,11 @@ direct to the bank via the BMS.
 the criteria applied, and the reasoning that can be re-checked if a decision needs
 revisiting.
 
-*Section numbering (12.1–12.10) is preserved from the original so existing
-cross-references still resolve. References to §1–§11 point back to
-[DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging), which was restructured at the same time — its charge
-sources are now §6.1 shore, §6.2 alternator, §6.3 solar, §6.4 start battery.*
+> **Section numbering.** **§12.1–12.10 are sections of this page.** Any other §
+> reference points to
+> [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging), which runs
+> §1–§10 — its charge sources are **§6.1 shore, §6.2 alternator, §6.3 solar, §6.4
+> start battery**.
 
 ---
 
@@ -72,10 +73,36 @@ varies charge voltage with temperature). That would fight the LFP profile. The
 sensor's current absence is accidentally correct.
 
 **Comms are Victron-only.** The BMS CAN runs 500 kbit/s Victron protocol, and
-Epoch's stated integration path is a GX device with DVCC. The WS500 speaks
-J1939/RV-C at 250 kbit/s, so closed-loop BMS integration with a Wakespeed is
-probably not available — it would run in shunt-only mode. Confirm with both
-manufacturers rather than assuming.
+Epoch's stated integration path is a GX device with DVCC.
+
+> ### ⭐ The WS500 supports DVCC, so closed-loop with the Epoch is available
+>
+> The WS500 product manual's error codes establish it:
+>
+> | Code | Text |
+> |---|---|
+> | **62** | *"A CAN status has been received that the battery has reached its upper limit, but not yet disconnecting. Charging should stop."* |
+> | **91** | BMS sync lost — reverts to an alternate mode ("Gethome") |
+> | **93** | *"Device has lost the DVCC lock, reverting back to non-DVCC mode of operation."* |
+>
+> **Code 62 is a pre-disconnect signal over CAN, and a DVCC lock cannot be lost if it
+> was never available.** The manual documents the 9x codes as supporting *"CAN
+> connected monitors such as the Victron Cerbo."*
+>
+> **So the chain works in principle** — battery → Cerbo on BMS-Can (500 kbit/s) →
+> WS500 on VE.Can (250 kbit/s), regulator in CAN-directed mode following DVCC limits.
+> Epoch confirmed the battery end; see
+> [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry).
+>
+> ⚠️ **The middle link is unverified** — whether a Cerbo re-publishes DVCC limits in
+> the RV-C form the WS500 expects. The manual notes the 9x codes are *"only issued if
+> the attached RBM is listed as a BMS or higher priority per RV-C (120 or above)."*
+> Wakespeed's separate *Communication and Configuration guide* would settle it and
+> **is not in the repo.**
+>
+> **This does not change the recommendation.** The Smart BMS 12/200 solves load dump
+> in hardware, with no CAN chain to lose — that is the deciding difference, and it is
+> a preference rather than a disqualification of the Epoch.
 
 **Two viable architectures.** Both are defensible; the choice turns on throughput
 versus simplicity.
@@ -424,13 +451,12 @@ permitted before contemplating any orientation other than upright.
 
 ### 12.5 Alternator regulator — Wakespeed WS500 vs ARCO Zeus
 
-*Rewritten against both manufacturers' datasheets and the WS500 product manual, all
-now on file. Earlier revisions reasoned from the Zeus datasheet alone and reached a
-conclusion the WS500's own specifications do not support.*
+*Assessed against both manufacturers' datasheets and the WS500 product manual, all on
+file.*
 
 **The protocol argument is dead. Both claim Victron CAN.**
 
-Previous revisions rested on this: the Zeus lists VE.Can among its protocols and the
+The case for the Zeus rested on this: it lists VE.Can among its protocols and the
 WS500, being J1939/RV-C, "probably cannot" talk to a Victron-CAN pack — so the Zeus
 could close the loop where the WS500 could not. That was the largest single factor in
 the recommendation.
@@ -503,10 +529,10 @@ wrong. Judge on verified specifications.
 5. **On service life the WS500 leads** — DIP switches plus USB give a hardware
    fallback the Zeus lacks (§12.10).
 
-**Net: the recommendation reverses.** Earlier revisions favoured the Zeus on a
-protocol advantage that does not exist, alongside four other advantages that are also
-not real — N2K, size, field polarity, and the discrete BMS input. Once those are
-removed, **exactly one distinguishing Zeus capability survives: dual-shunt monitoring**,
+**Net: the WS500 is the indicated choice.** Five claimed Zeus advantages do not
+survive contact with the datasheets — the protocol advantage, N2K, size, field
+polarity, and the discrete BMS input. Once those are removed, **exactly one
+distinguishing Zeus capability survives: dual-shunt monitoring**,
 against the WS500's leads on charge termination, active thermal regulation, Adaptive
 Idle, and a hardware configuration fallback.
 
@@ -514,11 +540,10 @@ For a boat whose central failure has been charge termination, and whose alternat
 no published thermal limit, **the WS500 is the better fit.**
 
 The Zeus stays defensible — direct alternator current measurement is genuinely useful,
-and its configuration experience is the nicer one. But it is now the preference option
-rather than the technically indicated one, which is the reverse of what this section
-previously said.
+and its configuration experience is the nicer one. But it is the preference option
+rather than the technically indicated one.
 
-**Update — how Option B (§12.6) changes this.**
+**How Option B (§12.6) changes this.**
 
 The Smart BMS 12/200 sits between the alternator and starter battery on one side and
 the lithium bank on the other, and disconnects *between* them. **The alternator
@@ -666,7 +691,7 @@ That is a busbar-based system requiring its own space and expense, where the Sma
 can use a compact VE.Bus BMS, smallBMS, or Smart BMS CL 12/100. Some NG certifications
 are still listed as pending, and it is a newer product with less field history.
 
-**Corrected 30 July 2026 — the Lynx is not strictly mandatory.** The NG BMS overview
+**The Lynx is not strictly mandatory.** The NG BMS overview
 lists three options: **smallBMS NG** (IP20), **VE.Bus BMS NG** (IP20) and the **Lynx
 Smart BMS NG** (IP22). But only the Lynx has a system connection and an alternator
 port, so for Route A it is the practical choice.
@@ -719,10 +744,9 @@ temperature through this winter** — no cost, hardware already on hand, and it 
 the question with data before the decision must be made. If heating is needed,
 thermostatically controlled pads on shore power are a modest addition.
 
-**BMS sizing — corrected 30 July 2026** against Victron's BMS overview datasheet.
-Earlier revisions said *"an alternator at 80–95 A plus solar is close to the Smart BMS
-CL 12/100's 100 A limit — the 12/200 or a Lynx would be the safer choice."* **The first
-half is right; the recommendation is wrong.**
+**BMS sizing**, against Victron's BMS overview datasheet. An alternator at 80–95 A
+plus solar *is* close to the Smart BMS CL 12/100's 100 A limit — but that does not make
+the Lynx the answer.
 
 | Model | Alternator port | System connection | Protection |
 |---|---|---|---|
@@ -804,7 +828,7 @@ sealed drop-in protecting itself by opening internal FETs, with no pre-disconnec
 output and limited cell-level visibility — the same objection as the Epoch, with less
 capability. No closed-loop path to either regulator.
 
-*Fit note — corrected 2 August 2026.* This previously said the golf-cart form factors
+*Fit note.* An earlier reading had the golf-cart form factors
 "fail the 10 in limit outright" at around 11 in tall. **That is wrong**: the bank in
 service is four GC2-format Lifelines at roughly 10.87 in, so the envelope's 10 in
 figure is nominal and the wedge means clearance varies with depth. The **BBGC2H is
@@ -860,8 +884,7 @@ expose.
   2045. No software dependency whatsoever.
 - **WS500** — an eight-position DIP switch panel selects battery ID, capacity and
   alternator output range, with advanced configuration over a **built-in USB Type B
-  connector** and the Wakespeed application. *(Corrected: earlier revisions said
-  "serial/WiFi" for advanced configuration.)* A genuine hardware fallback: the
+  connector** and the Wakespeed application. A genuine hardware fallback: the
   regulator can be set to a sane profile with no software at all. *Note the irony:*
   the Zeus datasheet's comparison table treats dip switches as a defect. Under a
   service-life lens they are a feature.

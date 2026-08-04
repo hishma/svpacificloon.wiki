@@ -1,5 +1,4 @@
-**Rev 4 — diagnosis and current state.** *Restructured 1 August 2026 by charge
-source, with the replacement analysis moved out.*
+Diagnosis and current state, organised by charge source.
 
 | Looking for | Go to |
 |---|---|
@@ -19,13 +18,15 @@ source, with the replacement analysis moved out.*
   **Treatable**, and Lifeline publish the procedure
 - **String A (6.39 / 6.29) is worth saving. String B (6.02 / 6.66) probably isn't** —
   position 4 is being driven above its ceiling on every charge cycle
-- **No charge source terminates on acceptance current.** The Magnum also **skips
-  absorption entirely above 12.8 V** — and motoring in for 30 minutes leaves the
-  bank above that, so it floats on essentially every arrival. **That is what
-  sulfated the bank**
+- **⭐ The cause is a load change, not a defective charger.** Refrigeration moved
+  onto the house bank in **2022** and the charge regime was never re-specified for
+  it. **No charge source terminates on acceptance current** and the Magnum **skips
+  absorption entirely above 12.8 V** — but those limits are the same ones the
+  previous bank survived for **fifteen years** under engine-driven refrigeration (§9)
 - **The MS2012 cannot be configured for lithium.** Firmware Rev 1.8 is below every
   compatibility tier
-- **Next:** millivolt drop test → split the strings → equalize string A. See
+- **Next:** split the strings → condition string A. The millivolt drop test is
+  skipped; the 27 A acceptance reading answered what it was for (§4). See
   [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
 
 ---
@@ -86,9 +87,8 @@ fixes it (§6.2).
 
 ### ⭐ Finding 4 — the load changed in 2022; the charge regime never did
 
-*Established 1 August 2026. **Substantially revised 4 August** once the installation
-history came to light.* Findings 2 and 2b would each be survivable alone. **Together,
-in the way this boat is now used, the bank has no path to a complete charge.**
+Findings 2 and 2b would each be survivable alone. **Together, in the way this boat is
+now used, the bank has no path to a complete charge.**
 
 **But they are not new, and that is the point.** The Magnum has been aboard since
 **2009**, the MC-612 with it, and the previous bank — same four-by-six-volt Lifeline
@@ -718,8 +718,8 @@ the MS2012 at L1 ≥ Rev 2.6 — so **Rev 1.8 reaches no tier at all.**
 #### Equalization hazard — and it is not a hazard
 
 `AGM 1` carries a 15.5 V equalize, started by a five-second hold of
-`ON/OFF CHARGER` in float or Full Charge. **Earlier revisions treated this as a
-danger. It is not** — 15.5 V is the bottom of Lifeline's recommended range (§5.4).
+`ON/OFF CHARGER` in float or Full Charge. **This is not a hazard** — 15.5 V is the
+conditioning voltage Lifeline specify (§5.4).
 
 #### Verdict
 
@@ -1139,10 +1139,9 @@ thirteen of its fifteen years.
 - **Nothing should be assumed to have been configured deliberately for these
   batteries.** The MC-612 program, the MC-TS-B terminal, the Magnum battery type and
   the 2S2P topology were all inherited — each was defensible for the **2009** boat
-- ⚠️ **The Nanopulser is undated.** Fitted late in a fifteen-year bank's life it is
-  ordinary maintenance; fitted early it would suggest sulfation was a recurring
-  concern. **No evidence either way**, and an earlier revision of this section drew
-  a conclusion from a guessed date that was not supportable
+- ⚠️ **The Nanopulser is undated, and nothing should be inferred from it.** Fitted
+  late in a fifteen-year bank's life it is ordinary maintenance; fitted early it
+  would suggest sulfation was a recurring concern. **No evidence either way**
 - Worth locating: service records or electrical invoices from the sale paperwork
 
 ---

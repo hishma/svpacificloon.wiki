@@ -14,9 +14,11 @@ mitigated, and the only one that clears the compartment on every axis with margi
 - **Epoch C12460A-A — cheaper, bigger, and one box.** $2,599 for 368 usable Ah:
   $424.55 less than the Victron for 48 more amp-hours, and the lowest cost per usable
   amp-hour on the board at $7.06. Against it, 460 Ah in a single 97 lb pack graded
-  **F** on redundancy, and load-dump protection graded **C** because it depends on
-  DVCC reaching the charge sources through a GX. ⚠️ **Whether the BMS publishes charge
-  limits is unconfirmed** — see
+  **F** on redundancy, and load-dump protection graded **B** because it depends on
+  DVCC reaching the charge sources through a GX. ✅ **Confirmed 4 August: the BMS does
+  publish charge and discharge limits**, so the pre-disconnect criterion is met — but
+  **only via a Cerbo, which is mandatory and not in the $2,599**, and there is no
+  discrete output. See
   [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry)
 - **Victron Lithium NG + Lynx Smart BMS NG — the same 320 usable Ah for $667–880
   more.** Protection is signalled rather than designed out (**B**), the BMS is IP22,
@@ -335,7 +337,10 @@ Datasheets: [C12460A-A quick spec sheet](https://github.com/hishma/svpacificloon
 
 It wins on cost, capacity and ingress; it loses on failure mode, and its protection depends on the software layer these guidelines were written to avoid. **The Victron Smart is $425 more for two packs instead of one, and hardware protection instead of choreography** — a judgement about how the system should fail, not about money.
 
-- ⚠️ **Pre-disconnect capability is unconfirmed, and it is the criterion that decides this option.** The spec sheet says "DVCC compatible", which does not distinguish the two cases that matter: a battery publishing charge and discharge *limits* to a GX **is** a pre-disconnect mechanism; one that only reports state of charge and alarms is not.
+- ✅ **Pre-disconnect capability is CONFIRMED — Epoch, 4 August 2026.** *"When DVCC is enabled and the Epoch battery is selected as the controlling BMS, the BMS publishes the charge and discharge limits."* **The criterion that eliminated this option is one it actually meets.** Full reply in [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry).
+- ⚠️ **But only through a GX, and there is no discrete output.** *"It will not communicate with the Wakespeed, only the Cerbo."* **A Cerbo is therefore mandatory, not optional — and it is not in the $2,599 above.** The WS500 can follow DVCC (its manual documents a DVCC lock, and a CAN status meaning *"charging should stop"*), but the protection is then a two-bus software chain with documented sync-loss fallbacks — against a Smart BMS 12/200 that cannot drop the alternator **by wiring**.
+- ⚠️ **Epoch decline to recommend an alternator architecture** — *"that is up to a professional electrician"* — with warranty *"decided on a case-by-case basis."* Victron publish and stand behind Route A.
+- ✅ **Side mounting is approved**, with anti-shock/anti-vibration material required under the case *"because the side of the case is not as strong as the base."*
 
 
 #### Pros
@@ -692,7 +697,9 @@ price nor capacity captures.
 **Load-dump protection, grade A — the only one on the board.** The Smart BMS's
 dedicated Alternator/Starter Batt+ port limits current and enforces one-way flow, so
 the alternator cannot be dropped. The Victron NG grades **B**, relying on a signal
-arriving and a regulator responding; the Epoch grades **C**, unconfirmed; Battle Born
+arriving and a regulator responding; **the Epoch also grades B** — pre-disconnect
+confirmed, but only over a GX-mediated CAN chain with documented sync-loss fallbacks,
+and with no discrete output; Battle Born
 grades **F** and depends entirely on the lead-acid sink. **It is the only option where
 the failure mode is designed out rather than mitigated.**
 
@@ -714,7 +721,7 @@ depend on that measurement.**
 
 | | Question | If it goes the other way |
 |---|---|---|
-| **Epoch** | Does the BMS publish charge limits? ([Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry)) | Cheapest option, most capacity, and pre-disconnect satisfied |
+| **Epoch** | ~~Does the BMS publish charge limits?~~ **✅ Answered 4 Aug — yes.** Remaining: does a Cerbo re-publish DVCC in the RV-C form the WS500 expects? | **Pre-disconnect is satisfied.** It stays second on hardware-vs-software protection and the mandatory GX, not on the criterion |
 | **Battle Born** | How cold does the compartment get in winter? | Heating becomes necessary rather than optional |
 | **Victron NG** | What is the height profile at depth? | Its tighter fit stops being a penalty |
 

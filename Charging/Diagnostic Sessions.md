@@ -84,7 +84,7 @@ The procedures it once contained have been executed.
 **String A split 0.10 V · String B split 0.64 V**
 
 > **Position 4 at 6.66 V after 24 hours' rest is above the 6.42–6.45 ceiling for a
-> 6 V AGM.** String A is still feeding string B with everything disconnected —
+> 6 V absorbent glass mat (AGM).** String A is still feeding string B with everything disconnected —
 > §5 confirmed rather than inferred.
 
 ### Duo Charge
@@ -160,8 +160,8 @@ The procedures it once contained have been executed.
 
 **Nothing has changed in the diagnosis, and the imbalance has not improved.**
 Every battery reads a little higher than the 31 July rest set, consistent with
-being on charge rather than rested — these are not OCV figures and are not
-comparable to the SOC table in [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.3.
+being on charge rather than rested — these are not open-circuit voltage (OCV) figures and are not
+comparable to the state of charge (SOC) table in [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.3.
 
 - **Position 4 is still climbing** — 6.66 → **6.71 V**, further above the
   6.42–6.45 ceiling a 6 V AGM can hold. Consistent with §1 Finding 1: string A is

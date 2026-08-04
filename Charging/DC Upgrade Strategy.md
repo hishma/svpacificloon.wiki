@@ -17,9 +17,9 @@ and detail), [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/B
 | **A** | **Solar** | Two SmartSolar 75/10 and 145 W of panels. The only source aboard that terminates on tail current | **Already incurred** |
 | **B1** | **Immediate work** | Split the strings, correct configurations, one relocated wire. **Gets the season finished** | **$0** |
 | **B2** | B1 + the monitor, optionally the regulator | Pulls forward what C2 and C3 buy anyway, and turns the season into evidence | $148.22 – $733.21 |
-| **C1** | Replace with AGM | 4 × GPL-4CT, nothing else changed | $3,505.36 over ten years |
+| **C1** | Replace with absorbent glass mat (AGM) | 4 × GPL-4CT, nothing else changed | $3,505.36 over ten years |
 | **C2** | AGM + components | Monitor, regulator, charger/inverter, in tiers | $3,653.58 – $4,683.57 |
-| **C3** | **Lithium — recommended** | 2 × LFP Smart 200 Ah + BMS + charger/inverter + monitor + regulator | **$4,201.76** |
+| **C3** | **Lithium — recommended** | 2 × lithium iron phosphate (LFP) Smart 200 Ah + battery management system (BMS) + charger/inverter + monitor + regulator | **$4,201.76** |
 
 *Ten-year figures, hardware only. A and B are detailed in §6, C is costed in §2.
 Spares are a separate ~$600–750 decision, §7.*
@@ -79,7 +79,7 @@ tolerates the boat's actual usage rather than the one that depends on correcting
 exists. Then long-distance cruising: days at sail or anchor, limited shore power,
 limited solar, and **less motoring than now**.
 
-> **Out of scope here: labour, ABYC compliance, and scheduling.** Every figure is
+> **Out of scope here: labour, American Boat and Yacht Council (ABYC) compliance, and scheduling.** Every figure is
 > hardware, which keeps the options comparable. They are tracked separately — but
 > not because they are independent. ABYC requirements could dictate fusing, cabling
 > or mounting; who does the work could rule a configuration in or out; and prices and
@@ -97,7 +97,7 @@ questions in the other documents.
 | Guideline | What it decides |
 |---|---|
 | **Complexity and software dependence concern me** | The **Smart BMS build** over the Lynx NG build, decisively — see §4. Also **WS500 over Zeus** |
-| **Offshore and remote — maintenance is hard** | Favours hardware protection over CAN choreography, and devices with hardware fallbacks |
+| **Offshore and remote — maintenance is hard** | Favours hardware protection over controller area network (CAN) choreography, and devices with hardware fallbacks |
 | **Maintainability is prime** | **Replace the two unsupported instruments.** A Xantrex with no model number and an Ample Power monitor from a defunct vendor are liabilities |
 | **Space is at a premium** | **Sets the capacity ceiling — see below.** Also: the Smart BMS build fits; the Lynx NG build needs a busbar system and distributors |
 | **Power needs will grow** | The 145 W array will want expanding. The 75/10 controllers cap that (§5.9), but controllers are cheap and replaceable, so it is not a real constraint |
@@ -149,7 +149,7 @@ ceiling every cycle, it has to happen whatever is decided, and it lives in §6 P
   solar installed (already owned), the MC-TS-B moved from terminal #14 to #15, and
   the Magnum settings corrected
 - **Capacity is always compared as *usable* amp-hours — 220 for AGM, 320 for
-  lithium, a 45% increase.** AGM at **50% DoD**, LFP at **80%**, the latter confirmed
+  lithium, a 45% increase.** AGM at **50% depth of discharge (DoD)**, LFP at **80%**, the latter confirmed
   against Victron's datasheet, which rates **2,500 cycles at 80% DoD** (3,000 at 70%,
   5,000 at 50%)
 - **Never compare the nominal figures.** They point the opposite way — lithium is
@@ -245,7 +245,7 @@ cannot produce LFP voltages, so the charger goes with it. That asymmetry — not
 battery price — is what makes lithium *feel* expensive.
 
 **One effect sits outside the table.** Victron give round-trip efficiency as 92% for
-LFP against 80% for lead-acid, falling to *"50% or even less"* in the 70–100% SOC
+LFP against 80% for lead-acid, falling to *"50% or even less"* in the 70–100% state of charge (SOC)
 band — which is exactly where §1 Finding 4 says this boat operates. That is not
 capacity; it is engine hours and solar harvest that never reach the battery, and it
 is worst precisely where this boat lives.
@@ -322,7 +322,7 @@ gap considerably.**
 
 | | **Smart BMS build** — LFP Smart + Smart BMS 12/200 | **Lynx NG build** — NG + Lynx Smart BMS NG |
 |---|---|---|
-| Boxes to fit | **One BMS** | BMS + 1–2 distributors (+ GX for DVCC) |
+| Boxes to fit | **One BMS** | BMS + 1–2 distributors (+ GX for Distributed Voltage and Current Control (DVCC)) |
 | Protection mechanism | **Hardware** — current limiting, contacts | CAN, DVCC, software choreography |
 | Software dependence | Bluetooth for config, otherwise autonomous | DVCC is the intended architecture |
 | Failure modes to understand | Few | More, and more interacting |
@@ -623,7 +623,7 @@ is trivial either way.*
 
 | | |
 |---|---|
-| **Now** | **Fully purchased, nothing outstanding.** 2 × Victron SmartSolar MPPT 75/10, SunPower 50 W and 95 W panels, EGIS 4703-025 breakers, EGIS 6100-004 bus onto the ANL stud, cable, glands and consumables. **Awaiting installation only** |
+| **Now** | **Fully purchased, nothing outstanding.** 2 × Victron SmartSolar maximum power point tracking (MPPT) 75/10, SunPower 50 W and 95 W panels, EGIS 4703-025 breakers, EGIS 6100-004 bus onto the ANL stud, cable, glands and consumables. **Awaiting installation only** |
 | **Both paths** | **Install now.** Chemistry-agnostic, no rework beyond settings |
 | **Settings** | AGM: 14.4 V, fixed 2–3 h absorption, tail current 1.1 A on string A, temperature compensation on. **LFP: 14.2 V, 15 min, float 13.5 V, temperature compensation OFF** |
 | **Phase** | **Now** |

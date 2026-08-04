@@ -10,7 +10,7 @@ readable.
 | Battery options compared and priced | [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison) |
 | Full project costs | [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs) |
 
-**What is settled:** Option B — 2 × Victron LFP Smart 200 Ah with a Smart BMS
+**What is settled:** Option B — 2 × Victron lithium iron phosphate (LFP) Smart 200 Ah with a Smart battery management system (BMS)
 12/200 · Wakespeed WS500 regulator · MultiPlus 12/1200/50-16 · Route A, alternator
 direct to the bank via the BMS.
 
@@ -27,7 +27,7 @@ revisiting.
 ---
 
 
-### 12.1 If replacing with AGM
+### 12.1 If replacing with absorbent glass mat (AGM)
 
 - **All four, together.** Lifeline prohibits mixing new and old within a bank,
   and it voids the new battery's warranty.
@@ -47,7 +47,7 @@ revisiting.
 > MC-612. The Epoch finished a close second: cheaper, more capacity, and it **does**
 > meet the pre-disconnect criterion
 > ([Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry)), but
-> its protection runs through a mandatory Cerbo and a CAN chain rather than hardware.
+> its protection runs through a mandatory Cerbo and a controller area network (CAN) chain rather than hardware.
 > **This section is the working, kept so the reasoning can be re-checked** — it is not
 > the plan. Comparison in
 > [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison);
@@ -70,7 +70,7 @@ absorption tail to complete.
 | Equalization | **Disabled** | Never engage |
 | BMS high cutoff | **14.6 V** | Only 0.4 V above target |
 | Max continuous charge | 230 A | 400 A for 5 s |
-| SOC recalibration | 14.6 V manual, or Victron | Awkward — routine charging never recalibrates |
+| state of charge (SOC) recalibration | 14.6 V manual, or Victron | Awkward — routine charging never recalibrates |
 
 **The MC-612 could hit these voltages**, which is worth recording even though the
 **WS500 is the chosen regulator** and the MC-612 is retained only as a spare. `Bu`
@@ -86,7 +86,7 @@ varies charge voltage with temperature). That would fight the LFP profile. The
 sensor's current absence is accidentally correct.
 
 **Comms are Victron-only.** The BMS CAN runs 500 kbit/s Victron protocol, and
-Epoch's stated integration path is a GX device with DVCC.
+Epoch's stated integration path is a GX device with Distributed Voltage and Current Control (DVCC).
 
 > ### ⭐ The WS500 supports DVCC, so closed-loop with the Epoch is available
 >
@@ -108,8 +108,8 @@ Epoch's stated integration path is a GX device with DVCC.
 > [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry).
 >
 > ⚠️ **The middle link is unverified** — whether a Cerbo re-publishes DVCC limits in
-> the RV-C form the WS500 expects. The manual notes the 9x codes are *"only issued if
-> the attached RBM is listed as a BMS or higher priority per RV-C (120 or above)."*
+> the RV-C (the recreational-vehicle CAN standard) form the WS500 expects. The manual notes the 9x codes are *"only issued if
+> the attached remote battery monitor (RBM) is listed as a BMS or higher priority per RV-C (120 or above)."*
 > Wakespeed's separate *Communication and Configuration guide* would settle it and
 > **is not in the repo.**
 >
@@ -212,7 +212,7 @@ platform spanning the curve creates it.
 
 **The harder problem is mounting.** The six M8 studs are on the base; side-mounted
 they land on a vertical face and are useless for restraint. That means a fabricated
-cradle plus straps or chocks meeting ABYC restraint requirements for a 97 lb mass.
+cradle plus straps or chocks meeting American Boat and Yacht Council (ABYC) restraint requirements for a 97 lb mass.
 
 **Plan the rotation so the terminal face points toward the access opening**, not
 outboard — otherwise terminals, the external switch, and the CAN/Victron ports end up
@@ -258,7 +258,7 @@ more likely shape.
 *One email before treating it as final:* ask Sensata whether Rev 1.8 can be
 upgraded, and at what cost (MS §3.10). Expect factory service or no.
 
-**Resolved — the BTS must be unplugged.** Magnum compensates at −5 mV/°C/cell,
+**Resolved — the battery temperature sensor (BTS) must be unplugged.** Magnum compensates at −5 mV/°C/cell,
 or −30 mV/°C on a 12 V bank. At 10 °C that adds **+0.45 V**, at 0 °C **+0.75 V**.
 Against a 14.2 V target that lands at **14.65 V in a cold locker — above the
 Epoch's 14.6 V BMS cutoff**, which is exactly the disconnect-while-charging event
@@ -358,7 +358,7 @@ load-dump gap in Route A properly rather than mitigating it with a permanent
 lead-acid sink.
 
 **It may also fit better.** Bare cells pack far tighter than a moulded case with
-handles, IP67 sealing, and an integrated heater. A 4S arrangement of large
+handles, ingress protection rating IP67 sealing, and an integrated heater. A 4S arrangement of large
 prismatic cells occupies substantially less volume than the Epoch's 20.86 × 8.65 ×
 12.06 in, even after adding BMS, contactor, and fuse. Given that space is the
 binding constraint on this whole decision, that is worth pricing out.
@@ -637,7 +637,7 @@ signal** — the exact capability the Epoch lacks.
 | 330 Ah | 10.43 × 14.13 × 8.11 | 400 A | ≤150 A | 64 lb |
 
 Charge voltage 14.0–14.4 V (**14.2 V recommended**), float **13.5 V** — identical to
-the Epoch's profile. 92% round-trip efficiency; 5000 cycles at 50% DoD, 2500 at 80%.
+the Epoch's profile. 92% round-trip efficiency; 5000 cycles at 50% depth of discharge (DoD), 2500 at 80%.
 Do not mix different Ah capacities in one bank.
 
 **Side mounting is explicitly permitted** for every model except the 330 Ah, provided

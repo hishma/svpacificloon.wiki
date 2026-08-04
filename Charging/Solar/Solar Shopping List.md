@@ -1,13 +1,13 @@
 ## Confirmed needed
 
-- [ ] **Bootlace ferrules, 6mm²** — for the cut MC4 cable ends landing in the MPPT
+- [ ] **Bootlace ferrules, 6mm²** — for the cut MC4 cable ends landing in the maximum power point tracking (MPPT)
       terminals. 6mm² stranded will fray in a screw terminal without them.
       Buy the crimper too if you don't have one sized for 6mm².
 - [ ] ~~**Blue Sea 285-series surface mount, 25A — PN 7180 × 2.**~~ **Dropped — not
       being used.** Return the panel-mount units.
       Replacement candidate on file: **EGIS Mobile Electric 4703 series**, `4703-025`
       (25 A). Better suited to a battery-compartment location — **SAE J1171 ignition
-      protected**, IP67, 3,000 A interrupt at 14 Vdc, 1/4"-28 studs, silicone terminal
+      protected**, ingress protection rating IP67, 3,000 A interrupt at 14 Vdc, 1/4"-28 studs, silicone terminal
       covers. Busbars **PN 8796 / 8798** link breaker inputs, which may also cover the
       bus bar line item below.
       Mounting at the bank (lift the cushion) — easier to hit the 7" rule than at the
@@ -32,7 +32,7 @@
 - [x] ~~**What reads the shunt**~~ — **settled.** Both banks have shunts: the house shunt
       feeds the Xantrex, and the start battery has its own shunt feeding an Ample Power
       "Energy Monitor". **Neither is a Victron shunt**, so nothing can supply bank voltage
-      or SOC to the MPPTs over VE.Smart. **The house Battery Sense is required.**
+      or state of charge (SOC) to the MPPTs over VE.Smart. **The house Battery Sense is required.**
 
 ## Already have
 
@@ -61,7 +61,7 @@
 ## Notes
 
 - Mast route abandoned — the mast tube drains into the propane locker, which is a sealed
-  LPG envelope by design. Running solar wiring through it is an ABYC A-1 problem.
+  LPG envelope by design. Running solar wiring through it is an American Boat and Yacht Council (ABYC) A-1 problem.
   Panels are going on the bimini and foredeck instead.
 - Realistic yield: 145W nominal, flat marine mounting → roughly 35–50 Ah/day PNW summer,
   well under half that in winter. Supplement to the 120A alternator and 100A shore charger,

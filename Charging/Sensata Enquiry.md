@@ -39,7 +39,7 @@ it — the shore-charging replacement is the largest unknown in the project.
 Hello,
 
 I have a Magnum MS2012 inverter/charger with an ME-RC remote, installed on a sailboat.
-I'm planning a conversion from AGM to LiFePO4 house batteries and need to confirm
+I'm planning a conversion from absorbent glass mat (AGM) to LiFePO4 house batteries and need to confirm
 whether this unit can be configured for it.
 
 **Current revisions, read from the remote:**

@@ -292,7 +292,7 @@ Leave string B disconnected and read each battery daily.
 
 ### Interpretation
 
-> **A healthy Lifeline AGM in isolation loses only a few percent per _month_.**
+> **A healthy Lifeline absorbent glass mat (AGM) in isolation loses only a few percent per _month_.**
 > **Any battery that drops measurably over several days has an internal short.**
 
 | | Means | Then |
@@ -390,7 +390,7 @@ full bank.*
 > ⚠️ **The 12.85 V pass mark is looser than Lifeline's own.** The manual's FAQ 9
 > gives fully charged as **2.17 V/cell or higher — 13.0 V for a 12 V battery** after
 > at least 4 hours' rest, "regardless of the battery temperature." The 12.85 V here
-> comes from the SOC table in
+> comes from the state of charge (SOC) table in
 > [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.3. A
 > string resting at 12.85 would pass this step and still fall short of the manual's
 > definition — worth knowing before calling the bank recovered.

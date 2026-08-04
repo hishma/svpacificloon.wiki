@@ -43,7 +43,7 @@ afterwards beats trying to catch it live.
 
 - `bal` → `612` → **`P0x`** → **program code** → `S0` → `bu` → `cu`
 
-Record the program number and code. Expected `P04` / `AGL` if it's on AGM.
+Record the program number and code. Expected `P04` / `AGL` if it's on absorbent glass mat (AGM).
 
 | Code | Program |
 |---|---|

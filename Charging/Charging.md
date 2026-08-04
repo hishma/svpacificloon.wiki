@@ -37,16 +37,16 @@ that *reveal* whether the bank now reaches full are not.
 | **A** | **Solar** | Two SmartSolar 75/10 and 145 W of panels — the only source aboard that terminates on tail current | **Already incurred** |
 | **B1** | **Immediate work** | Split the strings, correct configurations, one relocated wire. **Gets the season finished** | **$0** |
 | **B2** | B1 + the monitor, optionally the regulator | Pulls forward what C2 and C3 buy anyway, and turns the season into evidence | $148.22 – $733.21 |
-| **C1** | Replace with AGM | 4 × GPL-4CT, no other change | $3,505.36 over ten years |
+| **C1** | Replace with absorbent glass mat (AGM) | 4 × GPL-4CT, no other change | $3,505.36 over ten years |
 | **C2** | AGM + components | Monitor, regulator, charger/inverter in tiers | $3,653.58 – $4,683.57 |
-| **C3** | **Lithium — recommended** | 2 × LFP Smart 200 Ah + BMS + charger/inverter + monitor + regulator | **$4,201.76** |
+| **C3** | **Lithium — recommended** | 2 × lithium iron phosphate (LFP) Smart 200 Ah + battery management system (BMS) + charger/inverter + monitor + regulator | **$4,201.76** |
 
 *Ten-year figures, hardware only. Spares are a separate ~$600–750 decision.*
 **C3 costs the same as C2b and less than C2c, while carrying 45% more usable
 capacity — and it has the lowest cost per usable amp-hour on the board.** C1 is
 cheaper outright, but it is the configuration that just failed. *Full comparison in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-track-c--replacing-the-bank-costed-over-ten-years) §2.*
 
-*Hardware only — labour, ABYC compliance and scheduling are tracked separately. The like-for-like comparison against AGM is in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-track-c--replacing-the-bank-costed-over-ten-years) §2.*
+*Hardware only — labour, American Boat and Yacht Council (ABYC) compliance and scheduling are tracked separately. The like-for-like comparison against AGM is in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-track-c--replacing-the-bank-costed-over-ten-years) §2.*
 
 **Not doing:** replacing with AGM. Costed over ten years in
 [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-track-c--replacing-the-bank-costed-over-ten-years) §2,
@@ -75,13 +75,13 @@ back negative.
 | [LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options) | The detailed reasoning behind the lithium decisions — alternatives considered, criteria applied. Reference, not a plan |
 | [Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry) | Enquiry about upgrading inverter firmware Rev 1.8. **Not yet sent** |
 | [Lifeline Enquiry](https://github.com/hishma/svpacificloon/wiki/Lifeline-Enquiry) | Request for a custom **conditioning** routine for string A — gates Bank Recovery Plan Step 5. **Sent 4 August, awaiting reply** |
-| [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry) | **Answered 4 August: the BMS does publish DVCC charge limits.** The Epoch meets the pre-disconnect criterion and stays second on other grounds |
+| [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry) | **Answered 4 August: the BMS does publish Distributed Voltage and Current Control (DVCC) charge limits.** The Epoch meets the pre-disconnect criterion and stays second on other grounds |
 | [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) | **Step-by-step procedure** for splitting, testing and equalizing the existing bank — with decision points |
 | [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) | **Record** of the five sessions, 30 July to 4 August — what was done, what was found, what's still outstanding |
 | [MC612 Programming Procedure](https://github.com/hishma/svpacificloon/wiki/MC612-Programming-Procedure) | Field card for reprogramming the Balmar MC-612, written to be read on a phone at the boat |
 | [Documentation Status](https://github.com/hishma/svpacificloon/wiki/Documentation-Status) | Which components we have manuals and specs for, which we don't, and what still needs identifying |
 | [Solar Shopping List](https://github.com/hishma/svpacificloon/wiki/Solar-Shopping-List) | Parts, what's on hand, what's pending |
-| [Solar Controller Wiring](https://github.com/hishma/svpacificloon/wiki/Solar-Controller-Wiring) | Where the MPPT output lands, fusing and placement rules |
+| [Solar Controller Wiring](https://github.com/hishma/svpacificloon/wiki/Solar-Controller-Wiring) | Where the maximum power point tracking (MPPT) output lands, fusing and placement rules |
 | [Wiring diagrams](https://github.com/hishma/svpacificloon/tree/main/manuals/Charging) | Positive and negative charging-wire diagrams, in the manuals repo |
 | [Charging manuals](https://github.com/hishma/svpacificloon/tree/main/manuals/Charging) | Every datasheet and manual, listed by component below |
 
@@ -133,7 +133,7 @@ sulfation rather than a shorted cell**, which is treatable.
 
 After a full charge cycle the bank **accepted only 1.5 A** — below the 2.2 A
 end-amps figure, so it takes no more charge — yet **rests at 12.68 V**, around
-82–85% SOC. *"A sulfated battery will be 'finished' charging, yet only have an OCV
+82–85% state of charge (SOC). *"A sulfated battery will be 'finished' charging, yet only have an open-circuit voltage (OCV)
 of 12.2–12.5 volts"* is Lifeline's own description. Roughly **66–79 Ah is locked up
 as hard sulfate**, and **Lifeline recommend equalizing their AGMs** to reverse
 exactly that — their technical note says 15.5–16.3 V for 6–8 hours, while the
@@ -178,7 +178,7 @@ no such mechanism.
 
 **Epoch meet the criterion**: their BMS publishes charge and discharge limits under
 DVCC, confirmed by Epoch on 4 August. They stay second on other grounds — **no
-discrete output, so a Cerbo is mandatory**, protection is a two-bus CAN chain with
+discrete output, so a Cerbo is mandatory**, protection is a two-bus controller area network (CAN) chain with
 documented sync-loss fallbacks where the Smart BMS 12/200 cannot drop the alternator
 by wiring, and Epoch decline to recommend an alternator architecture. See
 [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry).
@@ -200,7 +200,7 @@ Two later findings reshuffled the rest:
   instrument, the WS500 the better regulator.
 
 **The ingress counter-argument largely collapsed on 30 July.** It had been the
-strongest case for Option C — IP22 on the Smart line against IP65 on NG. But
+strongest case for Option C — ingress protection rating IP22 on the Smart line against IP65 on NG. But
 Victron's BMS datasheet shows the **Smart BMS 12/200 is IP65 while NG's mandatory
 Lynx Smart BMS is IP22.** Neither option is a sealed system; one has sealed
 batteries and an unsealed BMS, the other the reverse.
@@ -239,7 +239,7 @@ the unmeasured height profile turns out more generous than assumed.
 
 **Answered 30 July 2026, at the panel:**
 
-- **Battery type is `AGM 1`**, not the Flooded default, and the Magnum BTS works
+- **Battery type is `AGM 1`**, not the Flooded default, and the Magnum battery temperature sensor (BTS) works
   (21 °C). Absorption lands at ~14.42 V predicted against 14.45 V measured —
   correct. The fault was duration alone.
 - **`Batt AmpHrs` raised 400 → 1000**, doubling absorption from 90 to 180 minutes.

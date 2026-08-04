@@ -7,7 +7,7 @@ Companion to [Charging](https://github.com/hishma/svpacificloon/wiki/Charging) a
 ## TL;DR
 
 **Most gaps are closed.** Manuals now on file for the MC-612, Duo Charge, MS2012,
-ME-RC, ProSafe One, WS500, MPPT 75/10, Battery Sense and the Lifeline range.
+ME-RC, ProSafe One, WS500, maximum power point tracking (MPPT) 75/10, Battery Sense and the Lifeline range.
 
 **Three are effectively unobtainable:**
 
@@ -34,7 +34,7 @@ ten minutes** — no downloading required.
 | Component | Make / model | Doc |
 |---|---|---|
 | House bank | Lifeline GPL-4CT × 4, 6 V AGM 220 Ah | ✅ `Lifeline-Technical-Manual.pdf` + `Can I Equalize AGM Batteries? - Lifeline Batteries.pdf` |
-| Start battery | Lifeline GPL-27, 12 V AGM ~100 Ah | ✅ same |
+| Start battery | Lifeline GPL-27, 12 V absorbent glass mat (AGM) ~100 Ah | ✅ same |
 | Engine | **Beta Marine B30**, heat-exchanger cooled | ◐ `Engine/OM-221-20031-HE` covers the whole Beta 10–115T range |
 | Alternator | **Mahle AAK4855**, 14 V 120 A, P/N **11.204.479**, code 23-128. Beta rebadges as 200-27432 | ◐ Beta parts page only — but **now searchable under the Mahle number**, so an output curve and thermal rating may be obtainable |
 | Belt | Poly-V serpentine 6PK, Beta upgrade kit, fitted | ◐ parts page only, in a misnamed file — see below |
@@ -44,7 +44,7 @@ ten minutes** — no downloading required.
 | DC-DC to start | Balmar DDC-12/24 Digital Duo Charge | ✅ `SUP-0202-…-REV.B.pdf` |
 | Inverter/charger | Magnum Energy MS2012 | ✅ `64-0007 G` |
 | Charger remote | Magnum ME-RC | ✅ Rev-D manual |
-| Charger battery temp sensor | Magnum BTS | ◐ behaviour in the MS manual. **Installed and working — 21 °C** |
+| Charger battery temp sensor | Magnum battery temperature sensor (BTS) | ◐ behaviour in the MS manual. **Installed and working — 21 °C** |
 | Inverter software | **Rev 1.8** — below Level 1 on the MS2012 table | Determines that `Custom` battery type is unavailable. See charging doc §11.2 |
 
 ## Installed — monitoring
@@ -93,9 +93,9 @@ ten minutes** — no downloading required.
 | Item | Doc |
 |---|---|
 | Epoch C12460A | ✅ quick spec + system confirmation |
-| Victron LFP Smart | ✅ datasheet |
+| Victron lithium iron phosphate (LFP) Smart | ✅ datasheet |
 | Victron Lithium NG | ✅ datasheet |
-| Victron Smart BMS 12/200 | ✅ datasheet + dimension drawing |
+| Victron Smart battery management system (BMS) 12/200 | ✅ datasheet + dimension drawing |
 | Victron BMS range | ✅ overview |
 | ARCO Zeus regulator | ✅ datasheet |
 | Wakespeed WS500 | ✅ product manual + two datasheets (2022 and 2024) |

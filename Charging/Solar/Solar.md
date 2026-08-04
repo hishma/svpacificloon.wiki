@@ -7,7 +7,7 @@ Part of [Charging](https://github.com/hishma/svpacificloon/wiki/Charging) — st
 ## Pages
 
 - [**Solar Shopping List**](https://github.com/hishma/svpacificloon/wiki/Solar-Shopping-List) — parts confirmed, on hand, and pending. Tracks the open decisions: bootlace ferrules, the terminal-mount bus bar, and the dropped Blue Sea breakers replaced by EGIS 4703 candidates.
-- [**Solar Controller Wiring**](https://github.com/hishma/svpacificloon/wiki/Solar-Controller-Wiring) — where the MPPT output lands (the house bank, never the battery switch's load side), plus fusing and placement rules.
+- [**Solar Controller Wiring**](https://github.com/hishma/svpacificloon/wiki/Solar-Controller-Wiring) — where the maximum power point tracking (MPPT) output lands (the house bank, never the battery switch's load side), plus fusing and placement rules.
 
 ## Blocked on
 

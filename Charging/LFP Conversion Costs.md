@@ -8,12 +8,12 @@ and §12 of [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Chargi
 | | Amount |
 |---|---|
 | **Phase 0** *(WS500, BMV-712, solar, platform)* | **~$1,000** |
-| **Phase 1** *(batteries, BMS, MultiPlus, control, fusing)* | **$4,133 quoted, ~$4,200–4,500 realistic** |
+| **Phase 1** *(batteries, battery management system (BMS), MultiPlus, control, fusing)* | **$4,133 quoted, ~$4,200–4,500 realistic** |
 | **Installation total** | **~$5,200–5,500** |
 | **Spares** — offshore kit, a separate decision (§5b) | **$600–750** |
 | **With spares** | **~$5,800–6,250** |
 
-**Hardware only. Labour, ABYC compliance and scheduling are out of scope here**, as
+**Hardware only. Labour, American Boat and Yacht Council (ABYC) compliance and scheduling are out of scope here**, as
 they are in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) — they change the
 cost and the calendar, not the choice of components. Everything below is quoted or $0.
 
@@ -24,7 +24,7 @@ cost and the calendar, not the choice of components. Everything below is quoted 
 > **Why this exists.** The battery comparison prices batteries and BMS only —
 > about half the project. Two things make the rest unavoidable: **Route A replaces
 > the MC-612 with a current-regulating alternator regulator**, and **inverter
-> firmware Rev 1.8 means the MS2012 cannot be set to LFP voltages**, so shore
+> firmware Rev 1.8 means the MS2012 cannot be set to lithium iron phosphate (LFP) voltages**, so shore
 > charging has to be solved too.
 
 ---
@@ -111,7 +111,7 @@ Also ask whether an **ME-ARC** would unlock `Custom` independently.
 
 | Item | Cost | Notes |
 |---|---|---|
-| **Standalone charger, 30–50 A** | ≈ | 30 A refills 400 Ah from half in ~7 h, 50 A in ~4 h. Ample on a powered slip. Fed from the INVERTER CHARGER breaker or a spare — **shore-only bus, so no inverter→charger loop**. Candidates: Blue Smart IP22, Phoenix Smart IP43, Skylla IP65 — *the ingress choice deserves the same thought it got for the batteries* |
+| **Standalone charger, 30–50 A** | ≈ | 30 A refills 400 Ah from half in ~7 h, 50 A in ~4 h. Ample on a powered slip. Fed from the INVERTER CHARGER breaker or a spare — **shore-only bus, so no inverter→charger loop**. Candidates: Blue Smart ingress protection rating IP22, Phoenix Smart IP43, Skylla IP65 — *the ingress choice deserves the same thought it got for the batteries* |
 | **Inverter — Victron Phoenix 12/1200 VE.Direct** | 💲 **under $300** | *Fisheries stock the 12/800 (`PIN121800500`) and 12/1200 only.* **Take the 1200** — both idle at 1 W in ECO, so the larger costs nothing in standby, and 1000 W means a **shop vac or small heat gun runs at anchor** as well as at the dock. **1 W ECO idle against the MS2012's 25 W.** See the wiring note below — the output is a receptacle, not terminals |
 | VE.Direct Bluetooth Smart dongle | ≈ | **Bluetooth is optional on the Phoenix, not built in.** Needed to configure ECO thresholds and see what the inverter is doing. Small cost, worth having |
 | Remote switch | ≈ | Optional, and useful — switch the inverter from the panel rather than reaching the unit |
@@ -186,7 +186,7 @@ the charger is the function that matters here.
 | Inverter | 430 W @ 25 °C | 1000 W |
 | **Charger** | **20 A** | **50 A** |
 | 400 Ah LFP from 50% | ~10 h | ~4 h |
-| 440 Ah AGM from 50% | 11+ h of bulk alone | ~4–5 h |
+| 440 Ah absorbent glass mat (AGM) from 50% | 11+ h of bulk alone | ~4–5 h |
 
 430 W would cover the laptops, but **20 A is below the 30–50 A target** and would
 make a full AGM charge an all-day affair — on a bank whose central problem is
@@ -205,7 +205,7 @@ absorbs several other line items:
 | **The Sensata enquiry** | Moot if the MS2012 is leaving |
 
 It serves **AGM now and lithium later** — configurable voltages either way, a
-documented cable pairing with the Smart BMS 12/200 (Option B), and DVCC over
+documented cable pairing with the Smart BMS 12/200 (Option B), and Distributed Voltage and Current Control (DVCC) over
 VE.Bus with a GX (Option C).
 
 **It also fixes the shore side while the AGM bank is still in service**, which is
@@ -246,7 +246,7 @@ battery is chosen:
 
 **But DVCC is Option C only.** Victron's BMS table lists *"Control via GX device
 (DVCC): No"* for the **Smart BMS 12/200** — it controls via ATC/ATD contacts, not
-CAN. The **Lynx Smart BMS NG** is *"Yes"*.
+controller area network (CAN). The **Lynx Smart BMS NG** is *"Yes"*.
 
 > *Correction to an earlier note in this sheet, which said a GX "lands on both
 > options equally."* It does for **monitoring**. It does **not** for **control** —
@@ -580,7 +580,7 @@ in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade
 |---|---|
 | Mahle AAK4855 alternator, 120 A | New Oct 2025 |
 | 6PK serpentine belt upgrade | Fitted |
-| Victron SmartSolar MPPT 75/10 × 2 | On hand |
+| Victron SmartSolar maximum power point tracking (MPPT) 75/10 × 2 | On hand |
 | SunPower 50 W + 95 W panels | On hand |
 | Victron Smart Battery Sense × 2 | On hand |
 | Scanstrut DS-HD6 gland | 1 of 2 on hand |

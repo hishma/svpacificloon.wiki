@@ -29,7 +29,7 @@ positive lead close to the battery.
 > **Superseded — the 285-series is not being used.** Retained below because the placement
 > and sizing reasoning still applies to whatever replaces it. The candidate on file is the
 > **EGIS Mobile Electric 4703 series** (`4703-025`), which is ignition protected to
-> SAE J1171 and IP67 — both preferable near the bank. Its input-linking busbars
+> SAE J1171 and ingress protection rating IP67 — both preferable near the bank. Its input-linking busbars
 > (PN 8796 / 8798) may also replace the separate positive bus bar.
 
 Works fine as controller output protection. 25A suits a controller up to roughly **20A output**.
@@ -51,7 +51,7 @@ If the controller's positive lead taps the battery directly and runs to a remote
 
 ## Open questions / to check on the boat
 
-- [x] ~~Controller max output current~~ — 10 A per MPPT 75/10
+- [x] ~~Controller max output current~~ — 10 A per maximum power point tracking (MPPT) 75/10
 - [ ] Existing protection between house bank and DC panel
 - [x] ~~285-series datasheet: DC rating + polarity~~ — moot, part dropped
 - [ ] Wire gauge for the controller-to-bank run (length + current)

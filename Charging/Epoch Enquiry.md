@@ -12,8 +12,8 @@ Draft, 2 August 2026. **✅ Sent 3 August · Replied 4 August 2026.**
 
 **Why this matters:** at $2,599 the **C12460A-A** is **$424.55 below the recommended
 build with 15% more usable capacity**, and the only thing standing between it and
-qualification is whether its BMS publishes charge limits or merely reports status.
-The spec sheet says "DVCC compatible", which covers both. A yes to question 1 makes it
+qualification is whether its battery management system (BMS) publishes charge limits or merely reports status.
+The spec sheet says "Distributed Voltage and Current Control (DVCC) compatible", which covers both. A yes to question 1 makes it
 a live contender in
 [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison).
 
@@ -98,7 +98,7 @@ to match.
 
 | Question | Answer | Date |
 |---|---|---|
-| **1 — CCL/DCL publishing** | **⭐ YES.** *"When DVCC is enabled and the Epoch battery is selected as the controlling BMS, the BMS publishes the charge and discharge limits."* | 4 Aug 2026 |
+| **1 — charge current limit (CCL)/discharge current limit (DCL) publishing** | **⭐ YES.** *"When DVCC is enabled and the Epoch battery is selected as the controlling BMS, the BMS publishes the charge and discharge limits."* | 4 Aug 2026 |
 | **2 — discrete output** | **No.** *"There is not a discrete output that signals that charging is about to stop. It will not communicate with the Wakespeed, only the Cerbo."* | 4 Aug 2026 |
 | **3 — alternator architecture** | **None offered.** *"We do not have a recommended architecture for alternator charging. That is up to a professional electrician."* An integration article was attached — see the caveat below | 4 Aug 2026 |
 | **4 — side mounting and warranty** | **Approved, with a condition.** *"You can mount the battery on its side. If you do so, I recommend that you use anti-shock/anti-vibration material under the battery because the side of the case is not as strong as the base."* Warranty *"decided on a case-by-case basis."* | 4 Aug 2026 |
@@ -111,7 +111,7 @@ to match.
 charge-current limits, the pre-disconnect criterion is satisfied"* — and it does. **So
 the Epoch meets the requirement that eliminated the sealed drop-ins.**
 
-**⭐ The WS500 end holds up too.** Its manual documents **code 62** — *"a CAN status
+**⭐ The WS500 end holds up too.** Its manual documents **code 62** — *"a controller area network (CAN) status
 has been received that the battery has reached its upper limit, but not yet
 disconnecting; charging should stop"* — and **code 93**, *"device has lost the DVCC
 lock, reverting back to non-DVCC mode."* **A pre-disconnect signal and DVCC support,
@@ -145,7 +145,7 @@ Against the stated guideline
 *"complexity and software dependence concern me"*, a chain with two documented
 sync-loss failure modes is the thing being avoided.
 
-**Still unverified:** whether a Cerbo re-publishes DVCC limits in the RV-C form the
+**Still unverified:** whether a Cerbo re-publishes DVCC limits in the RV-C (the recreational-vehicle CAN standard) form the
 WS500 expects. Wakespeed's *Communication and Configuration guide* would settle it and
 is not in the repo.
 

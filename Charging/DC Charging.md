@@ -35,10 +35,10 @@ Diagnosis and current state, organised by charge source.
 
 ### Finding 1 — one battery has failed, and it is damaging its partner
 
-Position 3 will not hold charge; position 4 is driven far above what a 6 V AGM can
+Position 3 will not hold charge; position 4 is driven far above what a 6 V absorbent glass mat (AGM) can
 sit at. Measured 31 July after a full charge and 24 hours' rest:
 
-| Position | Rest | Approx. SOC |
+| Position | Rest | Approx. state of charge (SOC) |
 |---|---|---|
 | 1 | 6.39 | ~90% |
 | 2 | 6.29 | ~77% |
@@ -66,7 +66,7 @@ timer.**
 > measurement. **The MPPTs remain the only source capable of the correct
 > criterion** (§6.3), which raises the value of finishing the solar install.
 
-**The Magnum's voltages, by contrast, are correct.** `AGM 1` at 14.3 V plus BTS
+**The Magnum's voltages, by contrast, are correct.** `AGM 1` at 14.3 V plus battery temperature sensor (BTS)
 compensation gives 14.42 V predicted against 14.4 V measured. **Its fault is
 duration** — 90 minutes where 3–4 hours is needed. Now raised to 180 minutes,
 which is the maximum this firmware allows.
@@ -99,7 +99,7 @@ were on this charger, with these limits.
 
 | | |
 |---|---|
-| **Until 2022** | **Refrigeration ran off an engine pulley.** The house bank carried lights, electronics and pumps — shallow cycling. Lifeline ask **2 hours** of absorption below 30% DoD, and the Magnum's 90-minute lookup was short but not ruinous |
+| **Until 2022** | **Refrigeration ran off an engine pulley.** The house bank carried lights, electronics and pumps — shallow cycling. Lifeline ask **2 hours** of absorption below 30% depth of discharge (DoD), and the Magnum's 90-minute lookup was short but not ruinous |
 | **2022** | **Refrigeration moved onto the batteries**, with the current bank. Refrigeration is typically **50–70% of daily draw** (§8), so depth of discharge rose sharply. Lifeline now ask **3–4 hours**. **The setting did not move** |
 
 > **⭐ The single sentence.** *The load profile changed and the charge regime was
@@ -160,7 +160,7 @@ Until then it must be worked around deliberately — see the standing rule in §
 
 **The inverter/charger does not survive a lithium conversion.** Inverter firmware
 is **Rev 1.8**, below every documented compatibility tier, so the `Custom` battery
-type is unavailable and LFP voltages cannot be set (§6.1).
+type is unavailable and lithium iron phosphate (LFP) voltages cannot be set (§6.1).
 
 **Lifeline prohibit mixing new and old within a bank**, so if replacement is the
 answer it is all four.
@@ -214,7 +214,7 @@ answer it is all four.
 | DC-DC to start | Balmar DDC-12/24 Digital Duo Charge, 30 A |
 | Inverter/charger | **Magnum MS2012**, 2000 W / 100 A charger. **Firmware Rev 1.8** |
 | Charger remote | Magnum ME-RC, Rev 1.2 |
-| Solar | Victron SmartSolar MPPT 75/10 × 2, SunPower 50 W + 95 W — **purchased, awaiting installation** |
+| Solar | Victron SmartSolar maximum power point tracking (MPPT) 75/10 × 2, SunPower 50 W + 95 W — **purchased, awaiting installation** |
 
 ### Monitoring
 
@@ -233,7 +233,7 @@ answer it is all four.
 
 **ProMariner ProSafe One, 30 A** — three units, all present: isolator at the shore
 inlet, control module at the AC mains, remote display above the panel, four-wire
-sense cable. Meets ABYC A-28. Tests reverse polarity, ground continuity and
+sense cable. Meets American Boat and Yacht Council (ABYC) A-28. Tests reverse polarity, ground continuity and
 isolator integrity on connection, on push-to-test, and every 3 hours.
 
 **Panel architecture:**
@@ -462,7 +462,7 @@ claim 5-2. Cite by section, not table number.)*
 - 440 Ah bank: **2.2 A** · 220 Ah string: **1.1 A** · GPL-27 (100 Ah): **0.5 A**
 - *"The absorption stage will typically last **2 – 4 hours** before the current
   reaches this level."*
-- Confirm by OCV too: fully charged is **2.17 V/cell or higher — 13.0 V for a 12 V
+- Confirm by open-circuit voltage (OCV) too: fully charged is **2.17 V/cell or higher — 13.0 V for a 12 V
   battery** — after at least **4 hours** of rest, "regardless of the battery
   temperature" (FAQ 9).
 
@@ -489,7 +489,7 @@ that use one: **0.0022 V/cell/°F — 0.013 V/°F for a 12 V battery**.
 
 **Recommended absorption time, by average depth of discharge**
 
-| Average DOD | Absorption time |
+| Average depth of discharge (DOD) | Absorption time |
 |---|---|
 | Less than 30% | 2 hours |
 | 30 – 50% | **3 hours** |
@@ -601,7 +601,7 @@ figures above are verbatim from the technical note. The
 [Technical Manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Lifeline-Technical-Manual.pdf)
 section 5.5 calls the same operation a **Conditioning Charge** — *"an Equalizing
 Charge may be used to provide a Conditioning Charge for Lifeline batteries"* — and
-specifies **8 hours** at **2.58 VPC (15.5 V for a 12 V battery) at 77°F**, with the
+specifies **8 hours** at **2.58 volts per cell — 15.5 V for a 12 V battery — at 77°F**, with the
 voltage **temperature-compensated** per its conditioning table:
 
 | °F | V | °F | V |
@@ -781,7 +781,7 @@ the MS2012 at L1 ≥ Rev 2.6 — so **Rev 1.8 reaches no tier at all.**
 >
 > ⚠️ **Also: the BTS must be disconnected under LFP.** Compensation at −5 mV/°C/cell
 > (−30 mV/°C on 12 V) adds **+0.45 V at 10 °C** — pushing a 14.2 V target to
-> 14.65 V, above a typical BMS cutoff.
+> 14.65 V, above a typical battery management system (BMS) cutoff.
 
 #### Equalization hazard — and it is not a hazard
 

@@ -1,5 +1,8 @@
-Request to Concorde for a **custom conditioning routine** for string A. Drafted
-3 August 2026. Sent: ______ · Reply: ______
+Request to Concorde for a **custom conditioning routine** for string A.
+Drafted 3 August 2026. **✅ Sent 4 August 2026.** Reply: ______
+
+> **Sent without date codes** — they were not to hand and the serial numbers were
+> judged sufficient. If Concorde ask for them, they are on the battery labels.
 
 **Why this matters:** it gates **Step 5** of
 [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan).

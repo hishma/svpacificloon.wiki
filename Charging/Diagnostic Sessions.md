@@ -4,7 +4,7 @@ The procedures it once contained have been executed.
 | Looking for | Go to |
 |---|---|
 | **What to do next with the bank** | [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) |
-| **Full analysis of these findings** | [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §4, §4a |
+| **Full analysis of these findings** | [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §4, §5.1 |
 | **The upgrade path** | [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) |
 
 ---
@@ -121,7 +121,7 @@ The procedures it once contained have been executed.
 - **Absorption and float voltages both correct** — 14.4 V measured against 14.42
   predicted; float 13.3 against 13.22
 - **⭐ The bank is sulfated, not shorted.** Tail current tapered to **1.5 A**, below
-  the 2.2 A end-amps figure, yet it rests at 12.68 V. See §4a
+  the 2.2 A end-amps figure, yet it rests at 12.68 V. See §5.1
 - **The negative float current is surface charge plus standing load**, not a fault
 
 ### Space assessment
@@ -166,8 +166,8 @@ comparable to the state of charge (SOC) table in [DC Charging](https://github.co
 - **Position 4 is still climbing** — 6.66 → **6.71 V**, further above the
   6.42–6.45 ceiling a 6 V AGM can hold. Consistent with §1 Finding 1: string A is
   feeding it, and every cycle drives it higher.
-- **String B's spread is 0.66 V** — **2.2× the 0.30 V** at which Lifeline §5.9
-  calls for a conditioning charge. Unchanged from 31 July's 0.64 V. *(§5.9 specifies
+- **String B's spread is 0.66 V** — **2.2× the 0.30 V** at which Lifeline
+  calls for a conditioning charge. Unchanged from 31 July's 0.64 V. *(section 5.9 specifies
   that threshold for readings taken **during float charge**; these are not, so treat
   it as indicative.)*
 - **String A remains tight at 0.10 V** and worth saving. Position 1 at 6.43 sits in
@@ -392,7 +392,7 @@ alongside the millivolt drop test that shares the same charging session.
 ### Consumption
 
 - [ ] **Clamp the fridge circuit** — running current and duty cycle. Typically
-      50–70% of daily draw, and measurable in an hour without a trip. *§9.8: more
+      50–70% of daily draw, and measurable in an hour without a trip. *§8: more
       than ~50% duty indicates a fault*
 - [ ] **The September week** is the real consumption log — better data than a
       weekend would have given

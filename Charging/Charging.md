@@ -153,10 +153,10 @@ so it is all four.
 
 | Thread | State |
 |---|---|
-| **Diagnostics** (§8) | Protocol written, not executed. The millivolt drop test and the isolated-battery test are the two that matter |
-| **Settings corrections** (§11) | Fully specified, field card ready. Path A — the PRG-4 → PRG-2 preset swap — is the low-effort route for a bank being replaced within a year. §11.2 rewritten against the Magnum manuals: absorption time is not a settable parameter, it is a lookup from the declared bank capacity |
+| **Diagnostics** ([Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)) | Protocol written. The millivolt drop test is now skipped — the 27 A acceptance reading answered what it was for |
+| **Settings corrections** (§6) | Fully specified, field card ready. Path A — the PRG-4 → PRG-2 preset swap — is the low-effort route for a bank being replaced within a year. §6.1 rewritten against the Magnum manuals: absorption time is not a settable parameter, it is a lookup from the declared bank capacity |
 | **Solar** | Two SmartSolar 75/10 and 145 W of SunPower flex. Blocked on the ANL stud size and on cable OD against the 6 mm gland ports |
-| **Replacement** (§12) | Converged on Option B — see below |
+| **Replacement** ([LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options)) | Converged on Option B — see below |
 
 **The solar finding worth repeating:** the MPPTs are the only charge source on
 this boat capable of terminating absorption on tail current — the criterion whose
@@ -265,12 +265,12 @@ the unmeasured height profile turns out more generous than assumed.
   right setting to keep.**
   Use the manual's temperature-compensated figure — **15.58 V at 70°F for 8
   hours**, which is **7.79 V per 6 V battery** — not an arbitrary point in the
-  note's 15.5–16.3 V band; 16.3 V is its 30°F value. The manual's own §5.9
-  threshold points the same way: more than **0.30 V** of spread between 6 V batteries
+  note's 15.5–16.3 V band; 16.3 V is its 30°F value. The manual's own
+  threshold in section 5.9 points the same way: more than **0.30 V** of spread between 6 V batteries
   **measured during float charge** calls for conditioning, and string B measured
   **0.75 V** — at rest, so indicative rather than a direct application of the rule.
   ⚠️ **But not until the strings are split** — 15.5 V across the present bank
-  would drive position 4 above 8 V. See §9.7.
+  would drive position 4 above 8 V. See §5.4.
 - The Duo Charge still draws ~500 mA standby: 12 Ah/day, 5.5% of a 220 Ah bank
   every day the boat sits. The largest confirmed drain.
 - The inverter's **off-state** draw is unspecified in both manuals and unmeasured.
@@ -278,7 +278,7 @@ the unmeasured height profile turns out more generous than assumed.
   25 W no-load figure applies only while inverting, and current practice already
   avoids that.)
 
-The full list is §14 of the main document.
+The full list is §10 of the main document.
 
 ---
 

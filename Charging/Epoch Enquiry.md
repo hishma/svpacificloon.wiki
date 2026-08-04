@@ -124,7 +124,7 @@ both documented.** Detail in
 |---|---|
 | **A Cerbo becomes mandatory** | Q2 rules out any direct path — the GX is the *only* route to pre-disconnect behaviour. The comparison prices the Epoch at ~$1,800–2,100 **without one**. Option B needs no GX at all, because the Smart BMS 12/200 acts in hardware |
 | **The protection is a software chain** | Two CAN buses at different speeds, a crossover cable, terminators, and a GX in the middle. **WS500 codes 91 and 93 exist precisely because that chain breaks** — the fallback is documented because it is needed. Option B's alternator never loses its load, by wiring |
-| **Epoch will not stand behind an architecture** | *"Up to a professional electrician"*, with case-by-case warranty, against Victron's documented Route A. Manual §9.4 already put load-dump tolerance on the installer; the reply confirms it stays there |
+| **Epoch will not stand behind an architecture** | *"Up to a professional electrician"*, with case-by-case warranty, against Victron's documented Route A. The Epoch manual's section 9.4 already put load-dump tolerance on the installer; the reply confirms it stays there |
 
 > ⚠️ **On the attached article.** *Epoch Elite – Victron – Wakespeed System
 > Integration* describes **3 × 460 Ah (1380 Ah) and a 160 A alternator** — not this

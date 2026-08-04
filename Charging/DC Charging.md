@@ -515,7 +515,7 @@ charging in storage and installation within 12 months of factory ship date.
 **Self-discharge** (Table 3-1): **1 to 3% per month** at room temperature, and
 *"remains stable over life"* — unlike flooded, which starts at 5–10% and worsens.
 
-**Temperature range** (§4.5)
+**Temperature range** *(manual, section 4.5)*
 
 | | |
 |---|---|
@@ -627,7 +627,7 @@ At the **21°C / 70°F** the Magnum BTS reported, the figure is **15.58 V**.
 > forces those two to divide it and **position 4 would go above 8 V.** Split the
 > strings first.
 
-**§5.9 independently indicates conditioning here.** The manual: *"If individual
+**The manual's section 5.9 independently indicates conditioning here:** *"If individual
 battery voltage readings during float charge vary by more than… 0.30 volt for 6V
 batteries… then a conditioning charge per Section 5.5 is recommended."* String B
 measured **0.75 V** apart — two and a half times that threshold.

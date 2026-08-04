@@ -183,7 +183,7 @@ temperature sensor is therefore not just preferable, it is the only route.
   output bus as a transient sink — **inherent with the Smart BMS 12/200**, where the
   start battery shares the alternator node by design
 
-**Note on sequencing:** the §11 MC-612 corrections become moot under Route A,
+**Note on sequencing:** the §6 MC-612 corrections become moot under Route A,
 since the regulator is removed. Do them anyway — the current bank may run another
 season, and there is no downside.
 
@@ -234,7 +234,7 @@ committing.
 **Shore charging is a separate question from Route A/B.** Routes A and B concern
 only the alternator path; the Magnum handles shore and genset charging either way.
 The plan assumes the MS2012 carries over, and **that assumption is not yet
-verified.** The manuals resolve most of it — see §11.2 for the source detail.
+verified.** The manuals resolve most of it — see §6.1 for the source detail.
 
 **ANSWERED — and the answer is no. The MS2012 does not carry over.**
 
@@ -267,7 +267,7 @@ quantified. **Physically disconnect the battery temperature sensor under any LFP
 conversion.**
 
 **Unresolved and awkward — the stage-entry rule.** The charger goes straight to
-float whenever the bank is above 12.8 V on AC connection (§11.2). **LFP rests at
+float whenever the bank is above 12.8 V on AC connection (§6.1). **LFP rests at
 13.2–13.3 V, always above that threshold**, so the Magnum would skip bulk and
 absorption on essentially every shore connection and run as a 13.5 V float
 charger.
@@ -296,7 +296,7 @@ of carrying the MS2012 over, and it strengthens the Victron fallback below.
 Battery profiles live in the ME-RC's settings and are pushed to the inverter; the
 charger hardware itself is chemistry-agnostic voltage regulation. An ME-ARC
 upgrade is far cheaper than a new inverter/charger, and worth considering
-regardless: the ME-ARC is what provides Absorb Done by amps, recommended in §11.2
+regardless: the ME-ARC is what provides Absorb Done by amps, recommended in §6.1
 for AGM as well.
 
 **Minor additional risk:** if the BMS disconnects while the MS2012 is inverting
@@ -325,7 +325,7 @@ must be equal or smaller. Two levers besides finding a smaller combi unit:
   **25 W inverting with no load** (~2.1 A, ~50 Ah/day) and **<8 W searching**
   (~0.65 A, ~16 Ah/day). Left switched on, the inverter is the biggest single
   drain on this boat — larger than the Duo Charge. A smaller replacement, or
-  simply switching it off, is worth real amp-hours. See §9.2.
+  simply switching it off, is worth real amp-hours. See §8.
 - **Unbundle.** A separate inverter and separate charger can often be fitted into
   two modest spaces where one combi box will not go.
 
@@ -417,7 +417,7 @@ footprint far better than a single 8D. Modularity also removes the single-BMS po
 of failure inherent in one sealed pack.
 
 **Caveat on paralleling multiple packs:** equal path resistance matters, exactly as it
-did for the 2S2P AGM bank in §8.4. Diagonal takeoffs, matched cable lengths, matched
+did for the 2S2P AGM bank in §5.5. Diagonal takeoffs, matched cable lengths, matched
 units of the same age. Unequal paths cause uneven current sharing, and one BMS
 disconnecting can cascade onto the others.
 

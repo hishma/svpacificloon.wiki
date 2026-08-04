@@ -45,7 +45,7 @@ ten minutes** — no downloading required.
 | Inverter/charger | Magnum Energy MS2012 | ✅ `64-0007 G` |
 | Charger remote | Magnum ME-RC | ✅ Rev-D manual |
 | Charger battery temp sensor | Magnum battery temperature sensor (BTS) | ◐ behaviour in the MS manual. **Installed and working — 21 °C** |
-| Inverter software | **Rev 1.8** — below Level 1 on the MS2012 table | Determines that `Custom` battery type is unavailable. See charging doc §11.2 |
+| Inverter software | **Rev 1.8** — below Level 1 on the MS2012 table | Determines that `Custom` battery type is unavailable. See charging doc §6.1 |
 
 ## Installed — monitoring
 
@@ -99,7 +99,7 @@ ten minutes** — no downloading required.
 | Victron BMS range | ✅ overview |
 | ARCO Zeus regulator | ✅ datasheet |
 | Wakespeed WS500 | ✅ product manual + two datasheets (2022 and 2024) |
-| **Magnum ME-ARC** | ❌ recommended in §7 and §11.2 |
+| **Magnum ME-ARC** | ❌ recommended in §7 and §6.1 |
 | **Magnum ME-BMK** | ❌ may be required for *Absorb Done by amps* |
 | Lithionics, Discover, Mastervolt, MG Energy, Relion | ❌ none priced or documented |
 

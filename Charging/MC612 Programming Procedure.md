@@ -1,5 +1,5 @@
 Field card — designed to be read on a phone at the boat.
-Companion to [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §11.1. The regulator is the **Balmar MC-612**.
+Companion to [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §6.2. The regulator is the **Balmar MC-612**.
 
 ---
 
@@ -156,7 +156,7 @@ then values begin to scroll. **Release at your target.**
 **`Eu` / `E1c` (equalization) — corrected.** An earlier version of this card said
 "never engage on AGM." **That is wrong for Lifeline.** Their technical note *"Can
 I equalize AGM batteries?"* recommends **15.5–16.3 V for 6–8 hours** on their
-hand-built AGMs. See §9.7 of the charging document.
+hand-built AGMs. See §5.4 of the charging document.
 
 ⚠️ **But do not equalize this bank in its present state** — string B is badly
 imbalanced (6.06 / 6.81 V) and 15.5 V across the bank would drive position 4 above
@@ -189,7 +189,7 @@ same area:
 - [ ] Keep it away from inverters and RF sources; ensure airflow around the heat sink
 - [ ] Harness is 54 in; beyond ~8 ft, upsize the wire
 - [ ] **Check where the positive battery sense wire terminates.** It must land on the
-      house bank positive post, not the alternator output — §8.4. This is the easiest
+      house bank positive post, not the alternator output — §5.5. This is the easiest
       time you will ever have to fix it
 - [ ] **Check the MC-TS-B**, if one exists: terminal **#15** for temperature
       compensation, not #14

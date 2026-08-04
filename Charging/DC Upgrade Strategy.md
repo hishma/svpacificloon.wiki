@@ -400,7 +400,7 @@ will grow."*
 | | |
 |---|---|
 | **Now** | Balmar DDC-12/24 Digital Duo Charge, 30 A. ~500 mA standby draw. Charges start battery from house bank |
-| **AGM path** | Set battery program to **#6 AGM** (§11.3). Fit a toggle for the standby draw |
+| **AGM path** | Set battery program to **#6 AGM** (§6.4). Fit a toggle for the standby draw |
 | **Lithium path** | ⚠️ **Removed, not replaced.** The Smart BMS 12/200 has a **dedicated alternator input**: the alternator feeds the start battery directly, and the BMS current-limits what passes to the lithium bank while blocking reverse current. **No combiner needed.** Shore-side top-up comes from the MultiPlus's **1 A starter output** |
 | **Phase** | Program check now; removal at the conversion |
 
@@ -425,7 +425,7 @@ will grow."*
 | | |
 |---|---|
 | **Now** | Balmar MC-612. Confirmed live — field wire landed, `FE` responds. **MC-TS-B on terminal #14 (over-temp only), so no temperature compensation has ever run** |
-| **AGM path** | §11.1 corrections, and **move the MC-TS-B lead to #15** |
+| **AGM path** | §6.2 corrections, and **move the MC-TS-B lead to #15** |
 | **Lithium path** | **Replace with a Wakespeed WS500.** Current-based regulation, alternator temperature regulation, and a **DIP-switch hardware fallback** |
 | **Phase** | ⭐ **Phase 0 — install the WS500 now.** See below |
 
@@ -638,7 +638,7 @@ is trivial either way.*
   can collapse to an hour — the same failure that killed the bank.
 - **The 75/10 controllers cap expansion at 10 A each — accepted.** Larger panels
   later would mean replacing them, which is fine: they are inexpensive, and **the
-  architecture stays right regardless of size.** §11.4's case for one controller
+  architecture stays right regardless of size.** §6.3's case for one controller
   per panel is about differential shading between foredeck and bimini, not
   capacity — so a future upgrade is *two larger controllers*, not one big one.
 
@@ -756,7 +756,7 @@ correctly and *engine* charges terminating correctly.
 |---|---|---|
 | ✅ | **Diagnostic readings** — 30 July, 31 July and 1 August ([Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions)) | Done. `Batt AmpHrs` confirmed at 180 min; tail current 1.5 A |
 | ⬜ | **Consumption log** | **Still the top blocking item** for sizing anything |
-| ⬜ | **Split the bank** — isolate string B (§9.1) | Stops the damage to position 4 |
+| ⬜ | **Split the bank** — isolate string B ([Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) Step 2) | Stops the damage to position 4 |
 | ⬜ | **Install the solar** — everything is bought | Chemistry-agnostic, and the only tail-current-capable source |
 
 | ⬜ | **Move the MC-TS-B lead from #14 to #15** | Restores cold-weather compensation the alternator has never had. One wire, $0 |

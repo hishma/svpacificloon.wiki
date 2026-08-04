@@ -227,7 +227,7 @@ sense wire lands. This is the only convenient moment, and all three are unverifi
 **The first time either string has been measured without the other feeding it.**
 
 > **Both strings start charged**, because Step 1 involved a full charge cycle. That
-> satisfies §8.1's requirement to compare *"from a charged starting point"* rather
+> satisfies the requirement to compare *"from a charged starting point"* rather
 > than a partial one.
 
 > ⚠️ **One asymmetry to keep in mind.** **String A stays connected to the boat**, so
@@ -370,7 +370,7 @@ Measure battery temperature and read the figure off the table.
        - **Boat-practical:** discharge at a known steady load, counting amp-hours,
          until string A reaches 50% (≈12.1 V under light load). **Close to 110 Ah
          delivered means the pair is serviceable**
-       - **Lifeline's own** ([manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Lifeline-Technical-Manual.pdf) §5.8): stabilize at 68–86°F for
+       - **Lifeline's own** ([manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Lifeline-Technical-Manual.pdf), section 5.8): stabilize at 68–86°F for
          24 h, full charge, then discharge at a **constant 25 A until 10.5 V**
          (5.25 V per 6 V battery) and compare the minutes against the published 25 A
          reserve rating. **Under 80% → condition again and retest. Under 50% →
@@ -415,4 +415,4 @@ full bank.*
 have clearly seen this failure pattern on sailboats. Describe the bank, its history,
 and the 6.02 / 6.66 V split. **Free expert opinion, and worth having before Step 5.**
 
-Draft context is in [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §9.7.
+Draft context is in [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.4.

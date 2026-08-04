@@ -85,7 +85,7 @@ Jeff
 ## Question 4 is the one to push on
 
 If an **ME-ARC** unlocks `Custom`, that is a far cheaper fix than replacing the
-inverter/charger — and an ME-ARC is already wanted for other reasons (§7, §11.2):
+inverter/charger — and an ME-ARC is already wanted for other reasons (§7, §6.1):
 *Absorb Done by amps*, and the ability to enter absorption time directly rather than
 inferring it from a fabricated `Batt AmpHrs` figure.
 

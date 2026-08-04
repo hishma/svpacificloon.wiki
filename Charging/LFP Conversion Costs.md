@@ -1,7 +1,7 @@
 Everything the conversion needs, not just the batteries. Built 30 July 2026.
 
 Companion to [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison)
-and §12 of [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging).
+and [LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options).
 
 ## TL;DR
 
@@ -209,7 +209,7 @@ documented cable pairing with the Smart BMS 12/200 (Option B), and Distributed V
 VE.Bus with a GX (Option C).
 
 **It also fixes the shore side while the AGM bank is still in service**, which is
-the "protect the next bank" argument in §11 — except it protects this one too.
+the "protect the next bank" argument in §6 — except it protects this one too.
 
 ### Remote and configuration — the ME-RC does not carry over
 
@@ -264,14 +264,14 @@ time**.
 **What that costs:**
 
 - **For AGM — little.** The MultiPlus lets you **set absorption time directly**,
-  which is precisely what §11.2 wanted. Set 3–4 hours and get 3–4 hours, instead of
+  which is precisely what §6.1 wanted. Set 3–4 hours and get 3–4 hours, instead of
   declaring a fictitious 1000 Ah bank to coax 180 minutes from a lookup table.
   Tail current would be more elegant; a correct fixed duration is the standard
   approach and what Lifeline's guidance assumes.
 - **For LFP — nothing.** Lithium wants absorption capped at minutes, not terminated
   on taper.
 
-⚠️ **Use fixed absorption, not Victron's adaptive setting.** §11.4 raises this for
+⚠️ **Use fixed absorption, not Victron's adaptive setting.** §6.3 raises this for
 the MPPTs and it applies equally here: adaptive derives duration from battery
 voltage at the start of charging and can collapse to about an hour — the exact
 failure that killed this bank, arriving by a third route.
@@ -614,7 +614,7 @@ bank's fate — which is what Friday's tail-current reading tells you.
 ### Timing — buy in autumn, not now
 
 **The `Batt AmpHrs` change on 30 July already fixed the charging for a split
-bank.** §9.3 asks for 2–3 h of absorption on 220 Ah; the new setting gives 180
+bank.** §6.1 asks for 2–3 h of absorption on 220 Ah; the new setting gives 180
 minutes. Voltage was already correct at 14.42 V, and 80 A into 220 Ah is
 comfortably within Lifeline's acceptance.
 

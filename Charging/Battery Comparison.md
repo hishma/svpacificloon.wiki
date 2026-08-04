@@ -354,7 +354,7 @@ It wins on cost, capacity and ingress; it loses on failure mode, and its protect
 - Protection depends on DVCC through a GX — CAN choreography rather than hardware,
 and it makes a GX device mandatory rather than optional.
 - The alternator is not covered by it. DVCC commands Victron charge sources; the
-WS500 is not one, and no discrete output appears in the installation manual. §9.4 puts
+WS500 is not one, and no discrete output appears in the installation manual. The Epoch manual's section 9.4 puts
 it on the installer: *"The charging system must remain stable and safe if the
 battery-management system reduces current or disconnects the battery from charging."*
 A permanent lead-acid sink on the alternator bus is therefore required.

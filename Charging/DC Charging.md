@@ -84,10 +84,36 @@ fixes it (§6.2).
 
 ---
 
-### ⭐ Finding 4 — the faults compound, and the usage pattern closes the trap
+### ⭐ Finding 4 — the load changed in 2022; the charge regime never did
 
-*Established 1 August 2026.* Findings 2 and 2b would each be survivable alone.
-**Together, in the way this boat is used, the bank has no path to a complete charge.**
+*Established 1 August 2026. **Substantially revised 4 August** once the installation
+history came to light.* Findings 2 and 2b would each be survivable alone. **Together,
+in the way this boat is now used, the bank has no path to a complete charge.**
+
+**But they are not new, and that is the point.** The Magnum has been aboard since
+**2009**, the MC-612 with it, and the previous bank — same four-by-six-volt Lifeline
+architecture — ran **2007 to 2022, about fifteen years**. Thirteen of those years
+were on this charger, with these limits.
+
+**What changed is what the bank was asked to do.**
+
+| | |
+|---|---|
+| **Until 2022** | **Refrigeration ran off an engine pulley.** The house bank carried lights, electronics and pumps — shallow cycling. Lifeline ask **2 hours** of absorption below 30% DoD, and the Magnum's 90-minute lookup was short but not ruinous |
+| **2022** | **Refrigeration moved onto the batteries**, with the current bank. Refrigeration is typically **50–70% of daily draw** (§8), so depth of discharge rose sharply. Lifeline now ask **3–4 hours**. **The setting did not move** |
+
+> **⭐ The single sentence.** *The load profile changed and the charge regime was
+> never re-specified for it.* The fridge conversion and the bank that went in with it
+> were both sensible; nobody re-derived the charging afterwards. Full timeline and
+> the fifteen-against-four comparison in §9.
+
+**Lifeline name the mechanism exactly:** *"if the recharge does not return 102 to
+110% of the discharged capacity, the battery's state of charge will gradually 'walk
+down' as it is cycled leading to premature failure."* When the discharge was small,
+an imperfect recharge still cleared that bar. Triple the discharge against an
+unchanged recharge and it falls short **every cycle**.
+
+#### The arrival trap — still the operative mechanism
 
 | | On essentially every arrival |
 |---|---|
@@ -116,6 +142,14 @@ healthy bank being maintained rather than a starved one being refused.
 
 **None of it is configuration.** The trap opens only when the hardware changes.
 Until then it must be worked around deliberately — see the standing rule in §8.
+
+> ⚠️ **The absorption setting was defensible until 2022.** Absorption time is not
+> exposed as a setting on the ME-RC — it is a lookup from a declared bank capacity,
+> so re-specifying the charge regime after a load change requires knowing that
+> `Batt AmpHrs` is really a duration control. **To get the absorption time Lifeline
+> specify for a deeply cycled 440 Ah bank you must overstate capacity by roughly
+> 2.5×** — which is exactly what raising it to 1000 did. The one setting that
+> mattered was invisible as a setting.
 
 ---
 
@@ -1033,25 +1067,82 @@ fridge** is conservative and correct. Improve it later and you have headroom.
 
 ## 9. Provenance and history
 
-Roughly half this bank's life predates current ownership.
+The whole of the previous bank's life and most of this one's predate current
+ownership. **The timeline is the single most useful diagnostic document in this
+folder** — it is what separates a defective installation from a changed one.
 
 | Event | Date | Notes |
 |---|---|---|
-| House bank installed | May 2022 | Under previous ownership |
-| Boat purchased | 2024 | |
+| **Previous house bank installed** | **2007** | 4 × Lifeline 6 V. Capacity not reliably recorded |
+| **Magnum MS2012 / ME-RC installed** | **2009** | The charger in service today |
+| **80 A Balmar alternator, MC-612, Duo Charge, MC-TS sensors** | **2009** | Same refit. ⭐ **A deliberate cruising-grade package** — high-output alternator, external multi-stage regulator, both temperature sensors and an inverter/charger, specified together |
+| **Previous bank replaced** | **2022** | **After ~15 years** — a good result, not a failure |
+| **⭐ Refrigeration converted from engine pulley to DC** | **2022** | **The pivotal change.** Same refit as the bank |
+| **Current house bank installed** | **May 2022** | 4 × Lifeline GPL-4CT, 220 Ah each, 2S2P — **12 V / 440 Ah** |
+| Boat purchased | 2024 | Bank already ~2 years into service |
 | Start battery installed | November 2024 | |
-| Repower, upgraded 120 A alternator, serpentine belt conversion | October 2025 | All at the same time |
+| Repower — **80 A Balmar → 120 A Mahle**, serpentine conversion | October 2025 | All at once. ⚠️ **Not causal** — see below |
+| Diagnosis | July–August 2026 | Bank ~4 years old |
 
-**Implications:**
+### ⭐ Fifteen years against four, on the same charging system
 
-- The bank spent roughly two years on an uncharacterized charging arrangement before
-  this ownership. **It may have arrived already compromised**
-- A previous owner fitted the Nanopulser, which suggests sulfation was a known or
-  suspected problem — likely on an *earlier* bank. That makes undercharge **a
-  property of the installation rather than of these four units**
+| | 2007 bank | 2022 bank |
+|---|---|---|
+| Configuration | 4 × Lifeline 6 V | 4 × Lifeline 6 V |
+| Charger | **This Magnum, from 2009 — 13 of its 15 years** | Same Magnum, same settings |
+| Regulator | **This MC-612, from 2009** | Same MC-612, same program |
+| Refrigeration | **Engine-driven** | **On the batteries** |
+| Outcome | **~15 years** | **~4 years** |
+
+**Same architecture, same boat, same charger, same regulator, same settings. The
+single variable is refrigeration.**
+
+> **⭐ Why this matters more than it first looks.** The strongest objection to the
+> systemic account has always been *"if the charging was inadequate, why did the
+> previous bank last fifteen years?"* — and that objection is fatal if it stands.
+> **The 2022 fridge conversion answers it.** Until then the house bank carried only
+> lights, electronics and pumps; refrigeration is typically 50–70% of daily draw
+> (§8), so depth of discharge rose sharply in one refit. Lifeline scale absorption to
+> depth of discharge — **2 hours below 30% DoD, 3–4 hours above 50%** — so the
+> Magnum's 90 minutes was short but survivable under the old duty, and not under the
+> new one. **Nothing raised the setting.**
+>
+> This converts a potential refutation into support. **It does not eliminate the
+> unfalsifiable case** — position 3 may still simply be a bad unit. See
+> [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §1.
+
+### ⚠️ The 2025 repower is not part of this
+
+**A voltage regulator holds its target regardless of the alternator behind it.** The
+MC-612 drove to the same 14.18 V before and after, so the surface charge the Magnum
+reads on connection was unchanged. The repower altered **current, not voltage** —
+80 A to 120 A is roughly 50% more returned per half-hour of motoring, which should
+have helped slightly.
+
+> **A bigger alternator improved the part that was already working and did nothing
+> for the part that was broken.** Bulk was never the bottleneck. The absorption tail
+> was, and no alternator size fixes that while the regulator terminates on field
+> percentage rather than acceptance current.
+
+**And the alternator side was never the weak link.** An 80 A alternator with an
+external MC-612 is a proper high-output setup, and the previous bank had it for
+thirteen of its fifteen years.
+
+### What this does and does not license
+
+- **It does not exonerate the charging system.** It is inadequate for the boat's
+  present duty and must be re-specified
+- **⭐ It does establish that AGM can work well here** when the duty suits it.
+  Fifteen years is a strong precedent, and the case against AGM should rest on
+  capacity and cost per usable amp-hour (§2), **not on AGM being unworkable on this
+  boat**
 - **Nothing should be assumed to have been configured deliberately for these
   batteries.** The MC-612 program, the MC-TS-B terminal, the Magnum battery type and
-  the 2S2P topology were all inherited
+  the 2S2P topology were all inherited — each was defensible for the **2009** boat
+- ⚠️ **The Nanopulser is undated.** Fitted late in a fifteen-year bank's life it is
+  ordinary maintenance; fitted early it would suggest sulfation was a recurring
+  concern. **No evidence either way**, and an earlier revision of this section drew
+  a conclusion from a guessed date that was not supportable
 - Worth locating: service records or electrical invoices from the sale paperwork
 
 ---

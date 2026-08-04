@@ -9,12 +9,20 @@ below; this page is the orientation.
 hours of absorption yet rests at 12.68 V — roughly 66–79 Ah locked up as hard
 sulfate. Lifeline publish a procedure for reversing it.
 
-**The leading explanation is structural — but it is not proven.** No charge source
-terminates on acceptance current, and the Magnum skips absorption entirely above
-12.8 V, which motoring in for 30 minutes guarantees. On that account **the bank has
-never had a reliable path to a complete charge.**
+**The leading explanation is structural, and it is now much better supported.** No
+charge source terminates on acceptance current, and the Magnum skips absorption
+entirely above 12.8 V, which motoring in for 30 minutes guarantees. On that account
+**the bank has never had a reliable path to a complete charge.**
 
-Against it: several of the contributing faults turned out to be configuration and
+**⭐ What was missing was a reason it started in 2022 — and that is now answered.**
+In the same refit that installed these batteries, **refrigeration was converted from
+an engine pulley onto the house bank**, roughly tripling overnight demand. The charge
+regime was never re-specified for it. The previous bank, same architecture on the
+same charger and regulator since 2009, ran **about fifteen years** under the old
+shallow duty. **The single variable is refrigeration** — timeline in
+[DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §9.
+
+Still against it: several contributing faults turned out to be configuration and
 wiring, already corrected for nothing — and **position 3 may simply be a bad unit**,
 which four years against a five-year warranty does not rule out. The evidence is
 separated three ways in
@@ -45,6 +53,10 @@ cheaper outright, but it is the configuration that just failed. *Full comparison
 two AGM banks come to **$3,505** against **$3,469** for lithium at 45% more usable
 capacity — so AGM is dearer *and* smaller, before any argument about chemistry.
 
+⚠️ **Note the argument this is not making.** AGM demonstrably works on this boat —
+the previous bank managed fifteen years. It is ruled out on **cost per usable
+amp-hour and capacity**, not on chemistry being unsuited here.
+
 **Three things still gate the battery order:** daily consumption, the compartment
 height profile, and — now answered — the inverter firmware revision, which came
 back negative.
@@ -55,12 +67,14 @@ back negative.
 
 | File | What it is |
 |---|---|
+| [Executive Summary](https://github.com/hishma/svpacificloon/wiki/Executive-Summary) | **Non-technical, one page, shareable.** What is wrong, why, the three options with costs, and the recommendation. Written for someone who does not want the detail |
 | [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) | The main document — diagnosis, measurements, diagnostic protocol, settings corrections, and the full replacement analysis |
 | [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) | **Start here for the plan.** Component-by-component inventory, the four options assessed, and a phased path to lithium |
 | [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison) | Five battery options priced and compared side by side, with decision logic |
 | [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs) | The **whole** conversion costed — regulator, shore charging, fusing, mounting — not just the battery slice |
 | [LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options) | The detailed reasoning behind the lithium decisions — alternatives considered, criteria applied. Reference, not a plan |
 | [Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry) | Ready-to-send enquiry about upgrading inverter firmware Rev 1.8, with somewhere to record the answers |
+| [Lifeline Enquiry](https://github.com/hishma/svpacificloon/wiki/Lifeline-Enquiry) | Ready-to-send request for a custom **conditioning** routine for string A — gates Bank Recovery Plan Step 5 |
 | [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry) | Ready-to-send enquiry on whether the Epoch BMS publishes DVCC charge limits — the answer reopens or closes the battery choice |
 | [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) | **Step-by-step procedure** for splitting, testing and equalizing the existing bank — with decision points |
 | [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) | **Record** of the 30–31 July sessions — what was done, what was found, what's still outstanding |

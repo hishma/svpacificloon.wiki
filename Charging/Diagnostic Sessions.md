@@ -217,6 +217,137 @@ shunt is reporting amp-hours returned, not capacity available.
 
 ---
 
+## ✅ Session 4 — Sunday 2 August 2026
+
+*Four hours under sail with the fridge running, then a shore charge deliberately
+forced into `Bulk`.* **Opportunistic — not run against
+[Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+Step 1, so most of that step's measurements were not taken.**
+
+| When | Reading | Notes |
+|---|---|---|
+| ~4 h under sail | — | **Fridge running throughout**, plus the usual electronics |
+| Before starting the engine | **12.4 V** | **Under load** — not a rest reading |
+| Back in the slip | **12.75 V** | ⚠️ *Time since shutdown not recorded* |
+| That evening | **~12.5 V** | Reached deliberately by adding load, shore still disconnected |
+| Shore on | **`Bulk`** | Held bulk **~5 minutes** |
+| During bulk | Xantrex rose steadily to **27 A** | Then the ME-RC switched to `Absorb` |
+| After the transition | Current declined steadily | **No taper figures recorded** |
+
+### ⭐ 27 A is the bank's acceptance ceiling at 14.4 V
+
+**Nothing upstream limited it.** `Charge Rate` has been 100% since 31 July, the
+MS2012's charger is ~100 A, and `Shore Max` at 30 A AC is not binding — 27 A DC at
+14.4 V draws under 4 A AC. The charger reached **constant-voltage, not current
+limit.**
+
+[Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+Step 1 set the interpretation in advance: **10–30 A means the bank isn't accepting —
+high internal resistance, degradation**; 80–100 A would mean **a bad connection**.
+**27 A falls in the first band**, so the bad-connection hypothesis — the one thing
+that could still have overturned §5.1 — is not supported.
+
+### ⭐ Roughly 1.3 Ah took the bank from 12.5 V to 14.4 V
+
+Five minutes of bulk, current ramping 0 → 27 A, so ~15 A average. On 440 Ah at
+roughly 75% SOC that should take **80–110 Ah**. **The voltage rise is IR drop across
+sulfated plates, not charge going in.** The 31 July cycle showed the same behaviour
+qualitatively — *"almost immediately `Absorb`"* — but carried no current figure.
+
+### The 12.8 V skip was forced open deliberately, and it worked
+
+Second time. **Loading the bank below the threshold before connecting shore power is
+a reliable workaround for Finding 2b** and should be standing practice until the
+Magnum is replaced.
+
+### ⚠️ Not measured
+
+Xantrex amp-hours at departure and arrival *(blocker #1, and this was a good chance)*
+· taper figures through absorption · clamp cross-check against the Xantrex · **string
+A vs string B current division, which becomes unobtainable once the strings are
+split** · millivolt drop test · time from shutdown to the 12.75 V reading.
+
+---
+
+## ✅ Session 5 — Tuesday 4 August 2026
+
+*Six hours under sail with **the fridge off**, then 15–20 minutes motoring back.
+Shore power **not** reconnected. Surface-charge readings, not rest.*
+
+| Position | Volts | |
+|---|---|---|
+| 1 | **6.67** | ⚠️ suspect — see below |
+| 2 | **6.45** | ⚠️ suspect — see below |
+| 3 | **6.25** | |
+| 4 | **6.77** | |
+| **String A (1+2)** | **13.02** | |
+| **String B (3+4)** | **13.02** | reconciles exactly |
+| **Whole bank** | **13.02** | |
+
+Xantrex **13.02 V** and **−0.5 A** with all loads off · ME-RC off, not charging.
+
+### ⚠️ One of positions 1 or 2 is misrecorded
+
+**6.67 + 6.45 = 13.12, but string A measured 13.02.** String B sums exactly, and
+13.02 is corroborated three ways, so the error is in one of the two individual string
+A readings. Two candidates, both a 0.10 V slip:
+
+| If correct | Then the other is | String A spread |
+|---|---|---|
+| Pos 1 = 6.67 | Pos 2 = **6.35** | **0.32 V** — crosses Lifeline's 0.30 V conditioning threshold |
+| Pos 2 = 6.45 | Pos 1 = **6.57** | **0.12 V** — unchanged from 30–31 July |
+
+**The second is far more likely** — string A has measured 0.10 V spread on both
+previous occasions. **But it is also the answer one would prefer**, so it is not
+assumed. ⬜ **Re-read positions 1 and 2 at the next visit.** String A is the pair
+intended for conditioning, so it is the one worth being certain about.
+
+> **The sum check is what caught this.** Without the string totals, a misrecorded
+> 0.22 V spread would have entered the record as fact. Keep recording both.
+
+### ⭐ String B's spread is closing, and from below
+
+| | Condition | Pos 3 | Pos 4 | Spread |
+|---|---|---|---|---|
+| 30 July | surface | 6.06 | 6.81 | **0.75 V** |
+| 31 July | **rested 24 h** | 6.02 | 6.66 | **0.64 V** |
+| **4 August** | surface | **6.25** | 6.77 | **0.52 V** |
+
+**Position 3 came up 0.19 V; position 4 barely moved.** Surface readings on this bank
+run *wider* than rested ones — that is the documented behaviour, string A driving
+position 4 up under charge. **This surface reading is narrower than July's rested
+one**, which is the wrong way round for a bank still degrading.
+
+⚠️ **Confounded, and not proof.** The fridge was off, so the bank was only lightly
+cycled and the alternator had an easy job — these are favourable-conditions readings,
+where 30 July's followed a real charge cycle. **Encouraging and unproven.** A rested
+set is the clean test.
+
+### The arrival trap, third confirmation
+
+**13.02 V after only 15–20 minutes of motoring** — well above the 12.8 V threshold.
+Connecting shore power in this state would float and accomplish nothing. **The trap
+does not need a long motor.**
+
+### ⚠️ The residual draw has risen
+
+**−0.5 A with everything off**, against −0.3 A on 30 July — **and the Nanopulser was
+removed in between**, which should have moved it the other way. 12 Ah/day now. The
+fridge was off the whole sail, so nothing obvious accounts for it.
+
+### ⚠️ Not measured — and one that would have been cheap
+
+Xantrex amp-hours, again. **And voltage at the posts immediately before starting the
+engine.** Session 4 has that figure with the fridge *on* (12.4 V after 4 h); this sail
+was 6 h with the fridge *off*. **The pair would have isolated the fridge's
+contribution** — blocker #1 approached from the side, at no cost.
+
+> **Standing request for every sail:** amp-hours at departure · posts voltage
+> immediately before starting the engine · amp-hours at the dock. With the fridge on,
+> that is the daily consumption figure outright.
+
+---
+
 ## Superseded
 
 **The clamp-meter and next-charge measurements** that were drafted here have moved
@@ -232,7 +363,10 @@ alongside the millivolt drop test that shares the same charging session.
 - [ ] **Move the MC-TS-B lead from terminal #14 to #15** on the MC-612 — restores
       cold-weather compensation, which has never worked. Confirm via the `b1`
       display. *Not urgent in summer; matters from autumn*
-- [ ] **Trace the 0.3 A residual draw** — pull fuses one at a time, watch the
+- [ ] ⬜ **Re-read positions 1 and 2** — Session 5's figures do not sum to the string
+      total, and string A is the pair intended for conditioning
+- [ ] **Trace the residual draw — now −0.5 A, up from −0.3 A** — pull fuses one at a
+      time, watch the
       Xantrex. The ProSafe One, both monitors and the inverter control board are all
       fed upstream of the house switch
 - [ ] **Xantrex Ah convention** — note the figure, apply a load, see which way it

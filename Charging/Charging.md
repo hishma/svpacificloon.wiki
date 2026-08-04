@@ -9,7 +9,7 @@ below; this page is the orientation.
 hours of absorption yet rests at 12.68 V — roughly 66–79 Ah locked up as hard
 sulfate. Lifeline publish a procedure for reversing it.
 
-**The leading explanation is structural, and it is now much better supported.** No
+**The leading explanation is structural, and it is well supported.** No
 charge source terminates on acceptance current, and the Magnum skips absorption
 entirely above 12.8 V, which motoring in for 30 minutes guarantees. On that account
 **the bank has never had a reliable path to a complete charge.**
@@ -73,11 +73,11 @@ back negative.
 | [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison) | Five battery options priced and compared side by side, with decision logic |
 | [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs) | The **whole** conversion costed — regulator, shore charging, fusing, mounting — not just the battery slice |
 | [LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options) | The detailed reasoning behind the lithium decisions — alternatives considered, criteria applied. Reference, not a plan |
-| [Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry) | Ready-to-send enquiry about upgrading inverter firmware Rev 1.8, with somewhere to record the answers |
-| [Lifeline Enquiry](https://github.com/hishma/svpacificloon/wiki/Lifeline-Enquiry) | Ready-to-send request for a custom **conditioning** routine for string A — gates Bank Recovery Plan Step 5 |
-| [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry) | Ready-to-send enquiry on whether the Epoch BMS publishes DVCC charge limits — the answer reopens or closes the battery choice |
+| [Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry) | Enquiry about upgrading inverter firmware Rev 1.8. **Not yet sent** |
+| [Lifeline Enquiry](https://github.com/hishma/svpacificloon/wiki/Lifeline-Enquiry) | Request for a custom **conditioning** routine for string A — gates Bank Recovery Plan Step 5. **Sent 4 August, awaiting reply** |
+| [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry) | **Answered 4 August: the BMS does publish DVCC charge limits.** The Epoch meets the pre-disconnect criterion and stays second on other grounds |
 | [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) | **Step-by-step procedure** for splitting, testing and equalizing the existing bank — with decision points |
-| [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) | **Record** of the 30–31 July sessions — what was done, what was found, what's still outstanding |
+| [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) | **Record** of the five sessions, 30 July to 4 August — what was done, what was found, what's still outstanding |
 | [MC612 Programming Procedure](https://github.com/hishma/svpacificloon/wiki/MC612-Programming-Procedure) | Field card for reprogramming the Balmar MC-612, written to be read on a phone at the boat |
 | [Documentation Status](https://github.com/hishma/svpacificloon/wiki/Documentation-Status) | Which components we have manuals and specs for, which we don't, and what still needs identifying |
 | [Solar Shopping List](https://github.com/hishma/svpacificloon/wiki/Solar-Shopping-List) | Parts, what's on hand, what's pending |
@@ -137,7 +137,7 @@ end-amps figure, so it takes no more charge — yet **rests at 12.68 V**, around
 of 12.2–12.5 volts"* is Lifeline's own description. Roughly **66–79 Ah is locked up
 as hard sulfate**, and **Lifeline recommend equalizing their AGMs** to reverse
 exactly that — their technical note says 15.5–16.3 V for 6–8 hours, while the
-technical manual §5.5 is more precise: **8 hours at a temperature-compensated
+technical manual, section 5.5, is more precise: **8 hours at a temperature-compensated
 voltage — 15.58 V at 70°F**, and **halved for 6 V batteries, so 7.79 V each**.
 
 ⚠️ **But not on the assembled bank.** Position 4 still rests at 6.66 V, above what

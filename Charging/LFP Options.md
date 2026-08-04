@@ -31,15 +31,27 @@ revisiting.
 
 - **All four, together.** Lifeline prohibits mixing new and old within a bank,
   and it voids the new battery's warranty.
-- **Correct the settings first** (§11) and **find any bad connection** (§8.2)
-  before the new bank goes in.
-- **Verify the 2S2P wiring** while the box is empty — diagonal main takeoffs,
-  equal interconnect lengths, clean and correctly torqued terminals. This is the
-  one moment when that work is easy.
+- **Correct the settings first** (§6) and **find any bad connection**
+  ([Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+  Step 1) before the new bank goes in.
+- **Verify the 2S2P wiring** while the box is empty — diagonal main takeoffs, equal
+  interconnect lengths, clean and correctly torqued terminals (§5.5). This is the one
+  moment when that work is easy.
 - **Consider ventilation and spacing** for the inner positions while you have
   access.
 
-### 12.2 If converting to LFP — Epoch C12460A under consideration
+### 12.2 If converting to LFP — the Epoch C12460A, assessed
+
+> **Where this landed.** **Option B — 2 × Victron LFP Smart 200 Ah with a Smart BMS
+> 12/200 — is the recommendation**, with the **Wakespeed WS500** as regulator, not the
+> MC-612. The Epoch finished a close second: cheaper, more capacity, and it **does**
+> meet the pre-disconnect criterion
+> ([Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry)), but
+> its protection runs through a mandatory Cerbo and a CAN chain rather than hardware.
+> **This section is the working, kept so the reasoning can be re-checked** — it is not
+> the plan. Comparison in
+> [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison);
+> the WS500-versus-Zeus decision in §12.5.
 
 **Why LFP suits this boat:** the failure documented in §1 and §5 has no
 equivalent in lithium. Short engine runs and chronic partial state of charge are
@@ -60,12 +72,13 @@ absorption tail to complete.
 | Max continuous charge | 230 A | 400 A for 5 s |
 | SOC recalibration | 14.6 V manual, or Victron | Awkward — routine charging never recalibrates |
 
-**The MC-612 can actually hit these voltages.** `Bu` spans 14.1–14.8, `Au`
-13.5–14.8, `Fu` 13.0–13.8 — all three targets are reachable. And for LFP the
-regulator's timer-based absorption termination, which is the flaw that killed the
-AGM bank, is *appropriate*: LFP wants absorption capped at minutes, so `A1c` goes
-to its 12-minute minimum and `FBA` is raised rather than lowered. The settings
-logic inverts entirely from §11.
+**The MC-612 could hit these voltages**, which is worth recording even though the
+**WS500 is the chosen regulator** and the MC-612 is retained only as a spare. `Bu`
+spans 14.1–14.8, `Au` 13.5–14.8, `Fu` 13.0–13.8 — all three targets reachable. And for
+LFP the regulator's timer-based absorption termination, the flaw that killed the AGM
+bank, is *appropriate*: LFP wants absorption capped at minutes, so `A1c` goes to its
+12-minute minimum and `FBA` is raised rather than lowered. **The settings logic
+inverts entirely from §6.2.**
 
 **But temperature compensation must be zero.** If an MC-TS-B is ever fitted, it
 must go on **terminal #14** (over-temp shutdown only), *not* #15 (which actively

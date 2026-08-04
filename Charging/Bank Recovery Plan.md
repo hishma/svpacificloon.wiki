@@ -216,7 +216,9 @@ push position 4 above 8 V.
 > the bank was still 440 Ah.)*
 
 **While the terminals are exposed:** inspect and clean every lug, check for
-corrosion beneath them, and note any visibly unequal interconnect lengths (§8.4).
+corrosion beneath them, and note any visibly unequal interconnect lengths. **Run the
+§5.5 checks now** — takeoff geometry, matched interconnects, and where the battery
+sense wire lands. This is the only convenient moment, and all three are unverified.
 
 ---
 
@@ -306,8 +308,8 @@ sulfation. A week for diagnosis is fine.
 ## Step 5 — Equalize string A
 
 **Only after Steps 2–4.** Lifeline publish two specifications. The technical note
-gives a band; the [Technical Manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Lifeline-Technical-Manual.pdf)
-§5.5 gives a temperature-compensated figure. **Use the manual's.**
+gives a band; the [Technical Manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Lifeline-Technical-Manual.pdf),
+section 5.5, gives a temperature-compensated figure. **Use the manual's.**
 
 | | |
 |---|---|

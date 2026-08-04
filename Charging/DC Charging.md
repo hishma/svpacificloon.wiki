@@ -599,10 +599,10 @@ fully recharge every day. As a result you will need to equalize."*
 **The two Lifeline sources differ, and the manual is the more precise one.** The
 figures above are verbatim from the technical note. The
 [Technical Manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Lifeline-Technical-Manual.pdf)
-§5.5 calls the same operation a **Conditioning Charge** — *"an Equalizing Charge
-may be used to provide a Conditioning Charge for Lifeline batteries"* — and
-specifies **8 hours** at **2.58 VPC (15.5 V for a 12 V battery) at 77°F**, with
-the voltage **temperature-compensated** per its §5.5 conditioning table:
+section 5.5 calls the same operation a **Conditioning Charge** — *"an Equalizing
+Charge may be used to provide a Conditioning Charge for Lifeline batteries"* — and
+specifies **8 hours** at **2.58 VPC (15.5 V for a 12 V battery) at 77°F**, with the
+voltage **temperature-compensated** per its conditioning table:
 
 | °F | V | °F | V |
 |---|---|---|---|
@@ -617,8 +617,8 @@ voltage by battery temperature, not from anywhere in the band** — 16.3 V is th
 30°F figure, and applying it to a compartment at 70°F is a serious overcharge.
 At the **21°C / 70°F** the Magnum BTS reported, the figure is **15.58 V**.
 
-> ⚠️ **These are 12 V figures, and this bank is 6 V batteries.** Both §5.4 and
-> §5.5 carry the same footnote:
+> ⚠️ **These are 12 V figures, and this bank is 6 V batteries.** Both of the
+> manual's tables carry the same footnote:
 > *"For a 6 volt battery, divide the voltage by 2."* A series string of two 6 V
 > batteries takes the full 15.58 V across the pair — **7.79 V per battery**. Check
 > each battery against that, not against the string figure.
@@ -632,7 +632,7 @@ battery voltage readings during float charge vary by more than… 0.30 volt for 
 batteries… then a conditioning charge per Section 5.5 is recommended."* String B
 measured **0.75 V** apart — two and a half times that threshold.
 
-**Routine prevention, once the bank is healthy.** §5.5 also covers systems that
+**Routine prevention, once the bank is healthy.** The manual also covers systems that
 rarely reach full charge — exactly this boat: *"a routine conditioning charge may
 [be] helpful in preventing capacity loss due to sulfation… every 3 weeks for 4
 hours… the optimum frequency will be between 2 and 4 weeks."* Shorter and more
@@ -648,7 +648,75 @@ short. The multi-day self-discharge test distinguishes them — procedure in
 [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan).
 
 **Worth an email first.** Lifeline offer to design a routine for a specific vessel
-and have clearly seen this failure pattern on sailboats.
+and have clearly seen this failure pattern on sailboats. **Sent 4 August 2026** —
+[Lifeline Enquiry](https://github.com/hishma/svpacificloon/wiki/Lifeline-Enquiry).
+
+---
+
+### 5.5 Bank wiring and current sharing
+
+> ⚠️ **None of this has been verified on this boat.** It is a set of checks, not
+> findings. **Do them at Step 2 of
+> [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)**,
+> while the strings are split and the terminals exposed — the only convenient moment.
+
+#### Why it matters on a 2S2P bank
+
+**Two parallel strings share current in inverse proportion to path resistance.** If
+the main positive and main negative both leave from the same end of the bank, the
+nearer string sits on a shorter, lower-resistance path and takes a **larger share of
+both charge and discharge current.**
+
+**Either way, one string ages faster than the other:**
+
+| | |
+|---|---|
+| **The favoured string** | Cycles deeper on every discharge and takes more current on every charge. Wears out first from use |
+| **The disfavoured string** | Chronically undercharges — it never quite catches up during absorption. Sulfates first |
+
+Over years that produces exactly the divergence measured here: **one string sound,
+one failed.**
+
+#### The fix — diagonal takeoffs
+
+**Main positive from one corner of the bank, main negative from the diagonally
+opposite corner**, so every path through the bank has the same total length. Also
+required:
+
+- **Interconnect cables matched** in length and gauge
+- **Terminals clean and correctly torqued.** A single high-resistance joint does the
+  same thing as an asymmetric layout
+- **Batteries of the same age and manufacture date** — mandatory for Lifeline anyway
+
+#### ⚠️ The battery sense wire
+
+**The MC-612's positive battery sense must terminate on the house bank positive post,
+not the alternator output.** Sensing at the alternator means the regulator reads *its
+own output voltage* rather than the battery's, so any drop between the two goes
+uncorrected and **the bank charges low by exactly that drop** — silently, and on top
+of every other fault in §6.2.
+
+#### Status on this boat
+
+| Check | State |
+|---|---|
+| Are the main takeoffs diagonal? | ⬜ **Not recorded** |
+| Are the interconnects matched in length? | ⬜ **Not compared** |
+| Where does the positive battery sense terminate? | ⬜ **Not traced** |
+| Terminal condition | ✅ Inspected 30 July — **no corrosion**, dielectric grease only |
+
+#### What this could and could not explain
+
+**It could explain *which* string failed.** String B degraded and string A did not,
+and asymmetric path resistance is one mechanism that would single one out over four
+years.
+
+**It cannot explain the poor acceptance.** The 2 August reading — **27 A into the
+whole bank at 14.4 V**, with roughly 1.3 Ah taking it from 12.5 V to 14.4 V (§4) — is
+the signature of degraded plates, not of connection resistance. A bad joint produces
+the opposite reading: high current, with voltage lost between charger and battery.
+**So wiring asymmetry is at most a contributing factor to the pattern, not the cause
+of the condition.**
 
 ---
 
@@ -1177,7 +1245,12 @@ thirteen of its fifteen years.
 - [ ] **Compartment height profile** at 8, 10, 12, 14 in of depth — the last
       untouched battery-order blocker
 - [ ] **Move the MC-TS-B lead from #14 to #15** (§6.2)
-- [ ] **Trace the 0.3 A residual draw**
+- [ ] **⭐ Bank wiring symmetry (§5.5)** — are the main takeoffs diagonal, and the
+      interconnects matched in length? **Could explain why string B failed rather
+      than string A.** Check at Step 2, while the terminals are exposed
+- [ ] **Positive battery sense termination (§5.5)** — house bank post or alternator
+      output? If the latter, the bank charges low by the drop between them, silently
+- [ ] **Trace the residual draw — now −0.5 A, up from −0.3 A**
 - [ ] **Xantrex Ah convention** — consumed or remaining? Resolve with a load test
 - [ ] **Xantrex programmed parameters** — capacity, charged voltage, charged current
       threshold, minimum charged time

@@ -167,7 +167,9 @@ comparable to the SOC table in [DC Charging](https://github.com/hishma/svpacific
   6.42–6.45 ceiling a 6 V AGM can hold. Consistent with §1 Finding 1: string A is
   feeding it, and every cycle drives it higher.
 - **String B's spread is 0.66 V** — **2.2× the 0.30 V** at which Lifeline §5.9
-  calls for a conditioning charge. Unchanged from 31 July's 0.64 V.
+  calls for a conditioning charge. Unchanged from 31 July's 0.64 V. *(§5.9 specifies
+  that threshold for readings taken **during float charge**; these are not, so treat
+  it as indicative.)*
 - **String A remains tight at 0.10 V** and worth saving. Position 1 at 6.43 sits in
   the 6.42–6.45 full-charge band.
 - **Both strings read identically** because they are still paralleled — expected,
@@ -294,7 +296,7 @@ A readings. Two candidates, both a 0.10 V slip:
 
 | If correct | Then the other is | String A spread |
 |---|---|---|
-| Pos 1 = 6.67 | Pos 2 = **6.35** | **0.32 V** — crosses Lifeline's 0.30 V conditioning threshold |
+| Pos 1 = 6.67 | Pos 2 = **6.35** | **0.32 V** — past the 0.30 V at which Lifeline call for conditioning *(their figure is for float-charge readings)* |
 | Pos 2 = 6.45 | Pos 1 = **6.57** | **0.12 V** — unchanged from 30–31 July |
 
 **The second is far more likely** — string A has measured 0.10 V spread on both

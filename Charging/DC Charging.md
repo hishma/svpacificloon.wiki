@@ -450,7 +450,7 @@ rather than tapering.
 ### 5.3 Reference values (Lifeline AGM)
 
 All figures from [Technical Manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Lifeline-Technical-Manual.pdf)
-6-0101 Rev. E §5.4 unless noted. *(The manual numbers two different tables "5-2" —
+6-0101 Rev. F §5.4 unless noted. *(The manual numbers two different tables "5-2" —
 charging voltages are Table 5-1, absorption times and conditioning voltages both
 claim 5-2. Cite by section, not table number.)*
 

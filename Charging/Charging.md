@@ -257,8 +257,9 @@ the unmeasured height profile turns out more generous than assumed.
   Use the manual's temperature-compensated figure — **15.58 V at 70°F for 8
   hours**, which is **7.79 V per 6 V battery** — not an arbitrary point in the
   note's 15.5–16.3 V band; 16.3 V is its 30°F value. The manual's own §5.9
-  threshold independently indicates it: more than **0.30 V** of spread between 6 V
-  batteries calls for conditioning, and string B measured **0.75 V**.
+  threshold points the same way: more than **0.30 V** of spread between 6 V batteries
+  **measured during float charge** calls for conditioning, and string B measured
+  **0.75 V** — at rest, so indicative rather than a direct application of the rule.
   ⚠️ **But not until the strings are split** — 15.5 V across the present bank
   would drive position 4 above 8 V. See §9.7.
 - The Duo Charge still draws ~500 mA standby: 12 Ah/day, 5.5% of a 220 Ah bank
@@ -307,7 +308,7 @@ Datasheets and manuals live in the [manuals repo](https://github.com/hishma/svpa
 | Balmar MC-612 regulator | [MC-612 manual (2005–2009)](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/MC-612-Regulator-Manual-2005-2009.pdf) |
 | Balmar Digital Duo Charge | [DDC-1224 install & operation](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/SUP-0202-Digital-Duo-Charge-DDC-1224-Installation-and-Operation-Manual-REV.B.pdf) |
 | ProMariner ProSafe One | [ProSafe One manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/ProSafe-One-Manual.pdf) |
-| Lifeline AGM house bank | [technical manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Lifeline-Technical-Manual.pdf) · [can I equalize AGMs?](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Can%20I%20Equalize%20AGM%20Batteries%3F%20-%20Lifeline%20Batteries.pdf) — the equalization procedure §9 relies on |
+| Lifeline AGM house bank | [technical manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Lifeline-Technical-Manual.pdf) — **Doc. 6-0101 Rev. F**, the authoritative source for conditioning *([Lifeline's own copy](https://lifelinebatteries.com/wp-content/uploads/2015/12/6-0101F-Lifeline-Technical-Manual-Final-5-06-19.pdf))* · [can I equalize AGMs?](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Can%20I%20Equalize%20AGM%20Batteries%3F%20-%20Lifeline%20Batteries.pdf) — the blog note, looser than the manual *([original](https://lifelinebatteries.com/blog/can-i-equalize-agm-batteries/))* |
 | Beta alternator | [30/45T replacement](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Beta%2030%2045T%20Alternator%20Replacement.pdf) · [belt upgrade V-belt → 6PK](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Beta%20Alternator%20Belt%20Upgrade%20Kit%20-%20V-Belt%20to%20Serpentine%206PK.pdf) |
 
 **Regulator candidates** — the §12.5 comparison

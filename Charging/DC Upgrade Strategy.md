@@ -979,7 +979,8 @@ would settle it**, and both are still outstanding.
 
 Friday's and Saturday's readings are in: string A holds a **0.10 V** spread and looks
 worth saving; string B is at **0.66 V**, over twice the 0.30 V at which Lifeline call
-for conditioning. The remaining test is string A **after** the split — rested, then
+for conditioning *(their threshold is specified for float-charge readings; these are
+at rest, so it indicates rather than proves)*. The remaining test is string A **after** the split — rested, then
 equalized, then capacity-tested.
 
 A healthy string A does **not** change the chemistry verdict, since §2 favours

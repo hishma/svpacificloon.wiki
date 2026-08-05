@@ -37,19 +37,43 @@ accumulates.
 
 ---
 
-## What is already under way
+## Work in progress
 
-**None of this depends on which way the big decision goes, and none of it is new
-money.**
+None of this depends on which way the big decision goes, and none of it is new
+money. **None of it solves the problem either.**
 
-| | | Cost |
-|---|---|---|
-| **Settings corrected** | Done. The charger now runs its longest available charge instead of its shortest | **$0** |
-| **Recover what we can** | Separate the good pair from the failed pair, then give the good pair a reconditioning charge and see how much comes back. Lifeline have been asked to design the routine | **$0** |
-| **Solar** | Already bought. It is also the only charging source aboard that knows how to stop when the batteries are genuinely full | **Already spent** |
+### Charger settings corrected — done, $0
 
-**If the recovery works, it buys us a season** and the decision below can wait. If it
-doesn't, we have lost nothing but our time.
+The charger was running the shortest charge it offers. It now runs the longest —
+**90 minutes to 3 hours**, which is what Lifeline ask for.
+
+**Better, but it still falls short.** It does not touch the real fault: plug in when
+the batteries look fairly full and the charger decides no charge is needed and does
+nothing. **There is no setting for that**, which is why a replacement charger is
+recommended below.
+
+### Separate the failed pair — $0
+
+The failed battery drags its neighbour down every time we charge, so the bad pair
+gets isolated from the good one. That stops the damage, and lets us try a
+reconditioning charge on the good pair to see how much capacity comes back. Lifeline
+have been asked to design the routine.
+
+**The cost is capacity.** Running on half the bank leaves roughly **110 usable
+amp-hours instead of 220** for the rest of the season — workable for how we use the
+boat now, but not a position to stay in.
+
+**If the reconditioning works it buys us a season** and the decision below can wait.
+If it doesn't, we have lost nothing but our time.
+
+### Solar — already bought and paid for
+
+Genuinely useful, and the **only charging source aboard that knows to stop when the
+batteries are actually full** — the thing everything else on the boat gets wrong.
+
+**But it is too small to carry us.** Around **25–40 amp-hours on a good summer day**,
+and effectively nothing through winter overcast. With the fridge running it will
+never finish a charge on its own.
 
 ---
 
@@ -68,7 +92,7 @@ are wanted whichever chemistry we pick:
 
 | | What it does | With AGM | With lithium |
 |---|---|---|---|
-| **Charger / inverter** — $445 | **Fixes the fault that caused this** | **Recommended — see below** | **Mandatory**, ours cannot produce lithium voltages |
+| **Charger / inverter** — $445 | **Fixes the chase of the undercharging** | **Recommended — see below** | **Mandatory**, ours cannot produce lithium voltages |
 | **Battery monitor** — $148 | Tells us plainly whether the bank is reaching full | Optional, Recommended | Needed |
 | **Alternator regulator** — $585 | Makes engine charging stop on the battery's behaviour, not a guess | Optional | Needed |
 | **Battery management** — $213 | Protects the bank and the alternator | — | **Mandatory** |
@@ -92,7 +116,7 @@ batteries.**
 Costed over **ten years**, equipment only. Ordinary batteries are bought **twice** —
 Lifeline warrant them five years and this set did not reach that, so we plan on five.
 
-| | Ten years | Power we can use | Cost per unit of power |
+| | Ten years | Usable Amp Hours | Cost per Ah |
 |---|---|---|---|
 | **AGM, keeping the old charger** ⚠️ | **$3,505** | 220 | $15.93 |
 | **AGM, with the charging fixed** | **$4,684** | 220 | $21.29 |

@@ -37,7 +37,7 @@ that *reveal* whether the bank now reaches full are not.
 | **B1** | **Immediate work** | Split the strings, correct configurations, one relocated wire. **Gets the season finished** | **$0** |
 | **B2** | B1 + the monitor, optionally the regulator | Pulls forward what C2 and C3 buy anyway, and turns the season into evidence | $148.22 – $733.21 |
 | **C1** | Replace with absorbent glass mat (AGM) | 4 × GPL-4CT, no other change | $3,505.36 over ten years |
-| **C2** | AGM + components | Monitor, regulator, charger/inverter in tiers | $3,653.58 – $4,683.57 |
+| **C2** | AGM + components | Monitor, charger/inverter, regulator — in that order, cumulatively | $3,653.58 – $4,683.57 |
 | **C3** | **Lithium — recommended** | 2 × lithium iron phosphate (LFP) Smart 200 Ah + battery management system (BMS) + charger/inverter + monitor + regulator | **$4,201.76** |
 
 *Ten-year figures, hardware only. Spares are a separate ~$600–750 decision.*

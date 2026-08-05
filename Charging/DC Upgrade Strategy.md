@@ -162,14 +162,17 @@ ceiling every cycle, it has to happen whatever is decided, and it lives in §6 P
   400 Ah against AGM's 440 — because the depth-of-discharge limits differ by
   chemistry. Nominal appears in this document only in specifications and engineering
   calculations (end-amps, alternator sizing, recharge times), never as a comparison
-- Options **C2a–C2c are cumulative** — each includes the components of the row above
+- Options **C2a–C2c are cumulative** — each includes the components of the row above.
+  **They are ordered by what matters most first:** the charger fixes the fault that
+  caused this, the monitor is how you would know, and the regulator is the one most
+  defensibly skipped
 
 | | Bank | Usable | vs 220 | Components | Upfront | Deferred | **10-yr** | **Per yr** | **$/usable Ah** |
 |---|---|---|---|---|---|---|---|---|---|
 | **C1** | AGM | 220 | — | none | $1,752.68 | $1,752.68 | $3,505.36 | $350.54 | $15.93 |
 | **C2a** | AGM | 220 | — | monitor | $1,900.90 | $1,752.68 | $3,653.58 | $365.36 | $16.61 |
-| **C2b** | AGM | 220 | — | monitor, regulator | $2,485.89 | $1,752.68 | $4,238.57 | $423.86 | $19.27 |
-| **C2c** | AGM | 220 | — | monitor, regulator, charger/inverter | $2,930.89 | $1,752.68 | $4,683.57 | $468.36 | $21.29 |
+| **C2b** | AGM | 220 | — | monitor, charger/inverter | $2,345.90 | $1,752.68 | $4,098.58 | $409.86 | $18.63 |
+| **C2c** | AGM | 220 | — | monitor, charger/inverter, regulator | $2,930.89 | $1,752.68 | $4,683.57 | $468.36 | $21.29 |
 | **C3** | 2 × LFP | 320 | **+45%** | monitor, regulator, charger/inverter, **+ BMS** | $4,201.76 | — | **$4,201.76** | $420.18 | **$13.13** |
 
 ***C2c and C3 carry the same three components.** The only differences between them
@@ -208,11 +211,13 @@ of which **two** is the maximum the compartment takes.*
 |---|---|---|---|
 | **C1** — bare AGM | $3,505.36 | **$696.40 more** | +45% |
 | **C2a** — + monitor | $3,653.58 | $548.18 more | +45% |
-| **C2b** — + regulator | $4,238.57 | **$36.81 less** | +45% |
-| **C2c** — + charger/inverter | $4,683.57 | **$481.81 less** | +45% |
+| **C2b** — + charger/inverter | $4,098.58 | **$103.18 more** | +45% |
+| **C2c** — + regulator | $4,683.57 | **$481.81 less** | +45% |
 
-**C3 and C2b cost the same money** — $37 apart over a decade — and C3 carries 100
-more usable amp-hours for it. Against C2c it is $481.81 cheaper *and* larger.
+**C2b is the realistic AGM purchase** — new batteries, the charger that fixes the
+fault, and the monitor that shows whether it worked. **It lands $103.18 below C3 over
+a decade, for 100 fewer usable amp-hours.** Against C2c, C3 is $481.81 cheaper *and*
+larger.
 
 > ### ⚠️ C1's price advantage is the least secure number in this table
 >
@@ -249,9 +254,9 @@ C2c ends up costing more than C3 for less.
 **C3 has the lowest unit cost on the board at $13.13 per usable amp-hour**, against
 $15.93 for the cheapest AGM and $21.29 for the most equipped.
 
-**AGM's advantage is deferral** — $1,752.68 pushed to year five. Against C2b the
-break-even is **0.43%**, against C2c **6.6%**; against C1 and C2a there is none,
-because they are cheaper outright.
+**AGM's advantage is deferral** — $1,752.68 pushed to year five. **Against C2c the
+break-even is 6.6%.** Against C1, C2a and C2b there is none, because all three are
+cheaper outright.
 
 **What C3 includes, and why.** Only two of its four components are forced by the
 chemistry — the other two are a deliberate choice to build the system properly:
@@ -284,8 +289,8 @@ is worst precisely where this boat lives.
 > differentiator, but the charge limit is real.
 
 **Verdict: C3.** Not the cheapest line — C1 is — but the cheapest *per usable
-amp-hour*, level with C2b on money while carrying 45% more capacity, and cheaper
-than C2c outright. The $696.40 it costs over C1 buys a monitor, a correct alternator
+amp-hour*, $103.18 above C2b while carrying 45% more capacity, and cheaper than C2c
+outright. The $696.40 it costs over C1 buys a monitor, a correct alternator
 regulator, a charger that does not skip absorption, and a bank that is not at its
 capacity ceiling on the day it is fitted.
 
@@ -1022,8 +1027,7 @@ that is worth depends entirely on what the options are compared *with*:
 
 | Comparison | Break-even real return |
 |---|---|
-| **C1 or C2a** vs C3 | none — they are cheaper outright, so no return justifies C3 on money alone |
-| **C2b** vs C3 | **0.43%** — near enough to a coin flip |
+| **C1, C2a or C2b** vs C3 | none — all three are cheaper outright, so no return justifies C3 on money alone |
 | **C2c** vs C3 | **6.6%** — an ordinary market return |
 
 Below the relevant figure lithium wins outright; above it, deferral is defensible on

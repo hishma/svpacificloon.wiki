@@ -119,13 +119,19 @@ Lifeline warrant them five years and this set did not reach that, so we plan on 
 | | Ten years | Usable Amp Hours | Cost per Ah |
 |---|---|---|---|
 | **AGM, keeping the old charger** ⚠️ | **$3,505** | 220 | $15.93 |
+| **AGM + charger + monitor** | **$4,099** | 220 | $18.63 |
 | **AGM, plus the same charging equipment as lithium** | **$4,684** | 220 | $21.29 |
 | **Lithium** ⭐ | **$4,202** | **320** *(+45%)* | **$13.13** |
 
-**Compare the middle row with the bottom one.** Identical charging equipment, and
-**lithium is $482 cheaper with 45% more usable power.**
+**The second row is the realistic AGM purchase** — new batteries, the charger that
+fixes the fault, and the monitor that shows whether it worked. It comes in **$103
+below lithium and 100 usable amp-hours short of it.** A hundred dollars over ten
+years, for a third less power.
 
-**Only the top row beats lithium on price**, by $696 — and it is the row that keeps
+**The third row is the strict like-for-like** — identical charging equipment, only
+the batteries differ. There **lithium is $482 cheaper with 45% more usable power.**
+
+**Only the top row is meaningfully cheaper**, by $696 — and it is the row that keeps
 the old charger, so it is the one option where we should expect the new batteries to
 be undercharged as well.
 

@@ -57,10 +57,23 @@ wanted whichever chemistry we pick:
 
 | | What it does | With AGM | With lithium |
 |---|---|---|---|
+| **Charger / inverter** — $445 | **Fixes the fault that caused this** | **Recommended — see below** | **Mandatory**, ours cannot produce lithium voltages |
 | **Battery monitor** — $148 | Tells us plainly whether the bank is reaching full | Optional, Recommended | Needed |
 | **Alternator regulator** — $585 | Makes engine charging stop on the battery's behaviour, not a guess | Optional | Needed |
-| **Charger / inverter** — $445 | Removes the skip-charging fault entirely | Optional | **Mandatory** — ours cannot produce lithium voltages |
 | **Battery management** — $213 | Protects the bank and the alternator | — | **Mandatory** |
+
+> ### ⚠️ Replace the charger whichever way we go
+>
+> **The existing charger's worst habit cannot be adjusted away.** Plug in when the
+> batteries look fairly full — which is exactly how they are after motoring in — and
+> it decides no charge is needed and does nothing. That is built into the unit.
+>
+> **So if we buy new batteries and keep it, we should expect to undercharge those
+> too.** The only defence is remembering to run the fridge down before connecting,
+> every single time, with no warning when we forget. That is not a plan, it is a
+> habit we would be relying on for years.
+>
+> **$445 removes it** — and it is the same $445 whichever chemistry we choose.
 
 **So the honest comparison is like-for-like: same charging equipment, different
 batteries.**
@@ -70,18 +83,16 @@ Lifeline warrant them five years and this set did not reach that, so we plan on 
 
 | | Ten years | Power we can use | Cost per unit of power |
 |---|---|---|---|
-| **AGM, and change nothing else** | **$3,505** | 220 | $15.93 |
+| **AGM, keeping the old charger** ⚠️ | **$3,505** | 220 | $15.93 |
 | **AGM, with the charging fixed** | **$4,684** | 220 | $21.29 |
 | **Lithium** ⭐ | **$4,202** | **320** *(+45%)* | **$13.13** |
 
 **Compare the middle row with the bottom one.** Identical charging equipment, and
 **lithium is $482 cheaper with 45% more usable power.**
 
-**Only the top row beats lithium on price**, by $696 — and that row keeps the
-existing charger. Its worst habit cannot be adjusted away: plug in when the batteries
-look fairly full and it simply does not charge. **New batteries behind it would start
-down the same road**, protected only by remembering to run the fridge down before
-connecting, every time, with no warning when we forget.
+**Only the top row beats lithium on price**, by $696 — and it is the row that keeps
+the old charger, so it is the one option where we should expect the new batteries to
+be undercharged as well.
 
 Lithium also gets more from less: **ordinary batteries can only safely give up about
 half of what you buy, lithium about 80%.** That matters because the battery

@@ -100,6 +100,7 @@ questions in the other documents.
 | **Maintainability is prime** | **Replace the two unsupported instruments.** A Xantrex with no model number and an Ample Power monitor from a defunct vendor are liabilities |
 | **Space is at a premium** | **Sets the capacity ceiling — see below.** Also: the Smart BMS build fits; the Lynx NG build needs a busbar system and distributors |
 | **Power needs will grow** | The 145 W array will want expanding. The 75/10 controllers cap that (§5.9), but controllers are cheap and replaceable, so it is not a real constraint |
+| **⭐ How much capacity** | **As much as fits the compartment at a reasonable price.** Demand is expected to grow, so the binding constraint is space, not a calculated daily figure — which is why the height profile gates the order and consumption does not |
 | **Less motoring** | **The strongest single argument for lithium** — see §3 |
 | **Last boat, ~10 year horizon** | Do it once, properly. **Do not spend on AGM** — now costed rather than asserted, see §2 |
 | **Competent, but don't want to be overwhelmed** | Fewer boxes, fewer protocols, more hardware interlocks |
@@ -760,7 +761,7 @@ correctly and *engine* charges terminating correctly.
 | | Task | Why now |
 |---|---|---|
 | ✅ | **Diagnostic readings** — 30 July, 31 July and 1 August ([Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions)) | Done. `Batt AmpHrs` confirmed at 180 min; tail current 1.5 A |
-| ⬜ | **Consumption log** | **Still the top blocking item** for sizing anything |
+| ⬜ | **Consumption log** | Validates the sizing and informs habits. **Not a gate** — the rule is as much capacity as fits |
 | ⬜ | **Split the bank** — isolate string B ([Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) Step 2) | Stops the damage to position 4 |
 | ⬜ | **Install the solar** — everything is bought | Chemistry-agnostic, and the only tail-current-capable source |
 
@@ -789,10 +790,9 @@ correctly and *engine* charges terminating correctly.
 
 > ### The battery monitor is worth pulling into Phase 0
 >
-> **Daily consumption is the top blocking item for the whole battery decision — and
-> the instrument measuring it cannot be trusted.** The Xantrex has no model number,
-> a generic manual, an ambiguous 90 Ah reading, and may never satisfy its own sync
-> criteria.
+> **The instrument that would tell us whether the bank now reaches full cannot be
+> trusted.** The Xantrex has no model number, a generic manual, an ambiguous 90 Ah
+> reading, and may never satisfy its own sync criteria.
 >
 > A **BMV-712** (see §5.8) is inexpensive, **carries to lithium with no rework**, and
 > buys four things at once:
@@ -947,7 +947,7 @@ inconvenient, not disabling.
 - ⬜ **Is string A worth keeping?** Not yet answerable — it needs the split, then a
   rest, then equalization. Its spread is a healthy 0.10 V so far
   ([Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) Session 3)
-- ⬜ Consumption log — **the top blocking item for sizing anything**
+- ⬜ Consumption log — validation and habits, **not a gate on the order**
 
 **Phase 1:**
 - ⬜ **Compartment height profile** at 8, 10, 12 and 14 in of depth. Still
@@ -976,8 +976,9 @@ The 220 and 320 Ah figures drive cost per amp-hour more than any price in the ta
 AGM at 50% DoD is convention rather than a limit; LFP at 80% is a Victron rating
 point (2,500 cycles). Push AGM to 60% or LFP down to 70% and the unit-cost gap
 narrows appreciably — though the direction survives across the whole plausible range.
-**Daily consumption and the compartment height profile are the two measurements that
-would settle it**, and both are still outstanding.
+**The compartment height profile is the measurement that would settle it**, and it is
+still outstanding. Consumption bears on how comfortable the result is, not on which
+chemistry wins.
 
 ### 3. What the split reveals about string A
 

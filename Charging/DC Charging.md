@@ -174,8 +174,10 @@ answer it is all four.
 
 **Still unknown, and the analysis cannot close without it:**
 
-- **Compartment height profile** — the last untouched battery-order blocker
-- **Daily consumption** — the top blocking input for sizing anything
+- **Compartment height profile** — **the one remaining gate on the battery order.**
+  The sizing rule is as much capacity as fits at a reasonable price, so this
+  measurement decides what to buy
+- **Daily consumption** — validates the choice and informs habits; no longer a gate
 - **Is string A worth keeping?** Needs the split, a rest, then equalization
 - **Source of the 0.3 A residual draw** — 7.2 Ah/day, untraced
 - **Sensata on Rev 1.8** ([Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry))
@@ -1109,7 +1111,7 @@ conservatism buys more time than almost anything else.
 **What remains live:**
 
 - **Measurement.** Duty cycle and running current are diagnostic, and **daily
-  consumption is the top blocking input for battery sizing.** Clamp the fridge
+  consumption validates the sizing rather than setting it.** Clamp the fridge
   circuit — an hour's work. ⚠️ *Running more than roughly **50% of the time**
   indicates a fault rather than normal operation*
 - **Running it as thermal mass** while sailing — a habit, not a modification
@@ -1243,8 +1245,8 @@ ten-year horizon in
       diagnosis (§5.1)
 - [ ] **String-division clamp reading** — is string B accepting anything at all?
 - [ ] **Taper shape** — one point is not a trend
-- [ ] **Typical daily consumption in Ah** — top blocking item for the battery
-      decision
+- [ ] **Typical daily consumption in Ah** — validation, not a gate. The sizing rule
+      is as much capacity as fits at a reasonable price
 - [ ] **Compartment height profile** at 8, 10, 12, 14 in of depth — the last
       untouched battery-order blocker
 - [ ] **Move the MC-TS-B lead from #14 to #15** (§6.2)
@@ -1253,7 +1255,8 @@ ten-year horizon in
       than string A.** Check at Step 2, while the terminals are exposed
 - [ ] **Positive battery sense termination (§5.5)** — house bank post or alternator
       output? If the latter, the bank charges low by the drop between them, silently
-- [ ] **Trace the residual draw — now −0.5 A, up from −0.3 A**
+- [ ] **Trace the residual draw** — 0.3 A settled, 7.2 Ah/day. Re-baseline on a quiet
+      boat first; the −0.5 A on 4 August was taken before things had settled
 - [ ] **Xantrex Ah convention** — consumed or remaining? Resolve with a load test
 - [ ] **Xantrex programmed parameters** — capacity, charged voltage, charged current
       threshold, minimum charged time

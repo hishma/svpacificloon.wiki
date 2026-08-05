@@ -56,9 +56,11 @@ capacity — so AGM is dearer *and* smaller, before any argument about chemistry
 the current bank failed inside that. **Five years is the planning assumption for any
 replacement AGM bank** — longer would be welcome and cannot be counted on.
 
-**Three things still gate the battery order:** daily consumption, the compartment
-height profile, and — now answered — the inverter firmware revision, which came
-back negative.
+**⭐ The sizing rule is settled: as much capacity as fits the compartment at a
+reasonable price.** Power needs are expected to keep growing, so the binding
+constraint is physical space, not a calculated daily figure. **That leaves one real
+gate on the battery order — the compartment height profile.** Daily consumption is
+still worth measuring, but it validates the choice rather than deciding it.
 
 ---
 
@@ -223,13 +225,15 @@ the unmeasured height profile turns out more generous than assumed.
 
 **Gating the battery order — one of three now answered:**
 
-1. **Daily amp-hour consumption.** ⏳ *Being measured this weekend* — departure,
-   24 h and 48 h readings off the Xantrex, plus fridge duty cycle.
-2. **Clear height at 12 in of depth.** ⚠️ **Untouched, and now the only original
-   blocker with no plan against it.** The floor follows the hull curve, so the
-   nominal 10 in figure is not the binding measurement. A height profile at 8, 10,
-   12 and 14 in of depth converts the compartment from one ambiguous number into a
-   shape any candidate can be checked against.
+1. **Clear height at 12 in of depth.** ⚠️ **The one real gate, and still
+   untouched.** The floor follows the hull curve, so the nominal 10 in figure is not
+   the binding measurement. A height profile at 8, 10, 12 and 14 in of depth converts
+   the compartment from one ambiguous number into a shape any candidate can be
+   checked against. **Since the sizing rule is "as much as fits", this measurement
+   is the decision.**
+2. ~~Daily amp-hour consumption~~ — **no longer a gate.** Worth measuring to validate
+   the choice and inform habits, but it does not change what to buy: the answer is
+   the most capacity the space will take at a sensible price.
 3. ~~MS2012 inverter software revision~~ — **ANSWERED: Rev 1.8**, below Level 1.
    `Custom` is unavailable, so **the MS2012 cannot be set to LFP voltages and does
    not carry over.** Every lithium option now also needs a replacement charger, or
@@ -291,7 +295,7 @@ which now runs from Thursday's completed session through to equalization.
 | **Before Friday** | Email Sensata and Lifeline · search the Mahle spec · order the bus bar | — |
 | **Friday evening** | 24 h rest readings · Lifeline's sulfation test · Duo Charge LED · raise Charge Rate and LBCO · restart the charge | Is the bank sulfated? What program is the Duo Charge on? |
 | **Friday +3 h** | **Tail current during absorption** | **Is the bank recoverable or finished?** |
-| **Sat–Sun** | Consumption log · fridge duty cycle | Daily Ah — blocker #1 |
+| **Sat–Sun** | Consumption log · fridge duty cycle | Daily Ah — validation, not a gate |
 | **After the weekend** | Split the strings → rest → self-discharge test → equalize | Sulfation or internal short? |
 
 **The two questions that matter most both get answered in the next four days:**

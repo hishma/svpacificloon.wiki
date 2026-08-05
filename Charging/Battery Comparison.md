@@ -31,8 +31,10 @@ mitigated, and the only one that clears the compartment on every axis with margi
 - **Battle Born BBGC3H — does not fit**, at 13.15 in deep against an 11 in
   compartment in any orientation, and one pack holds 216 usable Ah
 
-**Still open before ordering:** daily consumption, and the compartment height
-profile.
+**Sizing rule: as much capacity as fits the compartment at a reasonable price**,
+because demand is expected to grow. **So the compartment height profile is the one
+measurement still gating an order** — daily consumption validates the choice rather
+than setting it.
 
 
 ## Goals

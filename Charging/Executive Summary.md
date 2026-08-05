@@ -111,13 +111,18 @@ anywhere remote.
 
 ---
 
-## Still to be measured
+## How big a bank, and what is still to be measured
 
-- **How much power we actually use in a day** — being logged over the September week.
-- **The exact clear height of the battery compartment** — the floor follows the curve
-  of the hull, so one number will not do.
+**We buy as much capacity as fits the compartment at a sensible price.** Our power
+needs have only ever grown, and they will keep growing — so the limit is the space
+available, not a calculation of what we use today.
 
-Either could change the **size** of what we buy. Neither changes the recommendation.
+That makes **one measurement the real gate: the clear height of the battery
+compartment.** The floor follows the curve of the hull, so a single number will not
+do — it needs measuring at several depths before anything is ordered.
+
+**How much we actually use in a day** is still being logged over the September week.
+It is worth knowing, and it will shape habits, but it does not change what to buy.
 
 ---
 

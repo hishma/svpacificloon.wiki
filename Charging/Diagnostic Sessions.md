@@ -264,7 +264,7 @@ Magnum is replaced.
 
 ### ⚠️ Not measured
 
-Xantrex amp-hours at departure and arrival *(blocker #1, and this was a good chance)*
+Xantrex amp-hours at departure and arrival *(the consumption figure, and this was a good chance)*
 · taper figures through absorption · clamp cross-check against the Xantrex · **string
 A vs string B current division, which becomes unobtainable once the strings are
 split** · millivolt drop test · time from shutdown to the 12.75 V reading.
@@ -331,18 +331,19 @@ set is the clean test.
 Connecting shore power in this state would float and accomplish nothing. **The trap
 does not need a long motor.**
 
-### ⚠️ The residual draw has risen
+### The residual draw
 
-**−0.5 A with everything off**, against −0.3 A on 30 July — **and the Nanopulser was
-removed in between**, which should have moved it the other way. 12 Ah/day now. The
-fridge was off the whole sail, so nothing obvious accounts for it.
+**−0.5 A with everything off**, against −0.3 A on 30 July. ⚠️ **Do not read this as an
+increase** — the boat had not been left to settle after the sail, so the figure is
+not comparable to a quiet-boat reading. **What it does confirm is that a residual
+draw exists and is still untraced.**
 
 ### ⚠️ Not measured — and one that would have been cheap
 
 Xantrex amp-hours, again. **And voltage at the posts immediately before starting the
 engine.** Session 4 has that figure with the fridge *on* (12.4 V after 4 h); this sail
 was 6 h with the fridge *off*. **The pair would have isolated the fridge's
-contribution** — blocker #1 approached from the side, at no cost.
+contribution** — the consumption question approached from the side, at no cost.
 
 > **Standing request for every sail:** amp-hours at departure · posts voltage
 > immediately before starting the engine · amp-hours at the dock. With the fridge on,
@@ -367,7 +368,8 @@ alongside the millivolt drop test that shares the same charging session.
       display. *Not urgent in summer; matters from autumn*
 - [ ] ⬜ **Re-read positions 1 and 2** — Session 5's figures do not sum to the string
       total, and string A is the pair intended for conditioning
-- [ ] **Trace the residual draw — now −0.5 A, up from −0.3 A** — pull fuses one at a
+- [ ] **Trace the residual draw** — 0.3 A on a settled boat, and untraced. Take the
+      baseline again after several hours undisturbed, then pull fuses one at a
       time, watch the
       Xantrex. The ProSafe One, both monitors and the inverter control board are all
       fed upstream of the house switch

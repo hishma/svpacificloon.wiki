@@ -21,7 +21,7 @@ There are two **legacy** Simrad sub-systems, and — importantly — **they are 
 
 > **Confirmed (was the priority open question): the autopilot's SimNet IS bridged to the modern N2K backbone.** A SimNet cable ties the autopilot SimNet segment to the N2K bus. Proof: the AT15 depth test succeeded — modern N2K depth reached the IS15 through the AT15, which is only possible if that data is on the SimNet. **This bridge is now load-bearing** (it carries depth/wind to the IS15) — do not remove it.
 
-> **History note:** an earlier revision briefly (and wrongly) called the converter an *AT10* — a manual downloaded in error; there was never an AT10 aboard. And an interim **iKonvert** was used to feed IS15 depth before the AT15 path was proven; the iKonvert has since been **removed** as redundant.
+> **The converter is an AT15. There is no AT10 aboard and never was** — the model numbers are easily confused. An interim **iKonvert** fed IS15 depth before the AT15 path was proven; it has since been **removed** as redundant, which is why it still appears in a few comparisons.
 
 There is also a **standalone Furuno M821 radar** — its own display, scanner, and power, not connected to any other system.
 

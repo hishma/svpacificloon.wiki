@@ -89,7 +89,9 @@ This matters more than the file layout, and is easy to get backwards:
 
 - **Battery capacity is compared as *usable* amp-hours, never nominal** — 220 for the AGM bank, 320 for the planned lithium one, a 45% increase. Nominal points the other way (440 vs 400) because depth-of-discharge limits differ by chemistry, so a bare "more capacity" claim is ambiguous and "double" is wrong on both readings. Nominal figures are for specifications and engineering calculations only.
 - ***TBC*** marks a claim not yet confirmed at the boat. Don't quietly promote a TBC to fact; that requires a physical check.
-- The docs record their own corrections rather than erasing them — e.g. a converter was once wrongly identified as an AT10 (it is an AT15), and an interim iKonvert was later removed. Preserve those history notes; they stop the same wrong turn being taken twice.
+- **Pages state what is true now. They do not narrate their own corrections.** No "corrected on <date>", no "an earlier revision said X, that was wrong", no revision notes in the body. Git holds that history and is the right place for it — put the reasoning in the commit message instead.
+  - **This is not the same as deleting facts about the boat.** Hardware history stays wherever it explains something a reader would otherwise trip over: the removed iKonvert earns a line in the `NMEA 0183 Sentences` table because it explains why `MDA` is listed but unavailable, and the AT15/AT10 confusion is worth naming once because the model numbers invite it. The test is whether the note is about the *boat* or about the *document*.
+  - Superseded decision documents belong in `Upgrade Plan/Archive/`, which exists for exactly that. Inline correction notes in live pages do not.
 - `Autopilot.md` §5 holds **do-no-harm rules** — guardrails any electronics change is meant to be checked against (never disturb Robnet2; the AT15 and the SimNet↔N2K bridge are load-bearing; sea-trial after bus changes). Treat them as constraints on advice, not as background reading.
 
 ## Assets

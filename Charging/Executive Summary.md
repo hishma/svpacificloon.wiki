@@ -104,16 +104,16 @@ are wanted whichever chemistry we pick:
 > it decides no charge is needed and does nothing. That is built into the unit.
 >
 > **So if we buy new batteries and keep it, we should expect to undercharge those
-> too.** The only defence is remembering to run the fridge down before connecting,
-> every single time, with no warning when we forget. That is not a plan, it is a
-> habit we would be relying on for years.
+> too.** There is no way to configure around it and no practical way to work around
+> it — and because the panel reports "Full Charge" throughout, we would not see it
+> happening.
 >
 > **$445 removes it** — and it is the same $445 whichever chemistry we choose.
 
 **So the honest comparison is like-for-like: same charging equipment, different
 batteries.**
 
-Costed over **ten years**, equipment only. Ordinary batteries are bought **twice** —
+Costed over **ten years**, equipment only. AGM batteries are bought **twice** —
 Lifeline warrant them five years and this set did not reach that, so we plan on five.
 
 | | Ten years | Usable Amp Hours | Cost per Ah |

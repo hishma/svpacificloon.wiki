@@ -1059,27 +1059,29 @@ kept here because it follows directly from the measurements above.*
 >
 > **Monthly, or after any heavy weekend:**
 >
-> 1. **Do not connect on arrival.** Let the boat sit overnight or longer
+> 1. **Do not connect on arrival.** Let the boat sit — overnight at least, longer if
+>    you can. Surface charge decays with time, and time is the only cost-free way
+>    down
 > 2. **Measure at the posts with a DMM.** Do not trust the ME-RC
-> 3. **If above ~12.60 V, run load** down to **12.50–12.55 V**
-> 4. **Connect, confirm `Bulk Charging`.** `Float Charging` means the visit
->    accomplishes nothing
-> 5. **Leave it for the full three hours**
+> 3. **If it is below ~12.60 V, connect and confirm `Bulk Charging`.**
+>    `Float Charging` means the visit accomplishes nothing
+> 4. **Leave it for the full three hours**
+> 5. **If it is still above ~12.60 V, waiting longer is the only good answer** —
+>    otherwise accept that this visit is maintenance, not charging
 >
-> ### A better version of step 3 — use the load while sailing
+> ### ⚠️ Do not run loads down to satisfy the charger
 >
-> **The fridge is the right load** — it converts the draw into **thermal mass**,
-> which is useful anyway. Colder box, frozen bottles, compressor runs less
-> afterwards.
+> **Deliberately discharging the bank to force a bulk cycle is not a practice worth
+> adopting.** Using the fridge for it puts avoidable hours on the compressor, and
+> discharging a bank to make a charger behave is the wrong way round — Lifeline want
+> no more than 50% depth of discharge and this bank is already sulfated.
 >
-> ⚠️ **Only works combined with waiting** — the last 30 minutes of motoring puts
-> surface charge back on top regardless.
+> *It was used twice as a deliberate one-off, on 31 July and 2 August, to force a
+> measurable bulk cycle for diagnosis. That is a test, not a routine.*
 >
-> ⚠️ **Do not discharge deeply to satisfy a charger.** Lifeline want no more than
-> 50% DoD and this bank is already sulfated. **Aim to arrive around 12.4–12.5 V
-> rested, not 12.1.**
->
-> **This is firmware, not a setting. It goes away only when the MS2012 does.**
+> **This is firmware, not a setting. There is no good workaround, and it goes away
+> only when the MS2012 does** — which is the strongest single argument for replacing
+> it (§6.1).
 
 ### Eliminate the parasitic drains
 

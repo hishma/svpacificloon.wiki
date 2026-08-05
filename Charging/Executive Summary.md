@@ -92,7 +92,7 @@ are wanted whichever chemistry we pick:
 
 | | What it does | With AGM | With lithium |
 |---|---|---|---|
-| **Charger / inverter** — $445 | **Fixes the chase of the undercharging** | **Recommended — see below** | **Mandatory**, ours cannot produce lithium voltages |
+| **Charger / inverter** — $445 | **Fixes the cause of the undercharging** | **Recommended — see below** | **Mandatory**, ours cannot produce lithium voltages |
 | **Battery monitor** — $148 | Tells us plainly whether the bank is reaching full | Optional, Recommended | Needed |
 | **Alternator regulator** — $585 | Makes engine charging stop on the battery's behaviour, not a guess | Optional | Needed |
 | **Battery management** — $213 | Protects the bank and the alternator | — | **Mandatory** |
@@ -119,7 +119,7 @@ Lifeline warrant them five years and this set did not reach that, so we plan on 
 | | Ten years | Usable Amp Hours | Cost per Ah |
 |---|---|---|---|
 | **AGM, keeping the old charger** ⚠️ | **$3,505** | 220 | $15.93 |
-| **AGM, with the charging fixed** | **$4,684** | 220 | $21.29 |
+| **AGM, plus the same charging equipment as lithium** | **$4,684** | 220 | $21.29 |
 | **Lithium** ⭐ | **$4,202** | **320** *(+45%)* | **$13.13** |
 
 **Compare the middle row with the bottom one.** Identical charging equipment, and

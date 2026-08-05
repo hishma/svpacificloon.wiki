@@ -214,6 +214,28 @@ of which **two** is the maximum the compartment takes.*
 **C3 and C2b cost the same money** — $37 apart over a decade — and C3 carries 100
 more usable amp-hours for it. Against C2c it is $481.81 cheaper *and* larger.
 
+> ### ⚠️ C1's price advantage is the least secure number in this table
+>
+> **C1 is the only row that buys no charger**, so a new bank goes in behind the
+> MS2012 unchanged. Two of its faults survive that:
+>
+> - **The 12.8 V stage-entry skip.** Firmware, not adjustable. Connect shore power
+>   while the bank reads fairly full and it floats without charging — the behaviour
+>   observed live on 1 August at 8.8 A under a `Full Charge` display
+> - **Termination on a timer**, so nothing confirms a charge ever completed
+>
+> *Absorption duration is no longer among them: `Batt AmpHrs` at 1000 gives
+> 180 minutes, which covers Lifeline's 3-hour requirement up to 50% depth of
+> discharge. That fix was free and is already made.*
+>
+> **A workaround exists and is proven** — run the bank below 12.8 V before connecting
+> — but it is manual, required every time, and fails silently when forgotten.
+>
+> **So C1 buys new batteries into the charging regime that produced the current
+> outcome**, improved only by the free absorption-time correction. Every AGM row is
+> costed at five years and two purchases; **C1 is the row where that assumption is
+> hardest to defend**, and its whole case is the $696.
+
 **C1 is genuinely the cheapest thing on the board**, and that should be said plainly
 rather than argued away. What it buys is the configuration that just failed: no
 monitor, so no way to see whether the bank reaches full; no regulator, so the

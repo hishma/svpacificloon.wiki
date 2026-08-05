@@ -12,7 +12,7 @@ instruments, water pump, and the fridge on longer trips — have lost most of th
 useful capacity. **One of the four has failed outright**, and it is dragging its
 neighbour down every time we charge.
 
-They went in during May 2022, so they are four years old. Lifeline warrant them for
+They were installed in May of 2022, so they are four years old. Lifeline warrant them for
 five. *(Not claimable — we bought the boat second-hand with no paperwork.)*
 
 **Why:** a battery is only fully charged if it is held at a high voltage for several
@@ -33,7 +33,7 @@ accumulates.
 
 ---
 
-## What is already under way — no decision needed
+## What is already under way
 
 **None of this depends on which way the big decision goes, and none of it is new
 money.**
@@ -45,7 +45,7 @@ money.**
 | **Solar** | Already bought. It is also the only charging source aboard that knows how to stop when the batteries are genuinely full | **Already spent** |
 
 **If the recovery works, it buys us a season** and the decision below can wait. If it
-doesn't, we have lost nothing but a few evenings.
+doesn't, we have lost nothing but our time.
 
 ---
 
@@ -57,7 +57,7 @@ wanted whichever chemistry we pick:
 
 | | What it does | With AGM | With lithium |
 |---|---|---|---|
-| **Battery monitor** — $148 | Tells us plainly whether the bank is reaching full | Optional, strongly wanted | Needed |
+| **Battery monitor** — $148 | Tells us plainly whether the bank is reaching full | Optional, Recommended | Needed |
 | **Alternator regulator** — $585 | Makes engine charging stop on the battery's behaviour, not a guess | Optional | Needed |
 | **Charger / inverter** — $445 | Removes the skip-charging fault entirely | Optional | **Mandatory** — ours cannot produce lithium voltages |
 | **Battery management** — $213 | Protects the bank and the alternator | — | **Mandatory** |
@@ -77,8 +77,11 @@ Lifeline warrant them five years and this set did not reach that, so we plan on 
 **Compare the middle row with the bottom one.** Identical charging equipment, and
 **lithium is $482 cheaper with 45% more usable power.**
 
-**Only the top row beats lithium on price**, by $696 — and it is the configuration
-that just failed on us, bought again with nothing fixed.
+**Only the top row beats lithium on price**, by $696 — and that row keeps the
+existing charger. Its worst habit cannot be adjusted away: plug in when the batteries
+look fairly full and it simply does not charge. **New batteries behind it would start
+down the same road**, protected only by remembering to run the fridge down before
+connecting, every time, with no warning when we forget.
 
 Lithium also gets more from less: **ordinary batteries can only safely give up about
 half of what you buy, lithium about 80%.** That matters because the battery
@@ -111,17 +114,13 @@ anywhere remote.
 
 ---
 
-## How big a bank, and what is still to be measured
+## Capacity
 
-**We buy as much capacity as fits the compartment at a sensible price.** Our power
+**We buy as much capacity as fits the existing physical space at a sensible price.** Our power
 needs have only ever grown, and they will keep growing — so the limit is the space
 available, not a calculation of what we use today.
 
-That makes **one measurement the real gate: the clear height of the battery
-compartment.** The floor follows the curve of the hull, so a single number will not
-do — it needs measuring at several depths before anything is ordered.
-
-**How much we actually use in a day** is still being logged over the September week.
+**How much we actually use in a day** is still being logged and calculated.
 It is worth knowing, and it will shape habits, but it does not change what to buy.
 
 ---

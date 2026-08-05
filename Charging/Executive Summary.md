@@ -3,6 +3,10 @@
 *Where the house batteries stand, what is already being done, and the one decision
 that needs making.*
 
+**The short version: the batteries are worn out, but replacing them is not by itself
+the fix.** What wore them out is the charging, and that stays on the boat unless we
+change it.
+
 ---
 
 ## Where we are
@@ -51,9 +55,16 @@ doesn't, we have lost nothing but our time.
 
 ## The decision — new batteries, and what goes with them
 
-The important thing here is that **it is not simply a choice of battery.** Three
-pieces of charging equipment are what actually fix the undercharging, and they are
-wanted whichever chemistry we pick:
+> ## ⚠️ New batteries on their own do not fix this
+>
+> **The batteries are the symptom. The charging is the cause, and it stays on the
+> boat after we buy replacements.** Fit a new bank behind the same charger and we
+> have bought time, not a solution.
+>
+> That is why every option below is a battery *and* what goes with it.
+
+Three pieces of charging equipment are what actually fix the undercharging, and they
+are wanted whichever chemistry we pick:
 
 | | What it does | With AGM | With lithium |
 |---|---|---|---|

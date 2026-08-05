@@ -1,46 +1,52 @@
-**Non-technical summary.** 4 August 2026.
+**Non-technical summary.** 5 August 2026.
 
-*The house batteries are worn out after four years. The set before them lasted
-fifteen. Here is what happened, why, and what it takes to put right.*
+*The house batteries are worn out after four years, inside their five-year warranty.
+Here is what happened, why, and what it takes to put right.*
 
 ---
 
 ## What has happened
 
 The four batteries that run everything aboard when we are not plugged in — lights,
-instruments, water pump, and since 2022 the fridge — have lost most of their useful
-capacity. **One of the four has failed outright**, and it is damaging its neighbour a
-little more every time we charge.
+instruments, water pump, and the fridge on longer trips — have lost most of their
+useful capacity. **One of the four has failed outright**, and it is damaging its
+neighbour a little more every time we charge.
 
-They went in during May 2022. The set they replaced ran from 2007 to 2022 — roughly
-**fifteen years**, which is a good innings for batteries of that type.
+They went in during May 2022, so they are four years old. **Lifeline warrant them for
+five.**
 
 ---
 
 ## Why it happened
 
-**In 2022 the fridge was converted to run off the batteries** instead of off a belt
-on the engine. That roughly tripled what we draw overnight.
+**A battery is only fully charged if it is held at a high voltage for several hours,
+and something checks whether it has actually finished.** Our charging system does
+neither reliably.
 
-**The charging was never adjusted to match.** It carried on topping up to a schedule
-set for the lighter, pre-fridge load — putting back a little less than we had taken
-out, every single time. That shortfall does not show on any gauge. It builds up
-inside the batteries as a hardened deposit that permanently removes capacity, and
-four years of small shortfalls is what we are now looking at.
+| What it does | What it should do |
+|---|---|
+| Runs a **timer** and stops | Watch the current and stop when the battery stops accepting |
+| If the batteries already look fairly full when we plug in, **does nothing at all** | Complete a charge cycle anyway |
 
-> **Worth saying plainly: nothing was neglected.** The original 2009 installation was
-> a good one and it delivered fifteen years of service.
+Short of a full charge, every cycle leaves a little hardened deposit on the plates
+that permanently removes capacity. It accumulates. Four years of it is what we are
+looking at.
+
+> **This is not something that went wrong recently.** The charger and the alternator
+> regulator have been aboard since **2009** and neither has ever been altered. If
+> they undercharge — and we have now measured them doing exactly that — **they have
+> been doing it the whole time.**
 >
-> The gap is that changing what you draw means re-setting how you charge, and the
-> charger gives no sign when it is falling short. **Ours has been showing a healthy
-> status the entire time** — we watched it display "Full Charge" while the bank sat
-> half empty.
+> How many sets of batteries that has cost is impossible to say. The boat's records
+> before we bought it in 2024 are incomplete.
 
-**One caveat, kept deliberately.** This is the best explanation and the evidence is
-good, but it is not proof. It remains possible that one battery was simply a bad
-unit — four years against a five-year warranty is within the range a single dud
-explains. That is why the plan below spends almost nothing until the cheap tests
-have run.
+**And it hides itself.** The panel has been displaying "Full Charge" throughout. We
+watched it do so while the batteries sat half empty and drawing current.
+
+**One honest caveat.** This is the best explanation and the measurements support it,
+but it is not proof. One battery may simply have been a bad unit — four years against
+a five-year warranty is within the range a single dud explains. That is why the plan
+below spends almost nothing until the cheap tests have run.
 
 ---
 
@@ -69,9 +75,12 @@ turns the rest of the season into evidence.
 Costed over **ten years**, so the ordinary batteries are bought **twice**. Equipment
 only.
 
+*Why twice: Lifeline warrant them for five years, and this set did not reach that. We
+plan on five and treat anything more as a bonus.*
+
 | | What it is | Ten years | Power we can use | Cost per unit of power |
 |---|---|---|---|---|
-| **Buy the same again, change nothing** | Four batteries now, four more in about eight years | **$3,505** | 220 | $15.93 |
+| **Buy the same again, change nothing** | Four batteries now, four more in about five years | **$3,505** | 220 | $15.93 |
 | **Buy the same again, done properly** | The above, plus the charging equipment that stops it happening again | **$4,684** | 220 | $21.29 |
 | **Convert to lithium** ⭐ | Batteries, and all the same charging equipment | **$4,202** | **320** *(+45%)* | **$13.13** |
 
@@ -89,9 +98,10 @@ give up about half of what you buy; lithium gives up 80%.** So a physically smal
 lithium bank delivers considerably more, which also matters because the battery
 compartment is nearly full as it is.
 
-> **Note what this argument is not.** Ordinary batteries work perfectly well on this
-> boat — the last set proved that over fifteen years. Lithium wins here on **cost per
-> unit of usable power**, not because the old chemistry is unsuited to us.
+> **Note what this argument is not.** It is not that ordinary batteries cannot work
+> on this boat. Lithium wins on **cost per unit of usable power over ten years**, and
+> because it tolerates the way we actually use the boat. Fix the charging and ordinary
+> batteries would do better than this set has — but we would be buying them twice.
 
 ---
 

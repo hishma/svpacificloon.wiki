@@ -56,18 +56,17 @@ mechanism. But the evidence separates into three kinds:
 | **Genuine component limits** | The Magnum skipping absorption entirely above 12.8 V, and the MC-612 terminating on field percentage rather than tail current. Neither is settable |
 | **Unfalsifiable** | **Position 3 may simply be a bad unit.** Four years against a five-year warranty is inside the range one bad battery explains without any systemic cause |
 
-> **⭐ The obvious objection to the systemic account is answered.** That objection is
-> *"if the charging was inadequate, why did the previous bank last fifteen years on
-> the same equipment?"* — and it would be fatal if it stood. **In 2022 refrigeration
-> was converted from an engine pulley onto the house bank**, in the same refit that
-> installed the current batteries. Depth of discharge rose sharply; the charge regime
-> was never re-specified. Same charger since 2009, same regulator, same settings —
-> **the single variable is refrigeration.** Timeline and comparison in
+> **⚠️ No service-life precedent is available.** It is tempting to ask *"if the
+> charging was inadequate, why did the previous bank last so long?"* — but the
+> records do not support that premise. There is no documented replacement between
+> 2007 and 2022, and **absence of a record is not evidence that none happened.**
+> Timeline and reasoning in
 > [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §9.
 >
-> **This strengthens the middle row without emptying the third.** Position 3 may
-> still be a bad unit; the two are not exclusive. What it removes is the reason to
-> doubt that chronic undercharge was *operating* — and it dates the onset to 2022.
+> **What is constant is the charging.** The Magnum and MC-612 have been aboard since
+> 2009, unaltered. The 2022 refit added intermittent refrigeration load *and* doubled
+> bank capacity — opposite directions, with nothing measuring which won — so it
+> neither explains the failure nor absolves the charger.
 
 **Two consequences.** Buying components is a bet on a diagnosis, so the cheapest
 items that *reveal* whether the bank now reaches full — the monitor, and the solar
@@ -144,6 +143,12 @@ ceiling every cycle, it has to happen whatever is decided, and it lives in §6 P
 **How to read this table**
 
 - **Ten-year service horizon**, so the AGM options are purchased **twice**
+- **⭐ That rests on a five-year practical service life for AGM** — Lifeline's
+  warranty period, and the current bank failed inside it. **No documented
+  counter-example exists on this boat**; the pre-2024 records are incomplete and
+  establish nothing about how long the previous bank lasted
+  ([DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §9).
+  Longer would be welcome and is not something to plan on
 - **Labour is excluded** throughout
 - **A baseline common to every option**, so it discriminates between none of them:
   solar installed (already owned), the MC-TS-B moved from terminal #14 to #15, and

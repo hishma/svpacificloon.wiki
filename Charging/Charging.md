@@ -14,13 +14,12 @@ charge source terminates on acceptance current, and the Magnum skips absorption
 entirely above 12.8 V, which motoring in for 30 minutes guarantees. On that account
 **the bank has never had a reliable path to a complete charge.**
 
-**⭐ What was missing was a reason it started in 2022 — and that is now answered.**
-In the same refit that installed these batteries, **refrigeration was converted from
-an engine pulley onto the house bank**, roughly tripling overnight demand. The charge
-regime was never re-specified for it. The previous bank, same architecture on the
-same charger and regulator since 2009, ran **about fifteen years** under the old
-shallow duty. **The single variable is refrigeration** — timeline in
-[DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §9.
+**The charger and regulator have been aboard since 2009 and neither has been
+altered.** If this system undercharges, it has undercharged since it was installed —
+and §4 measures it doing so. **How many banks that has cost is unknown**: the records
+before 2024 are incomplete, and they do not establish how long the previous bank
+lasted (timeline in
+[DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §9).
 
 Still against it: several contributing faults turned out to be configuration and
 wiring, already corrected for nothing — and **position 3 may simply be a bad unit**,
@@ -53,9 +52,9 @@ cheaper outright, but it is the configuration that just failed. *Full comparison
 two AGM banks come to **$3,505** against **$3,469** for lithium at 45% more usable
 capacity — so AGM is dearer *and* smaller, before any argument about chemistry.
 
-⚠️ **Note the argument this is not making.** AGM demonstrably works on this boat —
-the previous bank managed fifteen years. It is ruled out on **cost per usable
-amp-hour and capacity**, not on chemistry being unsuited here.
+**The basis for buying twice:** Lifeline warrant these batteries for five years, and
+the current bank failed inside that. **Five years is the planning assumption for any
+replacement AGM bank** — longer would be welcome and cannot be counted on.
 
 **Three things still gate the battery order:** daily consumption, the compartment
 height profile, and — now answered — the inverter firmware revision, which came

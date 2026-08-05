@@ -139,6 +139,10 @@ Lithium also gets more from less: **ordinary batteries can only safely give up a
 half of what you buy, lithium about 80%.** That matters because the battery
 compartment is nearly full as it is.
 
+**And it takes about 195 lb off the boat.** Four AGM batteries weigh 264 lb against
+88 for two lithium ones, and the replacement charger is 24 lb lighter than the one it
+replaces. That is 195 lb we can carry as water, stores or gear instead.
+
 ---
 
 ## Recommendation

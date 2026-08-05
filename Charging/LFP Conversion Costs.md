@@ -505,6 +505,12 @@ VE.Direct connectors cannot be extended.*
 >
 > *Weight note: 4 × AGM at ~264 lb out, 2 × LFP at ~88 lb in — **roughly 175 lb
 > permanently removed**, most of it low in the boat.*
+>
+> **Across the whole conversion it is about 195 lb:** −175.8 lb of batteries,
+> −23.9 lb swapping the MS2012 for the MultiPlus (§3), and +4.4 lb for the Smart BMS
+> 12/200. ⚠️ *The AGM figure rests on ~66 lb per GPL-4CT, which is the commonly
+> quoted weight but is not in any document held here — Lifeline publish per-model
+> specifications separately. The Victron weights are from their datasheets.*
 
 ---
 

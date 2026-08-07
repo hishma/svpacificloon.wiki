@@ -1,5 +1,7 @@
 Request to Concorde for a **custom conditioning routine** for string A.
-Drafted 3 August 2026. **✅ Sent 4 August 2026.** Reply: ______
+Drafted 3 August 2026. **✅ Sent 4 August 2026 · ✅ Replied 7 August 2026** — Jason M.,
+Lifeline Batteries. All seven questions answered; **two of our conclusions
+challenged.** [Full reply](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Lifeline-Reply-2026-08-07.txt).
 
 > **Sent without date codes** — they were not to hand and the serial numbers were
 > judged sufficient. If Concorde ask for them, they are on the battery labels.
@@ -210,14 +212,90 @@ and the cheapest life extension available to this bank.
 
 ---
 
-## Answers received
+## Answers received — 7 August 2026
+
+**Jason M., Lifeline Batteries** —
+[full reply](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Lifeline-Reply-2026-08-07.txt).
+Answered as a technical advisor, with the standard disclaimer that they are a
+distributor and not a licensed installer.
 
 | Question | Answer |
 |---|---|
-| 1. Routine for string A — how many 8-hour cycles? | |
-| 2. Is position 4 damaged by being held high? | |
-| 3. Days of rest to call position 3 shorted? | |
-| 4. Risk / thermal limits? Stop temperature? | |
-| 5. Run string A alone for a season? | |
-| 6. Routine conditioning — short end or long end of 2–4 weeks? | |
-| 7. Anything to do about the 180-minute absorption ceiling? | |
+| 1. Routine for string A — how many 8-hour cycles? | **Not a number — the capacity test decides.** Isolate, normal full charge, **one** 8-hour conditioning charge at 15.58 V, rest, then capacity test. Re-triggering the Magnum's 4-hour function to reach 8 hours is **explicitly endorsed**. **Do not run cycles back-to-back on voltage alone** |
+| 2. Is position 4 damaged by being held high? | **Do not assume scrap. Test it.** The questions that matter are whether it accepts a normal charge, holds open-circuit voltage (OCV) independently, and delivers capacity — not what it reads in the parallel bank |
+| 3. Days of rest to call position 3 shorted? | **Not a number of days, and 6.02 V alone diagnoses nothing.** Full-charge string B *first*, disconnect completely, read individual batteries at 24 h and over several days. **A continuing decline is the finding; stabilising low is not** |
+| 4. Risk / thermal limits? Stop temperature? | **130 °F / 55 °C is the hard stop**, from their own recovery procedures — and *"I would certainly not allow a battery to approach that."* Abort also on rapid heating relative to the others, swelling, heavy venting, odour, or temperature that climbs rather than stabilises |
+| 5. Run string A alone for a season? | **Yes — *"perfectly acceptable electrically"***, provided it passes testing. Depth of discharge (DOD) rises substantially on half the bank unless consumption falls. **The ~100 A charger is not excessive** for 220 Ah |
+| 6. Routine conditioning — short or long end? | **Neither yet — defer the schedule.** Recover and test first. Their current guidance is **4 hours every 3–4 weeks** for boats that routinely cannot fully recharge, and the interval should follow how the boat is actually used |
+| 7. Anything to do about the 180-minute ceiling? | **Do not replace a working charger over it alone.** Absorption *time* is a proxy; **acceptance current is the real criterion** — 0.5 A per 100 Ah. **1.1 A for a 220 Ah string.** Hit the target before the timer and the clock is irrelevant; hit 180 minutes while still well above it and the recharge is unfinished |
+
+---
+
+### ⭐ The instruction that runs through the whole reply: split the strings first
+
+He makes the point **three separate times** — on the 6.66 / 6.02 split, on string B's
+fate, and on the 5-minute bulk stage. **Measurements taken while the strings are
+paralleled cannot answer the questions being asked of them.**
+
+> *"Isolating the string and observing the individual battery voltages over time will
+> be much more useful."*
+
+This puts [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+**Step 2 ahead of any further whole-bank diagnostics.** Another rested set of the
+paralleled bank adds little.
+
+### ⚠️ Two of our conclusions are challenged
+
+**§1 Finding 1 — that string A is feeding position 4.**
+
+> *"I would not conclude from those readings alone that Position 4 has necessarily
+> been held at 6.66V by current flowing from String A. Because Positions 3 and 4 are
+> in series, their individual voltages can divide unevenly while the total string
+> voltage remains the same."*
+
+**He is not saying the mechanism is wrong — he is saying the evidence does not reach
+it**, because every reading so far was taken with the strings paralleled. Note the
+alternatives are not equivalent in consequence: **inter-string current is a wiring
+problem; uneven division is a battery problem.** A third possibility neither of us
+raised is water loss — a dried-out valve-regulated lead-acid (VRLA) battery has more
+concentrated acid, which *raises* OCV while lowering capacity, and would make
+position 4 damaged rather than driven. **Splitting the strings distinguishes all
+three.**
+
+**§4 / Session 4 — that the 5-minute bulk stage was IR drop across sulfated plates.**
+
+> *"With the imbalance presently visible, the charger can reach its voltage threshold
+> because one battery or one string rises rapidly even though the bank as a whole has
+> accepted very little energy."*
+
+**The conclusion survives; the mechanism may not.** Either way the bank accepted
+almost nothing — but "uniformly sulfated" and "one cell dragging the threshold up"
+are different problems with different remedies, and only the split separates them.
+
+### The capacity test — method and thresholds
+
+Their preferred test is a **controlled constant-current discharge**: fully charged and
+temperature-stabilised, discharge at the specified test current to the appropriate end
+voltage, compare elapsed time against the published rating.
+
+| Result | Meaning |
+|---|---|
+| **Below ~80%** | Degraded — **a reason to attempt conditioning** |
+| **Below ~50%** | **Consider replacement** |
+
+⚠️ **The enquiry stated the target wrongly and was corrected.** It asked whether
+string A would deliver *"close to 110 Ah"*. **Two 220 Ah 6 V batteries in series are a
+220 Ah 12 V bank** — series doubles voltage and leaves capacity alone. **The capacity
+test is scored against 220 Ah**, so the thresholds above are ~176 Ah and ~110 Ah. *(The
+110 Ah figure elsewhere in this wiki is the* usable *half of 220 Ah at 50% DOD, which
+is a different quantity and remains correct.)*
+
+### What was confirmed
+
+- **15.58 V at 70 °F for the series pair is right** — the Table 5-2 arithmetic checks out
+- **Re-triggering the Magnum to reach 8 hours is acceptable**, given temperature
+  compensation stays active and the batteries are watched
+- **8 hours is the conditioning duration** for recovering capacity lost to extended
+  partial-state-of-charge operation, after a normal full charge
+- **Chronic undercharge is a reasonable diagnosis** on the evidence given
+- **String B is not to be written off** before it is tested independently

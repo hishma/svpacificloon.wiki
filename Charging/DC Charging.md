@@ -55,14 +55,28 @@ Position 4 cannot hold 6.66 V unaided — **string A is still feeding string B w
 everything disconnected.** Because the strings are paralleled, string B caps the
 whole bank, and the imbalance widens under charge.
 
-> ⭐ **Confirmed by removal, 6 August 2026.** After 48 hours with no charge source at
-> all, position 4 fell to **6.54 V** — 0.12 V, against 0.06 / 0.06 / 0.01 at the
-> other three positions and 0.11 V across the bank. **Take the charger away and the
-> position 4 excess starts to bleed off**, which is what this mechanism predicts and
-> a genuinely failed cell would not do. It remains above the 6.42–6.45 ceiling after
-> two days' rest, so the mechanism has paused rather than stopped. Position 3 read
-> **6.01** — unmoved from 31 July, and its 6.25 on 4 August was surface charge that
-> did not hold. [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) Session 6.
+> **Further evidence, 6 August 2026.** After 48 hours with no charge source at all,
+> position 4 fell to **6.54 V** — 0.12 V, against 0.06 / 0.06 / 0.01 at the other
+> three positions and 0.11 V across the bank. It lost more than its share, and
+> remains above the 6.42–6.45 ceiling after two days' rest. Position 3 read **6.01**,
+> unmoved from 31 July; its 6.25 on 4 August was surface charge that did not hold.
+> [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) Session 6.
+
+> ⚠️ **The mechanism is the leading explanation, not a proven one — Lifeline,
+> 7 August 2026.** Concorde decline to draw this conclusion from these readings:
+> *"their individual voltages can divide unevenly while the total string voltage
+> remains the same."* **Every reading so far was taken with the strings paralleled**,
+> which is precisely the condition that cannot separate the candidates:
+>
+> | Candidate | What it would mean |
+> |---|---|
+> | String A feeding string B | **A wiring problem** — the parallel connection |
+> | Uneven division within series string B | **A battery problem** — position 3's state |
+> | Water loss in position 4 | Concentrated acid **raises open-circuit voltage while lowering capacity** — position 4 damaged, not driven |
+>
+> **Splitting the strings distinguishes all three**, and nothing short of it does.
+> [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) Step 2 · full reply in
+> [Lifeline Enquiry](https://github.com/hishma/svpacificloon/wiki/Lifeline-Enquiry).
 
 ### Finding 2 — no charge source terminates on acceptance current
 

@@ -279,11 +279,20 @@ from an internal short, which nothing can.
 
 ### Procedure
 
-Leave string B disconnected and read each battery daily.
+> ⭐ **Full-charge string B first — Lifeline, 7 August 2026.** *"Fully charge it if it
+> can be charged normally, disconnect it completely, and record the individual battery
+> voltages after approximately 24 hours."* **A self-discharge test run from a
+> part-charged start proves nothing**, because a low battery that stays low is
+> indistinguishable from one that was never full. Charging it also answers the first
+> question about position 4 — whether it accepts a normal charge at all.
+
+1. [ ] **Full normal charge on string B alone**, if it will take one
+2. [ ] **Disconnect completely** — both terminals, nothing attached
+3. [ ] Read each battery at 24 hours, then daily
 
 | Day | Position 3 | Position 4 |
 |---|---|---|
-| 0 *(from Step 3)* | | |
+| 0 *(fully charged, at disconnect)* | | |
 | 1 | | |
 | 2 | | |
 | 3 | | |
@@ -317,8 +326,16 @@ section 5.5, gives a temperature-compensated figure. **Use the manual's.**
 | Voltage — **per 6 V battery** | **7.79 V** — *"for a 6 volt battery, divide the voltage by 2"* |
 | Duration | **8 hours** (the note says 6–8) |
 | Precondition | A normal charge completed, batteries **at float** |
-| Repeats | **2–3 times** depending on sulfation |
+| Repeats | **One cycle, then capacity-test.** See below — *not* 2–3 on the trot |
 | Current | Not critical — 5–20 A typical |
+
+> ⭐ **Run one cycle, then test — Lifeline, 7 August 2026.** *"I would not perform
+> multiple conditioning cycles back-to-back simply based on voltage. Let the capacity
+> test determine whether another cycle is justified."* A second cycle is warranted
+> only if the first produced **a meaningful capacity improvement that still falls
+> short**. *"If repeated conditioning produces little or no improvement, additional
+> high-voltage charging is unlikely to restore useful capacity"* — at which point
+> further cycles are just cooking four-year-old batteries below the waterline.
 
 The note's 15.5–16.3 V band is the temperature curve flattened. **16.3 V is its
 30°F value** — applying that to a compartment at 70°F would badly overcharge.
@@ -332,8 +349,25 @@ Measure battery temperature and read the figure off the table.
       be damaged by the higher voltage… If in doubt, disconnect the DC loads."*
       **House switch off isolates the loads while the charger still reaches the
       bank**
-- [ ] **Ventilate.** AGMs gas somewhat at 15.5 V
+- [ ] **Ventilate.** AGMs gas somewhat at 15.5 V, and Lifeline stress that *"there is
+      always more heat generation during an elevated-voltage conditioning charge."*
+      **This compartment is closed and below the waterline** — open it up
 - [ ] **Have a way to monitor case temperature**
+
+> ⭐ **Stop temperature: 130 °F / 55 °C — Lifeline, 7 August 2026.** Their own recovery
+> procedures use it, and *"I would certainly not allow a battery to approach that."*
+>
+> **Abort immediately on any of these**, without waiting for a number:
+>
+> - **Heating rapidly relative to the other batteries**
+> - **Abnormal swelling**
+> - **Heavy venting**
+> - **An unusual odour**
+> - **A temperature that keeps climbing rather than stabilising**
+>
+> Thermal runaway is a real valve-regulated lead-acid (VRLA) hazard when voltage or
+> temperature goes excessive — the reason temperature compensation must stay active
+> throughout.
 
 ### Procedure on the Magnum
 
@@ -342,13 +376,16 @@ Measure battery temperature and read the figure off the table.
        `Equalizing`
 3. [ ] It runs **4 hours at 15.5 V**, then returns to float automatically
 4. [ ] **Re-trigger once** to reach the manual's **8 hours**
-5. [ ] Monitor **case temperature** throughout. Stop if any battery gets hot
+5. [ ] Monitor **case temperature** throughout — **stop at 130 °F / 55 °C**, or on
+       any abort signal above
 6. [ ] Record current periodically: ______ A
+7. [ ] **Let the batteries cool and rest**, then go to Step 6
 
 > **`AGM 1` is the right battery type to keep** — `AGM 2` and `GEL` disable
 > equalization entirely by setting the equalize voltage equal to absorption.
 
-**Repeat the whole cycle 2–3 times** if the first pass shows partial improvement.
+**Then stop and capacity-test.** A second cycle is decided by Step 6's result, not by
+what the resting voltage looks like.
 
 ---
 
@@ -382,7 +419,7 @@ Measure battery temperature and read the figure off the table.
 |---|---|
 | **Rest near 12.85 V, tail below ~1.1 A, ~110 Ah delivered** | **Recovered.** Good for a season or two |
 | **Rest still ~12.68 V, little change** | Sulfation too hard to reverse. **The conversion moves up the calendar** |
-| Partial improvement | Run another equalization cycle before deciding |
+| Partial improvement | **A measured capacity gain** justifies one more cycle. A better-looking *voltage* does not |
 
 *End-amps for a 220 Ah string is **~1.1 A**, half the 2.2 A figure used for the
 full bank.*
@@ -409,10 +446,28 @@ full bank.*
 
 ---
 
-## Before you begin — one email
+## ✅ Lifeline have answered — 7 August 2026
 
-**Lifeline offer to design an equalizing routine for a specific vessel**, and they
-have clearly seen this failure pattern on sailboats. Describe the bank, its history,
-and the 6.02 / 6.66 V split. **Free expert opinion, and worth having before Step 5.**
+**The routine in Step 5 is theirs, and Step 4 was rewritten on their advice.** Full
+reply, all seven questions, in
+[Lifeline Enquiry](https://github.com/hishma/svpacificloon/wiki/Lifeline-Enquiry).
 
-Draft context is in [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.4.
+**What they changed in this plan**
+
+| | |
+|---|---|
+| **Step 4** | Full-charge string B *before* isolating it. The test is meaningless from a part-charged start |
+| **Step 5** | **One** conditioning cycle, then capacity-test. Not 2–3 back-to-back |
+| **Step 5** | **130 °F / 55 °C hard stop**, plus five abort signals |
+| **Step 6** | Capacity, not voltage, decides whether to condition again |
+
+**What they confirmed:** 15.58 V at 70 °F, 8 hours' duration, re-triggering the
+Magnum's 4-hour function to get there, and that **string A alone is *"perfectly
+acceptable electrically"*** as a 220 Ah house bank if it passes testing.
+
+> ⚠️ **And they raised the priority of Step 2.** Three times over, they decline to
+> draw conclusions from measurements taken while the strings are paralleled —
+> including the position 4 mechanism in
+> [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §1 Finding 1
+> and the 5-minute bulk stage in §4. **Splitting the strings is now the gate on
+> nearly every open question about this bank.**

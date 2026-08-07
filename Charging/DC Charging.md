@@ -214,6 +214,33 @@ answer it is all four.
 
 ## 3. System inventory
 
+### The schematic
+
+![Pacific Loon charging system schematic](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-schematic.svg)
+
+**Two-wire DC, in conventional symbols.** Solar, alternator and shore power occupy
+separate columns and converge on a common positive stud; a fused distribution block
+feeds the voltage regulator and the Duo Charge; the house, start and parallel
+switches sit in a band below the batteries; each battery negative carries its own
+shunt and monitor.
+
+> ✅ **This one is current — drawn 6 August 2026, after the boat tracing.** It is
+> **not** covered by the ⚠️ staleness warning that the four
+> [Instruments](https://github.com/hishma/svpacificloon/wiki/Instruments) network
+> diagrams carry. It agrees with the inventory below, and with §5.5 on bank wiring.
+>
+> ⚠️ **What it does not settle** is the two questions §5.5 leaves open — whether the
+> main takeoffs are actually diagonal, and whether the regulator's positive sense
+> lands on the house post or the alternator output. **The schematic shows intent;
+> those need eyes on the terminals.**
+
+**Detail A — the galvanic isolator**, an antiparallel diode pair in the AC grounding
+conductor with a capacitor across it:
+
+![Detail A, galvanic isolator internal topology](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-detail-a-galvanic-isolator.svg)
+
+*Its rating — 30 A or 50/60 A — is still unconfirmed and needs panels removed. §10.*
+
 ### Batteries
 
 | Item | Detail |

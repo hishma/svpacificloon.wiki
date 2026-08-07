@@ -349,6 +349,13 @@ Datasheets and manuals live in the [manuals repo](https://github.com/hishma/svpa
 
 **Wiring diagrams** — [positive](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/charging-positive.svg) · [negative](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/charging-negative.svg)
 
+**Schematics** — ✅ current as of August 2026, and embedded in
+[DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §3. Unlike the
+four Instruments network diagrams, these are **not** known-stale.
+
+- [`pacific-loon-charging-schematic.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-schematic.svg) — the whole charging system in conventional symbols: three sources onto a common stud, the switch band, and a shunt per battery.
+- [`pacific-loon-detail-a-galvanic-isolator.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-detail-a-galvanic-isolator.svg) — detail A, the isolator's internal topology.
+
 Solar documents are listed on [Solar](https://github.com/hishma/svpacificloon/wiki/Solar).
 
 ---

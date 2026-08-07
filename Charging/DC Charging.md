@@ -1315,6 +1315,31 @@ ten-year horizon in
 
 ### Still open
 
+#### ⭐ One trip with the panels off
+
+**These are all "follow the conductor and see where it lands" jobs**, and the access
+is the awkward part rather than the work. Doing them one at a time means taking the
+same panels off five times.
+
+- [ ] **ProSafe One isolator rating** — 30 A or 50/60 A. *The one item confirmed to
+      need panels removed*, and drawn but unrated in detail A (§3)
+- [ ] **⭐ Positive battery sense termination (§5.5)** — house bank post or alternator
+      output? **If the latter, the bank charges low by the drop between them,
+      silently.** The highest-value item on this list
+- [ ] **Whether all negative returns pass through the house shunt** — if any bypass
+      it, the Xantrex under-reads consumption by whatever they draw. §7 names the
+      ones to confirm: inverter, windlass, engine start
+- [ ] **Cable sizes and run lengths** — alternator→bank, bank→Magnum
+- [ ] **Battery switch and combining arrangement** — any automatic charging relay
+      (ACR) or isolator beyond the three switches in the schematic
+
+> **The schematic in §3 is the checklist.** It shows what the charging system is
+> *meant* to be; this trip is what confirms it. ⚠️ **Only the isolator is documented
+> as panels-off** — the other four are grouped because they plausibly share that
+> access, not because it has been established that they do.
+
+#### Everything else
+
 - [ ] **Millivolt drop test** — never done, and it could still overturn the
       diagnosis (§5.1)
 - [ ] **String-division clamp reading** — is string B accepting anything at all?
@@ -1327,8 +1352,6 @@ ten-year horizon in
 - [ ] **⭐ Bank wiring symmetry (§5.5)** — are the main takeoffs diagonal, and the
       interconnects matched in length? **Could explain why string B failed rather
       than string A.** Check at Step 2, while the terminals are exposed
-- [ ] **Positive battery sense termination (§5.5)** — house bank post or alternator
-      output? If the latter, the bank charges low by the drop between them, silently
 - [ ] **Trace the residual draw** — **0.3 A confirmed 6 August** after 48 hours
       settled, matching 30 July and closing out the −0.5 A of 4 August as the
       unsettled reading it was. 7.2 Ah/day. **The baseline is established; the
@@ -1338,13 +1361,11 @@ ten-year horizon in
       threshold, minimum charged time
 - [ ] **House and start shunt ratings** — no readable markings on either
 - [ ] **Sensata** on whether Rev 1.8 can be upgraded
-- [ ] **Lifeline** on a custom equalizing routine
+- [x] ~~**Lifeline** on a custom equalizing routine~~ — **answered 7 August 2026.**
+      One 8-hour cycle at 15.58 V then a capacity test, and a 130 °F / 55 °C stop.
+      [Lifeline Enquiry](https://github.com/hishma/svpacificloon/wiki/Lifeline-Enquiry)
 - [ ] **Mahle AAK4855 output curve** — searchable under P/N 11.204.479
 - [ ] **Alternator pulley diameter** and belt tension arrangement
-- [ ] **ProSafe One isolator rating** — 30 A or 50/60 A. *Needs panels removed*
-- [ ] **Whether all negative returns pass through the house shunt**
 - [ ] **Inverter off-state draw** — unspecified in both manuals
 - [ ] **Float current at 1–2 hours** — confirm the −1.0 A settles to zero
 - [ ] **Charging arrangement before the October 2025 repower**
-- [ ] **Cable sizes and run lengths** — alternator→bank, bank→Magnum
-- [ ] **Battery switch and combining arrangement** — any ACR or isolator

@@ -351,6 +351,123 @@ contribution** — the consumption question approached from the side, at no cost
 
 ---
 
+## ✅ Session 6 — Thursday 6 August 2026
+
+**48 hours' rest, no shore power since Session 5.** *The clean rested set Session 5
+called for, and the first reading directly comparable to 31 July.*
+
+| Position | 6 Aug rested | 31 Jul rested | Change |
+|---|---|---|---|
+| 1 | **6.33** | 6.39 | −0.06 |
+| 2 | **6.23** | 6.29 | −0.06 |
+| 3 | **6.01** | 6.02 | −0.01 |
+| 4 | **6.54** | 6.66 | **−0.12** |
+| **String A / String B** | **12.57 / 12.57** | 12.68 / 12.68 | −0.11 |
+
+**String A split 0.10 V · String B split 0.53 V**
+
+Xantrex **12.55 V** and **−0.3 A**, everything off. ME-RC **12.7 V**. Shore power
+not connected.
+
+**Sums check.** 6.33 + 6.23 = 12.56 against 12.57 measured; 6.01 + 6.54 = 12.55
+against 12.57. Both inside meter resolution — unlike Session 5's 0.10 V miss.
+
+### ⭐ Position 3's recovery was surface charge, and it is gone
+
+| | Condition | Pos 3 |
+|---|---|---|
+| 30 July | surface | 6.06 |
+| 31 July | rested 24 h | 6.02 |
+| 1 August | on charge | 6.05 |
+| 4 August | surface, post-sail | **6.25** |
+| **6 August** | **rested 48 h** | **6.01** |
+
+Session 5 read string B's narrowing as position 3 coming up 0.19 V. **It did not
+hold.** Position 3 is pinned at 6.01–6.06 in every reading not taken under charge,
+and 6.01 rested falls **below the bottom of the state of charge (SOC) table** in
+[DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.3 — under
+50% while the bank as a whole sits near 75%.
+
+### ⭐ Position 4's excess bleeds off when nothing is charging
+
+6.66 rested on 31 July → **6.54 after 48 hours with no charge source at all.** It
+fell 0.12 V against a bank-wide 0.11 V per string, losing more than its share while
+positions 1, 2 and 3 gave up 0.06, 0.06 and 0.01.
+
+**This is §1 Finding 1 tested by removal.** If string A feeding string B is what
+drives position 4 above the ceiling, taking the charger away should let it fall —
+and it did. **It is still above the 6.42–6.45 full-charge ceiling after two days'
+rest**, which no battery at a true 100% can be, so the mechanism has paused rather
+than stopped.
+
+### The rested spread narrowed, but nothing healed
+
+| | Condition | Spread |
+|---|---|---|
+| 31 July | rested 24 h | 0.64 V |
+| **6 August** | **rested 48 h** | **0.53 V** |
+
+**All of the narrowing is position 4 falling; none is position 3 rising.** The bank
+also sits 0.11 V lower overall, and spreads converge at lower SOC regardless.
+⚠️ **Do not book this as improvement.** String B remains **1.8× the 0.30 V** at
+which Lifeline call for a conditioning charge.
+
+### ⭐ The bank fails the rest test outright
+
+| Criterion — §5.3 | Figure | This bank |
+|---|---|---|
+| Full charge, open-circuit voltage (OCV) after ≥ 4 h rest | **13.0 V** | **12.57** — 0.43 V short after 48 h |
+| Healthy | **12.8 V or higher** | below it |
+| Lifeline's sulfated band | **12.2 – 12.5 V** | just above it |
+
+**Forty-eight hours is twelve times the rest the manual asks for**, and the bank
+still cannot produce a full-charge OCV. Same conclusion as the 31 July tail-current
+result, reached from the opposite direction. 12.57 V also sits at Lifeline's storage
+boost trigger of 12.5 V.
+
+### ✅ The residual draw is 0.3 A, confirmed
+
+**−0.3 A on a genuinely settled boat**, matching 30 July exactly. Session 5's −0.5 A
+was the unsettled reading it was flagged as. **0.3 A is the baseline — 7.2 Ah/day,
+so roughly 14 Ah of this decline is the residual draw alone.** Still untraced.
+
+### ✅ String A is tight, third consecutive reading
+
+**0.10 V**, as on 30 and 31 July. Session 5's non-summing pair resolves in favour of
+the likelier candidate — string A has never measured wider than 0.12 V — and **the
+pair intended for conditioning is confirmed sound.**
+
+### ⭐ The instrument disagreement is the ME-RC, and it is repeatable
+
+Session 3 left this open — *"worth knowing which to trust before either is used to
+judge a charge cycle."* Two rest-state sets now answer it.
+
+| | Posts | Xantrex | ME-RC |
+|---|---|---|---|
+| 1 August | 12.77 | 12.7 · **−0.07** | 12.9 · **+0.13** |
+| 4 August | 13.02 | 13.02 · **0.00** | off, not charging |
+| **6 August** | **12.57** | **12.55 · −0.02** | **12.7 · +0.13** |
+
+**The Xantrex reads at or just below the posts, never above**, always inside meter
+resolution. **The ME-RC reads +0.13 V high — the same figure twice, to the
+hundredth.** Session 3's apparent 0.2 V muddle was one instrument being wrong in a
+predictable direction.
+
+**Use the Xantrex for voltage.** A repeatable offset is correctable, but it means the
+ME-RC shows a bank 0.13 V better than it is — the panel flattering a sulfated bank,
+the same self-concealing pattern as `Full Charge` in Session 3.
+
+⚠️ **Rest state only.** During 31 July's absorption the ME-RC showed 14.2–14.3
+against the Xantrex's 14.4, reading *low*. **The offset is not constant across the
+range**, so do not subtract 0.13 from a charging reading.
+
+### ⚠️ Not measured
+
+**Xantrex amp-hours, a fourth time** — on a bank settled 48 hours it was the cleanest
+chance yet to settle the convention · start battery.
+
+---
+
 ## Superseded
 
 **The clamp-meter and next-charge measurements** that were drafted here have moved
@@ -366,10 +483,11 @@ alongside the millivolt drop test that shares the same charging session.
 - [ ] **Move the MC-TS-B lead from terminal #14 to #15** on the MC-612 — restores
       cold-weather compensation, which has never worked. Confirm via the `b1`
       display. *Not urgent in summer; matters from autumn*
-- [ ] ⬜ **Re-read positions 1 and 2** — Session 5's figures do not sum to the string
-      total, and string A is the pair intended for conditioning
-- [ ] **Trace the residual draw** — 0.3 A on a settled boat, and untraced. Take the
-      baseline again after several hours undisturbed, then pull fuses one at a
+- [x] ~~**Re-read positions 1 and 2**~~ — **done 6 August.** String A summed to
+      12.57 at a 0.10 V split, its third consecutive reading at that figure. The
+      pair intended for conditioning is sound
+- [ ] **Trace the residual draw** — **0.3 A confirmed on a settled boat, 6 August**,
+      and still untraced. The baseline no longer needs retaking; pull fuses one at a
       time, watch the
       Xantrex. The ProSafe One, both monitors and the inverter control board are all
       fed upstream of the house switch

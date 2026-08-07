@@ -55,6 +55,15 @@ Position 4 cannot hold 6.66 V unaided — **string A is still feeding string B w
 everything disconnected.** Because the strings are paralleled, string B caps the
 whole bank, and the imbalance widens under charge.
 
+> ⭐ **Confirmed by removal, 6 August 2026.** After 48 hours with no charge source at
+> all, position 4 fell to **6.54 V** — 0.12 V, against 0.06 / 0.06 / 0.01 at the
+> other three positions and 0.11 V across the bank. **Take the charger away and the
+> position 4 excess starts to bleed off**, which is what this mechanism predicts and
+> a genuinely failed cell would not do. It remains above the 6.42–6.45 ceiling after
+> two days' rest, so the mechanism has paused rather than stopped. Position 3 read
+> **6.01** — unmoved from 31 July, and its 6.25 on 4 August was surface charge that
+> did not hold. [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) Session 6.
+
 ### Finding 2 — no charge source terminates on acceptance current
 
 The only criterion that indicates a full battery is current taper, and nothing on
@@ -377,7 +386,7 @@ observed **bulk → absorb (~90 min) → float**.*
 
 ## 5. The bank
 
-### 5.1 Viability — assessment as of 1 August 2026
+### 5.1 Viability — assessment as of 6 August 2026
 
 #### The finding: sulfation, not a shorted cell
 
@@ -388,6 +397,14 @@ After three hours of absorption at a correct 14.4 V the bank accepted only
 > sulfation.** Roughly **66–79 Ah is locked up as hard lead sulfate** that will not
 > reconvert at normal charging voltages.
 
+**The rest test says the same thing independently.** Left 48 hours with no shore
+power, the bank settled at **12.57 V** — against the **13.0 V** §5.3 requires after
+four hours' rest for full charge, and the **12.8 V** Lifeline call healthy. Twelve
+times the required rest, and it still cannot produce a full-charge open-circuit
+voltage; 12.57 V sits at the 12.5 V storage-boost trigger, just above the
+**12.2–12.5 V band Lifeline define as sulfated.** Tail current and rest voltage now
+give the same verdict from opposite directions.
+
 #### Verdict
 
 **As a 440 Ah bank: finished.** Not from one failed cell but because all four are
@@ -396,7 +413,9 @@ charge; position 4 has been driven above its natural ceiling on every cycle, whi
 is grid-corrosion territory.
 
 **String A alone: plausibly worth saving.** 6.39 / 6.29 with a 0.10 V split is a
-matched pair that is *sulfated rather than damaged*.
+matched pair that is *sulfated rather than damaged* — and it has now measured a
+**0.10 V split on three separate occasions**, most recently 6.33 / 6.23 summing to
+12.57 after 48 hours' rest. The pair intended for conditioning is sound.
 
 > ⚠️ **But even the good outcome is 220 Ah — about 110 usable.** That is a season
 > or two of present sailing, not a foundation for retirement cruising. **It buys
@@ -994,9 +1013,21 @@ and it may never satisfy its own sync criteria. **Nothing has ever checked it.**
 > the low end. Procedure in [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) Step 1.
 
 **Magnum ME-RC — do not calibrate against it.** Specified at **±1.5% with 0.1 V
-resolution** — ±0.22 V at 14 V. It has read both **+0.16 V high** and **−0.20 V
-low** on different occasions, so there is no fixed offset to correct for. **Use it
-to see what the charger is *doing*, not what the voltage *is*.**
+resolution** — ±0.22 V at 14 V. Observed errors span **+0.16 V high** to **−0.20 V
+low**, so there is no one correction that works across the range. **Use it to see
+what the charger is *doing*, not what the voltage *is*.**
+
+> **At rest the error is repeatable, and it flatters the bank.** Measured against
+> the battery posts it read **+0.13 V high on both 1 and 6 August** — the same
+> figure to the hundredth. Under absorption on 31 July it read *low*, 14.2–14.3
+> against the Xantrex's 14.4. **The bias is state-dependent, not random**, and at
+> rest it shows a bank an eighth of a volt better than it is. That is the same
+> self-concealing pattern as `Full Charge` in §1 Finding 4.
+
+**The Xantrex, by contrast, tracks the posts.** −0.07, 0.00 and −0.02 V on 1, 4 and
+6 August — at or just below the true figure every time, never above, always inside
+meter resolution. **It is the one to read voltage from**, its unverified current
+sensing notwithstanding.
 
 ⚠️ **The DC ammeter is worse.** Current **below about 10 A DC is simply not
 detected**, and above that the display is **±20%**. A reading of `0A` means only
@@ -1257,8 +1288,10 @@ ten-year horizon in
       than string A.** Check at Step 2, while the terminals are exposed
 - [ ] **Positive battery sense termination (§5.5)** — house bank post or alternator
       output? If the latter, the bank charges low by the drop between them, silently
-- [ ] **Trace the residual draw** — 0.3 A settled, 7.2 Ah/day. Re-baseline on a quiet
-      boat first; the −0.5 A on 4 August was taken before things had settled
+- [ ] **Trace the residual draw** — **0.3 A confirmed 6 August** after 48 hours
+      settled, matching 30 July and closing out the −0.5 A of 4 August as the
+      unsettled reading it was. 7.2 Ah/day. **The baseline is established; the
+      source is not** — pull fuses one at a time and watch the Xantrex
 - [ ] **Xantrex Ah convention** — consumed or remaining? Resolve with a load test
 - [ ] **Xantrex programmed parameters** — capacity, charged voltage, charged current
       threshold, minimum charged time

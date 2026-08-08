@@ -1322,7 +1322,10 @@ is the awkward part rather than the work. Doing them one at a time means taking 
 same panels off five times.
 
 - [ ] **ProSafe One isolator rating** — 30 A or 50/60 A. *The one item confirmed to
-      need panels removed*, and drawn but unrated in detail A (§3)
+      need panels removed.* Topology is drawn but unrated in
+      [detail A](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-detail-a-galvanic-isolator.svg)
+      (§3) — **the rating is on the case, not in the drawing**, so this is a
+      read-the-label job once you can see it
 - [ ] **⭐ Positive battery sense termination (§5.5)** — house bank post or alternator
       output? **If the latter, the bank charges low by the drop between them,
       silently.** The highest-value item on this list
@@ -1333,10 +1336,14 @@ same panels off five times.
 - [ ] **Battery switch and combining arrangement** — any automatic charging relay
       (ACR) or isolator beyond the three switches in the schematic
 
-> **The schematic in §3 is the checklist.** It shows what the charging system is
-> *meant* to be; this trip is what confirms it. ⚠️ **Only the isolator is documented
-> as panels-off** — the other four are grouped because they plausibly share that
-> access, not because it has been established that they do.
+> **Take both drawings with you.** The
+> [charging schematic](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-schematic.svg)
+> is the checklist for four of these — it shows what the system is *meant* to be, and
+> this trip is what confirms it. **Detail A** is the isolator on its own.
+>
+> ⚠️ **Only the isolator is documented as panels-off** — the other four are grouped
+> because they plausibly share that access, not because it has been established that
+> they do.
 
 #### Everything else
 

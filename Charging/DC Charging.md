@@ -712,10 +712,11 @@ and have clearly seen this failure pattern on sailboats. **Sent 4 August 2026** 
 
 ### 5.5 Bank wiring and current sharing
 
-> ⚠️ **None of this has been verified on this boat.** It is a set of checks, not
-> findings. **Do them at Step 2 of
-> [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)**,
-> while the strings are split and the terminals exposed — the only convenient moment.
+> **The takeoff geometry is now traced** — see *The bank as wired* below.
+> **Interconnect matching and the battery sense termination are not.** Do those at
+> Step 2 of
+> [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan),
+> while the terminals are exposed — the only convenient moment.
 
 #### Why it matters on a 2S2P bank
 
@@ -753,20 +754,48 @@ own output voltage* rather than the battery's, so any drop between the two goes
 uncorrected and **the bank charges low by exactly that drop** — silently, and on top
 of every other fault in §6.2.
 
+#### The bank as wired
+
+Batteries **1–4 left to right**, each with its **positive post at the lower left**
+and its negative at the upper right.
+
+| Conductor | Runs |
+|---|---|
+| **Main positive** | Enters from the left, lands on **1+** |
+| **Positive paralleling cable** *(red)* | **1+ → 3+**, the length of the bank over battery 2 |
+| **Negative paralleling cable** *(yellow)* | **2− → 4−**, over battery 3 |
+| **Main negative** *(yellow)* | Leaves **4−** for the house shunt |
+
+Series links are **1− → 2+** and **3− → 4+**. **Every termination is directly on a
+battery post — there is no bus bar or common stud inside the compartment.**
+
 #### Status on this boat
 
 | Check | State |
 |---|---|
-| Are the main takeoffs diagonal? | ⬜ **Not recorded** |
-| Are the interconnects matched in length? | ⬜ **Not compared** |
+| Are the main takeoffs diagonal? | ✅ **Yes.** Main positive at battery 1's end, main negative at battery 4's end — opposite corners |
+| Are the interconnects matched in length? | ⬜ **Not compared.** Both paralleling cables span two battery widths; the series links are short |
 | Where does the positive battery sense terminate? | ⬜ **Not traced** |
 | Terminal condition | ✅ Inspected 30 July — **no corrosion**, dielectric grease only |
 
-#### What this could and could not explain
+#### ⭐ The paths balance, so asymmetry does not explain which string failed
 
-**It could explain *which* string failed.** String B degraded and string A did not,
-and asymmetric path resistance is one mechanism that would single one out over four
-years.
+**Each string carries one short leg and one long leg:**
+
+| | Positive path | Negative path |
+|---|---|---|
+| **String A** | Short — straight off 1+ | **Long** — 2− → 4− → shunt |
+| **String B** | **Long** — 1+ → 3+ | Short — straight out at 4− |
+
+Total path length is therefore the same through either string, which is what the
+diagonal takeoff arrangement is for. **The mechanism above is real but is not
+operating on this boat** — it cannot be why string B degraded and string A did not.
+Whatever singled out string B, the wiring did not.
+
+⚠️ **One thing this does not settle.** Path *geometry* is symmetric; **joint
+resistance** has still never been measured. A single bad termination reproduces the
+same favoured/disfavoured effect regardless of how the cables are routed, which is
+what the millivolt drop test would answer.
 
 **It cannot explain the poor acceptance.** The 2 August reading — **27 A into the
 whole bank at 14.4 V**, with roughly 1.3 Ah taking it from 12.5 V to 14.4 V (§4) — is
@@ -1356,9 +1385,12 @@ same panels off five times.
 - [ ] **Compartment height profile** at 8, 10, 12, 14 in of depth — the last
       untouched battery-order blocker
 - [ ] **Move the MC-TS-B lead from #14 to #15** (§6.2)
-- [ ] **⭐ Bank wiring symmetry (§5.5)** — are the main takeoffs diagonal, and the
-      interconnects matched in length? **Could explain why string B failed rather
-      than string A.** Check at Step 2, while the terminals are exposed
+- [x] ~~**⭐ Are the main takeoffs diagonal?**~~ — **yes.** Main positive on 1+,
+      main negative off 4−, opposite corners, and the paths through the two strings
+      balance. **Wiring asymmetry does not explain why string B failed** (§5.5)
+- [ ] **Interconnect lengths matched? (§5.5)** — both paralleling cables span two
+      battery widths, but they have not been compared. Check at Step 2, while the
+      terminals are exposed
 - [ ] **Trace the residual draw** — **0.3 A confirmed 6 August** after 48 hours
       settled, matching 30 July and closing out the −0.5 A of 4 August as the
       unsettled reading it was. 7.2 Ah/day. **The baseline is established; the

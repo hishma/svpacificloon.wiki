@@ -151,12 +151,20 @@ says why:**
 
 #### 2 · String A vs string B — *clamp only* ⭐
 
-**Where:** clamp **each string's own cable separately**, where it runs to the
-parallel takeoff. Each string has its own connection to the common bus.
+**Where:** there is no common bus — each string's current is carried by one of the
+two paralleling cables, so **all three readings are direct** and must reconcile.
 
-**When:** during bulk, while real current is flowing.
+| | Clamp | |
+|---|---|---|
+| **String B** | the red **1+ → 3+** | its whole charge current |
+| **String A** | the yellow **2− → 4−** | only string A's return passes through it |
+| **Total** | the yellow at the **shunt** | A + B should equal this |
 
-- [ ] **String A:** ______ A · **String B:** ______ A
+**When:** during bulk, while real current is flowing. **Clamp one conductor at a
+time** — a jaw around both a string's positive and negative reads near zero, and it
+looks like an answer.
+
+- [ ] **String A:** ______ A · **String B:** ______ A · **Total:** ______ A
 
 | | Means |
 |---|---|
@@ -194,31 +202,60 @@ parallel takeoff. Each string has its own connection to the common bus.
 the precondition for everything that follows.** Equalizing the assembled bank would
 push position 4 above 8 V.
 
-### Procedure
+### ⚠️ It is not two disconnections
+
+**The boat's negative return lands on a string B post.** As wired
+([DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.5) the
+main positive enters at **1+**, the paralleling cables run **1+ → 3+** and
+**2− → 4−**, and the main negative leaves **4−** for the shunt.
+
+**So string A reaches the shunt only by way of 4−.** Remove both paralleling cables
+and string A is left with its positive connected and **no negative path to the boat
+at all.** There are only two remedies: move the main negative onto **2−**, or make a
+new conductor from 2− to the boat's negative.
+
+### Procedure — relocate the batteries, not the cables
+
+**The easier route, and it needs no new cable.** Lift out string B and slide string A
+into its slots: battery 2's negative then lands where the main negative already
+terminates, and the main positive is long enough to reach 1+ two slots over. **Every
+connection ends up on an existing cable in its existing position.**
 
 1. [ ] **Charger off. Inverter off. House switch off. Duo Charge ON/OFF spade
-       pulled.**
+       pulled**
 2. [ ] **Photograph every cable and termination** before touching anything
-3. [ ] **Label both ends of every cable you will disturb**
-4. [ ] Identify the **two paralleling cables** — the links joining string B's
-       positive to the common positive, and string B's negative to the common
-       negative
-5. [ ] **Disconnect string B's negative paralleling cable first.** Insulate the end
-       immediately
-6. [ ] **Disconnect string B's positive paralleling cable.** Insulate immediately
-7. [ ] Confirm string B is fully isolated — **no continuity to string A**
+3. [ ] **Tape the numbers 1–4 onto the batteries.** ⚠️ **The labels follow the
+       batteries, not the slots** — every reading since 30 July is indexed by
+       position, and the record stops reconciling if they diverge
+4. [ ] **Disconnect, negative first, insulating each end as it comes free:** the
+       yellow **main negative** at 4−, the yellow **2− → 4−**, the red **1+ → 3+**,
+       then the red **main positive** at 1+
+5. [ ] **Remove string B's series link 3− → 4+**, and **lift out batteries 3 and 4**
+       singly — 66 lb each. Tape all four terminals. Store secured, and reachable
+       for a two-minute reading every day or two
+6. [ ] **Slide batteries 1 and 2 into slots 3 and 4** — same order, same orientation
+7. [ ] **Reconnect, positive first:** red **main positive → 1+**, confirm series
+       link A is still on **1− → 2+**, yellow **main negative → 2−**
+8. [ ] ⚠️ **Chock the two-battery void.** The batteries currently hold each other in
+       place; a shifting bank underway is worse than anything this plan is trying to
+       fix
+9. [ ] House switch on. **Confirm the Xantrex reads the bank**
 
 **Result:** string A (positions 1–2, ~220 Ah) remains in service. String B
-(positions 3–4) is isolated and idle.
+(positions 3–4) is out of the boat, both terminals free — which is a **cleaner
+self-discharge test** than leaving it isolated in the compartment, and takes 130 lb
+off the boat.
 
 > ⚠️ **Reduce `SETUP: 05 Charge Rate` from 100% to 80% or lower.** 100 A into
 > 220 Ah is C/2.2 — it buys nothing and runs hot. *(Set to 100% on 31 July while
 > the bank was still 440 Ah.)*
 
-**While the terminals are exposed:** inspect and clean every lug, check for
-corrosion beneath them, and note any visibly unequal interconnect lengths. **Run the
-§5.5 checks now** — takeoff geometry, matched interconnects, and where the battery
-sense wire lands. This is the only convenient moment, and all three are unverified.
+**While the terminals are exposed:** inspect and clean every lug, and check for
+corrosion beneath them. **Two §5.5 checks are still open** — whether the
+interconnects are matched in length, and **where the positive battery sense
+terminates**, which is the highest-value item on the whole list. This is the only
+convenient moment. *(Takeoff geometry is already answered: they are diagonal, and
+the paths balance.)*
 
 ---
 

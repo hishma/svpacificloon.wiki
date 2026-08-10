@@ -78,6 +78,7 @@ still worth measuring, but it validates the choice rather than deciding it.
 | [Lifeline Enquiry](https://github.com/hishma/svpacificloon/wiki/Lifeline-Enquiry) | Request for a custom **conditioning** routine for string A — gates Bank Recovery Plan Step 5. **Sent 4 August, awaiting reply** |
 | [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry) | **Answered 4 August: the BMS does publish Distributed Voltage and Current Control (DVCC) charge limits.** The Epoch meets the pre-disconnect criterion and stays second on other grounds |
 | [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) | **Step-by-step procedure** for splitting, testing and equalizing the existing bank — with decision points |
+| [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card) | The plan's **actions only**, numbered and printable, for use at the boat. The plan stays authoritative |
 | [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) | **Record** of the five sessions, 30 July to 4 August — what was done, what was found, what's still outstanding |
 | [MC612 Programming Procedure](https://github.com/hishma/svpacificloon/wiki/MC612-Programming-Procedure) | Field card for reprogramming the Balmar MC-612, written to be read on a phone at the boat |
 | [Documentation Status](https://github.com/hishma/svpacificloon/wiki/Documentation-Status) | Which components we have manuals and specs for, which we don't, and what still needs identifying |

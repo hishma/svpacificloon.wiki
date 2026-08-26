@@ -14,12 +14,14 @@
       MC-612 panel, and no real loss of access.
 - [ ] **Terminal-mount positive bus bar** — bolts directly onto the ANL takeoff stud.
       One lug on the stud instead of two, room to grow, no unprotected link cable.
-      Swing clearance confirmed adequate. **Need the ANL stud size first (see below).**
+      Swing clearance confirmed adequate. **Stud is 5/16" — the part number is
+      determined and the order is unblocked.**
 
 ## Pending measurement / decision
 
-- [ ] **ANL stud size** — 5/16" or 3/8". Determines the bus bar part number.
-      This is the one blocking an order.
+- [x] ~~**ANL stud size**~~ — **5/16"**, measured 30 July 2026. The controller
+      positives land on this stud's lug; negatives on the negative bus, **load side of
+      the shunt**. See [Solar Controller Wiring](https://github.com/hishma/svpacificloon/wiki/Solar-Controller-Wiring)
 - [ ] **Solar cable** — Victron 6mm² MC4 10m under consideration. **Measure OD against
       the 6mm gland ports before buying.** 10 AWG PV cable often runs 6.5–7.5mm OD and
       may not fit. 4mm² (~12 AWG, ~5.5–6mm) is still plenty for these currents.

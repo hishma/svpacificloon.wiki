@@ -6,7 +6,7 @@
 ._*
 
 # Custom folder icons
-Icon
+Icon
 
 # Volume root files
 .DocumentRevisions-V100
@@ -19,3 +19,7 @@ Icon
 # Python
 __pycache__/
 *.pyc
+
+# Printable field cards — generated from the wiki page of the same name,
+# kept local so the repo keeps a single source of truth per card.
+Charging/bank-recovery-field-card.txt

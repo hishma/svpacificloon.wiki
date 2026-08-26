@@ -508,9 +508,10 @@ alongside the millivolt drop test that shares the same charging session.
       [Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry), now including the three
       settings where Rev 1.8 exposes less than the manual documents
 - [x] ~~**Email Lifeline** for a custom conditioning routine~~ — **sent 4 August
-      2026.** ⏳ Awaiting reply. Record answers in
+      2026, answered 7 August.** All seven questions answered and two of our
+      conclusions challenged; the reply is recorded in
       [Lifeline Enquiry](https://github.com/hishma/svpacificloon/wiki/Lifeline-Enquiry).
-      **This gates Step 5** of the recovery plan
+      **Step 5 is their routine** — it no longer waits on anyone
 - [ ] **Search the Mahle AAK4855 specification** under P/N 11.204.479
 
 ### Consumption

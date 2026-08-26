@@ -17,15 +17,17 @@ is string B scrap? See [DC Charging](https://github.com/hishma/svpacificloon/wik
 | **3** | **Rest 24 h, read both strings** | Does position 4 fall? Does position 3 rise? |
 | **4** | **Self-discharge test, several days** *(string B)* | **Sulfated or internally shorted?** |
 | **5** | **Equalize string A** — 15.58 V at 70°F, 8 h (**7.79 V per battery**) | Can the sulfation be reversed? |
-| **6** | **Capacity test** | Does it deliver ~110 Ah? |
+| **6** | **Capacity test**, scored against **220 Ah** | Under 80% → condition again. Under 50% → replace |
 
 ⚠️ **Never equalize the assembled bank** — 15.5 V across it would drive position 4
 above 8 V.
 
 ⚠️ **The battery posts are live no matter which switches are off.**
 
-**Email Lifeline before Step 5** — they design equalizing routines for specific
-vessels, free.
+**Step 5 is Lifeline's own routine**, supplied 7 August 2026 — one 8-hour
+conditioning charge, then test. Their answers, including the 130 °F / 55 °C hard
+stop, are in
+[Lifeline Enquiry](https://github.com/hishma/svpacificloon/wiki/Lifeline-Enquiry).
 
 ---
 
@@ -450,11 +452,22 @@ what the resting voltage looks like.
          reserve rating. **Under 80% → condition again and retest. Under 50% →
          replace.** Stricter, and it needs a 25 A load you can hold steady
 
+> ⚠️ **The two tests both turn on "110 Ah" and mean opposite things by it.** The
+> boat-practical version stops at 50% state of charge, so **110 Ah delivered is a
+> pass** — the string held its 220 Ah. Lifeline's runs to 10.5 V, the floor, so
+> **110 Ah delivered is 50% of rating and a replacement.** The number is the same
+> because the endpoints are not. Record which test was run alongside the figure.
+>
+> *Scored against **220 Ah**, not 110: two 220 Ah 6 V batteries in series are a
+> 220 Ah 12 V string — series doubles voltage and leaves capacity alone. The 110 Ah
+> that appears elsewhere is the* usable *half at 50% depth of discharge (DOD),
+> which is a different quantity.*
+
 ### Interpretation
 
 | Result | Means |
 |---|---|
-| **Rest near 12.85 V, tail below ~1.1 A, ~110 Ah delivered** | **Recovered.** Good for a season or two |
+| **Rest near 12.85 V, tail below ~1.1 A, ~110 Ah delivered to the 50% point** | **Recovered.** Good for a season or two |
 | **Rest still ~12.68 V, little change** | Sulfation too hard to reverse. **The conversion moves up the calendar** |
 | Partial improvement | **A measured capacity gain** justifies one more cycle. A better-looking *voltage* does not |
 

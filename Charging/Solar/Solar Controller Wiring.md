@@ -1,8 +1,34 @@
-## Where does the controller output go?
+## Where the controller output lands
 
-Connect the solar charge controller output **directly to the house bank** — at the same
-positive/negative terminals the inverter/charger uses, or the main house bus bar. Fuse the
-positive lead close to the battery.
+**Settled at the boat: positives to the lug on the ANL fuse stud, negatives to the
+negative bus — which is on the _load side_ of the shunt.**
+
+Both are drawn in
+[charging-positive.svg](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/charging-positive.svg)
+and
+[charging-negative.svg](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/charging-negative.svg).
+
+**Positive** — each controller reaches the ANL 200 A fuse stud through an **EGIS
+4703-025** 25 A breaker, both breakers landing on the **EGIS 6100-004 bus** which bolts
+to the stud (**5/16"**). That puts the overcurrent device inside the 7-inch rule below.
+
+> ⚠️ **Negative must land on the load side of the shunt.** The bank side bypasses it,
+> so solar current never passes the shunt and **the Xantrex state of charge (SOC)
+> drifts high** — the panel flattering the bank, the same self-concealing pattern the
+> diagnosis has already been caught by twice.
+
+Two consequences worth knowing before either is energized:
+
+- **Solar feeds the bank side of the house switch.** It charges regardless of switch
+  position, and **the breakers are the only solar disconnect.**
+- **Both landing points are boat-side of the battery posts**, so neither is disturbed
+  by splitting the bank — see
+  [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card).
+  Nothing solar lands on a battery terminal, and nothing solar rides on string B.
+
+The general rule this satisfies: controller output goes **directly to the house bank**,
+at the same positive/negative terminals the inverter/charger uses or the main house bus
+bar, with the positive lead fused close to the battery.
 
 **Why the house bank:**
 - The controller needs to sense actual house bank voltage to run its charge profile
@@ -52,6 +78,8 @@ If the controller's positive lead taps the battery directly and runs to a remote
 ## Open questions / to check on the boat
 
 - [x] ~~Controller max output current~~ — 10 A per maximum power point tracking (MPPT) 75/10
+- [x] ~~Where the output terminates~~ — **ANL fuse stud lug (positive), negative bus on
+      the load side of the shunt (negative)**
 - [ ] Existing protection between house bank and DC panel
 - [x] ~~285-series datasheet: DC rating + polarity~~ — moot, part dropped
 - [ ] Wire gauge for the controller-to-bank run (length + current)

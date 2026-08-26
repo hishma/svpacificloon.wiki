@@ -75,11 +75,11 @@ still worth measuring, but it validates the choice rather than deciding it.
 | [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs) | The **whole** conversion costed — regulator, shore charging, fusing, mounting — not just the battery slice |
 | [LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options) | The detailed reasoning behind the lithium decisions — alternatives considered, criteria applied. Reference, not a plan |
 | [Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry) | Enquiry about upgrading inverter firmware Rev 1.8. **Not yet sent** |
-| [Lifeline Enquiry](https://github.com/hishma/svpacificloon/wiki/Lifeline-Enquiry) | Request for a custom **conditioning** routine for string A — gates Bank Recovery Plan Step 5. **Sent 4 August, awaiting reply** |
+| [Lifeline Enquiry](https://github.com/hishma/svpacificloon/wiki/Lifeline-Enquiry) | Request for a custom **conditioning** routine for string A. **Answered 7 August: one 8-hour conditioning charge, then a capacity test — and two of our conclusions challenged.** No longer gates Step 5 |
 | [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry) | **Answered 4 August: the BMS does publish Distributed Voltage and Current Control (DVCC) charge limits.** The Epoch meets the pre-disconnect criterion and stays second on other grounds |
 | [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) | **Step-by-step procedure** for splitting, testing and equalizing the existing bank — with decision points |
-| [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card) | The plan's **actions only**, numbered and printable, for use at the boat. The plan stays authoritative |
-| [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) | **Record** of the five sessions, 30 July to 4 August — what was done, what was found, what's still outstanding |
+| [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card) | The plan's **actions only**, in the order they happen, for use at the boat. The plan stays authoritative |
+| [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) | **Record** of the six sessions, 30 July to 6 August — what was done, what was found, what's still outstanding |
 | [MC612 Programming Procedure](https://github.com/hishma/svpacificloon/wiki/MC612-Programming-Procedure) | Field card for reprogramming the Balmar MC-612, written to be read on a phone at the boat |
 | [Documentation Status](https://github.com/hishma/svpacificloon/wiki/Documentation-Status) | Which components we have manuals and specs for, which we don't, and what still needs identifying |
 | [Solar Shopping List](https://github.com/hishma/svpacificloon/wiki/Solar-Shopping-List) | Parts, what's on hand, what's pending |
@@ -102,6 +102,14 @@ charge on 30 July: **6.06 V and 6.81 V** — a 0.75 V split, against **6.49 / 6.
 for string A. Because the strings are paralleled, string B caps the whole bank —
 and **the imbalance widens under charge, so every cycle damages position 4
 further.**
+
+⚠️ **The mechanism behind position 4 is the leading explanation, not a proven one.**
+Lifeline decline to draw it from these readings, because every one was taken with the
+strings paralleled — the condition that cannot separate string A feeding string B
+from uneven division inside string B from water loss in position 4. The three
+candidates and what each would mean are in
+[DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §1.
+**Splitting the strings distinguishes them, and nothing short of it does.**
 
 **But the leading explanation is systemic rather than the battery** — with the caveat above that it is not proven. No charge source on the boat
 terminates absorption on acceptance current. The MC-612 terminates on field
@@ -157,7 +165,7 @@ so it is all four.
 |---|---|
 | **Diagnostics** ([Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)) | Protocol written. The millivolt drop test is now skipped — the 27 A acceptance reading answered what it was for |
 | **Settings corrections** (§6) | Fully specified, field card ready. Path A — the PRG-4 → PRG-2 preset swap — is the low-effort route for a bank being replaced within a year. §6.1 rewritten against the Magnum manuals: absorption time is not a settable parameter, it is a lookup from the declared bank capacity |
-| **Solar** | Two SmartSolar 75/10 and 145 W of SunPower flex. Blocked on the ANL stud size and on cable OD against the 6 mm gland ports |
+| **Solar** | Two SmartSolar 75/10 and 145 W of SunPower flex. **Terminations settled** — positives to the ANL stud lug via EGIS breakers and bus, negatives to the load side of the shunt. Stud is 5/16". Remaining check: cable OD against the 6 mm gland ports |
 | **Replacement** ([LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options)) | Converged on Option B — see below |
 
 **The solar finding worth repeating:** the MPPTs are the only charge source on
@@ -288,24 +296,36 @@ The full list is §10 of the main document.
 
 ## What happens next
 
-The sequence is in [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions),
-which now runs from Thursday's completed session through to equalization.
+The investigation up to 6 August is recorded in
+[Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions).
+What follows is [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+Steps 1–6; the running order at the boat — which evening does what — is on
+[Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card).
 
-| When | What | Answers |
+| Step | What | Answers |
 |---|---|---|
-| **Before Friday** | Email Sensata and Lifeline · search the Mahle spec · order the bus bar | — |
-| **Friday evening** | 24 h rest readings · Lifeline's sulfation test · Duo Charge LED · raise Charge Rate and LBCO · restart the charge | Is the bank sulfated? What program is the Duo Charge on? |
-| **Friday +3 h** | **Tail current during absorption** | **Is the bank recoverable or finished?** |
-| **Sat–Sun** | Consumption log · fridge duty cycle | Daily Ah — validation, not a gate |
-| **After the weekend** | Split the strings → rest → self-discharge test → equalize | Sulfation or internal short? |
+| **1** | Clamp readings while the bank is still assembled and charging | String A vs string B current division — **unobtainable once it is split.** The millivolt drop test is skipped; the 27 A acceptance reading retired the bad-connection hypothesis |
+| **2** | **Split the strings** — relocate 1 and 2, lift out 3 and 4 | **Precondition for every reading below** |
+| **3** | Rest 24 h, read both strings independently | Does position 4 fall unaided? Does position 3 rise? |
+| **4** | Self-discharge test on string B, several days | **Sulfated, or internally shorted?** |
+| **5** | Conditioning charge on string A — 15.58 V at 70 °F for 8 hours | Can the sulfation be reversed? |
+| **6** | Capacity test, scored against **220 Ah** | Is string A a season's bank? |
 
-**The two questions that matter most both get answered in the next four days:**
-whether the bank can be recovered, and what the boat actually consumes. Everything
-after that is a decision rather than an investigation.
+**Step 2 is what unblocks the rest**, and Lifeline make the point three separate
+times. Until it is done, further whole-bank readings add little — the paralleled bank
+cannot answer the questions being asked of it. Steps 5 and 6 are no longer waiting on
+anyone: the routine, the 130 °F / 55 °C hard stop and the capacity thresholds all
+came back on 7 August.
 
-Two jobs also emerged from Thursday's readings and are recorded in the card:
-**moving the MC-TS-B lead from terminal #14 to #15** — the alternator has never had
-cold-weather compensation — and **tracing the 0.3 A residual draw**.
+**Daily consumption is no longer in this sequence.** It validates the battery choice
+rather than deciding it, and the September week is the log that will produce it.
+
+Two jobs away from the bank stay open, both cheap: **moving the MC-TS-B lead from
+terminal #14 to #15** — the alternator has never had cold-weather compensation, which
+matters from autumn rather than now — and **tracing the 0.3 A residual draw**,
+confirmed on a settled boat 6 August and still unidentified. The
+[Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry) is
+drafted and still unsent.
 
 ---
 

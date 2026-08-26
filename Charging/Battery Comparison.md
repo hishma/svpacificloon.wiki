@@ -285,7 +285,7 @@ list. **Battle Born ship free**, so their figure is delivered.
 | **Usable capacity** | **368 Ah** | 320 Ah | 320 Ah | 320 Ah | 216 Ah |
 | **Total** | **$2,599** + cradle | **$3,023.55** | $3,691–3,904 | $3,996 | not obtained |
 | **Per usable Ah** | **$7.06** | $9.45 | $11.53–12.20 | $12.49 | n/a |
-| **Load-dump protection** | **C** — unconfirmed | **A** — designed out | **B** — Lynx relay signals | **F** — none of its own | **F** — none of its own |
+| **Load-dump protection** | **B** — GX-mediated CAN | **A** — designed out | **B** — Lynx relay signals | **F** — none of its own | **F** — none of its own |
 | **Envelope fit** | **C** — 12.06 in deep vs 11 | **A** — generous | **B** — tight both axes | **C** — 29.12 in wide vs 28 | **F** — 13.15 in deep vs 11 |
 | **Maturity** | **B** — younger vendor | **A** — established | **C** — certs pending | **A** — earliest quality brand | **A** — same vendor |
 | **Redundancy** | **F** — 1 pack, 1 BMS | **B** — 2 packs, 1 BMS | **B** — 2 packs, 1 BMS | **A** — 4 packs, 4 BMSs | **F** — 1 pack, 1 BMS |
@@ -328,7 +328,7 @@ Datasheets: [C12460A-A quick spec sheet](https://github.com/hishma/svpacificloon
 * Total cost: **$2,599.00**
 * Usable capacity: **368 Ah**
 * Cost Per Usable Ah: **$7.06**
-* Load-dump protection: **C**
+* Load-dump protection: **B**
 * Envelope fit: **C**
 * Maturity: **B**
 * Redundancy: **F**
@@ -355,11 +355,14 @@ It wins on cost, capacity and ingress; it loses on failure mode, and its protect
 - No redundancy.
 - Protection depends on DVCC through a GX — CAN choreography rather than hardware,
 and it makes a GX device mandatory rather than optional.
-- The alternator is not covered by it. DVCC commands Victron charge sources; the
-WS500 is not one, and no discrete output appears in the installation manual. The Epoch manual's section 9.4 puts
-it on the installer: *"The charging system must remain stable and safe if the
-battery-management system reduces current or disconnects the battery from charging."*
-A permanent lead-acid sink on the alternator bus is therefore required.
+- **The alternator is reached only through the GX.** Epoch confirm there is no
+discrete output — *"it will not communicate with the Wakespeed, only the Cerbo."*
+The WS500 does follow DVCC, so the chain works in principle, but it is a two-bus
+CAN path with documented sync-loss fallbacks rather than a wire. The Epoch manual's
+section 9.4 puts the rest on the installer: *"The charging system must remain stable
+and safe if the battery-management system reduces current or disconnects the battery
+from charging."* A permanent lead-acid sink on the alternator bus is therefore still
+required.
 
 
 #### Specifications
@@ -373,7 +376,7 @@ A permanent lead-acid sink on the alternator bus is therefore required.
 | **Space required** | **20.86 W × 12.06 D × 8.65 H** side-mounted, plus a fabricated cradle |
 | **Envelope fit** | **C** — 12.06 in depth against 11 in nominal. The wedge may allow it at 8.65 in tall; needs the height profile |
 | BMS | Internal · Bluetooth · CAN-bus 500 kbit/s · DVCC |
-| **Load-dump protection** | **C** — DVCC would reach Victron sources, but the WS500 is not one and no discrete output is documented |
+| **Load-dump protection** | **B** — the BMS publishes charge limits over DVCC *(Epoch, 4 Aug)* and the WS500 documents both a DVCC lock and code 62, *"charging should stop"*. Both ends of the path are documented; the GX in the middle is mandatory, and whether it re-publishes in the form the WS500 expects is unverified |
 | Protection | Self-heating · IP67 · 400 A user-serviceable Class T |
 | Cycles · warranty | 4,000+ · 11 year |
 | **Maturity** | **B** — certifications complete (UL1973 pack, UL1642 / UL9540A cells, IEC 62619), but a younger vendor than Victron or Battle Born |
@@ -714,7 +717,8 @@ depend on that measurement.**
 **What each rival gives up to be cheaper or larger:**
 
 - **Epoch** — 460 Ah in a single 97 lb box, so one failure takes the whole bank; and
-  protection that depends on DVCC through a GX, which is unconfirmed
+  protection that runs through a mandatory GX rather than a wire, with the cost of
+  that GX outside the $2,599
 - **Victron NG** — $667–880 more raw, or $517–730 at SmartShunt parity, and two or
   three modules to mount where one is needed
 - **Battle Born** — $972 more, and no pre-disconnect signal

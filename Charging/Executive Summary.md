@@ -1,4 +1,4 @@
-**Non-technical summary.** 5 August 2026.
+**Non-technical summary.** 26 August 2026.
 
 *Where the house batteries stand, what is already being done, and the one decision
 that needs making.*
@@ -13,8 +13,8 @@ change it.
 
 The four batteries that run everything aboard when we are not plugged in — lights,
 instruments, water pump, and the fridge on longer trips — have lost most of their
-useful capacity. **One of the four has failed outright**, and it is dragging its
-neighbour down every time we charge.
+useful capacity. **One of the four has failed outright**, and it appears to be
+dragging its neighbour down every time we charge.
 
 They were installed in May of 2022, so they are four years old. Lifeline warrant them for
 five. *(Not claimable — we bought the boat second-hand with no paperwork.)*
@@ -56,8 +56,12 @@ recommended below.
 
 The failed battery drags its neighbour down every time we charge, so the bad pair
 gets isolated from the good one. That stops the damage, and lets us try a
-reconditioning charge on the good pair to see how much capacity comes back. Lifeline
-have been asked to design the routine.
+reconditioning charge on the good pair to see how much capacity comes back.
+
+**Lifeline have now given us the routine** — one 8-hour reconditioning charge,
+then a proper capacity test to see whether it worked, rather than repeating it on
+guesswork. They also confirmed the important part: **running on the good pair alone
+for a season is fine by them**, provided it passes that test.
 
 **The cost is capacity.** Running on half the bank leaves roughly **110 usable
 amp-hours instead of 220** for the rest of the season — workable for how we use the

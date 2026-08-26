@@ -701,10 +701,6 @@ whether — and it converts a season of running into evidence while the diagnosi
 > parameter and its value, so a replacement device can be set to match years later.
 > It serves "maintainability is prime" more directly than any component choice.
 
-> **Record every setting in writing at commissioning** — a markdown file with each
-> parameter and its value, so a replacement device can be set to match years later.
-> It serves "maintainability is prime" more directly than any component choice.
-
 > ### C's physical work is one project, in one area
 >
 > The MC-612 panel hosts the Balmar units, both MPPTs are going there, **and the

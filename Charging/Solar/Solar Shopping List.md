@@ -65,6 +65,8 @@
 - Mast route abandoned — the mast tube drains into the propane locker, which is a sealed
   LPG envelope by design. Running solar wiring through it is an American Boat and Yacht Council (ABYC) A-1 problem.
   Panels are going on the bimini and foredeck instead.
-- Realistic yield: 145W nominal, flat marine mounting → roughly 35–50 Ah/day PNW summer,
-  well under half that in winter. Supplement to the 120A alternator and 100A shore charger,
-  not a bulk charge source for a 440Ah bank.
+- Realistic yield: 145W nominal, flat marine mounting → roughly **25–40 Ah on a good
+  summer day** in the PNW, and very little through winter overcast. Bonded flexible
+  panels run hot, which costs perhaps 10% at realistic cell temperatures. Supplement
+  to the 120A alternator and 100A shore charger, not a bulk charge source for the
+  house bank.

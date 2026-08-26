@@ -73,7 +73,7 @@ ten minutes** — no downloading required.
 | Component | Doc |
 |---|---|
 | Battery switches / any ACR | ❓ unidentified |
-| ANL fuse holder | ❓ unidentified. **Stud size unmeasured** |
+| ANL fuse holder | ❓ make unidentified — but the **stud is 5/16"**, measured 30 July 2026, which is all the bus bar order needed |
 | DC distribution panel | ❓ unidentified |
 
 ## On hand, not yet installed

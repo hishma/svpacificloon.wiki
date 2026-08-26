@@ -471,8 +471,8 @@ chance yet to settle the convention · start battery.
 ## Superseded
 
 **The clamp-meter and next-charge measurements** that were drafted here have moved
-to **[Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) Step 1**, where they belong
-alongside the millivolt drop test that shares the same charging session.
+to **[Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) Step 1**,
+which is now that charging session in full — the last one on the assembled bank.
 
 ---
 

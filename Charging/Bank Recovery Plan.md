@@ -12,7 +12,7 @@ is string B scrap? See [DC Charging](https://github.com/hishma/svpacificloon/wik
 
 | | Step | Answers |
 |---|---|---|
-| **1** | **Millivolt drop test** while the bank is assembled and charging | Is it a dying bank or a bad connection? *Could overturn everything* |
+| **1** | **Clamp readings** while the bank is assembled and charging | String A vs string B current division — **unobtainable once it is split** |
 | **2** | **Split the strings** | Stops position 4 being driven above 6.6 V every cycle. **Precondition for everything below** |
 | **3** | **Rest 24 h, read both strings** | Does position 4 fall? Does position 3 rise? |
 | **4** | **Self-discharge test, several days** *(string B)* | **Sulfated or internally shorted?** |
@@ -56,67 +56,34 @@ single figure, and a reading you didn't write down is a reading you didn't take.
 
 ---
 
-## Step 1 — Millivolt drop test *(do this first if a charge is due)*
+## Step 1 — The last charge on the assembled bank
 
-**Why first:** it needs the bank **assembled and charging at high current**, which
-stops being possible once you split it. It also answers a question nothing else
-does — whether the near-instant jump to absorption on 31 July was a sulfated bank
-or **a bad connection**.
+**Why first:** these readings need the bank **assembled and carrying real
+current**, which stops being possible once you split it. The string division in
+particular has no substitute — the Xantrex sees only net current through its
+shunt and cannot tell string A from string B.
 
-> *If a charge cycle isn't convenient before the split, do this on string A
-> afterwards instead and accept that string B's internals go untested.*
+**Get the bank below 12.5 V first**, running loads if needed, then connect shore
+power and **confirm `Bulk`, not `Float`**. The bank only has to be sagged at the
+moment it connects, not depleted — the Magnum decides bulk-versus-float once, on
+the voltage it sees at that instant.
 
-### Procedure
-
-1. Get the bank below **12.5 V** — run loads if needed *(31 July needed the fridge
-   for a while)*
-2. Connect shore power. **Confirm it enters `Bulk`**, not `Float`
-3. While still in bulk at high current, measure the **voltage drop across each
-   individual connection** — **DMM set to millivolts DC**, not the clamp meter
-
-> **How it works.** Current through a resistive joint produces a voltage drop
-> across it. **One probe each side of the joint**, read the millivolts.
+> ✅ **The millivolt drop test has been dropped from this step.** It was here to
+> answer whether the near-instant jump to absorption was a sulfated bank or **a bad
+> connection**, and the 2 August charge answered it: **27 A into the whole bank at
+> 14.4 V**, nothing upstream limiting it. That is the low-acceptance signature,
+> where a bad joint would have shown *high* current with the voltage lost before it
+> reached the plates. See
+> [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.1.
 >
-> **Probe placement is easy to get wrong.** One probe on the **battery post
-> itself** — the lead, not the cable. The other on the **lug metal** at the
-> terminal, not the cable an inch away. You are measuring the *joint*, not a length
-> of cable; probing too far apart includes cable resistance and inflates the
-> reading.
->
-> **Only meaningful at high current.** At 2 A even a bad joint shows almost
-> nothing; at 80 A it shows clearly. Hence during bulk.
->
-> *The clamp meter is used in the same session but for the current readings at the
-> bottom of this step — different instrument, different measurement.*
+> ⚠️ **What goes untested with it** is joint resistance *within string B*, as the
+> reason it aged faster than string A. The split forecloses measuring it, so
+> **Step 2's lug inspection is the substitute** — it catches a visibly bad joint,
+> not a marginal one (§5.5).
 
-**Connections to test:**
+### Three measurements, and they do not use the same instrument
 
-- [ ] Each **post to its lug** — 8 batteries' worth of terminals
-- [ ] Each **lug to lug** interconnect
-- [ ] The **series link** within string A (1→2)
-- [ ] The **series link** within string B (3→4)
-- [ ] **Both paralleling cables**
-- [ ] Main positive termination
-- [ ] Main negative termination
-- [ ] Shunt connections
-
-### Interpretation
-
-| Reading at high current | Means |
-|---|---|
-| **A few mV** | Sound joint |
-| **>25 mV** | **Defect.** Clean, re-torque, re-test |
-
-> **A bad joint would be a much better problem than a dead bank.** It would explain
-> the instant absorption, the chronic undercharge, and possibly why position 3
-> degraded faster than its neighbours.
-
----
-
-### Current measurements during the same charge
-
-*These were missed on 31 July. Three separate measurements, and **they do not use
-the same instrument**.*
+*All three were missed on 31 July, and again on 2 August.*
 
 | Measurement | Instrument | Why |
 |---|---|---|
@@ -138,18 +105,18 @@ same moment.
 
 - [ ] **Clamp:** ______ A · **Xantrex:** ______ A
 
-**Why it matters.** In bulk the charger delivers all the current it can while
-voltage climbs. On 31 July voltage hit 14.4 V almost immediately — **the current
-says why:**
+**Why it matters.** ✅ **Already answered, on 2 August — 27 A**, the low-acceptance
+band, which is what retired the bad-connection hypothesis (§5.1). Repeating it
+**confirms that figure** and supplies the instrument cross-check below.
 
 | Current | Means |
 |---|---|
-| **Low — 10–30 A** | The bank isn't accepting. Modest current produces a large voltage rise because internal resistance is high → **degradation** |
+| **Low — 10–30 A** | The bank isn't accepting. Modest current produces a large voltage rise because internal resistance is high → **degradation.** ← *2 August landed here* |
 | **High — 80–100 A** | Current *is* flowing but voltage is lost between charger and battery. The charger sees 14.4 V while the batteries sit lower → **a bad connection** |
 
-> **And compare the two instruments.** Agreement at 80 A is the first real evidence
-> the Xantrex can be trusted — nothing has ever verified it. **Disagreement matters
-> more than the reading you came for.**
+> **And compare the two instruments.** Nothing has ever verified the Xantrex.
+> Agreement at real charging current is the first evidence it can be trusted, and
+> **disagreement matters more than the reading you came for.**
 
 #### 2 · String A vs string B — *clamp only* ⭐
 
@@ -488,7 +455,7 @@ full bank.*
 
 | After | If | Then |
 |---|---|---|
-| **Step 1** | A joint reads >25 mV | **Fix it and re-test the whole bank.** The diagnosis may change entirely |
+| **Step 1** | String B takes little or nothing | **Position 3 is refusing charge** — measured rather than deduced |
 | **Step 4** | Position 3 self-discharges | **String B is scrap.** Don't attempt equalization on it |
 | **Step 4** | Position 3 holds steady | Consider equalizing string B separately, after string A |
 | **Step 6** | String A recovers | Run on it until the conversion |

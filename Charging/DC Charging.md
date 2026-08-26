@@ -26,7 +26,8 @@ Diagnosis and current state, organised by charge source.
 - **The MS2012 cannot be configured for lithium.** Firmware Rev 1.8 is below every
   compatibility tier
 - **Next:** split the strings → condition string A. The millivolt drop test is
-  skipped; the 27 A acceptance reading answered what it was for (§4). See
+  skipped; the 27 A acceptance reading retired the bad-connection hypothesis
+  (§4, §5.1). See
   [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
 
 ---
@@ -462,16 +463,25 @@ matched pair that is *sulfated rather than damaged* — and it has now measured 
 > or two of present sailing, not a foundation for retirement cruising. **It buys
 > time, not a solution.**
 
-#### One thing still unexcluded
+#### The one alternative, and it is excluded
 
 The bank reached 14.4 V **almost immediately** from 12.5 V, which is consistent
-with sulfation **or with a high-resistance connection**. **The millivolt drop test
-has never been done**, and it is cheap.
+with sulfation **or with a high-resistance connection**. **The 2 August charge
+settled it.**
+[Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+Step 1 set the interpretation in advance — **10–30 A means the bank is not
+accepting; 80–100 A means current is flowing but voltage is being lost between
+charger and battery.** The bank took **27 A** at 14.4 V with nothing upstream
+limiting it (§4).
 
-> **Interpretation:** a sound bolted joint reads a few millivolts under high
-> current; **above roughly 25 mV indicates a defect.** *A bad joint would be a much
-> better problem to have.* Procedure in
-> [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) Step 1.
+> **A bad joint produces the opposite reading** — high current, with the voltage
+> dropped across the joint instead of reaching the plates. 27 A is the signature of
+> degraded plates. *A bad joint would have been a much better problem to have.*
+
+⚠️ **What that does not cover** is joint resistance *within string B*, as the
+reason it aged faster than string A. That is a different question from why the bank
+as a whole accepts so little, and the total acceptance figure cannot reach it —
+see §5.5.
 
 ---
 
@@ -793,9 +803,17 @@ operating on this boat** — it cannot be why string B degraded and string A did
 Whatever singled out string B, the wiring did not.
 
 ⚠️ **One thing this does not settle.** Path *geometry* is symmetric; **joint
-resistance** has still never been measured. A single bad termination reproduces the
-same favoured/disfavoured effect regardless of how the cables are routed, which is
-what the millivolt drop test would answer.
+resistance** has never been measured. A single bad termination reproduces the same
+favoured/disfavoured effect regardless of how the cables are routed.
+
+**A millivolt drop test would have answered it, and the split forecloses it.** The
+measurement needs the bank assembled and carrying real current, which stops being
+possible once string B comes out. **The substitute is inspection** — every lug
+cleaned, checked for corrosion beneath and re-torqued while the terminals are
+exposed, at
+[Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+Step 2. That catches a visibly bad joint and not a marginal one, which is a real if
+modest loss.
 
 **It cannot explain the poor acceptance.** The 2 August reading — **27 A into the
 whole bank at 14.4 V**, with roughly 1.3 Ah taking it from 12.5 V to 14.4 V (§4) — is
@@ -1376,8 +1394,12 @@ same panels off five times.
 
 #### Everything else
 
-- [ ] **Millivolt drop test** — never done, and it could still overturn the
-      diagnosis (§5.1)
+- [x] ~~**Millivolt drop test**~~ — **not being done.** The 27 A acceptance reading
+      of 2 August retired the bad-connection hypothesis for the bank's poor
+      acceptance (§5.1). The narrower question — joint resistance *within string B*
+      — is foreclosed by the split and passes to the lug inspection at
+      [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+      Step 2 (§5.5)
 - [ ] **String-division clamp reading** — is string B accepting anything at all?
 - [ ] **Taper shape** — one point is not a trend
 - [ ] **Typical daily consumption in Ah** — validation, not a gate. The sizing rule

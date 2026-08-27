@@ -1,4 +1,4 @@
-**Non-technical summary.** 26 August 2026.
+**Non-technical summary.** 27 August 2026.
 
 *Where the house batteries stand, what is already being done, and the one decision
 that needs making.*
@@ -34,6 +34,59 @@ accumulates.
 >
 > **And it hides itself.** The panel has been showing "Full Charge" throughout. We
 > watched it do so while the batteries sat half empty and drawing current.
+
+---
+
+## What the 26 August test showed — and it is better news
+
+We ran the one test that can only be done while the four batteries are still wired
+together: draining them properly first, then watching **where the charging current
+actually goes.** Six things came out of it.
+
+**The failed pair is confirmed failed.** Of the current going in, the good pair took
+about **90%** and the failed pair about **10%** — dropping to **3%** as the charge
+went on. It is barely participating. Everything we believed about it before was
+worked out indirectly from voltage readings; now it has been watched directly.
+
+**The good pair takes charge hard** — around **58 amps**. That is vigorous, healthy
+behaviour, not what a worn-out battery does.
+
+**⭐ And a good part of the gloom turns out to be a measuring artefact.** Every
+earlier test was run on a battery bank that was *already nearly full*. **A full
+battery will not accept much charge however healthy it is**, so those tests were
+measuring how full the bank was, not how good it was. This time we drew it down
+first — and it accepted **64 amps**, against the 27 that had been written down as
+its ceiling.
+
+**The recharge appears to have put back more than came out** — about **115%** of
+what was drawn, which is exactly what is supposed to happen and what this document
+has been complaining never does. *Treat it as promising rather than proven: the
+figure assumes the meter did not quietly reset itself part way through the charge,
+and we cannot yet rule that out.*
+
+**The battery meter can be trusted for readings but not for its verdict.** Checked
+against a clamp meter it was accurate to within half an amp — but it announced
+"Battery full" while the bank was still drinking 4.2 amps, when the finish line is
+2.2. Same bad habit as the charger panel: **read its numbers, ignore its opinion.**
+
+**The galvanic isolator's monitor is working** — all green. That matters because the
+isolator's safety compliance depends on that monitor, and nobody had ever checked it.
+
+### What it changes, and what it does not
+
+**The problem is concentrated in one pair, and the other pair looks better than we
+had assumed.** The odds on getting a season out of the good pair went up.
+
+> ⚠️ **It does not change the charging fault, and it does not change the
+> recommendation below.** The charger still runs on a timer, still skips charging
+> when the bank looks full, and still cannot be configured for lithium. The case for
+> the decision further down is a ten-year cost comparison, not an argument about how
+> bad the current batteries are.
+
+**The honest caveat:** the good pair has never been rested and measured on its own.
+Every discouraging number we have is a *whole-bank* figure, dragged down by the
+failed pair sitting alongside it. **Separating them — the next job — is the first
+time the good pair gets judged on its own merits.**
 
 ---
 

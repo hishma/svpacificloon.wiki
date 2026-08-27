@@ -20,8 +20,9 @@ ME-RC, ProSafe One, WS500, maximum power point tracking (MPPT) 75/10, Battery Se
 thermal rating, under P/N 11.204.479.
 
 **Still unidentified aboard:** both shunt ratings, the battery switch arrangement,
-the DC panel, and the galvanic isolator rating. **All answerable with a torch and
-ten minutes** — no downloading required.
+and the DC panel. **All answerable with a torch and ten minutes** — no downloading
+required. *(The galvanic isolator came off that list on 27 August — ProSafe
+ZincSaver 30, PN 22033.)*
 
 ---
 
@@ -63,7 +64,7 @@ ten minutes** — no downloading required.
 
 | Unit | Part | Location |
 |---|---|---|
-| Galvanic isolator | 30 A or 50/60 A — **rating unconfirmed** | Near the shore power inlet |
+| Galvanic isolator | **ProSafe ZincSaver 30, PN 22033** — 41 A continuous duty, ignition protected ISO 8846. ✅ Read off the case 27 Aug 2026 | Near the shore power inlet |
 | Control module | PN 22079, single shore cord | Inlet side of the AC main breaker |
 | Remote display | PN 22075 | Above the electrical panel |
 | Isolator sense cable | 4-wire, PN 22110/11/12/13 | Module to isolator |
@@ -126,7 +127,8 @@ Both resolved:
 
 **Answerable aboard with a phone and a wrench:**
 
-*Struck items were answered at the panel on 30 July 2026.*
+*Struck items were answered at the boat — most at the panel on 30 July 2026, the
+isolator on 27 August.*
 
 - [x] ~~Xantrex model~~ — **there isn't one on the unit**; the manual aboard is generic
 - [x] ~~ANL fuse holder stud size~~ — **5/16"**. Bus bar order unblocked
@@ -138,7 +140,8 @@ Both resolved:
 - [ ] Battery switch arrangement; whether any ACR exists
 - [ ] DC panel make
 - [ ] Alternator pulley diameter
-- [ ] Galvanic isolator rating — 30 A or 50/60 A *(needs panels removed)*
+- [x] ~~Galvanic isolator rating~~ — **ProSafe ZincSaver 30, PN 22033, 41 A
+      continuous duty**, read off the case 27 August 2026
 - [ ] Source of the **0.3 A residual draw** — pull fuses one at a time, watch the Xantrex
 
 **Needs sourcing:**

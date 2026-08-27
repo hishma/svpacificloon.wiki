@@ -240,7 +240,8 @@ conductor with a capacitor across it:
 
 ![Detail A, galvanic isolator internal topology](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-detail-a-galvanic-isolator.svg)
 
-*Its rating — 30 A or 50/60 A — is still unconfirmed and needs panels removed. §10.*
+✅ **The drawing is confirmed by the label**, photographed 27 August 2026 — *"capacitor
+installed in circuit"*, which is the element drawn across the diode pair.
 
 ### Batteries
 
@@ -279,10 +280,41 @@ conductor with a capacitor across it:
 
 ### AC shore side
 
-**ProMariner ProSafe One, 30 A** — three units, all present: isolator at the shore
+**ProMariner ProSafe One** — three units, all present: isolator at the shore
 inlet, control module at the AC mains, remote display above the panel, four-wire
-sense cable. Meets American Boat and Yacht Council (ABYC) A-28. Tests reverse polarity, ground continuity and
+sense cable. Tests reverse polarity, ground continuity and
 isolator integrity on connection, on push-to-test, and every 3 hours.
+
+**The isolator, read off the case 27 August 2026:**
+
+| | |
+|---|---|
+| Model | **ProSafe ZincSaver 30**, PN **22033** |
+| Input | 120/240 VAC, 50/60 **Hz** |
+| **Rated** | **41 A continuous duty** — *"may be used on 30 Amp shore cord"* |
+| Topology | *"Capacitor installed in circuit"* — as drawn in detail A |
+| Listings | Marine UL Listed, galvanic isolator **3GF1** · Ignition protected **ISO 8846** |
+
+**So it is the 30, and it is not merely matched to the inlet — it carries 41 A
+continuous against a 30 A shore cord, 11 A of headroom.** *The model number names
+the shore cord the unit suits, not the device's own rating, which is why the two
+figures differ.*
+
+> ### ⚠️ A-28 compliance depends on the monitoring system, not the isolator
+>
+> The case carries both claims, and the second is the operative one:
+> *"Meets or exceeds requirements of ABYC A-28"*, and — separately —
+> **"This device by itself does not comply with the ABYC Standard A-28… To comply
+> it must be used along with the ProSafe monitoring system."**
+>
+> **So the control module and remote display are not accessories, they are what makes
+> the installation compliant.** All three units are present, but **nothing has ever
+> confirmed the monitoring is actually reporting.** If it has failed silently, the
+> boat's isolator is out of compliance and nothing else would tell you.
+>
+> ⬜ **There is no test to run — read the display.** It fires on every shore
+> connection and every 3 hours regardless, so the answer has been sitting above the
+> electrical panel all along, unread. Push-to-test only forces a fresh one. See §10.
 
 **Panel architecture:**
 
@@ -1366,13 +1398,12 @@ ten-year horizon in
 
 **These are all "follow the conductor and see where it lands" jobs**, and the access
 is the awkward part rather than the work. Doing them one at a time means taking the
-same panels off five times.
+same panels off four times.
 
-- [ ] **ProSafe One isolator rating** — 30 A or 50/60 A. *The one item confirmed to
-      need panels removed.* Topology is drawn but unrated in
-      [detail A](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-detail-a-galvanic-isolator.svg)
-      (§3) — **the rating is on the case, not in the drawing**, so this is a
-      read-the-label job once you can see it
+- [x] ~~**ProSafe One isolator rating**~~ — **answered 27 August 2026 from the case:
+      ProSafe ZincSaver 30, PN 22033, rated 41 A continuous** (§3). It was the one
+      item *confirmed* to need panels off, so the four below no longer have a known
+      panels-off job anchoring them — see the note under this list
 - [ ] **⭐ Positive battery sense termination (§5.5)** — house bank post or alternator
       output? **If the latter, the bank charges low by the drop between them,
       silently.** The highest-value item on this list
@@ -1383,17 +1414,33 @@ same panels off five times.
 - [ ] **Battery switch and combining arrangement** — any automatic charging relay
       (ACR) or isolator beyond the three switches in the schematic
 
-> **Take both drawings with you.** The
+> **Take the
 > [charging schematic](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-schematic.svg)
-> is the checklist for four of these — it shows what the system is *meant* to be, and
-> this trip is what confirms it. **Detail A** is the isolator on its own.
+> with you** — it is the checklist for all four, showing what the system is *meant*
+> to be, and this trip is what confirms it.
 >
-> ⚠️ **Only the isolator is documented as panels-off** — the other four are grouped
-> because they plausibly share that access, not because it has been established that
-> they do.
+> ⚠️ **This is no longer a batch with a known trigger.** The isolator was the only
+> item established as panels-off, and it is done. The remaining four were grouped
+> because they *plausibly* shared that access, never because it was shown they do —
+> so treat them as four jobs of unknown access rather than one trip, and take them
+> opportunistically as other work opens the space up.
+>
+> ⭐ **Two are already reachable by other routes.** The positive battery sense is on
+> the field card at
+> [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+> Step 2, while the bank terminals are exposed — whichever access reaches it first.
+> And the solar wiring run reaches the shore-inlet area, which is where the isolator
+> label was read.
 
 #### Everything else
 
+- [ ] ⭐ **Read the ProSafe remote display** — **there is no test to run.** It fires
+      on every shore connection and every 3 hours regardless, so the result is
+      already there and has simply never been read. **The monitoring is what keeps
+      the isolator ABYC A-28 compliant** (§3), and nothing has confirmed it is
+      reporting. **The next shore connection is
+      [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+      Step 1** — watch the display as you plug in, and the test runs itself
 - [x] ~~**Millivolt drop test**~~ — **not being done.** The 27 A acceptance reading
       of 2 August retired the bad-connection hypothesis for the bank's poor
       acceptance (§5.1). The narrower question — joint resistance *within string B*

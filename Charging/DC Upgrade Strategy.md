@@ -598,7 +598,7 @@ adequate meanwhile and there is no reason to rush. See the cost sheet's timing n
 
 | | |
 |---|---|
-| **Now** | **ProMariner ProSafe One, 30 A** — isolator at the shore inlet, control module at the AC mains, remote display above the panel. Matches the 30 A inlet ✅ |
+| **Now** | **ProMariner ProSafe One** — **ProSafe ZincSaver 30, PN 22033**, isolator at the shore inlet, control module at the AC mains, remote display above the panel. ✅ **Rated 41 A continuous against a 30 A inlet**, confirmed off the case 27 Aug 2026 |
 | **Both paths** | **No action.** AC-side only, unaffected by any battery decision |
 | **Phase** | None |
 

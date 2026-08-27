@@ -496,8 +496,9 @@ which is now that charging session in full — the last one on the assembled ban
 - [ ] **Compartment height profile** — clear height at 8, 10, 12 and 14 in of
       depth. **The last of the three original battery-order blockers**, and the
       first step of the battery platform
-- [ ] **Galvanic isolator rating** — 30 A or 50/60 A. **Do it as part of the
-      panels-off trip** in [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging)
+- [x] ~~**Galvanic isolator rating**~~ — **ProSafe ZincSaver 30, PN 22033, 41 A
+      continuous duty**, read off the case 27 August 2026. *It was the only item
+      established as needing panels off* in [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging)
       §10, which batches it with the positive sense termination, the negative
       returns, cable runs and the switch arrangement. **That list is the
       authoritative one** — the same access serves all five

@@ -12,68 +12,24 @@ Positives lower-left, negatives upper-right.
 
 ---
 
-## Part 1 — before you leave today
+## Parts 1 and 2 — ✅ done 26 August 2026
 
-*About five minutes.*
+**The last charge on the assembled bank.** Sagged to **12.28 V** under load by
+16:45, shore power reconnected with the loads still running, entered **`Bulk`**.
+Both paralleling cables clamped in bulk and again in absorption.
 
-- [ ] **Xantrex amp-hours — write the number down.**
-- [ ] **Shore power off.**
-- [ ] **Fridge on, cabin lights on**, anything else that draws.
-
-Six hours of fridge on a 440 Ah bank is about 25 Ah. **You are sagging the bank,
-not depleting it** — the Magnum decides bulk-versus-float from the voltage at the
-instant it connects, so the bank only has to be low at that moment.
-
-## Part 2 — this evening
-
-*Ten minutes of actual attention, around the solar work.*
-
-⚠️ **Have the clamp out and zeroed before you connect shore power.** Bulk lasted
-about five minutes on 2 August. That is the window.
-
-- [ ] **Read the posts with the DMM** — **not the ME-RC**, which reads **+0.13 V
-      high at rest** and will tell you you are above the threshold when you are
-      not. Need **below 12.5 V**.
-- [ ] **Xantrex amp-hours again.** Against this noon's figure: **up = consumed,
-      down = remaining.** A clean discharge with no charge cycle muddying it —
-      this settles the convention outright. *Fourth attempt.*
-- [ ] **Connect shore power with the loads still running.** Keeping them on holds
-      the voltage down at the moment the Magnum decides.
-- [ ] **Confirm `Bulk`, not `Float`.** If it floats, the session yields nothing —
-      add load, wait, pull the plug and retry.
-
-### Clamp readings — one cable at a time
-
-**Move the clamp between them.** A jaw around both of a string's cables reads near
-zero and looks like an answer.
-
-| | Cable | Amps |
-|---|---|---|
-| String B | red **1+ → 3+** | |
-| String A | yellow **2− → 4−** | |
-| Total | yellow at the shunt | |
-| Total | Xantrex, same moment | |
-
-**Check B + A = total.** If it doesn't, one reading is wrong — redo them.
-
-*If you miss bulk and it is already in absorption, take them anyway.* Current
-tapers from about 27 A, and it is the **division** between strings you are after,
-not the peak.
-
-### Then go do the solar work
-
-- [ ] **Glance at the Xantrex four times.**
-
-| Into absorption | 30 min | 1 h | 2 h | 2 h 50 m |
+| | String A | String B | Sum | Xantrex |
 |---|---|---|---|---|
-| Xantrex amps | | | | |
+| **Bulk** | ~58 A | ~6 A | ~64 A | — |
+| **Absorption** | ~50 A | ~1.6 A | 51.6 A | ~52 A |
 
-- [ ] **Let it run through to `Float` or `Full Charge`.**
-- [ ] ⚠️ **Leave shore power connected when you go.** The bank stays full, and a
-      full bank is the only precondition the split needs.
+**String B takes 3–9% of the charge current**, falling as voltage rises. Taper
+**52 → 24.5 → 14.9 → 4.2 A**. Amp-hour convention settled — **signed net from full,
+negative = consumed**. ProSafe display **all green**.
 
-> **Do not split tonight.** Absorption ends about three hours after you connect,
-> which puts 66 lb batteries at bedtime.
+Full record in
+[Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions)
+Session 7.
 
 ## Part 3 — the split
 
@@ -88,9 +44,11 @@ not the peak.
       fully charged** — the reading the whole self-discharge test is scored
       against.
 - [ ] **Photograph** every cable and termination.
-- [ ] **Tape the numbers 1–4 onto the batteries.** ⚠️ **The labels follow the
-      batteries, not the slots** — every reading since 30 July is indexed by
-      position, and the record stops reconciling if they diverge.
+- [ ] **Check all four labels are on and legible** — they were taped on before
+      this. ⚠️ **The labels follow the batteries, not the slots.** Batteries 1 and 2
+      move into slots 3 and 4 later in this list, and **their labels go with them** —
+      every reading since 30 July is indexed by position, and the record stops
+      reconciling the moment a label is re-applied to match a slot.
 
 ### Disconnect — negative first
 

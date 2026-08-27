@@ -460,7 +460,31 @@ observed **bulk → absorb (~90 min) → float**.*
 
 ## 5. The bank
 
-### 5.1 Viability — assessment as of 6 August 2026
+### 5.1 Viability — assessment as of 26 August 2026
+
+> ## ⭐ Session 7 qualifies this section — read it first
+>
+> **The 26 August charge, from a bank 44.6 Ah down, took ~64 A** and tapered
+> **52 → 24.5 → 14.9 → 4.2 A**
+> ([Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions)
+> Session 7). Two consequences:
+>
+> - **⚠️ Every acceptance figure below was measured on a nearly-full bank.** The
+>   31 July 1.5 A tail followed a sag of a few amp-hours, and 2 August's 27 A followed
+>   a removal of roughly **1.3 Ah**. A bank with nothing to replace tapers at once
+>   whatever its condition, so those numbers describe **state of charge as much as
+>   health**.
+> - **⭐ And ~90% of that current went into string A** — ~58 A against string B's
+>   ~6 A. **The good pair accepts charge vigorously.** Whatever is wrong with this
+>   bank is concentrated in string B.
+>
+> **What survives unqualified is the resting-voltage evidence** — 12.68 V after a
+> complete charge, 12.57 V after 48 hours — because rest voltage does not care how
+> the bank was charged. But it is a *whole-bank* figure, and string B drags it down.
+> **String A has never been rested on its own.** Step 3 of
+> [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+> is the first reading that will separate them, and it may well be kinder to string A
+> than anything here.
 
 #### The finding: sulfation, not a shorted cell
 
@@ -1125,8 +1149,13 @@ above 14.6 V, so the unit is not restricted to its four presets.
 
 ### Which instrument to trust
 
-**Xantrex — primary, but unverified.** No model number on the unit, generic manual,
-and it may never satisfy its own sync criteria. **Nothing has ever checked it.**
+**Xantrex — primary, and now verified on current.** No model number on the unit and
+a generic manual, but **26 August checked it against a clamp at real charging
+current: 51.6 A clamped against 52 A displayed** ([Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) Session 7).
+
+⚠️ **Its sync criteria are looser than Lifeline's.** It flashed `Battery full` while
+still accepting **4.2 A**, against the 2.2 A end-amps figure. **Trust it for current
+and voltage; do not use its `Battery full` to judge a completed charge.**
 
 > **Cross-check it once.** Clamp the same conductor its shunt sits in, during bulk,
 > and compare. Agreement at 60–80 A is the first real evidence it can be trusted at
@@ -1434,21 +1463,27 @@ same panels off four times.
 
 #### Everything else
 
-- [ ] ⭐ **Read the ProSafe remote display** — **there is no test to run.** It fires
-      on every shore connection and every 3 hours regardless, so the result is
-      already there and has simply never been read. **The monitoring is what keeps
-      the isolator ABYC A-28 compliant** (§3), and nothing has confirmed it is
-      reporting. **The next shore connection is
+- [x] ~~⭐ **Read the ProSafe remote display**~~ — ✅ **all indicators green,
+      26 August 2026.** Reverse polarity, ground continuity and isolator integrity
+      all passing, so the monitoring the isolator's A-28 compliance rests on is
+      confirmed working (§3). Read at the moment shore power connected for
       [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
-      Step 1** — watch the display as you plug in, and the test runs itself
+      Step 1, which is when the unit runs the test itself
 - [x] ~~**Millivolt drop test**~~ — **not being done.** The 27 A acceptance reading
       of 2 August retired the bad-connection hypothesis for the bank's poor
       acceptance (§5.1). The narrower question — joint resistance *within string B*
       — is foreclosed by the split and passes to the lug inspection at
       [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
       Step 2 (§5.5)
-- [ ] **String-division clamp reading** — is string B accepting anything at all?
-- [ ] **Taper shape** — one point is not a trend
+- [x] ~~**String-division clamp reading**~~ — **answered 26 August. String B takes
+      ~6 A in bulk and ~1.6 A in absorption, against string A's ~58 A and ~50 A** —
+      3–9% of the charge current, falling as voltage rises.
+      [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions)
+      Session 7
+- [ ] **Taper shape** — 26 August gave **52 → 24.5 → 14.9 → 4.2 A** at 0, 30 min,
+      1 h and 2 h 30 m, which is a curve at last. ⬜ **Still missing the endpoint** —
+      absorption was still running at departure, so nothing confirms it reached the
+      2.2 A criterion
 - [ ] **Typical daily consumption in Ah** — validation, not a gate. The sizing rule
       is as much capacity as fits at a reasonable price
 - [ ] **Compartment height profile** at 8, 10, 12, 14 in of depth — the last
@@ -1464,7 +1499,9 @@ same panels off four times.
       settled, matching 30 July and closing out the −0.5 A of 4 August as the
       unsettled reading it was. 7.2 Ah/day. **The baseline is established; the
       source is not** — pull fuses one at a time and watch the Xantrex
-- [ ] **Xantrex Ah convention** — consumed or remaining? Resolve with a load test
+- [x] ~~**Xantrex Ah convention**~~ — **settled 26 August: signed net amp-hours from
+      full, negative = consumed.** −1.7 Ah full, −44.6 Ah after 4¾ h of loads,
+      +4.8 Ah once recharged
 - [ ] **Xantrex programmed parameters** — capacity, charged voltage, charged current
       threshold, minimum charged time
 - [ ] **House and start shunt ratings** — no readable markings on either

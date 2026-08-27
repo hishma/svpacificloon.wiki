@@ -58,6 +58,27 @@ single figure, and a reading you didn't write down is a reading you didn't take.
 
 ## Step 1 — The last charge on the assembled bank
 
+> ## ✅ DONE — 26 August 2026
+>
+> | | String A | String B | Sum | Xantrex |
+> |---|---|---|---|---|
+> | **Bulk** | ~58 A | ~6 A | ~64 A | — |
+> | **Absorption** | ~50 A | ~1.6 A | 51.6 A | ~52 A |
+>
+> **String B takes 3–9% of the charge current**, falling as voltage rises — the
+> "little or nothing" case in the interpretation table below. **Position 3 is
+> refusing charge, measured rather than deduced.**
+>
+> Taper **52 → 24.5 → 14.9 → 4.2 A** at 0, 30 min, 1 h and 2 h 30 m. ⬜ **The
+> endpoint got away** — absorption was still running at departure, so nothing
+> confirms the 2.2 A criterion was reached.
+>
+> Full record, including the amp-hour convention and what the 64 A does to the
+> acceptance evidence, in
+> [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions)
+> Session 7.
+
+
 **Why first:** these readings need the bank **assembled and carrying real
 current**, which stops being possible once you split it. The string division in
 particular has no substitute — the Xantrex sees only net current through its
@@ -83,7 +104,8 @@ the voltage it sees at that instant.
 
 ### Three measurements, and they do not use the same instrument
 
-*All three were missed on 31 July, and again on 2 August.*
+*Missed on 31 July and again on 2 August; **taken on 26 August** — see the banner
+above. Kept below for the technique and the interpretation.*
 
 | Measurement | Instrument | Why |
 |---|---|---|
@@ -105,18 +127,19 @@ same moment.
 
 - [ ] **Clamp:** ______ A · **Xantrex:** ______ A
 
-**Why it matters.** ✅ **Already answered, on 2 August — 27 A**, the low-acceptance
-band, which is what retired the bad-connection hypothesis (§5.1). Repeating it
-**confirms that figure** and supplies the instrument cross-check below.
+**Why it matters.** ⚠️ **Answered twice, and differently.** 2 August gave **27 A**,
+the low-acceptance band — but from a bank only ~1.3 Ah down. **26 August, from 44.6 Ah
+down, gave ~64 A.** A nearly-full bank tapers at once whatever its condition, so the
+27 A reading described state of charge as much as health. See §5.1.
 
 | Current | Means |
 |---|---|
-| **Low — 10–30 A** | The bank isn't accepting. Modest current produces a large voltage rise because internal resistance is high → **degradation.** ← *2 August landed here* |
+| **Low — 10–30 A** | The bank isn't accepting. Modest current produces a large voltage rise because internal resistance is high → **degradation.** ← *2 August landed here, on a nearly-full bank* |
 | **High — 80–100 A** | Current *is* flowing but voltage is lost between charger and battery. The charger sees 14.4 V while the batteries sit lower → **a bad connection** |
 
-> **And compare the two instruments.** Nothing has ever verified the Xantrex.
-> Agreement at real charging current is the first evidence it can be trusted, and
-> **disagreement matters more than the reading you came for.**
+> ✅ **Done, 26 August — and it passed.** Clamp sum **51.6 A** against the Xantrex's
+> **52 A**. That is the first independent check the instrument has ever had at real
+> charging current.
 
 #### 2 · String A vs string B — *clamp only* ⭐
 
@@ -193,9 +216,11 @@ connection ends up on an existing cable in its existing position.**
 1. [ ] **Charger off. Inverter off. House switch off. Duo Charge ON/OFF spade
        pulled**
 2. [ ] **Photograph every cable and termination** before touching anything
-3. [ ] **Tape the numbers 1–4 onto the batteries.** ⚠️ **The labels follow the
-       batteries, not the slots** — every reading since 30 July is indexed by
-       position, and the record stops reconciling if they diverge
+3. [ ] **Check all four labels are on and legible** — they were taped on before
+       this. ⚠️ **The labels follow the batteries, not the slots.** Batteries 1 and 2
+       are relocated into slots 3 and 4 at step 6, and **their labels travel with
+       them** — every reading since 30 July is indexed by position, and the record
+       stops reconciling the moment a label is re-applied to match a slot
 4. [ ] **Disconnect, negative first, insulating each end as it comes free:** the
        yellow **main negative** at 4−, the yellow **2− → 4−**, the red **1+ → 3+**,
        then the red **main positive** at 1+

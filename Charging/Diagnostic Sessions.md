@@ -468,6 +468,128 @@ chance yet to settle the convention · start battery.
 
 ---
 
+## ✅ Session 7 — Wednesday 26 August 2026
+
+**[Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+Step 1, executed in full — the last charge on the assembled bank.** Loads run through
+the working day to sag the bank, then a deliberate bulk charge that evening with the
+clamp on both paralleling cables. **Everything here becomes unobtainable once the
+strings are split.**
+
+### The sequence
+
+| Time | Reading |
+|---|---|
+| ~12:00 | Xantrex **−1.7 Ah**. Shore power off, fridge and cabin lights on |
+| 16:45 | Posts **12.28 V** *(under load)* · Xantrex **−44.6 Ah** |
+| 16:45 | Shore on with loads still running. **Entered `Bulk`** ✅ |
+| Early bulk | Clamp set 1 — *below* |
+| Shortly after | **`Absorb`**. Clamp set 2 · Xantrex **52 A** |
+| +30 min | **24.5 A** |
+| +1 h | **14.9 A** · **−16.2 Ah** |
+| +2 h 30 m | **4.2 A** · **+4.8 Ah** · Xantrex flashing **`Battery full`** |
+| Departure | **Still in `Absorb`** |
+
+### ⭐⭐ String division — the measurement this session existed for
+
+| | String A *(yellow 2− → 4−)* | String B *(red 1+ → 3+)* | Sum | Xantrex |
+|---|---|---|---|---|
+| **Bulk** | **~58 A** | **~6 A** | ~64 A | — |
+| **Absorption** | **~50 A** | **~1.6 A** | **51.6 A** | **~52 A** |
+
+**String B takes 9% of the charge current in bulk and 3% in absorption.** Its share
+*falls* as the voltage rises.
+
+[Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+Step 1 set the interpretation in advance: *"String B taking little or nothing →
+**position 3 is refusing charge**, measured rather than deduced."* **It is now
+measured.** Everything about string B before this was inferred from resting voltages.
+
+*Both clamp readings were unstable and are recorded as approximate. String B's ~6 A
+in particular was read while current was still ramping.*
+
+### ⭐ The Xantrex is verified, for the first time
+
+**Clamp sum 51.6 A against the Xantrex's 52 A** — agreement to within half an amp at
+real charging current. §7 has said since July that *"nothing has ever checked it."*
+Something has now, and it passed.
+
+*This verifies **current**. The voltage assessment in §7 — Xantrex tracks the posts,
+ME-RC reads +0.13 V high at rest — was already established separately.*
+
+### ⭐ The amp-hour convention is settled — fourth attempt
+
+**−1.7 Ah at noon → −44.6 Ah at 16:45**, after ~4¾ hours of fridge and lights.
+
+**The display is signed net amp-hours from full, and negative means consumed.**
+Running loads drove it down; charging drove it back up through zero. A "remaining"
+reading on a 440 Ah bank could not be −44.6.
+
+> ⚠️ **The binary the field card posed — *"up = consumed, down = remaining"* — was
+> written for an unsigned counter and gives the wrong answer here.** Corrected on the
+> card and in the plan.
+
+**42.9 Ah consumed in 4¾ hours ≈ 9 A average**, with the fridge pulling a warm box
+down from a standing start. Not a daily-consumption figure, but the first real
+draw measurement this project has.
+
+### The recharge returned more than it took — if the counter did not reset
+
+**−44.6 Ah out, +4.8 Ah at 2 h 30 m into absorption ≈ 49.4 Ah returned against 42.9
+removed, about 115%.**
+
+Lifeline require **102–110%** or the bank walks down, and §1 Finding 4 is the claim
+that this boat never achieves it. ⚠️ ***TBC*** — the figure assumes the counter ran
+straight through zero rather than syncing to a reference mid-charge, and the
+`Battery full` flash shows a sync criterion did fire at some point.
+
+### ⚠️ `Battery full` flashed at 4.2 A — nearly twice the criterion
+
+The end-amps figure for a 440 Ah bank is **2.2 A** (§5.3). **The Xantrex declared the
+bank full while it was still taking 4.2 A**, with 30 minutes of absorption left to
+run.
+
+**Same self-concealing pattern as the ME-RC's `Full Charge`** in Session 3 — the
+instrument reports done before the battery is. **Do not use it to judge the end-amps
+criterion.**
+
+*It does confirm the Xantrex has working sync criteria, which was an open item — but
+its thresholds are looser than Lifeline's.*
+
+### ⚠️ 27 A was never the bank's ceiling
+
+Session 4 recorded **27 A** as *"the bank's acceptance ceiling at 14.4 V"*, and §5.1
+leant on it. **This session took ~64 A.**
+
+The difference is how much had actually come out. On 2 August roughly **1.3 Ah** had
+been removed, so the bank was essentially full and tapered at once. Here **42.9 Ah**
+had been removed and there was real depth to refill.
+
+**So the 27 A figure describes a nearly-full bank, not a degraded one.** What it
+retired — the bad-connection hypothesis — it still retires, because a bad joint
+gives high current with the voltage lost before the plates, and that was never seen.
+But *"the bank cannot accept charge"* does not follow from it. See §5.1.
+
+### ✅ The galvanic isolator monitoring works
+
+**All indicators green** on the ProSafe remote display at the moment shore power
+connected — reverse polarity, ground continuity and isolator integrity. **The
+monitoring system that the isolator's ABYC A-28 compliance depends on is present and
+reporting** (§3).
+
+### ⚠️ Not measured
+
+- **Tail current at 2 h 50 m** — still in absorption at departure. **Third session
+  running that the taper endpoint got away.** The curve was 52 → 24.5 → 14.9 → 4.2 A
+  and plausibly reached the 2.2 A criterion by the 3-hour mark, but that is
+  extrapolation and is not recorded as a result
+- **Whether it reached `Float` or `Full Charge`**
+- **Clamp total at the shunt** — ⚠️ **the meter display cannot be read in that
+  position.** An access limitation worth knowing; a clamp's HOLD button is the answer
+  next time
+
+---
+
 ## Superseded
 
 **The clamp-meter and next-charge measurements** that were drafted here have moved
@@ -491,8 +613,9 @@ which is now that charging session in full — the last one on the assembled ban
       time, watch the
       Xantrex. The ProSafe One, both monitors and the inverter control board are all
       fed upstream of the house switch
-- [ ] **Xantrex Ah convention** — note the figure, apply a load, see which way it
-      moves. Up = consumed; down = remaining
+- [x] ~~**Xantrex Ah convention**~~ — **settled 26 August: signed net amp-hours from
+      full, negative = consumed.** −1.7 Ah full, −44.6 Ah after 4¾ h of loads.
+      Session 7
 - [ ] **Compartment height profile** — clear height at 8, 10, 12 and 14 in of
       depth. **The last of the three original battery-order blockers**, and the
       first step of the battery platform

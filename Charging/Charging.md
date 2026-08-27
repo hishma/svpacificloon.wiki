@@ -9,6 +9,18 @@ below; this page is the orientation.
 hours of absorption yet rests at 12.68 V — roughly 66–79 Ah locked up as hard
 sulfate. Lifeline publish a procedure for reversing it.
 
+> ⚠️ **26 August qualifies that, and the news is better than it reads.** Every
+> acceptance figure above was measured on a **nearly-full** bank, which tapers at
+> once whatever its condition. Charged from **44.6 Ah down**, the bank took **~64 A**
+> — and **~90% of it went into string A**, ~58 A against string B's ~6 A. **The good
+> pair accepts charge vigorously, and the fault is concentrated in string B.**
+>
+> The resting-voltage evidence stands, because rest voltage does not care how the
+> bank was charged — but it is a *whole-bank* figure that string B drags down, and
+> **string A has never been rested on its own.** Step 3 is the first reading that
+> separates them.
+> [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.1.
+
 **The leading explanation is structural, and it is well supported.** No
 charge source terminates on acceptance current, and the Magnum skips absorption
 entirely above 12.8 V, which motoring in for 30 minutes guarantees. On that account
@@ -79,7 +91,7 @@ still worth measuring, but it validates the choice rather than deciding it.
 | [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry) | **Answered 4 August: the BMS does publish Distributed Voltage and Current Control (DVCC) charge limits.** The Epoch meets the pre-disconnect criterion and stays second on other grounds |
 | [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) | **Step-by-step procedure** for splitting, testing and equalizing the existing bank — with decision points |
 | [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card) | The plan's **actions only**, in the order they happen, for use at the boat. The plan stays authoritative |
-| [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) | **Record** of the six sessions, 30 July to 6 August — what was done, what was found, what's still outstanding |
+| [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) | **Record** of the seven sessions, 30 July to 26 August — what was done, what was found, what's still outstanding |
 | [MC612 Programming Procedure](https://github.com/hishma/svpacificloon/wiki/MC612-Programming-Procedure) | Field card for reprogramming the Balmar MC-612, written to be read on a phone at the boat |
 | [Documentation Status](https://github.com/hishma/svpacificloon/wiki/Documentation-Status) | Which components we have manuals and specs for, which we don't, and what still needs identifying |
 | [Solar Shopping List](https://github.com/hishma/svpacificloon/wiki/Solar-Shopping-List) | Parts, what's on hand, what's pending |
@@ -163,7 +175,7 @@ so it is all four.
 
 | Thread | State |
 |---|---|
-| **Diagnostics** ([Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)) | Protocol written. The millivolt drop test is now skipped — the 27 A acceptance reading answered what it was for |
+| **Diagnostics** ([Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)) | **Step 1 done, 26 August** — string B takes 3–9% of the charge current. **Step 2, the split, is next.** The millivolt drop test is skipped |
 | **Settings corrections** (§6) | Fully specified, field card ready. Path A — the PRG-4 → PRG-2 preset swap — is the low-effort route for a bank being replaced within a year. §6.1 rewritten against the Magnum manuals: absorption time is not a settable parameter, it is a lookup from the declared bank capacity |
 | **Solar** | Two SmartSolar 75/10 and 145 W of SunPower flex. **Terminations settled** — positives to the ANL stud lug via EGIS breakers and bus, negatives to the load side of the shunt. Stud is 5/16". Remaining check: cable OD against the 6 mm gland ports |
 | **Replacement** ([LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options)) | Converged on Option B — see below |
@@ -304,7 +316,7 @@ Steps 1–6; the running order at the boat — which evening does what — is on
 
 | Step | What | Answers |
 |---|---|---|
-| **1** | Clamp readings while the bank is still assembled and charging | String A vs string B current division — **unobtainable once it is split.** The millivolt drop test is skipped; the 27 A acceptance reading retired the bad-connection hypothesis |
+| ✅ **1** | ~~Clamp readings while the bank is assembled and charging~~ | **DONE 26 August. String B takes ~6 A in bulk and ~1.6 A in absorption against string A's ~58 and ~50** — 3–9% of the charge current |
 | **2** | **Split the strings** — relocate 1 and 2, lift out 3 and 4 | **Precondition for every reading below** |
 | **3** | Rest 24 h, read both strings independently | Does position 4 fall unaided? Does position 3 rise? |
 | **4** | Self-discharge test on string B, several days | **Sulfated, or internally shorted?** |

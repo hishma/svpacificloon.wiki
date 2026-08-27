@@ -71,11 +71,24 @@ Session 7.
       paralleling cables against each other, and the two series links against each
       other. They are meant to be different lengths from one another. *Photograph
       already excludes gross mismatch; this is the free direct look.*
-- [ ] ⭐ **Where does the positive battery sense terminate** — house bank post, or
-      alternator output? **If the alternator, the bank has been charging low by
-      the drop between them, silently.** Also on the panels-off list in
-      [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §10 —
-      whichever access reaches it first.
+- [ ] ⭐ **Where does the positive battery sense terminate?** **The split gives you
+      the clean test:** with the main positive off **1+**, look at what else is on
+      that post.
+      - **A small red wire from the MC-612 voltage regulator, ringed onto that post
+        beside the main cable → correct.** The regulator is measuring the battery.
+        ⚠️ **Confirm it runs back toward the regulator** — there are other thin
+        wires in this compartment (grey near battery 2, white near battery 4), so
+        small-and-red is not enough on its own.
+      - **No regulator wire on the post → it is sensing at the alternator output**, and
+        **the bank has been charging low by the entire drop between the two** —
+        cable, fuse, terminals, switch. Silently, and on top of the 14.18 V
+        absorption setting.
+
+      **If it is wrong, moving one ring terminal fixes it.** Record the answer on the
+      [MC612 Programming Procedure](https://github.com/hishma/svpacificloon/wiki/MC612-Programming-Procedure)
+      record sheet. Also reachable from the regulator end — trace the small wire out
+      of the MC-612 harness — so take whichever access comes first.
+      [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.5.
 
 ### Rebuild — positive first
 

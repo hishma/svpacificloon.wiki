@@ -840,7 +840,7 @@ battery post — there is no bus bar or common stud inside the compartment.**
 | Check | State |
 |---|---|
 | Are the main takeoffs diagonal? | ✅ **Yes.** Main positive at battery 1's end, main negative at battery 4's end — opposite corners |
-| Are the interconnects matched in length? | ⬜ **Not compared.** Both paralleling cables span two battery widths; the series links are short |
+| Are the interconnects matched in length? | ◐ **Visually consistent, not measured.** Both paralleling cables span two battery widths and both series links are short — assessed from the compartment photograph, so **gross mismatch is excluded and nothing finer.** *The yellow 2− → 4− arcs over the wooden brace where the red 1+ → 3+ runs flat, so it is the longer of the two; a few inches of heavy cable is negligible against joint resistance* |
 | Where does the positive battery sense terminate? | ⬜ **Not traced** |
 | Terminal condition | ✅ Inspected 30 July — **no corrosion**, dielectric grease only |
 

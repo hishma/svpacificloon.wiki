@@ -67,7 +67,10 @@ Session 7.
       to string A.
 - [ ] **The two thin signal wires** — grey near battery 2, white near battery 4.
       Anything on a string B post needs a new home.
-- [ ] **Are the interconnects matched in length?**
+- [ ] **Glance at the interconnects.** Compare **like with like** — the two
+      paralleling cables against each other, and the two series links against each
+      other. They are meant to be different lengths from one another. *Photograph
+      already excludes gross mismatch; this is the free direct look.*
 - [ ] ⭐ **Where does the positive battery sense terminate** — house bank post, or
       alternator output? **If the alternator, the bank has been charging low by
       the drop between them, silently.** Also on the panels-off list in

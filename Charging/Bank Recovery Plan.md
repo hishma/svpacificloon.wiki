@@ -245,9 +245,11 @@ off the boat.
 > the bank was still 440 Ah.)*
 
 **While the terminals are exposed:** inspect and clean every lug, and check for
-corrosion beneath them. **Two §5.5 checks are still open** — whether the
-interconnects are matched in length, and **where the positive battery sense
-terminates**, which is the highest-value item on the whole list. This is the only
+corrosion beneath them. **Two §5.5 checks are still open.** The interconnects are visually consistent from
+the photograph but have never been compared directly — **the two paralleling cables
+against each other, and the two series links against each other**, since they are
+meant to differ between pairs. And **where the positive battery sense terminates**,
+which is the highest-value item on the whole list. This is the only
 convenient moment. *(Takeoff geometry is already answered: they are diagonal, and
 the paths balance.)*
 

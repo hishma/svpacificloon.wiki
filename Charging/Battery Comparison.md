@@ -24,6 +24,12 @@ mitigated, and the only one that clears the compartment on every axis with margi
   more.** Protection is signalled rather than designed out (**B**), the BMS is ingress protection rating IP22,
   it is two or three modules where one will do, and its certifications are still
   pending (**C** on maturity)
+- **Victron Lithium SuperPack NG × 4 — eliminated on the criterion, not the price.**
+  $3,889 for 320 usable Ah, and the only option combining heating, IP65 throughout,
+  four independent BMSs and nothing extra to mount. But **neither mode of its
+  External Feedback Signal warns before charging stops** — the low-SoC signal starts
+  a charger, and the disconnection signal reports that the internal protection
+  *failed to open*. Grade **F** on load-dump, at $12.15 per usable amp-hour
 - **Battle Born BBGC2H — $972 more, and the only grade A on redundancy.** Four
   independent 100 Ah batteries, four BMSs, heating included. It grades **F** on
   load-dump — no signal of any kind — so the permanent lead-acid sink carries the
@@ -118,6 +124,7 @@ the battery and its BMS only.
 | **Victron Smart** | $212.93 | **Not needed** | Optional | — |
 | **Victron NG + Lynx** | $808.20 + distributors | ~$149 | Needed for DVCC | — |
 | **Epoch** | Included | ~$149 | **Mandatory** for DVCC | Cradle fabrication |
+| **SuperPack NG** | Included, one per pack | ~$149 | Optional | — |
 | **Battle Born GC2** | Included | ~$149 | Optional | — |
 
 **The DC-DC is the one people miss.** The Duo Charge currently charges the start
@@ -279,18 +286,18 @@ list. **Battle Born ship free**, so their figure is delivered.
 *At a glance. Full specifications, space required and assessment for each are in
 **The batteries** below — this table does not repeat them.*
 
-| | **Epoch** | **Victron Smart** ⭐ | **Victron NG + Lynx** | **Battle Born GC2** | **Battle Born GC3** |
-|---|---|---|---|---|---|
-| **Configuration** | 1 × C12460A-A | 2 × LFP Smart 200 + BMS | 2 × NG 200 + Lynx BMS | 4 × 100 Ah GC2 heated | 1 × 270 Ah GC3 heated |
-| **Usable capacity** | **368 Ah** | 320 Ah | 320 Ah | 320 Ah | 216 Ah |
-| **Total** | **$2,599** + cradle | **$3,023.55** | $3,691–3,904 | $3,996 | not obtained |
-| **Per usable Ah** | **$7.06** | $9.45 | $11.53–12.20 | $12.49 | n/a |
-| **Load-dump protection** | **B** — GX-mediated CAN | **A** — designed out | **B** — Lynx relay signals | **F** — none of its own | **F** — none of its own |
-| **Envelope fit** | **C** — 12.06 in deep vs 11 | **A** — generous | **B** — tight both axes | **C** — 29.12 in wide vs 28 | **F** — 13.15 in deep vs 11 |
-| **Maturity** | **B** — younger vendor | **A** — established | **C** — certs pending | **A** — earliest quality brand | **A** — same vendor |
-| **Redundancy** | **F** — 1 pack, 1 BMS | **B** — 2 packs, 1 BMS | **B** — 2 packs, 1 BMS | **A** — 4 packs, 4 BMSs | **F** — 1 pack, 1 BMS |
-| **Price** | **A** — $7.06/Ah | **B** — $9.45/Ah | **C** — $11.53–12.20/Ah | **C** — $12.49/Ah | n/a |
-| **Heated** | Yes | No | No | Yes | Yes |
+| | **Epoch** | **Victron Smart** ⭐ | **Victron NG + Lynx** | **SuperPack NG × 4** | **Battle Born GC2** | **Battle Born GC3** |
+|---|---|---|---|---|---|---|
+| **Configuration** | 1 × C12460A-A | 2 × LFP Smart 200 + BMS | 2 × NG 200 + Lynx BMS | 4 × 100 Ah SuperPack NG | 4 × 100 Ah GC2 heated | 1 × 270 Ah GC3 heated |
+| **Usable capacity** | **368 Ah** | 320 Ah | 320 Ah | 320 Ah | 320 Ah | 216 Ah |
+| **Total** | **$2,599** + cradle | **$3,023.55** | $3,691–3,904 | $3,889 | $3,996 | not obtained |
+| **Per usable Ah** | **$7.06** | $9.45 | $11.53–12.20 | $12.15 | $12.49 | n/a |
+| **Load-dump protection** | **B** — GX-mediated CAN | **A** — designed out | **B** — Lynx relay signals | **F** — no pre-disconnect | **F** — none of its own | **F** — none of its own |
+| **Envelope fit** | **C** — 12.06 in deep vs 11 | **A** — generous | **B** — tight both axes | **A** — 27.24 in wide, 7.40 in high | **C** — 29.12 in wide vs 28 | **F** — 13.15 in deep vs 11 |
+| **Maturity** | **B** — younger vendor | **A** — established | **C** — certs pending | **C** — battery cert pending | **A** — earliest quality brand | **A** — same vendor |
+| **Redundancy** | **F** — 1 pack, 1 BMS | **B** — 2 packs, 1 BMS | **B** — 2 packs, 1 BMS | **A** — 4 packs, 4 BMSs | **A** — 4 packs, 4 BMSs | **F** — 1 pack, 1 BMS |
+| **Price** | **A** — $7.06/Ah | **B** — $9.45/Ah | **C** — $11.53–12.20/Ah | **C** — $12.15/Ah | **C** — $12.49/Ah | n/a |
+| **Heated** | Yes | No | No | **Yes** | Yes | Yes |
 
 
 ## The batteries
@@ -534,6 +541,105 @@ but no starter port, and its datasheet names the Orion XS as the companion charg
 
 ---
 
+### Victron Lithium SuperPack NG 100 Ah × 4
+
+Datasheets: [SuperPack NG datasheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-Lithium-SuperPack-NG-EN-.pdf) · [manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/219778-Lithium_SuperPack_NG-pdf-en.pdf) — the External Feedback
+Signal is §3.6, and it is what eliminates this option
+
+* Total cost: **$3,889** — 4 × $935 plus ~$149 for the DC-DC
+* Usable capacity: **320 Ah**
+* Cost Per Usable Ah: **$12.15**
+* Load-dump protection: **F**
+* Envelope fit: **A**
+* Maturity: **C**
+* Redundancy: **A**
+* Price: **C**
+
+#### Verdict – _Eliminated_
+
+**It fails the pre-disconnect criterion, and its own manual says so.** On every other
+axis it is the most attractive thing on the board — the only option combining
+heating, IP65 throughout, four independent battery management systems (BMSs) and nothing extra to mount. But it
+has no way to tell a charge source to stand down, and at $12.15 per usable amp-hour
+there is nothing to offset that.
+
+#### Why it fails — the External Feedback Signal has two modes and neither is a warning
+
+| Mode | What it actually does |
+|---|---|
+| **ECS** — External Charging Signal | Fires at the configured **low state of charge (SOC)** threshold, to *start* a charger. The wrong end of the range |
+| **EDS** — External Disconnection Signal | Fires when *"current flow is detected while ATC or ATD is inactive… a **fail-short of electronic switching devices**"* — it reports that the internal protection **failed to open** |
+
+> ⚠️ **EDS is the inverse of a pre-disconnect signal.** It does not say "I am about to
+> stop charging"; it says "I should have stopped and could not." Victron add that it
+> *"is a diagnostic signal and is **not intended to directly drive relays, lamps, or
+> buzzers**"* — it emits a square wave that needs external logic to interpret.
+
+**Victron's own guidance settles the intent**, from the
+[manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/219778-Lithium_SuperPack_NG-pdf-en.pdf)'s charge and discharge warnings: *"An external safety relay in
+combination with the EFS signal is recommended as redundant protection in addition to
+the internal BMS."* **Their answer to a disconnect is a second disconnect, not notice
+to the alternator.**
+
+#### Pros
+
+- **Self-heating included** — charge and discharge from −30 °C, removing the +5 °C
+  charge limit both other Victron lines carry. Below 0 °C the BMS suspends charging,
+  warms the cells and resumes automatically
+- **IP65 throughout, with no external BMS to undo it.** The only genuinely sealed
+  system considered — the Smart line is IP22 batteries, the NG line an IP22 BMS
+- **Four independent packs, four independent BMSs.** Lose one and 240 usable Ah remain
+- **Nothing extra to mount** — no external BMS, no distributors, no GX. In a
+  compartment where space is the binding constraint that is worth real money
+- **No alternator current ceiling**, unlike the Smart BMS 12/200's 100 A port
+- 2,500 cycles at 80% depth of discharge (DoD) and 93% round-trip, matching the LFP Smart
+
+#### Cons
+
+- **No pre-disconnect signal of any kind.** The disqualifying one
+- **$865 more than the recommended build** for identical usable capacity
+- **Battery-level IEC62619 is pending.** The cells carry IEC62619, UL1973 and UL9540A;
+  the battery does not yet
+- **Needs a DC-DC** for the start battery, ~$149 — there is no alternator port
+- Victron warn that where the charge source does not limit current effectively, **an
+  external current-limiting device is recommended**: the battery will absorb whatever
+  is offered
+
+#### Specifications
+
+| | |
+|---|---|
+| Quantity | 4 × 12,8 V / 100 Ah · `BAT512110740` |
+| Unit price | **$935.00** each *(bluemarine.com, 28 August 2026)* |
+| Nominal capacity | 400 Ah |
+| Each unit | 273 × 173 × 173 mm — **10.75 × 6.81 × 6.81 in**, plus 15 mm for terminal screws · 23.6 lb |
+| **Space required** | **27.24 W × 10.75 D × 7.40 H in**, four abreast |
+| **Envelope fit** | **A** — a full inch of width to spare against the four GC2s in service, and 2.6 in of height. Being short it sits in the *generous* part of the wedge, so it does not depend on the height profile |
+| BMS | **Internal to each battery — four independent.** Bluetooth, push-button on/off, no controller area network (CAN) |
+| **Load-dump protection** | **F** — neither EFS mode warns before charging stops. See above |
+| Protection | **Self-heating** · **IP65** · internal short-circuit protection above 800 A · configurable discharge floor |
+| Charging | 30 A recommended per unit, 100 A max continuous — **120 A recommended across four**, comfortably above the alternator's 80–95 A |
+| **Maturity** | **C** — new line, and **battery-level IEC62619 listed as pending**. Same grade as the NG line, for the same reason |
+| **Redundancy** | **A** — 4 packs, 4 independent BMSs, matching Battle Born |
+| **Price** | **C** — $12.15 per usable Ah |
+
+#### Notes
+
+- ⚠️ **Only the 100 Ah fits.** The 200 Ah is **466 mm — 18.35 in — long**, so two need
+  36.7 in against a 28 in compartment, and they cannot be stacked at 7.40 in each
+  against 10 in of height. **One alone is 160 usable against the 220 in service
+  today**, the same 27% downgrade that rules out the single LFP Smart.
+- **Route B would make it safe.** Alternator → start battery → DC-DC → house bank puts
+  the start battery permanently on the alternator bus by construction, so load dump
+  cannot occur whatever the BMS does. **But Route B was rejected on throughput** — a
+  single 50 A unit is about nine hours from empty, so two are needed, pushing an
+  already dearer option further from the recommendation. See
+  [LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options) §12.2.
+- **Series connection is not supported**, so this line cannot serve a 24 V system.
+  Irrelevant here, but worth recording.
+
+---
+
 ### Battle Born BBGC2H — 100 Ah GC2
 
 [100Ah 12V GC2 Heated LiFePO4 Deep Cycle Battery Kit — BBGC2H-1KIT](https://battlebornbatteries.com/product/12v-gc2-lifepo4-heated-battery-kit/)
@@ -692,6 +798,7 @@ and two do not fit.
 | **Epoch** | **$2,599** | **368 Ah** | **$7.06** |
 | **Victron Smart** ⭐ | $3,023.55 | 320 Ah | $9.45 |
 | **Victron NG** | $3,691–3,904 | 320 Ah | $11.53–12.20 |
+| **SuperPack NG × 4** | $3,889 | 320 Ah | $12.15 |
 | **Battle Born GC2** | $3,996 | 320 Ah | $12.49 |
 | **Battle Born GC3** | not obtained | 216 Ah | n/a |
 
@@ -721,6 +828,8 @@ depend on that measurement.**
   that GX outside the $2,599
 - **Victron NG** — $667–880 more raw, or $517–730 at SmartShunt parity, and two or
   three modules to mount where one is needed
+- **SuperPack NG** — $865 more, and **no pre-disconnect signal at all.** Everything
+  else about it is attractive; that one omission is disqualifying
 - **Battle Born** — $972 more, and no pre-disconnect signal
 
 **Any of three could displace it on one unanswered question:**

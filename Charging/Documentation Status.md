@@ -98,6 +98,7 @@ ZincSaver 30, PN 22033.)*
 | Victron Lithium NG | ✅ datasheet |
 | Victron Smart battery management system (BMS) 12/200 | ✅ datasheet + dimension drawing |
 | Victron BMS range | ✅ overview |
+| **Victron Lithium SuperPack NG** | ✅ [datasheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-Lithium-SuperPack-NG-EN-.pdf) + [manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/219778-Lithium_SuperPack_NG-pdf-en.pdf) — §3.6 carries the External Feedback Signal detail the elimination rests on |
 | ARCO Zeus regulator | ✅ datasheet |
 | Wakespeed WS500 | ✅ product manual + two datasheets (2022 and 2024) |
 | **Magnum ME-ARC** | ❌ recommended in §7 and §6.1 |

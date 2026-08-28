@@ -11,16 +11,18 @@ and price. It is neither the cheapest nor the largest, and it is chosen for the 
 two: it is the only option whose alternator failure mode is designed out rather than
 mitigated, and the only one that clears the compartment on every axis with margin.
 
-- **Epoch C12460A-A — cheaper, bigger, and one box.** $2,599 for 368 usable Ah:
-  $424.55 less than the Victron for 48 more amp-hours, and the lowest cost per usable
-  amp-hour on the board at $7.06. Against it, 460 Ah in a single 97 lb pack graded
-  **F** on redundancy, and load-dump protection graded **B** because it depends on
-  Distributed Voltage and Current Control (DVCC) reaching the charge sources through a GX. ✅ **Confirmed 4 August: the BMS does
-  publish charge and discharge limits**, so the pre-disconnect criterion is met — but
-  **only via a Cerbo, which is mandatory and not in the $2,599**, and there is no
+- **Epoch C12460A-A — bigger, and barely cheaper once it is costed whole.** The
+  battery is $2,599, but a **Cerbo is mandatory** — it is the only route to the
+  pre-disconnect signal — and it needs a DC-DC. **$2,997 as a working system**, which
+  is **$26 below the Victron** rather than the $425 the battery price suggests, for 48
+  more usable amp-hours. Still the lowest cost per usable amp-hour at **$8.15**, now
+  in the same band as the recommendation. Against it, 460 Ah in a single 97 lb pack
+  graded **F** on redundancy, and load-dump protection graded **B** because it depends
+  on Distributed Voltage and Current Control (DVCC) reaching the charge sources through a GX. ✅ **Confirmed 4 August: the BMS
+  does publish charge and discharge limits**, so the criterion is met — but there is no
   discrete output. See
   [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry)
-- **Victron Lithium NG + Lynx Smart BMS NG — the same 320 usable Ah for $667–880
+- **Victron Lithium NG + Lynx Smart BMS NG — the same 320 usable Ah for $816–1,029
   more.** Protection is signalled rather than designed out (**B**), the BMS is ingress protection rating IP22,
   it is two or three modules where one will do, and its certifications are still
   pending (**C** on maturity)
@@ -97,15 +99,22 @@ replacing the absorbent glass mat (AGM) bank, costed over ten years — is settl
 
 **Compare system cost, not battery cost.** Some options are complete in one box;
 others are a battery that cannot legally or safely operate without a separate BMS,
-contactors and fusing. Every total in this document is for the working system, and the
-cheapest battery does not win any of them.
+contactors and fusing. The cheapest battery does not win any of them.
+
+**What that means for the totals here, precisely:**
+
+| | In the totals? | Why |
+|---|---|---|
+| **Battery and its BMS** | ✅ Yes | The option itself |
+| **Per-option extras** — a DC-DC, a GX where it is mandatory | ✅ **Yes** | They differ between options, so they **do not cancel**. Leaving them out is exactly the error this rule warns against |
+| **Universal items** — charger/inverter, regulator, monitor, fusing, cabling, mounting | ❌ No | Identical on every path, so they cancel and would only inflate every row equally |
 
 ### Additional components
 
 **No option here is just a battery** — converting to lithium affects the whole DC
 charging system. Some of what follows is required by the chemistry whatever you buy;
-some depends on which battery. **None of it is in the per-option totals**, which cover
-the battery and its BMS only.
+some depends on which battery. **The first group is excluded from the totals because
+it cancels; the second is included because it does not.**
 
 #### Needed by all
 
@@ -290,13 +299,13 @@ list. **Battle Born ship free**, so their figure is delivered.
 |---|---|---|---|---|---|---|
 | **Configuration** | 1 × C12460A-A | 2 × LFP Smart 200 + BMS | 2 × NG 200 + Lynx BMS | 4 × 100 Ah SuperPack NG | 4 × 100 Ah GC2 heated | 1 × 270 Ah GC3 heated |
 | **Usable capacity** | **368 Ah** | 320 Ah | 320 Ah | 320 Ah | 320 Ah | 216 Ah |
-| **Total** | **$2,599** + cradle | **$3,023.55** | $3,691–3,904 | $3,889 | $3,996 | not obtained |
-| **Per usable Ah** | **$7.06** | $9.45 | $11.53–12.20 | $12.15 | $12.49 | n/a |
+| **System total** | **$2,997** + cradle | **$3,023.55** | $3,840–4,053 | $3,889 | $4,145 | not obtained |
+| **Per usable Ah** | **$8.15** | $9.45 | $12.00–12.67 | $12.15 | $12.95 | n/a |
 | **Load-dump protection** | **B** — GX-mediated CAN | **A** — designed out | **B** — Lynx relay signals | **F** — no pre-disconnect | **F** — none of its own | **F** — none of its own |
 | **Envelope fit** | **C** — 12.06 in deep vs 11 | **A** — generous | **B** — tight both axes | **A** — 27.24 in wide, 7.40 in high | **C** — 29.12 in wide vs 28 | **F** — 13.15 in deep vs 11 |
 | **Maturity** | **B** — younger vendor | **A** — established | **C** — certs pending | **C** — battery cert pending | **A** — earliest quality brand | **A** — same vendor |
 | **Redundancy** | **F** — 1 pack, 1 BMS | **B** — 2 packs, 1 BMS | **B** — 2 packs, 1 BMS | **A** — 4 packs, 4 BMSs | **A** — 4 packs, 4 BMSs | **F** — 1 pack, 1 BMS |
-| **Price** | **A** — $7.06/Ah | **B** — $9.45/Ah | **C** — $11.53–12.20/Ah | **C** — $12.15/Ah | **C** — $12.49/Ah | n/a |
+| **Price** | **B** — $8.15/Ah | **B** — $9.45/Ah | **C–F** — $12.00–12.67/Ah | **C** — $12.15/Ah | **F** — $12.95/Ah | n/a |
 | **Heated** | Yes | No | No | **Yes** | Yes | Yes |
 
 
@@ -332,14 +341,14 @@ sound plumbing above it may never see water.
 Datasheets: [C12460A-A quick spec sheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/epoch_C12460A-A_quick_spec_sheet.pdf) · [Elite Series V2-T installation manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Elite_Series_V2-T_Installation_Manual.pdf)
 
 
-* Total cost: **$2,599.00**
+* Total cost: **$2,997.47** — $2,599.00 + Cerbo $249.45 + DC-DC $149.02
 * Usable capacity: **368 Ah**
-* Cost Per Usable Ah: **$7.06**
+* Cost Per Usable Ah: **$8.15**
 * Load-dump protection: **B**
 * Envelope fit: **C**
 * Maturity: **B**
 * Redundancy: **F**
-* Price: **A**
+* Price: **B**
 
 
 #### Verdict – _Contested_
@@ -347,7 +356,7 @@ Datasheets: [C12460A-A quick spec sheet](https://github.com/hishma/svpacificloon
 It wins on cost, capacity and ingress; it loses on failure mode, and its protection depends on the software layer these guidelines were written to avoid. **The Victron Smart is $425 more for two packs instead of one, and hardware protection instead of choreography** — a judgement about how the system should fail, not about money.
 
 - ✅ **Pre-disconnect capability is CONFIRMED — Epoch, 4 August 2026.** *"When DVCC is enabled and the Epoch battery is selected as the controlling BMS, the BMS publishes the charge and discharge limits."* **The criterion that eliminated this option is one it actually meets.** Full reply in [Epoch Enquiry](https://github.com/hishma/svpacificloon/wiki/Epoch-Enquiry).
-- ⚠️ **But only through a GX, and there is no discrete output.** *"It will not communicate with the Wakespeed, only the Cerbo."* **A Cerbo is therefore mandatory, not optional — and it is not in the $2,599 above.** The WS500 can follow DVCC (its manual documents a DVCC lock, and a controller area network (CAN) status meaning *"charging should stop"*), but the protection is then a two-bus software chain with documented sync-loss fallbacks — against a Smart BMS 12/200 that cannot drop the alternator **by wiring**.
+- ⚠️ **But only through a GX, and there is no discrete output.** *"It will not communicate with the Wakespeed, only the Cerbo."* **A Cerbo is therefore mandatory, not optional, and the $2,997.47 above includes it.** The WS500 can follow DVCC (its manual documents a DVCC lock, and a controller area network (CAN) status meaning *"charging should stop"*), but the protection is then a two-bus software chain with documented sync-loss fallbacks — against a Smart BMS 12/200 that cannot drop the alternator **by wiring**.
 - ⚠️ **Epoch decline to recommend an alternator architecture** — *"that is up to a professional electrician"* — with warranty *"decided on a case-by-case basis."* Victron publish and stand behind Route A.
 - ✅ **Side mounting is approved**, with anti-shock/anti-vibration material required under the case *"because the side of the case is not as strong as the base."*
 
@@ -377,7 +386,7 @@ required.
 | | |
 |---|---|
 | Quantity | 1 · BMS and 400 A Class T included in the price |
-| Unit price | $2,599.00 |
+| Unit price | $2,599.00 · **+ $249.45 Cerbo and $149.02 DC-DC, both required** |
 | Nominal capacity | 460 Ah |
 | Each unit | 20.86 × 8.65 × 12.06 in · 97.55 lb |
 | **Space required** | **20.86 W × 12.06 D × 8.65 H** side-mounted, plus a fabricated cradle |
@@ -388,7 +397,7 @@ required.
 | Cycles · warranty | 4,000+ · 11 year |
 | **Maturity** | **B** — certifications complete (UL1973 pack, UL1642 / UL9540A cells, IEC 62619), but a younger vendor than Victron or Battle Born |
 | **Redundancy** | **F** — 460 Ah in one 97 lb box with one internal BMS. Any failure takes the whole bank, and a spare pack is not a plan |
-| **Price** | **A** — $7.06 per usable Ah, the lowest firm figure here |
+| **Price** | **B** — **$8.15** per usable Ah once the mandatory Cerbo and the DC-DC are counted. Still the lowest on the board, but by $1.30 rather than $2.39 |
 
 #### Notes
 
@@ -476,14 +485,14 @@ but this one sustains 80–95 A, so it does not bind.
 Datasheets: [Lithium NG battery](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-Lithium-NG-batteries-12%2C8V-25%2C6V-51%2C2V-EN-.pdf) · [Lynx Smart BMS NG](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-Lynx-Smart-BMS-NG-EN.pdf)
 
 
-* Total cost: **$3,691–3,904**
+* Total cost: **$3,840–4,053** — including the $149.02 DC-DC
 * Usable capacity: **320 Ah**
-* Cost Per Usable Ah: **$11.53–12.20**
+* Cost Per Usable Ah: **$12.00–12.67**
 * Load-dump protection: **B**
 * Envelope fit: **B**
 * Maturity: **C**
 * Redundancy: **B**
-* Price: **C**
+* Price: **C–F**
 
 
 #### Verdict – _Contested_
@@ -504,7 +513,7 @@ path.
 
 #### Cons
 
-- **$667–880 more than the Victron Smart**, or **$517–730** once that is given a
+- **$816–1,029 more than the Victron Smart**, or **$666–879** once that is given a
 SmartShunt for SOC parity.
 - **Two or three modules to mount where B needs one**, in a compartment whose
 batteries alone occupy 25 of 28 inches.
@@ -530,7 +539,7 @@ wants short heavy cables and therefore proximity to the batteries.
 | Protection | Battery IP65 · **BMS IP22** · no heating |
 | **Maturity** | **C** — mature vendor, but a new product line with some certifications listed as pending |
 | **Redundancy** | **B** — 2 packs, 1 BMS. Same structure as B, at $808.20 to spare rather than $212.93 |
-| **Price** | **C** — $11.53–12.20 per usable Ah |
+| **Price** | **C–F** — $12.00–12.67 per usable Ah, straddling the F threshold at the top of the range |
 
 #### Notes
 
@@ -546,7 +555,7 @@ but no starter port, and its datasheet names the Orion XS as the companion charg
 Datasheets: [SuperPack NG datasheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-Lithium-SuperPack-NG-EN-.pdf) · [manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/219778-Lithium_SuperPack_NG-pdf-en.pdf) — the External Feedback
 Signal is §3.6, and it is what eliminates this option
 
-* Total cost: **$3,889** — 4 × $935 plus ~$149 for the DC-DC
+* Total cost: **$3,889.02** — 4 × $935.00 plus the $149.02 DC-DC
 * Usable capacity: **320 Ah**
 * Cost Per Usable Ah: **$12.15**
 * Load-dump protection: **F**
@@ -647,14 +656,14 @@ to the alternator.**
 Datasheets: [BBGC2 data sheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/BBGC2_Data_Sheet.pdf) · [BBGC2 manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/BBGC2_Manual.pdf) · [integrated heating guide](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Integrated_Heating_Instruction_Guide.pdf)
 
 
-* Total cost: **$3,996.00** — Battle Born ship free
+* Total cost: **$4,145.02** — $3,996.00 delivered plus the $149.02 DC-DC
 * Usable capacity: **320 Ah**
-* Cost Per Usable Ah: **$12.49**
+* Cost Per Usable Ah: **$12.95**
 * Load-dump protection: **F**
 * Envelope fit: **C**
 * Maturity: **A**
 * Redundancy: **A**
-* Price: **C**
+* Price: **F**
 
 
 #### Verdict – _Contested_
@@ -696,7 +705,7 @@ rather than something the hardware handles.
 | Cycles | 3,000–5,000 · 100 A continuous, 200 A surge for 30 s |
 | **Maturity** | **A** — one of the earliest quality drop-in brands, US-assembled, strong support reputation, long warranty from a firm likely still to exist |
 | **Redundancy** | **A** — 4 packs, 4 independent BMSs. Lose one and 240 usable Ah remain; the bank degrades rather than stopping |
-| **Price** | **C** — $12.49 per usable Ah. **Battle Born ship free**, so this is the delivered figure |
+| **Price** | **F** — **$12.95** per usable Ah with the DC-DC counted, past the $12.50 threshold. Battle Born ship free, so the battery half is delivered — and this is still the *sale* price |
 
 #### Notes
 
@@ -795,16 +804,17 @@ and two do not fit.
 
 | | Total | Usable | Per usable Ah |
 |---|---|---|---|
-| **Epoch** | **$2,599** | **368 Ah** | **$7.06** |
+| **Epoch** | **$2,997** | **368 Ah** | **$8.15** |
 | **Victron Smart** ⭐ | $3,023.55 | 320 Ah | $9.45 |
-| **Victron NG** | $3,691–3,904 | 320 Ah | $11.53–12.20 |
+| **Victron NG** | $3,840–4,053 | 320 Ah | $12.00–12.67 |
 | **SuperPack NG × 4** | $3,889 | 320 Ah | $12.15 |
-| **Battle Born GC2** | $3,996 | 320 Ah | $12.49 |
+| **Battle Born GC2** | $4,145 | 320 Ah | $12.95 |
 | **Battle Born GC3** | not obtained | 216 Ah | n/a |
 
 **It is not the cheapest and does not hold the most capacity.** The Epoch beats it on
-both — $425 less for 48 more usable amp-hours. It is chosen for two things neither
-price nor capacity captures.
+both — but by **$26**, not the $425 the battery price alone suggests, once the Cerbo
+it cannot work without is counted. It is chosen for two things neither price nor
+capacity captures.
 
 **Load-dump protection, grade A — the only one on the board.** The Smart BMS's
 dedicated Alternator/Starter Batt+ port limits current and enforces one-way flow, so
@@ -824,9 +834,9 @@ depend on that measurement.**
 **What each rival gives up to be cheaper or larger:**
 
 - **Epoch** — 460 Ah in a single 97 lb box, so one failure takes the whole bank; and
-  protection that runs through a mandatory GX rather than a wire, with the cost of
-  that GX outside the $2,599
-- **Victron NG** — $667–880 more raw, or $517–730 at SmartShunt parity, and two or
+  protection that runs through a mandatory GX rather than a wire. Counting that GX,
+  it saves **$26**, not $425
+- **Victron NG** — $816–1,029 more, or $666–879 at SmartShunt parity, and two or
   three modules to mount where one is needed
 - **SuperPack NG** — $865 more, and **no pre-disconnect signal at all.** Everything
   else about it is attractive; that one omission is disqualifying

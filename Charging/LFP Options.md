@@ -27,6 +27,38 @@ revisiting.
 ---
 
 
+### Why the alternator connects directly
+
+**The variable is energy per engine-hour** — and it is why this boat does not use the
+DC-DC that every RV uses.
+
+| Charge path | 30 minutes of motoring |
+|---|---|
+| Single 30 A DC-DC | **15 Ah** |
+| Alternator direct, ~90 A | **45 Ah** |
+
+An RV drives four hours between stops, so a converter's rate never binds. **A sailboat
+motors half an hour into an anchorage, and that window is the whole budget.** A
+converter between a 120 A alternator and the bank discards most of the only high-rate
+source aboard — and costs more doing it: matching 100 A takes two Orion XS at ~$603,
+where the Smart BMS 12/200 passes 100 A for **$212.93**, because it gates rather than
+converts.
+
+**But the direct path is exactly what makes load dump dangerous** — high current
+flowing when a contactor opens. The RV gets adequacy and safety from one choice. This
+boat cannot, because the safe choice is the slow one.
+
+**So the protection comes from topology instead.** The Smart BMS 12/200 signals
+nothing: the start battery shares the alternator node by construction, so **the
+alternator cannot lose its load**, and the BMS gates what passes to the lithium behind
+it. That is why §12.4's pre-disconnect criterion exists, and why every drop-in fails
+it.
+
+⚠️ **The limit:** that port is **100 A** and the Mahle sustains 80–95. Inside it,
+without much room.
+
+---
+
 ### 12.1 If replacing with absorbent glass mat (AGM)
 
 - **All four, together.** Lifeline prohibits mixing new and old within a bank,

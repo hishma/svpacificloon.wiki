@@ -316,6 +316,10 @@ can give, right up to full.** An hour of motoring puts in ~80–95 Ah instead of
 tapering to nothing. That single property is the difference between motoring to
 charge and motoring to move.
 
+*Why the alternator connects **directly** rather than through a DC-DC is a separate
+argument, in [LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options)
+— "Why the alternator connects directly".*
+
 **No penalty for partial state of charge.** Sitting at 60% for a week is fatal to
 lead-acid and irrelevant to lithium. Anchoring out for days stops being a
 maintenance problem.

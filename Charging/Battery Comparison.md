@@ -44,6 +44,12 @@ because demand is expected to grow. **So the compartment height profile is the o
 measurement still gating an order** — daily consumption validates the choice rather
 than setting it.
 
+⬜ **It is scheduled for the string split**, which is the only time the compartment is
+empty enough to measure — see
+[Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card).
+**It could reopen two options:** the NG build *"deserves a second look"* with more
+room, and depth is the Epoch's only real fit objection.
+
 
 ## Goals
 
@@ -288,6 +294,17 @@ what you actually use.
 **Bases are not identical, and it matters at the margins.** The Victron figures are
 Fisheries pricing with an account discount; Epoch and Battle Born are manufacturer
 list. **Battle Born ship free**, so their figure is delivered.
+
+> ## ⚠️ Read these as direction, not as a budget
+>
+> Every figure is a **July–August 2026 quote against a purchase planned for winter**,
+> so they will move. What survives that drift is the **rank order and the size of the
+> gaps** — not the decimals. **Re-quote at order time; do not re-run the comparison.**
+>
+> | Tier | |
+> |---|---|
+> | **~$3,000** | **Epoch and Victron Smart, $26 apart** — 0.9%, comfortably inside price movement. **Price does not choose between these two**; redundancy, load-dump topology and envelope fit do |
+> | **~$3,850–4,150** | NG build, SuperPack NG, Battle Born — **28–38% dearer**, a gap wide enough to survive any plausible change |
 
 
 ## The comparison
@@ -812,9 +829,10 @@ and two do not fit.
 | **Battle Born GC3** | not obtained | 216 Ah | n/a |
 
 **It is not the cheapest and does not hold the most capacity.** The Epoch beats it on
-both — but by **$26**, not the $425 the battery price alone suggests, once the Cerbo
-it cannot work without is counted. It is chosen for two things neither price nor
-capacity captures.
+both — but by **$26** once the Cerbo it cannot work without is counted, not the $425
+the battery price alone suggests. **At 0.9% on a winter purchase that is inside price
+drift, so cost does not separate these two at all.** What does is two things neither
+price nor capacity captures.
 
 **Load-dump protection, grade A — the only one on the board.** The Smart BMS's
 dedicated Alternator/Starter Batt+ port limits current and enforces one-way flow, so

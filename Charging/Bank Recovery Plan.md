@@ -244,6 +244,11 @@ off the boat.
 > 220 Ah is C/2.2 — it buys nothing and runs hot. *(Set to 100% on 31 July while
 > the bank was still 440 Ah.)*
 
+⭐ **And measure the compartment while it is empty** — clear height at 8, 10, 12 and
+14 in of depth, the width at the floor, and the access opening. **This is the only
+access**, and the height profile is the last gate on the battery order
+([Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison)).
+
 **While the terminals are exposed:** inspect and clean every lug, and check for
 corrosion beneath them. **Two §5.5 checks are still open.** The interconnects are visually consistent from
 the photograph but have never been compared directly — **the two paralleling cables

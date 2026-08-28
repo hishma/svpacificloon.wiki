@@ -90,6 +90,27 @@ Session 7.
       of the MC-612 harness — so take whichever access comes first.
       [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.5.
 
+### ⭐ While the compartment is open — measure it
+
+**This is the only access you get.** Once 1 and 2 slide into slots 3 and 4 the space
+is filled again, and **the height profile is the last gate on the battery order** —
+see [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison).
+
+- [ ] **Clear height at 8, 10, 12 and 14 in of depth.** The floor follows the hull
+      curve, so the nominal 10 in is not the binding number.
+- [ ] **Width at the floor**, and whether it opens out higher up.
+- [ ] **Maximum usable depth** at the floor.
+- [ ] ⚠️ **The access opening itself** — length and width of the hole. A battery that
+      fits the compartment still has to get through it.
+- [ ] **Photograph the empty space with a tape measure in shot.**
+
+| Depth into compartment | 8 in | 10 in | 12 in | 14 in |
+|---|---|---|---|---|
+| Clear height | | | | |
+
+*Measure with slots 3 and 4 empty, then again at the far end once 1 and 2 have moved
+across — that covers both halves without lifting anything twice.*
+
 ### Rebuild — positive first
 
 - [ ] **Slide batteries 1 and 2 into slots 3 and 4** — same order, same

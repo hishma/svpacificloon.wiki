@@ -384,11 +384,12 @@ Datasheets and manuals live in the [manuals repo](https://github.com/hishma/svpa
 **Wiring diagrams** — [positive](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/charging-positive.svg) · [negative](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/charging-negative.svg)
 
 **Schematics** — drawn August 2026 and embedded in
-[DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §3. Unlike the
+[DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging). Unlike the
 four Instruments network diagrams, these are **not** known-stale.
 
 - [`pacific-loon-charging-schematic.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-schematic.svg) — the whole charging system in conventional symbols: three sources onto a common stud, the switch band, and a shunt per battery. **Kept current** — the bank is drawn at 220 Ah, the single string left after the 30 August split.
-- [`pacific-loon-detail-a-galvanic-isolator.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-detail-a-galvanic-isolator.svg) — detail A, the isolator's internal topology.
+- [`pacific-loon-detail-a-galvanic-isolator.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-detail-a-galvanic-isolator.svg) — detail A, the isolator's internal topology. §3.
+- [`pacific-loon-detail-b-fuse-block.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-detail-b-fuse-block.svg) — detail B, the Blue Sea 6-way block and the two Balmar units it feeds, with the MC-612's terminals as found. §5.5.
 
 Solar documents are listed on [Solar](https://github.com/hishma/svpacificloon/wiki/Solar).
 

@@ -864,6 +864,15 @@ All six positions are fed from the stud side of the ANL 200 A.
 **The Xantrex senses from the same bus**, so the battery monitor's voltage carries the
 same upstream error, in the same direction, whenever a charge source is running.
 
+**Detail B — the block and the two Balmar units it feeds**, with the MC-612's terminal
+assignments as found:
+
+![Detail B, the fuse block with the MC-612 and the Duo Charge](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-detail-b-fuse-block.svg)
+
+Anything leaving the detail is a labelled stub rather than a drawn run — the alternator,
+the two MC-TS sensors, the start battery and the negative bus all live elsewhere.
+**Terminal 14 is drawn open** because the MC-TS-B lead moved to #15; §6.2 has the reason.
+
 > ⚠️ **The block is not in the wrong place.** The **ANL 200 A is the main battery
 > fuse** — battery, ANL, then the stud carrying the alternator, charger, solar, the DC
 > panel and this block. Everything belongs downstream of it, so **do not move the block's

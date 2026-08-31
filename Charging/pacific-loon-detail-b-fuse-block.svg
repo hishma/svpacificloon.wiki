@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1020" viewBox="0 0 1240 1020" role="img">
+<title>Pacific Loon fuse block detail, with the MC-612 and the Duo Charge</title>
+<desc>Detail B. The house bank feeds the ANL 200 A and then the common positive stud; a single cable drops from the stud to the Blue Sea six-way fuse block, whose six positions supply the Xantrex battery monitor twice, the MC-612 regulator's positive sense and power, and the Balmar Digital Duo Charge. Regulator terminal assignments and the sensor and alternator connections are shown as labelled stubs.</desc>
+<style>
+  .th { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #1c1c1c; }
+  .ts { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: #6a6a6a; }
+  .tn { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 600; fill: #1c1c1c; }
+</style>
+<defs>
+  <marker id="aR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="#E24B4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+<rect x="0" y="0" width="1240" height="1020" fill="#ffffff"/>
+
+<!-- ===== CONTEXT: WHAT ELSE THE STUD CARRIES ===== -->
+<line x1="700" y1="146" x2="700" y2="106" stroke="#E24B4A" stroke-width="1.5"/>
+<text class="ts" x="700" y="78" text-anchor="middle">Alternator</text>
+<text class="ts" x="700" y="94" text-anchor="middle">ALT 2/0</text>
+<line x1="840" y1="146" x2="840" y2="106" stroke="#E24B4A" stroke-width="1.5"/>
+<text class="ts" x="840" y="78" text-anchor="middle">Magnum MS2012</text>
+<text class="ts" x="840" y="94" text-anchor="middle">CHG 2 AWG</text>
+<line x1="980" y1="146" x2="980" y2="106" stroke="#E24B4A" stroke-width="1.5"/>
+<text class="ts" x="980" y="78" text-anchor="middle">Solar</text>
+<text class="ts" x="980" y="94" text-anchor="middle">EGIS bus</text>
+<line x1="1100" y1="146" x2="1100" y2="106" stroke="#E24B4A" stroke-width="1.5"/>
+<text class="ts" x="1100" y="78" text-anchor="middle">DC panel</text>
+
+<!-- ===== POSITIVE STUD ===== -->
+<rect x="250" y="146" width="900" height="8" fill="#E24B4A"/>
+<text class="th" x="254" y="136">Positive stud</text>
+
+<!-- ===== HOUSE BANK + ANL ===== -->
+<line x1="140" y1="150" x2="180" y2="150" stroke="#E24B4A" stroke-width="2"/>
+<rect x="180" y="136" width="38" height="28" rx="2" fill="none" stroke="#E24B4A" stroke-width="2"/>
+<line x1="218" y1="150" x2="250" y2="150" stroke="#E24B4A" stroke-width="2"/>
+<text class="ts" x="199" y="112" text-anchor="middle">ANL</text>
+<text class="ts" x="199" y="128" text-anchor="middle">200 A</text>
+
+<line x1="140" y1="150" x2="140" y2="215" stroke="#E24B4A" stroke-width="2"/>
+<line x1="108" y1="215" x2="172" y2="215" stroke="#E24B4A" stroke-width="2"/>
+<line x1="124" y1="229" x2="156" y2="229" stroke="#C9A227" stroke-width="4"/>
+<line x1="108" y1="243" x2="172" y2="243" stroke="#E24B4A" stroke-width="2"/>
+<line x1="124" y1="257" x2="156" y2="257" stroke="#C9A227" stroke-width="4"/>
+<text class="th" x="184" y="235">House bank</text>
+<text class="ts" x="184" y="251">220 Ah AGM</text>
+<line x1="140" y1="257" x2="140" y2="326" stroke="#C9A227" stroke-width="2"/>
+<line x1="126" y1="326" x2="154" y2="326" stroke="#C9A227" stroke-width="3"/>
+<text class="ts" x="162" y="330">to DC negative</text>
+
+<!-- ===== FEED CABLE, STUD TO BLOCK ===== -->
+<line x1="294" y1="154" x2="294" y2="372" stroke="#E24B4A" stroke-width="2"/>
+<text class="ts" x="312" y="214">block feed</text>
+<text class="ts" x="312" y="230">from the stud, downstream of the ANL</text>
+<text class="ts" x="312" y="246">gauge TBC — backed only by the 200 A</text>
+
+<!-- ===== BLUE SEA 6-WAY FUSE BLOCK ===== -->
+<rect x="270" y="340" width="230" height="332" rx="6" fill="none" stroke="#1c1c1c" stroke-width="1.5"/>
+<text class="th" x="310" y="330">Blue Sea 6-way fuse block</text>
+<line x1="294" y1="372" x2="294" y2="662" stroke="#E24B4A" stroke-width="8"/>
+<text class="ts" x="262" y="362" text-anchor="end">pos</text>
+
+<!-- position 1 -->
+<text class="tn" x="262" y="384" text-anchor="end">1</text>
+<line x1="298" y1="380" x2="740" y2="380" stroke="#E24B4A" stroke-width="2"/>
+<rect x="340" y="369" width="56" height="22" rx="2" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.5"/>
+<text class="ts" x="368" y="363" text-anchor="middle">1 A</text>
+<text class="ts" x="734" y="374" text-anchor="end">blue</text>
+
+<!-- position 2 -->
+<text class="tn" x="262" y="436" text-anchor="end">2</text>
+<line x1="298" y1="432" x2="740" y2="432" stroke="#E24B4A" stroke-width="2"/>
+<rect x="340" y="421" width="56" height="22" rx="2" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.5"/>
+<text class="ts" x="368" y="415" text-anchor="middle">1 A</text>
+<text class="ts" x="734" y="426" text-anchor="end">red</text>
+
+<!-- position 3, empty -->
+<text class="tn" x="262" y="488" text-anchor="end">3</text>
+<line x1="298" y1="484" x2="340" y2="484" stroke="#E24B4A" stroke-width="2"/>
+<rect x="340" y="473" width="56" height="22" rx="2" fill="none" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text class="ts" x="368" y="484" text-anchor="middle" dominant-baseline="central">empty</text>
+
+<!-- position 4 -->
+<text class="tn" x="262" y="540" text-anchor="end">4</text>
+<line x1="298" y1="536" x2="740" y2="536" stroke="#E24B4A" stroke-width="2"/>
+<rect x="340" y="525" width="56" height="22" rx="2" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.5"/>
+<text class="ts" x="368" y="519" text-anchor="middle">1 A</text>
+
+<!-- position 5 -->
+<text class="tn" x="262" y="592" text-anchor="end">5</text>
+<line x1="298" y1="588" x2="740" y2="588" stroke="#E24B4A" stroke-width="2"/>
+<rect x="340" y="577" width="56" height="22" rx="2" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.5"/>
+<text class="ts" x="368" y="571" text-anchor="middle">10 A</text>
+
+<!-- position 6 -->
+<text class="tn" x="262" y="644" text-anchor="end">6</text>
+<line x1="298" y1="640" x2="660" y2="640" stroke="#E24B4A" stroke-width="2"/>
+<line x1="660" y1="640" x2="660" y2="880" stroke="#E24B4A" stroke-width="2"/>
+<line x1="660" y1="880" x2="740" y2="880" stroke="#E24B4A" stroke-width="2"/>
+<rect x="340" y="629" width="56" height="22" rx="2" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.5"/>
+<text class="ts" x="368" y="623" text-anchor="middle">30 A</text>
+
+<!-- ===== XANTREX BATTERY MONITOR ===== -->
+<rect x="740" y="344" width="200" height="108" rx="2" fill="none" stroke="#1c1c1c" stroke-width="1.5"/>
+<text class="th" x="840" y="396" text-anchor="middle">Battery monitor</text>
+<text class="ts" x="840" y="412" text-anchor="middle">Xantrex</text>
+
+<!-- ===== BALMAR MC-612 ===== -->
+<rect x="740" y="470" width="260" height="280" rx="2" fill="none" stroke="#1c1c1c" stroke-width="1.5"/>
+<text class="th" x="754" y="494">Voltage regulator</text>
+<text class="ts" x="754" y="510">Balmar MC-612</text>
+<text class="tn" x="754" y="540">2</text>
+<text class="ts" x="772" y="540">positive sense</text>
+<text class="tn" x="754" y="592">5</text>
+<text class="ts" x="772" y="592">power</text>
+
+<line x1="1000" y1="520" x2="1030" y2="520" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text class="tn" x="986" y="524" text-anchor="end">7</text>
+<text class="ts" x="1038" y="524">field — alternator</text>
+<line x1="1000" y1="560" x2="1030" y2="560" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text class="tn" x="986" y="564" text-anchor="end">9</text>
+<text class="ts" x="1038" y="564">stator — alternator</text>
+<line x1="1000" y1="600" x2="1030" y2="600" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text class="tn" x="986" y="604" text-anchor="end">13</text>
+<text class="ts" x="1038" y="604">MC-TS-A — alternator</text>
+<circle cx="1008" cy="640" r="4" fill="none" stroke="#9a9a9a" stroke-width="1.5"/>
+<text class="tn" x="986" y="644" text-anchor="end" fill="#9a9a9a">14</text>
+<text class="ts" x="1038" y="644">battery #2 temp — empty</text>
+<line x1="1000" y1="680" x2="1030" y2="680" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text class="tn" x="986" y="684" text-anchor="end">15</text>
+<text class="ts" x="1038" y="684">MC-TS-B — battery 2 −</text>
+<line x1="1000" y1="720" x2="1030" y2="720" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text class="tn" x="986" y="724" text-anchor="end">6</text>
+<text class="ts" x="1038" y="724">ignition</text>
+
+<line x1="790" y1="750" x2="790" y2="782" stroke="#C9A227" stroke-width="2"/>
+<line x1="776" y1="782" x2="804" y2="782" stroke="#C9A227" stroke-width="3"/>
+<text class="ts" x="812" y="778">3, 4 — ground</text>
+
+<!-- ===== BALMAR DIGITAL DUO CHARGE ===== -->
+<rect x="740" y="820" width="260" height="120" rx="2" fill="none" stroke="#1c1c1c" stroke-width="1.5"/>
+<text class="th" x="754" y="846">DC-DC charger</text>
+<text class="ts" x="754" y="862">Balmar DDC-12/24</text>
+<text class="ts" x="754" y="884">input</text>
+<line x1="1000" y1="884" x2="1030" y2="884" stroke="#E24B4A" stroke-width="2" marker-end="url(#aR)"/>
+<text class="ts" x="1038" y="888">output — start battery</text>
+<line x1="1000" y1="914" x2="1030" y2="914" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text class="ts" x="1038" y="918">ON/OFF — house positive</text>
+<line x1="790" y1="940" x2="790" y2="968" stroke="#C9A227" stroke-width="2"/>
+<line x1="776" y1="968" x2="804" y2="968" stroke="#C9A227" stroke-width="3"/>
+<text class="ts" x="812" y="964">ground</text>
+
+<!-- ===== NOTES ===== -->
+<text class="th" x="60" y="772">Notes</text>
+<rect x="60" y="782" width="560" height="150" rx="4" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="5 4"/>
+<circle cx="76" cy="810" r="4" fill="#E24B4A"/>
+<text class="ts" x="92" y="814">Do not move the block feed to the battery side of the ANL.</text>
+<text class="ts" x="92" y="832">The ANL is the main battery fuse; everything belongs downstream of it.</text>
+<circle cx="76" cy="858" r="4" fill="#E24B4A"/>
+<text class="ts" x="92" y="862">Position 4 senses the stud, not the battery post, and the same feed carries</text>
+<text class="ts" x="92" y="880">the Duo Charge's 30 A. The regulator reads high while charging.</text>
+<circle cx="76" cy="906" r="4" fill="#9a9a9a"/>
+<text class="ts" x="92" y="910">Optional: a dedicated conductor from MC-612 #2 to the house bank positive</text>
+<text class="ts" x="92" y="928">post, fused 1 A at the post, taking that circuit off the block.</text>
+
+<!-- ===== LEGEND ===== -->
+<line x1="60" y1="990" x2="96" y2="990" stroke="#E24B4A" stroke-width="2"/>
+<text class="ts" x="104" y="994">positive</text>
+<line x1="220" y1="990" x2="256" y2="990" stroke="#C9A227" stroke-width="2"/>
+<text class="ts" x="264" y="994">negative</text>
+<line x1="390" y1="990" x2="426" y2="990" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text class="ts" x="434" y="994">sense / control</text>
+</svg>

@@ -206,6 +206,10 @@ the same names.
 **Terminals 4–7 arrive as one factory-fitted Ford-style plug.** A single connector
 carrying those four colours is correct, not a bodge.
 
+**Drawn as found** in detail B of
+[DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.5 — which
+terminals are occupied, and what feeds #2 and #5.
+
 **Sensor placement:** the lug goes on a **negative** post, and with more than one
 battery in the bank, *"the negative terminal CLOSEST TO THE CENTER of the battery
 bank."*

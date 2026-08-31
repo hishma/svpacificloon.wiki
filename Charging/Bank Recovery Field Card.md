@@ -103,9 +103,12 @@ voltage reading carries the same upstream error.
 | **5** | **10 A** | **MC-612 #5 — power** |
 | 6 | 30 A | Digital Duo Charge, input |
 
-**⭐ §5.5 is answered: the regulator senses at the stud.** The fix is the *block's feed*
-— one heavy ring terminal from the stud side of the ANL to the battery side, which
-corrects the regulator and the Xantrex together. Not a job for the bank; see
+**⭐ §5.5 is answered: the regulator senses at the stud.** ⚠️ **Do not move the block's
+feed** — the ANL 200 A is the main battery fuse and the block belongs downstream of it.
+The optional fix is a **dedicated sense wire from MC-612 #2 to the house bank positive
+post, fused 1 A at the post**, taking that circuit off the block. Worth doing only if
+the panel is open anyway: the MC-612 and the Xantrex are both being replaced by
+instruments that sense across a shunt. See
 [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.5.
 
 ### 5 · ME-RC settings

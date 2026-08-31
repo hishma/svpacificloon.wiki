@@ -862,16 +862,35 @@ All six positions are fed from the stud side of the ANL 200 A.
 **The Xantrex senses from the same bus**, so the battery monitor's voltage carries the
 same upstream error, in the same direction, whenever a charge source is running.
 
-**The fix is the block's feed, not the sense wire.** Moving that one heavy ring terminal
-from the stud side of the ANL to the battery side corrects the regulator *and* the
-monitor together, and costs nothing. Two things to weigh first:
+> ⚠️ **The block is not in the wrong place.** The **ANL 200 A is the main battery
+> fuse** — battery, ANL, then the stud carrying the alternator, charger, solar, the DC
+> panel and this block. Everything belongs downstream of it, so **do not move the block's
+> feed to the battery side of the ANL: that would bypass the main fuse.**
 
-- ⚠️ **Check what protects the feed cable** in either position before moving it.
-- **It also changes the failure mode, arguably for the better.** Fed from the stud side,
-  an opened ANL leaves the regulator powered and sensing while the bank is disconnected
-  — the alternator keeps driving into no battery. Fed from the battery side, the
-  regulator loses power with the bank and drops its field. ***TBC*** — reasoned from the
-  topology, not tested.
+**The defect is topological, not positional.** A voltage sense should run to the point
+it measures and carry no current, so that nothing else on the boat moves its reading.
+Sharing a distribution feed breaks that twice over — the block's bus is a stud away from
+the battery, **and it sags further whenever the Duo Charge pulls its 30 A through the
+same feed cable.** Landing the feed on the other end of the ANL would change which wrong
+point is read, not fix the topology.
+
+**The correct fix, optional: give the regulator its own sense wire.** Run a dedicated
+conductor from **MC-612 terminal #2 to the house bank positive post**, fused at **1 A at
+the post**, and take that circuit off the block. It carries no current, so it reads the
+battery whatever else is running — which is exactly the pigtail Balmar ships and which
+was replaced by the block at some point.
+
+**It is optional because both affected instruments are leaving.** The MC-612 gives way
+to the **WS500**, which senses a millivolt drop across a shunt, and the Xantrex to the
+**BMV-712**, which reads its own shunt. Neither inherits this, so the wire buys a few
+tens of millivolts on the least-used charge source for the remainder of the AGM bank's
+life. **Worth doing if the panel is open anyway; not worth opening the panel for.**
+
+> **Separately, and outliving both:** the block's feed cable is backed only by that
+> 200 A ANL, while the branches it carries sum to **43 A**. A 200 A fuse cannot protect
+> a cable that size — the cable fails first. That is true in either position and after
+> the conversion, and it should be put right whenever the block is next disturbed.
+> ***TBC*** — the feed cable's gauge is not recorded.
 
 #### The bank as wired
 

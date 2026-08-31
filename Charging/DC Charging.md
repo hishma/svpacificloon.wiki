@@ -848,6 +848,19 @@ identifies them**: colour and gauge do not.
 > millivolts at 80 A.** Against a 14.18 V absorption setpoint that is 0.22 V low, this
 > is a rounding error.
 
+#### The main positive run — **2/0 AWG**
+
+**Battery 1 positive → ANL 200 A → common positive stud, 2/0 AWG throughout.** Read at
+the boat, 31 August 2026.
+
+**It sizes the lithium conversion as well as the present system.** The Class T that
+replaces the ANL is **300 A**, and 2/0 is the minimum gauge that fuse may protect — so
+the existing run carries over unaltered, and **the ANL is removed rather than re-rated.**
+See [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.
+
+> ⚠️ **2/0 at 300 A is the minimum, not a margin.** If any part of this run passes
+> through a hot space the ampacity derates. ***TBC*** — the route has not been walked.
+
 #### The fuse block as wired
 
 All six positions are fed from the stud side of the ANL 200 A.

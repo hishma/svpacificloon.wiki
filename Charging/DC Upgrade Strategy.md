@@ -410,6 +410,59 @@ ceiling for five years.
 Each component: what's there, what happens on the AGM path, what happens on the
 lithium path, and which phase it belongs to.
 
+### Where the lithium path lands
+
+![Proposed lithium charging system schematic](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-schematic-lfp.svg)
+
+✅ **The ANL 200 A is removed at the conversion, not re-rated.** The main positive run —
+battery 1 positive, through the ANL, to the common positive stud — was read as **2/0 AWG**
+on 31 August 2026, which is the minimum gauge a **300 A Class T** may protect. So the
+Class T takes over as the main battery fuse and the existing cable carries over
+unaltered. **A 200 A ANL retained downstream would sit exactly at the BMS's own 200 A
+ceiling** — a nuisance-trip candidate rather than a layer of protection — **and an ANL
+is the wrong device in a lithium system anyway**: the interrupt rating the §D note
+specifies Class T for is the reason, and the BMS's documented **EDS** fail-short mode is
+precisely when the bank's full fault current would reach it.
+
+> ⚠️ **What is still open is the *other* conductors.** Raising the main fuse from 200 A
+> to 300 A under-protects anything downstream sized for 200 A. **The stud-to-fuse-block
+> feed and the main negative run are both still unrecorded** — see
+> [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.5.
+
+⚠️ **Proposed, not installed** — the end state of §6's track C3, drawn in the same
+symbols as the as-built schematic in
+[DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §3 so the two
+can be read side by side. The subsections below are the components in it.
+
+**What the drawing settles, and what it doesn't.** The Class T 300 A becomes the main
+battery fuse and every amp the system draws passes through the BMS; the alternator and
+the start battery share the BMS's Alternator/Starter Batt+ node, which is why no DC-DC
+appears anywhere. ***TBC*** on the drawing: **whether the ANL 200 A and the house /
+start / parallel switch band survive the conversion.** ✅ **The ANL is answered above.**
+The switch band is not, and remains a design-time decision — and the parallel switch carries a second question with it,
+**how the engine starts if the start battery fails**, which §5.2 sets out.
+
+**Traced so far, 31 August 2026:** **two independent disconnects** — a large rotary
+on/off for the engine and a separate on/off for the house bank — plus an **emergency
+combine operated by a removable plastic key, the key stored out of the switch.** It is
+not a 1-2-BOTH selector, and the combine already carries the defeat-resistance §5.2 says
+that route would need.
+
+⬜ **What is left is where the combine's two cables land** — a battery post puts it
+*upstream* of the BMS and makes it a candidate for the emergency start path; the common
+stud puts it *downstream*, where cranking would have to pass through the BMS's 200 A
+switch and cannot. **Print and annotate:**
+[`switch-band-field-check.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/switch-band-field-check.svg)
+— letter portrait, five numbered items, ruled for writing on.
+
+![Switch band field check worksheet](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/switch-band-field-check.svg)
+
+**The control group is drawn, the data network is not.** The Cerbo and the DMC appear
+with the VE.Bus link to the MultiPlus and the N2K departure to the Zeus2, because those
+two answer *where control lives* and *how the charging system reaches the instruments*.
+**VE.Direct is labelled rather than routed** — running it across the page to two MPPTs
+would make this a network diagram. §5.6 owns the rest.
+
 ### 5.1 House bank batteries
 
 | | |
@@ -430,7 +483,128 @@ will grow."*
 | **Now** | Lifeline GPL-27, 12 V AGM, 745 CCA. Installed Nov 2024. Healthy |
 | **Both paths** | **Keep. AGM is correct for a cranking battery** — lithium is the wrong chemistry for engine starting |
 | **Under lithium** | Gains a second job: **permanently on the alternator bus as the load-dump sink**, so the alternator never loses its load |
-| **Phase** | No action |
+| **Phase** | No action on the battery. ⭐ **Open: the emergency start path** — see below |
+
+#### ⚠️ Open — how the engine starts if this battery fails
+
+**Today the parallel switch answers this**: combine the banks and crank off the house
+AGMs. **The conversion removes that and puts nothing in its place**, for two
+independent reasons, either sufficient on its own:
+
+- **The BMS's Alternator/Starter Batt+ port is one-way** — §5.3. It passes current
+  *into* the lithium bank and blocks reverse, which is exactly what protects the start
+  battery from discharge. Nothing comes back out of it to the starter.
+- **System+ is rated 200 A, behind a 300 A Class T.** A small diesel's starter draws
+  several hundred amps of inrush. A path that way would crank through the BMS's
+  switching element and the main battery fuse — outside what either is for.
+
+**This is deliberate, not an oversight in the product**: the architecture is built so
+the two banks never see each other's current except through the BMS, and this row
+already says lithium is the wrong chemistry for cranking. **But it leaves the boat with
+no answer to a dead start battery, which it has one of today.**
+
+| Candidate | Assessment |
+|---|---|
+| **Portable lithium jump pack** ⭐ | ≈$100–150, wired to nothing. **The only option that still works when the *BMS* has failed** — the failure that takes the whole house bank offline, and against which every parallel path to the lithium bank is worthless. Fits the wariness of software-dependent solutions |
+| **Emergency parallel switch, battery side of the BMS** | Restores today's capability, and the bank would crank a Beta without complaint. But it is a **manual bypass of the protection the architecture rests on**, needs its own fuse and cable, and is the same connection flagged in the switch-band ***TBC***. If chosen, it wants a spring-return or a covered switch — never one that can be left closed |
+| **Second start battery** | Costs weight and space in the compartment, which is the binding constraint on the whole plan |
+| ~~MultiPlus 1 A starter output~~ | **Not this.** A trickle that stops the start battery self-discharging at the dock. It will never crank anything |
+
+> **The early warning is already in the plan.** The BMV-712's auxiliary input carries
+> start-battery voltage on the same head (§5.8), so a failing GPL-27 shows before it
+> strands anyone — which is most of the value, since the scenario the jump pack covers
+> is the one that arrives without notice.
+
+**Decision needed before the conversion, not after.** ***TBC*** — and it interacts with
+the switch-band question in §5, since option 2 *is* the parallel switch under another
+name.
+
+##### What a jump pack is, and what to buy
+
+**A portable lithium battery with jumper clamps** — roughly the size of a thick
+paperback, 1–2 kg, charged over USB-C. **It charges nothing.** Clamped across the start
+battery's posts it supplies the cranking current itself, a few hundred amps for the two
+or three seconds the starter needs, and the flat battery is along for the ride.
+
+**Sizing is not a constraint here.** Any pack rated for a 3 L diesel is generously ample
+against the Beta. **Ignore the headline "peak amps"** printed on the box — it is a
+fraction of a second into a dead short, and not a purchasing criterion.
+
+| Buy for | Why |
+|---|---|
+| ⭐ **A manual override** — *boost*, *force start*, or similar | Cheap packs check for a minimum voltage at the clamps and **refuse to energise against a truly dead or disconnected battery**. That is exactly this scenario. A pack without an override can be useless in the case it was bought for |
+| ⭐ **Tolerance of being left on charge** | See below. A spec to read **before** buying — most modern packs manage permanent connection properly, some do not, and it shortens the cell's life on those that do not |
+| Sensible stowage | It is a lithium cell in a locker, **and the only item in this plan with no monitoring on it.** Keep it dry |
+
+**Its failure mode is neglect, not electronics.** Self-discharge is low but not zero:
+six months to a year and it is soft, two years forgotten and it is flat.
+
+> ⭐ **So leave it on charge, rather than scheduling a check.** A pack on a permanent
+> USB-C cable never reaches the flat state, which removes the only real weakness of this
+> option. **That is worth more than any argument about where the charge comes from.**
+
+**Charge it from 12 V, not through the inverter.** Essentially every modern pack charges
+over USB-C and ships with a mains adapter, so "charges off AC" is not a category to shop
+for. **Running one off the MultiPlus is a double conversion** — lithium bank to AC, AC
+back to DC — to move a few tens of watt-hours between two lithium batteries. **A 12 V
+USB-C socket does it in one conversion**, off the same bank, without waking the inverter.
+*(The shop-style lead-acid jump starter with a captive AC cord is a real but separate
+product: heavy, bulky, and wanting permanent AC on a boat whose high-power AC is
+shore-only.)*
+
+⚠️ **A permanently-powered USB socket is itself a parasitic draw** — a fraction of a watt
+idle. Negligible on its own, but this boat already carries an untraced **0.3 A residual**,
+and adding to that pile silently is how it got untraceable.
+
+⚠️ **What no charging arrangement fixes:** if the BMS has failed the house bank is
+offline, so neither the inverter nor a 12 V socket can charge anything. **The pack has to
+hold its charge unaided at the moment it is needed.** That is an argument for the check,
+not against it — leaving it plugged in makes the check nearly always pass, but does not
+retire it.
+
+**It is the least elegant answer on the list — a thing in a bag, not a designed path.**
+It wins on two grounds that the designed paths cannot match: it still works when the
+**BMS** is what failed, and it costs a tenth of the alternative while taking no
+compartment space, in a boat where space is the binding constraint on everything else.
+
+#### ⚠️ Open — solar cannot reach this battery
+
+**A separate hole, found from the same question.** Trace every charge source that
+reaches the start battery under lithium:
+
+| Source | Reaches the start battery? |
+|---|---|
+| Alternator | ✅ It is on that node by construction |
+| Shore | ✅ The MultiPlus's 1 A starter output — §5.3 |
+| **Solar** | ❌ **The MPPTs land on System+, and the BMS port is one-way into the lithium bank** |
+
+**So at anchor — engine off, no shore power, solar only — the start battery has no
+charge source at all.** The same one-way port that makes the architecture elegant is
+what blocks it. **This is the likeliest route to an engine that will not start**: not a
+failure, a slow flattening that nobody was watching.
+
+**Whether it matters turns on an untraced fact.** An AGM's own self-discharge over a
+week at anchor is negligible. The risk is anything *loading* that battery — and
+[DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) still carries a
+**0.3 A residual draw with everything off, source unidentified**, about 7.2 Ah/day. **If
+any part of that sits on the start battery rather than the house bank, the gap is real;
+if none does, a week at anchor costs the GPL-27 almost nothing.**
+
+> ⭐ **Trace the residual draw before buying anything for this.** It is already an open
+> item, it is free to answer, and it decides between roughly $150 of hardware and no
+> action at all.
+
+**If it does need covering, the fix is a DC-DC charger from the house bank** — about
+$149, the same direction of flow the Duo Charge provides today. Two things follow:
+**the Duo Charge itself cannot be reused**, being unusable against LFP resting voltage
+([LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options)); and §5.3's
+claim of *"a genuine simplification — one device disappears with nothing taking its
+place"* would be **partly walked back**, since a DC-DC is that device's job under a new
+name.
+
+⚠️ **A DC-DC is not an answer to the emergency start question above.** It charges a flat
+battery; it does not revive a failed one, and it cannot crank an engine. **The two are
+separate problems** and the jump pack does not substitute for this one either.
 
 ### 5.3 Battery combiner
 
@@ -552,8 +726,8 @@ point.*
 >
 > **The DMC gives the physical switch and shore-current dial** — the control you can
 > operate without a phone, which is what the wariness of software dependence
-> actually asks for. **The Cerbo adds solar monitoring, VRM and N2K output onto
-> displays already aboard** — which is exactly why the GX Touch is redundant.
+> actually asks for. **The Cerbo adds solar monitoring, VRM and N2K output onto a
+> display already aboard** — which is exactly why the GX Touch is redundant.
 >
 > **Together $369.93, against $450.72 for Cerbo + Touch with no physical switch.**
 > Cheaper and better matched to the guidelines.
@@ -561,12 +735,64 @@ point.*
 > **Keep the MK3-USB even with a Cerbo** — direct local configuration rather than
 > depending on VRM and a network connection.
 >
-> ⚠️ **Verify the daisy-chain before ordering.** The MultiPlus has **one** VE.Bus
-> RJ45 port. The DMC normally has two sockets so the Cerbo can pass through — if
-> not, a VE.Bus splitter is required.
+> ✅ **The GX Touch omission is confirmed, not assumed.** The Zeus2 installation
+> manual's receive list carries **127506 DC Detailed Status, 127507 Charger Status,
+> 127508 Battery Status, 127509 Inverter Status** and 127503/127504 AC input and
+> output status — exactly what a Cerbo emits. **The chartplotter renders the data, so
+> the $201.27 Touch buys a second screen for numbers already on the first.**
+>
+> ⚠️ **But it is one display, and it is below decks.** The Zeus2 is at the nav
+> station; the cockpit heads are **IS15s fed 0183 through the AT15**, and no 0183
+> sentence puts battery state on a wind or multi head. **Read "existing displays" as
+> "the Zeus2"** — right where you would look at the electrical system anyway, but not
+> a cockpit instrument.
+>
+> ⚠️ **A GX Touch does not replace the DMC**, though it can set the same two things.
+> It reaches them **through the Cerbo**, so it fails when the Cerbo is off, rebooting
+> or updating; it replaces a dial and a switch with a touchscreen; and it costs $80
+> more to do it. See the layer table below.
+>
+> ### These are not one purchase
+>
+> They are priced together and their timing is not the same. **The DMC is inert until
+> the MultiPlus exists.** The **Cerbo serves the boat now** — both MPPTs on one
+> screen over VE.Direct, a Phase 0 BMV-712 alongside them, VRM, and N2K onto the
+> Zeus2 — none of which waits on the battery decision. ⭐ **A case exists for the
+> Cerbo in Phase 0 and the DMC at the conversion.**
 >
 > ❌ **No battery temperature sensor.** LFP wants compensation *off* and the BMS
 > handles over-temperature; fitting one would reintroduce what you don't want.
+
+#### Control in three layers — the property worth protecting
+
+| Layer | Control | Depends on |
+|---|---|---|
+| **1** | MultiPlus case switch and DIP switches | Nothing attached |
+| **2** | **DMC** — dial, switch, LEDs | One RJ45 |
+| **3** | Cerbo, VRM, phone | A computer and a network |
+
+**Each layer works when everything above it is dead.** That is the resilience, and it
+belongs to the arrangement rather than to any one device — which is also why adding the
+Cerbo is safe: it sits at layer 3, and nothing below it cares whether it is running.
+
+**The DMC holds no software state** — a potentiometer, a switch, some LEDs and a cable.
+Nothing to boot, update, configure or log into. ⚠️ **And it is resilient at the
+*operate* layer only:** it cannot set charge voltages and shows no numbers. Those are
+the MK3-USB-C and the BMV-712, and assuming otherwise is the way this table gets
+misread.
+
+> ⚠️ **Layer 1 is a property of the mounting, not the device.** The MultiPlus can run
+> bare *only if it is reachable* — so a location that buries the case switch collapses
+> three layers into two. **This is the same open question as the ~16 in of vertical
+> clearance in §8**, and it decides more than fit.
+
+#### ⬜ Check in the DMC manual before ordering — three questions, one document
+
+| | |
+|---|---|
+| **Two VE.Bus sockets?** | The MultiPlus has **one** RJ45 port. The DMC is expected to carry two so the Cerbo can pass through; **the `GX` in `DMC000200010R` most likely denotes exactly that generation.** If not, a VE.Bus splitter is required |
+| **Who owns the current limit?** | A connected DMC's dial is expected to **take ownership of the AC input current limit**, leaving the software setting read-only. That is the wanted behaviour — but it means VRM will not change shore current, and nobody should be surprised by it later |
+| ⭐ **Does a failed DMC fall back cleanly?** | Confirm that **disconnecting or losing the DMC leaves the MultiPlus operable from its case switch**, rather than latching it off. Expected — but *expected* is not the standard for the component the whole layer-2 argument rests on |
 
 **Why not now:** the charging deficiency on a split bank is already fixed, and a
 mid-season swap costs downtime during booked trips. The 31 July reading that the
@@ -922,8 +1148,11 @@ the MultiPlus is eventually required.
 | ⬜ | **Remove the Duo Charge** — not replaced |
 | ⬜ | **BMV-712** replacing the Xantrex *and* the Ample Power monitor — *unless brought forward to Phase 0* |
 | ⬜ | Class T fuse, cabling, mounting, ABYC restraint |
+| ⬜ | ⭐ **Whatever the emergency start decision lands on** — §5.2. Nothing in this list currently answers a dead start battery |
 | ⬜ | Reconfigure the WS500 to a LiFePO4 preset |
 | ⬜ | Reconfigure both MPPTs for LFP, **temperature compensation off** |
+
+**The end state is drawn** in §5, *Where the lithium path lands.*
 
 > **The scope is narrower than it looked.** With the regulator and solar done in
 > Phase 0, the conversion reduces to the battery bank, the BMS and the
@@ -977,8 +1206,18 @@ inconvenient, not disabling.
 - ⬜ Consumption log — validation and habits, **not a gate on the order**
 
 **Phase 1:**
-- ⬜ **Compartment height profile** at 8, 10, 12 and 14 in of depth. Still
-  unmeasured, and it gates the battery choice
+- ✅ **Compartment height profile** — measured 30 August: 10 in of clear height on the
+  fabricated floor, 28 in of width, and the floor itself removable. **It no longer
+  gates the battery choice**; see
+  [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison)
+- ⬜ ⭐ **The emergency start path** — §5.2. The conversion removes the parallel
+  switch's ability to crank off the house bank and replaces it with nothing. **Needs a
+  decision before the order, not after**
+- ⬜ **The switch band** — §5, still untraced, and option 2 of the emergency start
+  decision is that switch under another name
+- ⬜ ⭐ **Trace the 0.3 A residual draw** — §5.2. Solar cannot reach the start battery
+  under lithium, so whether that matters depends on what loads it. **Free to answer,
+  and it decides between ~$149 of DC-DC and no action**
 - ⬜ **Vertical clearance** where the MultiPlus would mount — ~16 in
 - ⬜ **Sensata** on Rev 1.8 — could change §5.6 entirely
 

@@ -390,6 +390,11 @@ four Instruments network diagrams, these are **not** known-stale.
 - [`pacific-loon-charging-schematic.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-schematic.svg) — the whole charging system in conventional symbols: three sources onto a common stud, the switch band, and a shunt per battery. **Kept current** — the bank is drawn at 220 Ah, the single string left after the 30 August split.
 - [`pacific-loon-detail-a-galvanic-isolator.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-detail-a-galvanic-isolator.svg) — detail A, the isolator's internal topology. §3.
 - [`pacific-loon-detail-b-fuse-block.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-detail-b-fuse-block.svg) — detail B, the Blue Sea 6-way block and the two Balmar units it feeds, with the MC-612's terminals as found. §5.5.
+- [`pacific-loon-charging-schematic-lfp.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-schematic-lfp.svg) — ⚠️ **proposed, not installed.** The same system after the lithium conversion: 2 × LFP Smart 200 Ah behind a Smart BMS 12/200, WS500, MultiPlus, BMV-712. In [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.
+
+**Worksheets** — printable, and meant to be written on.
+
+- [`switch-band-field-check.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/switch-band-field-check.svg) — tracing the house, engine and emergency combine switches. Letter portrait, five numbered items. In [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.
 
 Solar documents are listed on [Solar](https://github.com/hishma/svpacificloon/wiki/Solar).
 

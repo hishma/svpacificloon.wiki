@@ -387,7 +387,7 @@ Datasheets and manuals live in the [manuals repo](https://github.com/hishma/svpa
 [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §3. Unlike the
 four Instruments network diagrams, these are **not** known-stale.
 
-- [`pacific-loon-charging-schematic.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-schematic.svg) — the whole charging system in conventional symbols: three sources onto a common stud, the switch band, and a shunt per battery. ⚠️ **Drawn before the 30 August split, so the house bank is shown as 440 Ah over four batteries.** The topology is unaffected.
+- [`pacific-loon-charging-schematic.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-schematic.svg) — the whole charging system in conventional symbols: three sources onto a common stud, the switch band, and a shunt per battery. **Kept current** — the bank is drawn at 220 Ah, the single string left after the 30 August split.
 - [`pacific-loon-detail-a-galvanic-isolator.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-detail-a-galvanic-isolator.svg) — detail A, the isolator's internal topology.
 
 Solar documents are listed on [Solar](https://github.com/hishma/svpacificloon/wiki/Solar).

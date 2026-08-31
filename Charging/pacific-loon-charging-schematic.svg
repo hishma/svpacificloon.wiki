@@ -81,7 +81,7 @@
 
 <!-- ===== ALTERNATOR + REGULATOR ===== -->
 <circle cx="140" cy="430" r="28" fill="none" stroke="#1c1c1c" stroke-width="1.5"/>
-<path d="M126 430 q4.5 -8 9 0 t9 0" fill="none" stroke="#1c1c1c" stroke-width="1.5"/>
+<path d="M131 430 q4.5 -8 9 0 t9 0" fill="none" stroke="#1c1c1c" stroke-width="1.5"/>
 <text class="th" x="140" y="382" text-anchor="middle">Alternator</text>
 <text class="ts" x="140" y="398" text-anchor="middle">120 A</text>
 <line x1="112" y1="430" x2="60" y2="430" stroke="#C9A227" stroke-width="2"/>
@@ -123,7 +123,7 @@
 <text class="ts" x="752" y="166" text-anchor="end">see detail A</text>
 
 <rect x="830" y="100" width="350" height="220" rx="6" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="5 4"/>
-<text class="th" x="846" y="122">AC panel</text>
+<text class="th" x="1164" y="122" text-anchor="end">AC panel</text>
 <line x1="860" y1="58" x2="860" y2="130" stroke="#1c1c1c" stroke-width="2"/>
 <line x1="940" y1="58" x2="940" y2="130" stroke="#1c1c1c" stroke-width="2"/>
 <circle cx="860" cy="130" r="3" fill="#1c1c1c"/>
@@ -197,7 +197,7 @@
 <line x1="528" y1="708" x2="592" y2="708" stroke="#E24B4A" stroke-width="2"/>
 <line x1="544" y1="722" x2="576" y2="722" stroke="#C9A227" stroke-width="4"/>
 <text class="th" x="604" y="700">House bank</text>
-<text class="ts" x="604" y="716">440 Ah AGM</text>
+<text class="ts" x="604" y="716">220 Ah AGM</text>
 <line x1="560" y1="722" x2="560" y2="880" stroke="#C9A227" stroke-width="2"/>
 <rect x="546" y="730" width="28" height="40" rx="2" fill="none" stroke="#C9A227" stroke-width="2"/>
 <circle cx="546" cy="750" r="3" fill="#9a9a9a"/>

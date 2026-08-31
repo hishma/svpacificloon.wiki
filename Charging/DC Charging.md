@@ -226,17 +226,19 @@ feeds the voltage regulator and the Duo Charge; the house, start and parallel
 switches sit in a band below the batteries; each battery negative carries its own
 shunt and monitor.
 
-> ✅ **Drawn 6 August 2026, after the boat tracing**, and not covered by the ⚠️
-> staleness warning the four
+> ✅ **Maintained, and not covered by the ⚠️ staleness warning the four
 > [Instruments](https://github.com/hishma/svpacificloon/wiki/Instruments) network
-> diagrams carry. The topology still holds, and agrees with §5.5 on bank wiring.
->
-> ⚠️ **It predates the 30 August split, so it draws the house bank as 440 Ah over four
-> batteries.** The bank is now two, 220 Ah nominal — see
-> [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card).
+> diagrams carry.** Drawn after the boat tracing and kept current since: it shows the
+> bank at **220 Ah**, the single series string left after the 30 August split.
 >
 > **The sense question it left open is now answered** — the regulator senses at the
 > common positive stud, via the fuse block. See §5.5.
+>
+> The battery symbol is the conventional multi-cell one, so it does not count cells or
+> batteries; the string is two **GPL-4CT** in series, per
+> [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card).
+> Control wiring is out of scope throughout — the three temperature sensors are not
+> drawn, and neither are the fuse block's two Xantrex supply positions.
 
 **Detail A — the galvanic isolator**, an antiparallel diode pair in the AC grounding
 conductor with a capacitor across it:

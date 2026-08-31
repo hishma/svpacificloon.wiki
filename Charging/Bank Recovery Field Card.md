@@ -2,9 +2,10 @@ Actions only, in the order they happen. Reasoning lives in
 [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan),
 which stays authoritative.
 
-**The bank as wired:** main + on **1+** · red **1+ → 3+** · yellow **2− → 4−** ·
-main − off **4−** to the shunt. Series links **1− → 2+** and **3− → 4+**.
-Positives lower-left, negatives upper-right.
+**The bank as wired, since the split:** two batteries — **1 in slot 3, 2 in slot 4**.
+Main **+** on **1+** · series link **1− → 2+** · main **−** off **2−** to the shunt.
+**Magnum BTS** on **1−**, **MC-TS-B** on **2−**. Positives lower-left,
+negatives upper-right. **Slots 1 and 2 are empty.**
 
 > ⚠️ **The posts are live no matter which switches are off.** Insulated tools,
 > rings and watch off, one connection at a time, insulating each end as it comes
@@ -12,7 +13,246 @@ Positives lower-left, negatives upper-right.
 
 ---
 
-## Parts 1 and 2 — ✅ done 26 August 2026
+## Next visit — in order
+
+- [x] **1 · Secure the batteries.** Chock the void — they were holding each other in
+      place, and half the bay is empty now.
+- [x] **2 · Measure the compartment.** Slots 1 and 2 are open; this is the access.
+- [x] **3 · Move the MC-TS-B lead from #14 to #15 on the MC-612.**
+- [x] **4 · Blue Sea fuse block** — mapped. **§5.5 answered: the regulator senses
+      at the stud.**
+- [x] **5 · ME-RC:** `05 Charge Rate` → 80%, confirm `04 Battery Type` = `AGM 1`,
+      Duo Charge spade back in.
+- [x] **6 · Read the temperature sensors** — ME-RC `BTS` **17 °C**. MC-612 `b1`
+      **deferred**: unreachable as mounted, read it at the relocation.
+- [x] **7 · Commission the MPPT** in VictronConnect.
+- [ ] **8 · Read batteries 3 and 4** — the self-discharge test.
+
+---
+
+### 2 · The compartment — ✅ measured 30 August 2026
+
+Feeds the battery order in
+[Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison).
+
+| | |
+|---|---|
+| **Fabricated floor** | **28 × 10 in**, a white panel laid on the hull. 10 in of height above it |
+| **Access opening** | **28 × 14 in** |
+| **Width** | **28 in — the one hard dimension.** Fabrication cannot buy width |
+
+| Depth into compartment | 8 in | 10 in | 12 in | 14 in |
+|---|---|---|---|---|
+| Clear height | 10 in | 10 in | 9 in | 8.5 in |
+
+> ⭐ **The 10 in of depth is the shelf, not the boat.** The fabricated floor and the
+> wooden cross-beam restraint are **both removable and can be re-made for whatever bank
+> is chosen** — so depth is a fabrication question out to the 14 in opening, along the
+> wedge above. **Only the 28 in width is fixed.**
+
+**The bank in service confirms the profile.** Four Lifeline **GPL-4CT** (6 V, 220 Ah)
+sit four abreast on the narrow face — about 7 in each across the 28 in — with their
+~10.3 in dimension front-to-back. They use essentially the whole fabricated floor.
+
+> ⚠️ **Still needed for the battery decision: clear height above a *level* plane.** A
+> battery needs one flat floor across its whole depth, so what matters is the height
+> above a single plane spanning 0 to its depth — not the clearance at each station. If
+> the hull rises past 10 in, a floor extended to 12 in has to be built up to meet it,
+> and that raised plane loses height everywhere. **Measure how far the hull rises
+> between 10 and 14 in of depth.**
+
+### 3 · Move the MC-TS-B lead — #14 → #15 on the MC-612
+
+**The sensor's lug on the battery is right. Its plug on the regulator is wrong.**
+Terminal **#14 (`Bat. 2 Temp`)** is over-temperature shutdown only, and Balmar intends
+it for a *starting* battery. **#15 (`Bat. 1 Temp`)** does that same shutdown **and**
+compensates for battery temperature, and is what Balmar recommends for a house bank.
+**Nothing is given up by moving it.**
+
+- [x] **Ignition off.**
+- [x] **Unplug the sensor's two spades from #14** and move them to **#15**.
+- [x] ⚠️ **Match polarity** — red to positive, black to negative. The case legend marks
+      which is which.
+
+*Reverses under a future lithium conversion, which wants no compensation. Irrelevant
+this season.* Full detail:
+[DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §6.2.
+
+### 4 · The Blue Sea fuse block
+
+**⭐ The block is fed from the STUD SIDE of the ANL 200 A** — the alternator, charger
+and solar side, upstream of the fuse. **So everything fed from this block measures the
+common positive stud, not the battery post**, and reads high by the ANL and cable drop
+whenever the bank is charging.
+
+**The blue wire on the top position goes to the Xantrex battery monitor** — it is *not*
+the MC-612 field wire, despite blue being Field on that regulator. So the monitor's
+voltage reading carries the same upstream error.
+
+> **Rank it honestly.** The drop missed is one ANL fuse and a short heavy run — **tens
+> of millivolts at 80 A**, against a 14.18 V absorption setpoint that is 0.22 V low.
+> Worth moving a ring terminal for; not worth dismantling for.
+> [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.5.
+
+| Pos | Fuse | Goes to |
+|---|---|---|
+| 1 | 1 A | Xantrex battery monitor *(blue)* |
+| 2 | 1 A | Xantrex battery monitor *(red)* |
+| 3 | — | empty |
+| **4** | **1 A** | **MC-612 #2 — positive sense** |
+| **5** | **10 A** | **MC-612 #5 — power** |
+| 6 | 30 A | Digital Duo Charge, input |
+
+**⭐ §5.5 is answered: the regulator senses at the stud.** The fix is the *block's feed*
+— one heavy ring terminal from the stud side of the ANL to the battery side, which
+corrects the regulator and the Xantrex together. Not a job for the bank; see
+[DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.5.
+
+### 5 · ME-RC settings
+
+The **ME-RC is live whether or not shore power is on**, so the menus work at any time.
+
+- [x] **Push the Duo Charge ON/OFF spade back on.**
+- [x] Press the **`SETUP`** button. The bottom line shows a menu item.
+- [x] **Turn the SELECT knob** until the bottom line reads **`04 Battery Type`**.
+- [x] **Press the knob.** The bottom line now shows the current setting.
+      **It should read `BatType=AGM 1`.** If it does, press the knob again to move on.
+      If not, turn to `AGM 1` and **press to save**.
+- [x] **Turn the knob** to **`05 Charge Rate`**, press it, turn to
+      **`Max Charge = 80%`**, and **press to save.** *(100 A into 220 Ah is C/2.2. It
+      has been at 100%.)*
+
+> The knob is turn-to-choose, **press-to-save**. Nothing is stored until you press.
+
+### 6 · Read both temperature sensors
+
+**Magnum BTS — `TECH → 01 Temperatures`**
+
+- [x] Press the **`TECH`** button.
+- [x] **Turn the SELECT knob** to **`01 Temperatures`**, and **press** it.
+- [x] **Turn the knob** to the **`BTS:`** display. Read-only; nothing to save. >>> The options here were Batt, Trans, or FETs. They all read 17° C.
+- [x] **Record the °C.** It read **21 °C** before the split. A blank or dashes means
+      the sensor is not seen. >>> 17° C
+
+**MC-612 `b1` — ⛔ not readable as mounted.** `b1` lives only in the *long* display,
+which needs a magnet touched to the reed switch, and **as installed the unit cannot be
+reached to do it.** Nothing in the short display carries battery temperature.
+
+> **Deferred to the regulator relocation**, which is already scheduled and already
+> carries the requirement to *"choose a mounting position where the RED dot is
+> reachable without removing the unit again"* —
+> [MC612 Programming Procedure](https://github.com/hishma/svpacificloon/wiki/MC612-Programming-Procedure).
+> **Read `b1` on the bench, before it goes back up.**
+
+**The #14 → #15 move stands on the connection itself**, not on a reading — the spades
+are on #15. `b1` would have *confirmed* it; its absence does not undo it.
+
+---
+
+## 7 · Commissioning the MPPT
+
+**One controller and its panel are installed and working.** The second follows.
+
+**Set it for a 220 Ah bank, not 440.** The controller has no bank-capacity setting —
+**capacity enters only through tail current**, so 440 would put that number at 2.2 A
+instead of 1.1.
+
+| | Target |
+|---|---|
+| Absorption | **14.4 V** |
+| Absorption time | **Fixed, 4 hours** |
+| Tail current | **1.1 A** |
+| Float | 13.2–13.4 V |
+| Temperature compensation | **On**, via Smart Battery Sense |
+
+**The MPPTs are the only charge source on this boat that can terminate on tail
+current.** That is the whole reason they matter — and **1.1 A is Lifeline's own
+criterion**, 0.5 A per 100 Ah against a 220 Ah string. Absorption *time* is only a
+proxy for it. See
+[Lifeline Enquiry](https://github.com/hishma/svpacificloon/wiki/Lifeline-Enquiry) Q7.
+
+### Step by step — VictronConnect
+
+**Order matters: tail current is invisible until Expert mode is on, and it does
+nothing while adaptive absorption is on.**
+
+- [x] Connect over Bluetooth, open the controller, then the **⚙ settings** page.
+- [x] **Battery** → **Absorption voltage `14.4 V`**, **Float `13.2–13.4 V`**.
+- [x] **Expert mode → on.** It is **off by default**, and it is what exposes absorption
+      duration and tail current at all.
+- [x] **Adaptive absorption time → off.**
+- [x] **Maximum absorption time → `4:00`** (hh:mm). With adaptive off this is a **hard
+      cap**, and 4 hours is what the Lifeline manual specifies for cycles deeper than
+      50% DoD. ⚠️ **Do not set 3 hours** — that is the Magnum's ceiling, not a target,
+      and copying it here rebuilds the early-termination fault on the one charge source
+      that does not have it. Longer is safe: tail current ends absorption whenever the
+      bank is genuinely full.
+- [x] **Tail current → `1.1 A`.** ⚠️ **Zero disables it** — never leave it at zero here.
+- [x] **Temperature compensation → on.**
+- [x] **Save as a user-defined preset.** VictronConnect stores presets in the app
+      library, so **the second controller takes the same settings without re-entering
+      them.** Changing any charge parameter flips the preset to `user defined` on its
+      own — that is expected, not an error.
+
+> ⚠️ **Turning adaptive absorption off can overcharge on shallow daily cycles** — the
+> Victron manual says so directly. **Tail current at 1.1 A is the thing that prevents
+> it**, because with adaptive off it becomes the only condition that can end
+> absorption early. The two settings are a pair; do not do one without the other.
+
+> ⚠️ **Tail current sees only this controller's own output**, not total current into
+> the bank. With the alternator or the Magnum also charging — or once the second MPPT
+> is in — the threshold is reached later than the battery actually warrants, so
+> absorption runs long rather than short. **That is the safe direction of error**, and
+> the opposite of the fault that killed this bank.
+
+> ✅ **The Smart Battery Sense is installed and paired over VE.Smart**, so compensation
+> and voltage sense come from the bank itself rather than from the controller's own
+> case temperature. Pair the second controller to it as well when that goes in.
+
+---
+
+## 8 · The self-discharge test — two minutes a visit
+
+**Read batteries 3 and 4 every day or two**, wherever they are stored. That is the
+whole test.
+
+| | Means |
+|---|---|
+| **Holds steady** | **Sulfated.** Conditioning may recover it |
+| **Drops measurably** | **Internally shorted. Scrap** — no voltage will fix it |
+
+A healthy Lifeline AGM in isolation loses a few percent per **month**, so anything
+falling over days has an internal short.
+
+⚠️ **Do not leave battery 3 sitting near 6.0 V for weeks** — that deepens sulfation.
+A week for diagnosis is fine.
+
+| Date & time | Condition | Pos 1 | Pos 2 | A total | Pos 3 | Pos 4 | B total |
+|---|---|---|---|---|---|---|---|
+| | **B Day 0, charged** | | | | | | |
+| | B Day 1 | | | | | | |
+| | B Day 2 | | | | | | |
+| | B Day 3 | | | | | | |
+| | B Day 5 | | | | | | |
+| | B Day 7 | | | | | | |
+
+---
+
+## Later — not this week
+
+**Conditioning charge on string A, then a capacity test.** One 8-hour cycle at
+15.58 V, then **test** — do not run cycles back-to-back on voltage alone. Hard
+stop **130 °F / 55 °C**.
+
+Full procedure, and the Lifeline reply it is built from, in
+[Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+Steps 5 and 6.
+
+---
+
+## Done
+
+### Parts 1 and 2 — 26 August 2026
 
 **The last charge on the assembled bank.** Sagged to **12.28 V** under load by
 16:45, shore power reconnected with the loads still running, entered **`Bulk`**.
@@ -31,154 +271,25 @@ Full record in
 [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions)
 Session 7.
 
-## Part 3 — the split
+### Part 3, the split — 30 August 2026
 
-*Next visit. About an hour.*
+Batteries 3 and 4 are out. Batteries 1 and 2 moved across into their slots, same order
+and orientation, and **the labels were never changed** — every reading since 30 July
+still reconciles. Main positive, series link and main negative all remade, and the
+Xantrex still reads the bank. Interconnects compared like with like.
 
-### Before touching anything
+**Both temperature sensors are on string A, one per post, and both are now identified.**
 
-- [ ] **Shore power off. Charger off. Inverter off. House switch off. Duo Charge
-      ON/OFF spade pulled.**
-- [ ] **Solar breakers off**, if solar is energised by then.
-- [ ] **Read all four batteries and both string totals. This is string B Day 0,
-      fully charged** — the reading the whole self-discharge test is scored
-      against.
-- [ ] **Photograph** every cable and termination.
-- [ ] **Check all four labels are on and legible** — they were taped on before
-      this. ⚠️ **The labels follow the batteries, not the slots.** Batteries 1 and 2
-      move into slots 3 and 4 later in this list, and **their labels go with them** —
-      every reading since 30 July is indexed by position, and the record stops
-      reconciling the moment a label is re-applied to match a slot.
+| Sensor | Was on | Now on | Reports to |
+|---|---|---|---|
+| **Magnum BTS** | 2− | **1−** | MS2012 charger |
+| **Balmar MC-TS-B** | 4− | **2−** | MC-612 regulator |
 
-### Disconnect — negative first
+**The MC-TS-B was on battery 4 — string B.** It had been reporting bank temperature
+from a battery that is now out of the boat, and it would have left with the scrap had
+it not been moved. The Magnum BTS was on battery 2 throughout and simply rode across
+with it.
 
-- [ ] Yellow **main negative** off **4−**
-- [ ] Yellow **2− → 4−**
-- [ ] Red **1+ → 3+**
-- [ ] Red **main positive** off **1+**
-- [ ] Remove string B's series link **3− → 4+**
-- [ ] **Lift out batteries 3 and 4**, singly — 66 lb each. Tape all four
-      terminals. Store secured, and reachable for a two-minute reading every day
-      or two.
-
-### While the terminals are exposed — the only convenient moment
-
-- [ ] **Where is the MC-TS-B mounted?** If it is on battery 3 or 4 it has to move
-      to string A.
-- [ ] **The two thin signal wires** — grey near battery 2, white near battery 4.
-      Anything on a string B post needs a new home.
-- [ ] **Glance at the interconnects.** Compare **like with like** — the two
-      paralleling cables against each other, and the two series links against each
-      other. They are meant to be different lengths from one another. *Photograph
-      already excludes gross mismatch; this is the free direct look.*
-- [ ] ⭐ **Where does the positive battery sense terminate?** **The split gives you
-      the clean test:** with the main positive off **1+**, look at what else is on
-      that post.
-      - **A small red wire from the MC-612 voltage regulator, ringed onto that post
-        beside the main cable → correct.** The regulator is measuring the battery.
-        ⚠️ **Confirm it runs back toward the regulator** — there are other thin
-        wires in this compartment (grey near battery 2, white near battery 4), so
-        small-and-red is not enough on its own.
-      - **No regulator wire on the post → it is sensing at the alternator output**, and
-        **the bank has been charging low by the entire drop between the two** —
-        cable, fuse, terminals, switch. Silently, and on top of the 14.18 V
-        absorption setting.
-
-      **If it is wrong, moving one ring terminal fixes it.** Record the answer on the
-      [MC612 Programming Procedure](https://github.com/hishma/svpacificloon/wiki/MC612-Programming-Procedure)
-      record sheet. Also reachable from the regulator end — trace the small wire out
-      of the MC-612 harness — so take whichever access comes first.
-      [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.5.
-
-### ⭐ While the compartment is open — measure it
-
-**This is the only access you get.** Once 1 and 2 slide into slots 3 and 4 the space
-is filled again, and **the height profile is the last gate on the battery order** —
-see [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison).
-
-- [ ] **Clear height at 8, 10, 12 and 14 in of depth.** The floor follows the hull
-      curve, so the nominal 10 in is not the binding number.
-- [ ] **Width at the floor**, and whether it opens out higher up.
-- [ ] **Maximum usable depth** at the floor.
-- [ ] ⚠️ **The access opening itself** — length and width of the hole. A battery that
-      fits the compartment still has to get through it.
-- [ ] **Photograph the empty space with a tape measure in shot.**
-
-| Depth into compartment | 8 in | 10 in | 12 in | 14 in |
-|---|---|---|---|---|
-| Clear height | | | | |
-
-*Measure with slots 3 and 4 empty, then again at the far end once 1 and 2 have moved
-across — that covers both halves without lifting anything twice.*
-
-### Rebuild — positive first
-
-- [ ] **Slide batteries 1 and 2 into slots 3 and 4** — same order, same
-      orientation.
-- [ ] Red **main positive → 1+**
-- [ ] Confirm series link A is on **1− → 2+**
-- [ ] Yellow **main negative → 2−**
-- [ ] ⚠️ **Chock the void.** The batteries were holding each other in place.
-- [ ] **`05 Charge Rate` → 80%.** *(100 A into 220 Ah is C/2.2.)* Confirm
-      **`04 Battery Type` is `AGM 1`.** Duo Charge spade back in.
-- [ ] **House switch on.** Confirm the Xantrex reads the bank.
-
----
-
-## After the split — two minutes a visit
-
-**Read positions 3 and 4 every day or two.** That is the whole self-discharge
-test.
-
-| | Means |
-|---|---|
-| **Holds steady** | **Sulfated.** Conditioning may recover it |
-| **Drops measurably** | **Internally shorted. Scrap** — no voltage will fix it |
-
-A healthy Lifeline AGM in isolation loses a few percent per **month**, so anything
-falling over days has an internal short.
-
-⚠️ **Do not leave position 3 sitting near 6.0 V for weeks** — that deepens
-sulfation. A week for diagnosis is fine.
-
-| Date & time | Condition | Pos 1 | Pos 2 | A total | Pos 3 | Pos 4 | B total |
-|---|---|---|---|---|---|---|---|
-| | **B Day 0, charged** | | | | | | |
-| | B Day 1 | | | | | | |
-| | B Day 2 | | | | | | |
-| | B Day 3 | | | | | | |
-| | B Day 5 | | | | | | |
-| | B Day 7 | | | | | | |
-
----
-
-## When you commission the MPPTs
-
-**Set them for a 220 Ah bank, not 440.**
-
-| | |
-|---|---|
-| Absorption | **14.4 V** |
-| Absorption time | **Fixed, 2–3 hours** |
-| Tail current | **1.1 A** |
-| Float | 13.2–13.4 V |
-| Temperature compensation | **On**, via Smart Battery Sense |
-
-⚠️ **Do not use adaptive absorption.** It derives duration from morning voltage
-and can collapse to about an hour — the same early-termination failure that killed
-this bank, arriving by a third route.
-
-**The MPPTs are the only charge source on this boat that can terminate on tail
-current.** That is the whole reason they matter.
-
----
-
-## Later — not this week
-
-**Conditioning charge on string A, then a capacity test.** One 8-hour cycle at
-15.58 V, then **test** — do not run cycles back-to-back on voltage alone. Hard
-stop **130 °F / 55 °C**.
-
-Full procedure, and the Lifeline reply it is built from, in
-[Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
-Steps 5 and 6.
+**The bank before the split**, for reading the older sessions: main **+** on **1+** ·
+red **1+ → 3+** · yellow **2− → 4−** · main **−** off **4−** to the shunt. Series links
+**1− → 2+** and **3− → 4+**.

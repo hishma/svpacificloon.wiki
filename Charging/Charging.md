@@ -268,9 +268,10 @@ the unmeasured height profile turns out more generous than assumed.
   correct. The fault was duration alone.
 - **`Batt AmpHrs` raised 400 → 1000**, doubling absorption from 90 to 180 minutes.
   1000 was the maximum selectable; the old firmware caps it.
-- **The MC-TS-B was found** — on the house bank, but wired to terminal #14, which
+- **The MC-TS-B was found** — the Balmar bank temperature sensor. Its lug is on the
+  house bank, but its lead is plugged into **terminal #14 on the MC-612 regulator**, which
   does over-temperature shutdown only. **There has never been any cold-weather
-  compensation on the alternator side.** Moving one lead to #15 fixes it, and it's
+  compensation on the alternator side.** Moving that lead to **#15 on the MC-612** fixes it, and it's
   the cheapest improvement available.
 - **MC-TS-A is installed.** All three temperature sensors exist.
 - **Alternator identified: Mahle AAK4855**, P/N 11.204.479. A real spec may be
@@ -333,7 +334,7 @@ came back on 7 August.
 rather than deciding it, and the September week is the log that will produce it.
 
 Two jobs away from the bank stay open, both cheap: **moving the MC-TS-B lead from
-terminal #14 to #15** — the alternator has never had cold-weather compensation, which
+terminal #14 to #15 on the MC-612 regulator** — the alternator has never had cold-weather compensation, which
 matters from autumn rather than now — and **tracing the 0.3 A residual draw**,
 confirmed on a settled boat 6 August and still unidentified. The
 [Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry) is
@@ -382,11 +383,11 @@ Datasheets and manuals live in the [manuals repo](https://github.com/hishma/svpa
 
 **Wiring diagrams** — [positive](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/charging-positive.svg) · [negative](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/charging-negative.svg)
 
-**Schematics** — ✅ current as of August 2026, and embedded in
+**Schematics** — drawn August 2026 and embedded in
 [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §3. Unlike the
 four Instruments network diagrams, these are **not** known-stale.
 
-- [`pacific-loon-charging-schematic.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-schematic.svg) — the whole charging system in conventional symbols: three sources onto a common stud, the switch band, and a shunt per battery.
+- [`pacific-loon-charging-schematic.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-schematic.svg) — the whole charging system in conventional symbols: three sources onto a common stud, the switch band, and a shunt per battery. ⚠️ **Drawn before the 30 August split, so the house bank is shown as 440 Ah over four batteries.** The topology is unaffected.
 - [`pacific-loon-detail-a-galvanic-isolator.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-detail-a-galvanic-isolator.svg) — detail A, the isolator's internal topology.
 
 Solar documents are listed on [Solar](https://github.com/hishma/svpacificloon/wiki/Solar).

@@ -52,7 +52,7 @@ mechanism. But the evidence separates into three kinds:
 
 | | |
 |---|---|
-| **Already corrected, at no cost** | `Batt AmpHrs` 400→1000 (absorption 90→180 min), the MC-TS-B on terminal #14 rather than #15, the Nanopulser removed, `Charge Rate` and `LowBattCutOut`. These were configuration and wiring, not component capability |
+| **Already corrected, at no cost** | `Batt AmpHrs` 400→1000 (absorption 90→180 min), the MC-TS-B lead on MC-612 terminal #14 rather than #15, the Nanopulser removed, `Charge Rate` and `LowBattCutOut`. These were configuration and wiring, not component capability |
 | **Genuine component limits** | The Magnum skipping absorption entirely above 12.8 V, and the MC-612 terminating on field percentage rather than tail current. Neither is settable |
 | **Unfalsifiable** | **Position 3 may simply be a bad unit.** Four years against a five-year warranty is inside the range one bad battery explains without any systemic cause |
 
@@ -152,7 +152,7 @@ ceiling every cycle, it has to happen whatever is decided, and it lives in §6 P
   Longer would be welcome and is not something to plan on
 - **Labour is excluded** throughout
 - **A baseline common to every option**, so it discriminates between none of them:
-  solar installed (already owned), the MC-TS-B moved from terminal #14 to #15, and
+  solar installed (already owned), the MC-TS-B lead moved from MC-612 terminal #14 to #15, and
   the Magnum settings corrected
 - **Capacity is always compared as *usable* amp-hours — 220 for AGM, 320 for
   lithium, a 45% increase.** AGM at **50% depth of discharge (DoD)**, LFP at **80%**, the latter confirmed
@@ -461,8 +461,8 @@ will grow."*
 
 | | |
 |---|---|
-| **Now** | Balmar MC-612. Confirmed live — field wire landed, `FE` responds. **MC-TS-B on terminal #14 (over-temp only), so no temperature compensation has ever run** |
-| **AGM path** | §6.2 corrections, and **move the MC-TS-B lead to #15** |
+| **Now** | Balmar MC-612. Confirmed live — field wire landed, `FE` responds. **MC-TS-B lead in terminal #14 of the regulator (over-temp only), so no temperature compensation has ever run** |
+| **AGM path** | §6.2 corrections, and **move the MC-TS-B lead to MC-612 terminal #15** |
 | **Lithium path** | **Replace with a Wakespeed WS500.** Current-based regulation, alternator temperature regulation, and a **DIP-switch hardware fallback** |
 | **Phase** | ⭐ **Phase 0 — install the WS500 now.** See below |
 
@@ -792,7 +792,7 @@ correctly and *engine* charges terminating correctly.
 | ⬜ | **Split the bank** — isolate string B ([Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) Step 2) | Stops the damage to position 4 |
 | ⬜ | **Install the solar** — everything is bought | Chemistry-agnostic, and the only tail-current-capable source |
 
-| ⬜ | **Move the MC-TS-B lead from #14 to #15** | Restores cold-weather compensation the alternator has never had. One wire, $0 |
+| ⬜ | **Move the MC-TS-B lead from #14 to #15 on the MC-612** | Restores cold-weather compensation the alternator has never had. One wire, $0 |
 | ⬜ | **Set the Duo Charge to program #6 (AGM)** if it isn't | It has been running a lead-acid profile into an AGM start battery |
 | ⬜ | Trace the 0.3 A residual draw | 7.2 Ah/day, source unknown |
 | ⭐ | **Measure the compartment height profile, then build the battery platform** | See below |

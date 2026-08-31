@@ -40,7 +40,7 @@ ZincSaver 30, PN 22033.)*
 | Alternator | **Mahle AAK4855**, 14 V 120 A, P/N **11.204.479**, code 23-128. Beta rebadges as 200-27432 | ◐ Beta parts page only — but **now searchable under the Mahle number**, so an output curve and thermal rating may be obtainable |
 | Belt | Poly-V serpentine 6PK, Beta upgrade kit, fitted | ◐ parts page only, in a misnamed file — see below |
 | Regulator | Balmar MC-612 Max Charge | ✅ `MC-612-Regulator-Manual-2005-2009.pdf` |
-| Battery temp sensor | Balmar MC-TS-B | ✅ documented. **Installed on the house bank — but on terminal #14, which is over-temp only. Move to #15** |
+| Battery temp sensor | Balmar MC-TS-B | ✅ documented. **Lug on the house bank, lead in terminal #14 of the MC-612 — over-temp only. Move it to #15** |
 | Alternator temp sensor | Balmar MC-TS-A | ✅ documented. **Installed** |
 | DC-DC to start | Balmar DDC-12/24 Digital Duo Charge | ✅ `SUP-0202-…-REV.B.pdf` |
 | Inverter/charger | Magnum Energy MS2012 | ✅ `64-0007 G` |

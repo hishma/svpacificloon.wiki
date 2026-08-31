@@ -36,13 +36,13 @@ mitigated, and the only one that clears the compartment on every axis with margi
   independent 100 Ah batteries, four BMSs, heating included. It grades **F** on
   load-dump — no signal of any kind — so the permanent lead-acid sink carries the
   whole burden
-- **Battle Born BBGC3H — does not fit**, at 13.15 in deep against an 11 in
-  compartment in any orientation, and one pack holds 216 usable Ah
+- **Battle Born BBGC3H — does not fit**: two are 45.66 in wide against 28, and one
+  pack holds 216 usable Ah, a downgrade on the bank in service
 
 **Sizing rule: as much capacity as fits the compartment at a reasonable price**,
-because demand is expected to grow. **So the compartment height profile is the one
-measurement still gating an order** — daily consumption validates the choice rather
-than setting it.
+because demand is expected to grow. **The compartment was measured on 30 August 2026
+and no longer gates the order** — it eliminates one option, on width. Daily consumption
+validates the choice rather than setting it.
 
 ⬜ **It is scheduled for the string split**, which is the only time the compartment is
 empty enough to measure — see
@@ -93,7 +93,7 @@ replacing the absorbent glass mat (AGM) bank, costed over ten years — is settl
 | Requirement | Detail |
 |---|---|
 | Capacity | ≥200 Ah; more if space and price allow |
-| Envelope | 28 in W × 10 in H × 11 in D nominal, wedge-shaped (more depth, less height as you go deeper) |
+| Envelope | **28 in W — fixed.** Depth and height are a wedge, and the floor is fabricated — see **Envelope fit** below |
 | Management | Cell-level visibility, known thresholds, **pre-disconnect signal**, observable balancing |
 | Climate | Charging below 5 °C is blocked unless heated — PNW winter, boat on shore power |
 | Regulator | Wakespeed WS500 |
@@ -216,23 +216,49 @@ away — a one-time decision, but one a future rewire could undo without anyone 
 
 ### Envelope fit
 
-**The compartment is the binding constraint on this whole decision**, and its **height
-profile at depth is still unmeasured**. The nominal envelope is **28 in W × 10 in H ×
-11 in D**, wedge-shaped — more depth and less height as you go back. The bank in
-service is four GC2 Lifelines at roughly 10.87 in tall, so the 10 in figure is nominal
-rather than a hard ceiling.
+**Measured 30 August 2026**, with the compartment half empty at the string split.
+
+| | |
+|---|---|
+| **Width** | **28 in — the one hard dimension.** No fabrication buys width |
+| **Fabricated floor** | **28 × 10 in**, a white panel laid on the hull, **removable** |
+| **Restraint** | A wooden cross-beam over the batteries, **removable** |
+| **Access opening** | **28 × 14 in** |
+
+| Depth | 8 in | 10 in | 12 in | 14 in |
+|---|---|---|---|---|
+| **Clear height** | 10 in | 10 in | 9 in | 8.5 in |
+| **Hull rise from the 10 in station** | 0 | 0 | **1.0 in** | **1.5 in** |
+
+⭐ **The 10 in of depth is the shelf, not the boat.** The floor and the restraint are
+both fabricated and can be re-made for whatever bank is chosen, out to the 14 in
+opening. **So depth is a budget item, not a limit.**
+
+**But depth is bought with height.** A battery needs one *flat* floor across its whole
+depth, and a floor extended to depth *D* must be built up to the hull height at *D* —
+which costs that height across the entire span, not just at the back:
+
+| Floor rebuilt to | Raised by | Clear height, everywhere |
+|---|---|---|
+| 10 in *(as it stands)* | — | **10 in** |
+| 12 in | 1.0 in | **9 in** |
+| 14 in | 1.5 in | **8.5 in** |
 
 | Grade | Meaning |
 |---|---|
-| **A** | **Clears every axis with margin** — does not depend on the height profile |
-| **B** | **Fits, but tight** on one or more axes, or needs modules mounted elsewhere |
-| **C** | **Exceeds a nominal dimension** — viable only if the measurement goes the right way |
+| **A** | **Fits as the compartment stands** — no fabrication |
+| **B** | **Fits**, but needs the floor rebuilt deeper, or is tight on one axis |
+| **C** | **Fits only just** — under an inch of margin once the floor is rebuilt |
 | **F** | **Does not fit** |
 
-**A C is not a rejection.** Every C here is within about an inch of nominal, and the
-wedge means real clearance varies with depth. But **width does not vary with the
-wedge** — an option over on width needs the compartment to be wider than 28 in, where
-one over on depth may simply need to sit lower.
+**The bank in service confirms the profile.** Four Lifeline GPL-4CT sit four abreast on
+the narrow face — about 7 in each across the 28 in — with their ~10.3 in dimension
+front-to-back, using essentially the whole fabricated floor.
+
+> **The measurement gates far less than expected.** It eliminates exactly one option,
+> the Battle Born GC2, and on **width** — the dimension fabrication cannot buy.
+> Everything else fits, so **the decision now rests on load-dump protection, maturity,
+> redundancy and price**, not on the compartment.
 
 ---
 
@@ -319,7 +345,7 @@ list. **Battle Born ship free**, so their figure is delivered.
 | **System total** | **$2,997** + cradle | **$3,023.55** | $3,840–4,053 | $3,889 | $4,145 | not obtained |
 | **Per usable Ah** | **$8.15** | $9.45 | $12.00–12.67 | $12.15 | $12.95 | n/a |
 | **Load-dump protection** | **B** — GX-mediated CAN | **A** — designed out | **B** — Lynx relay signals | **F** — no pre-disconnect | **F** — none of its own | **F** — none of its own |
-| **Envelope fit** | **C** — 12.06 in deep vs 11 | **A** — generous | **B** — tight both axes | **A** — 27.24 in wide, 7.40 in high | **C** — 29.12 in wide vs 28 | **F** — 13.15 in deep vs 11 |
+| **Envelope fit** | **C** — 0.35 in headroom | **A** — fits as it stands | **B** — 0.75 in headroom | **B** — floor +0.75 in; width 27.24 of 28 | **F** — 29.12 in wide vs 28 | **F** — two too wide, one too small |
 | **Maturity** | **B** — younger vendor | **A** — established | **C** — certs pending | **C** — battery cert pending | **A** — earliest quality brand | **A** — same vendor |
 | **Redundancy** | **F** — 1 pack, 1 BMS | **B** — 2 packs, 1 BMS | **B** — 2 packs, 1 BMS | **A** — 4 packs, 4 BMSs | **A** — 4 packs, 4 BMSs | **F** — 1 pack, 1 BMS |
 | **Price** | **B** — $8.15/Ah | **B** — $9.45/Ah | **C–F** — $12.00–12.67/Ah | **C** — $12.15/Ah | **F** — $12.95/Ah | n/a |
@@ -330,10 +356,10 @@ list. **Battle Born ship free**, so their figure is delivered.
 
 **The compartment, which applies to every option below.**
 
-**Envelope: 28 in W × 10 in H × 11 in D nominal**, wedge-shaped — more depth and less
-height as you go back. The bank in service is four GC2 Lifelines at roughly 10.87 in
-tall, so the 10 in figure is nominal rather than a hard ceiling. **The height profile
-at depth is still unmeasured**, and it gates three of the five options.
+**Envelope: 28 in W — fixed — over a fabricated floor 28 × 10 in**, with the hull
+rising 1.0 in by 12 in of depth and 1.5 in by 14 in. **The floor and the restraint are
+both removable**, so depth out to the 14 in opening is a fabrication cost rather than a
+limit, paid for in height. Measured 30 August 2026; the arithmetic is in §Envelope fit.
 
 **Temperature.** The compartment sits at or below the waterline, so it tracks the
 surrounding water rather than cabin air. Local water rarely drops below **40 °F** —
@@ -407,7 +433,7 @@ required.
 | Nominal capacity | 460 Ah |
 | Each unit | 20.86 × 8.65 × 12.06 in · 97.55 lb |
 | **Space required** | **20.86 W × 12.06 D × 8.65 H** side-mounted, plus a fabricated cradle |
-| **Envelope fit** | **C** — 12.06 in depth against 11 in nominal. The wedge may allow it at 8.65 in tall; needs the height profile |
+| **Envelope fit** | **C** — needs the floor rebuilt to 12.06 in, which raises it 1.0 in and leaves **9 in of clear height against an 8.65 in box: 0.35 in.** It fits, barely, and the cradle it already needs must carry that depth |
 | BMS | Internal · Bluetooth · CAN-bus 500 kbit/s · DVCC |
 | **Load-dump protection** | **B** — the BMS publishes charge limits over DVCC *(Epoch, 4 Aug)* and the WS500 documents both a DVCC lock and code 62, *"charging should stop"*. Both ends of the path are documented; the GX in the middle is mandatory, and whether it re-publishes in the form the WS500 expects is unverified |
 | Protection | Self-heating · IP67 · 400 A user-serviceable Class T |
@@ -419,9 +445,10 @@ required.
 #### Notes
 
 - **Needs a DC-DC for the start battery**, ~$149 — see *Additional components*.
-- Fit is unverified. Side-mounted it is 8.65 in tall, comfortable — but 12.06 in deep
-against an 11 in nominal compartment, plus a fabricated cradle. The wedge may allow it
-at that height; the profile is still unmeasured.
+- **Fit is now measured, and it is the tightest of any option that fits.** Side-mounted
+it is 8.65 in tall and 12.06 in deep. The floor has to be rebuilt out to 12 in, which
+raises it 1.0 in and leaves **9 in of clear height — 0.35 in of headroom.** The
+fabricated cradle it already needs must carry that depth.
 
 ---
 
@@ -442,7 +469,7 @@ Datasheets: [LFP Smart battery](https://github.com/hishma/svpacificloon/blob/mai
 
 #### Verdict – _Recommended_
 
-Neither the cheapest nor the largest, and chosen for two things price and capacity do not capture: protection that is designed out rather than mitigated, and the only fit that clears every axis with margin — so it does not depend on the unmeasured height profile.
+Neither the cheapest nor the largest, and chosen for what price and capacity do not capture: **protection that is designed out rather than mitigated.** It is also the only option that fits the compartment with no floor work — but since the measurement of 30 August, fit separates it from almost nothing, and the case stands on load-dump protection.
 
 
 #### Pros
@@ -479,7 +506,7 @@ degraded, which is why a $212.93 spare belongs in the offshore kit.
 | Nominal capacity | 400 Ah |
 | Each unit | 12.64 W × 5.98 H × 9.33 D in |
 | **Space required** | **25.28 W × 9.33 D × 5.98 H**, plus the BMS at 65 × 120 × 340 mm |
-| **Envelope fit** | **A** — 2.7 in of width and ~4 in of height to spare. The only option that does not depend on the height profile |
+| **Envelope fit** | **A** — **the only option that fits the compartment as it stands.** 2.7 in of width and 4.0 in of height to spare on the existing 10 in shelf, with no floor work at all |
 | BMS | Separate · Bluetooth · **dedicated Alternator/Starter Batt+ port**, 100 A limit |
 | **Load-dump protection** | **A** — the alternator port limits current and enforces one-way flow, so the path cannot be dropped |
 | Protection | Battery IP22 · BMS IP65 · no heating |
@@ -550,7 +577,7 @@ wants short heavy cables and therefore proximity to the batteries.
 | Unit price | $1,334.93 each · BMS $808.20 · distributors $212.93 each |
 | Nominal capacity | 400 Ah |
 | **Space required** | **26.86 W × 9.25 H** for the batteries, plus BMS and 1–2 distributors |
-| **Envelope fit** | **B** — 26.86 in of 28 wide, tight on both axes, and the distributors need mounting elsewhere |
+| **Envelope fit** | **B** — 26.86 in of 28 wide and 9.25 in of the 10 in clear height: **1.1 in and 0.75 in of margin**, on the existing shelf. Tight, but it fits, and the distributors need mounting elsewhere. ***TBC*** — depth not recorded |
 | BMS | Separate · **DVCC over CAN** · integrated shunt · native VE.Can and NMEA 2000 |
 | **Load-dump protection** | **B** — the Lynx relay commands the regulator before the contactor opens |
 | Protection | Battery IP65 · **BMS IP22** · no heating |
@@ -563,7 +590,7 @@ wants short heavy cables and therefore proximity to the batteries.
 - **Needs a DC-DC for the start battery**, ~$149 — the Lynx has an alternator ATC mode
 but no starter port, and its datasheet names the Orion XS as the companion charger.
 - `Lynx Smart BMS NG — M10` is the correct variant.
-- If the height profile shows more room than assumed, this deserves a second look.
+- **The height profile is now measured**, and it fits on the existing shelf with 0.75 in of headroom. Depth is not recorded — that is the remaining unknown.
 
 ---
 
@@ -576,7 +603,7 @@ Signal is §3.6, and it is what eliminates this option
 * Usable capacity: **320 Ah**
 * Cost Per Usable Ah: **$12.15**
 * Load-dump protection: **F**
-* Envelope fit: **A**
+* Envelope fit: **B**
 * Maturity: **C**
 * Redundancy: **A**
 * Price: **C**
@@ -640,7 +667,7 @@ to the alternator.**
 | Nominal capacity | 400 Ah |
 | Each unit | 273 × 173 × 173 mm — **10.75 × 6.81 × 6.81 in**, plus 15 mm for terminal screws · 23.6 lb |
 | **Space required** | **27.24 W × 10.75 D × 7.40 H in**, four abreast |
-| **Envelope fit** | **A** — a full inch of width to spare against the four GC2s in service, and 2.6 in of height. Being short it sits in the *generous* part of the wedge, so it does not depend on the height profile |
+| **Envelope fit** | **B** — needs the floor rebuilt 0.75 in deeper to 10.75 in, after which 7.40 in sits under ~9.6 in of clear height with **2.2 in to spare.** Being short, the wedge costs it little. **The tight axis is width: 27.24 in of 28, across four units** |
 | BMS | **Internal to each battery — four independent.** Bluetooth, push-button on/off, no controller area network (CAN) |
 | **Load-dump protection** | **F** — neither EFS mode warns before charging stops. See above |
 | Protection | **Self-heating** · **IP65** · internal short-circuit protection above 800 A · configurable discharge floor |
@@ -677,7 +704,7 @@ Datasheets: [BBGC2 data sheet](https://github.com/hishma/svpacificloon/blob/main
 * Usable capacity: **320 Ah**
 * Cost Per Usable Ah: **$12.95**
 * Load-dump protection: **F**
-* Envelope fit: **C**
+* Envelope fit: **F**
 * Maturity: **A**
 * Redundancy: **A**
 * Price: **F**
@@ -715,7 +742,7 @@ rather than something the hardware handles.
 | Nominal capacity | 400 Ah |
 | Each unit | 10.31 × 7.28 × 11.02 in · GC2 case · **mountable in any orientation** |
 | **Space required** | **29.12 W × 10.31 D × 11.02 H** — four abreast |
-| **Envelope fit** | **C** — 29.12 in against 28 in nominal, about an inch more than the bank in service. **Width does not vary with the wedge** |
+| **Envelope fit** | **F** — **29.12 in against a measured 28.** Width is the one dimension no fabrication buys, so this is the only option the compartment rules out |
 | BMS | **Internal to each battery — four independent** |
 | **Load-dump protection** | **F** — no signal of any kind; entirely dependent on the lead-acid sink |
 | Protection | Self-heating from ~35 °F internal · low-temp charge cutoff · no pre-disconnect signal |
@@ -735,9 +762,10 @@ than the 220 usable in service today.
 - **The larger [GC3 at 270 Ah](https://battlebornbatteries.com/products/270ah-12v-lifepo4-deep-cycle-gc3-battery?variant=52065055998233)
 does not fit, and this is settled rather than open.** At **22.83 L × 7.09 W × 13.15 H
 in** the best orientation lays it along the width, giving a comfortable 7.09 in of
-height but **13.15 in of depth against 11 in nominal** — twice the Epoch's overage.
+height but **13.15 in of depth**, needing the floor rebuilt nearly to the opening.
 Two is impossible in any orientation: side by side is 45.66 in against 28 in of width,
-stacked is 14.18 in against ~11 in of height. **And one is not enough** — 270 Ah is
+stacked is 14.18 in against the 8.7 in that remains at that depth. **And one is not
+enough** — 270 Ah is
 216 usable at the 80% convention used here, against the 220 usable in service today.
 Even taking Battle Born's 100% usable claim at face value, 270 sits below the Victron
 Smart's 320, with a single BMS dropping redundancy to F. It is better on ingress
@@ -765,11 +793,10 @@ Datasheets: [BBGC3 data sheet](https://github.com/hishma/svpacificloon/blob/main
 #### Verdict – _Does not fit_
 
 **Only one fits, and one is not enough.** The best orientation lays the 22.83 in along
-the compartment width, giving a comfortable 7.09 in of height — but **13.15 in of
-depth against 11 in nominal**, twice the Epoch's overage. Two is impossible in any
-orientation. And a single unit gives **216 usable Ah at the convention used here,
-against the 220 in service today** — so even if the depth were available, it would be
-a downgrade.
+the compartment width, and at 7.09 in tall it clears the ~8.7 in available on a floor
+rebuilt to its **13.15 in of depth**. But two are impossible in any orientation, and a
+single unit gives **216 usable Ah at the convention used here, against the 220 in
+service today.** **Quantity closes this, not the envelope.**
 
 
 #### Pros
@@ -781,7 +808,7 @@ a downgrade.
 
 #### Cons
 
-- **Does not fit.** 13.15 in of depth against an 11 in nominal compartment.
+- **Two do not fit** — 45.66 in of width against 28, which no fabrication changes.
 - **One unit is a capacity downgrade** — 216 usable against 220 in service.
 - **Single pack, single BMS** — redundancy collapses from the GC2 configuration's four
 independent BMSs to one.
@@ -796,7 +823,7 @@ independent BMSs to one.
 | Nominal capacity | 270 Ah |
 | Each unit | **22.83 L × 7.09 W × 13.15 H in** · 80.8 lb |
 | **Space required** | **22.83 W × 13.15 D × 7.09 H** in the best orientation |
-| **Envelope fit** | **F** — 13.15 in depth against 11 in nominal. Side by side is 45.66 in against 28 in of width; stacked is 14.18 in against ~11 in of height |
+| **Envelope fit** | **F — on quantity, not the box.** One fits: a floor rebuilt to 13.15 in leaves ~8.7 in of clear height against 7.09 in. But **two side by side are 45.66 in against 28**, and stacked they are 14.18 in against 8.7 — and one alone is a capacity downgrade |
 | BMS | Internal · optional Dragonfly IntelLigence communication |
 | **Load-dump protection** | **F** — no pre-disconnect signal, as with the GC2 |
 | Protection | Heating activated at ~35 °F internal · **IP65** |
@@ -809,9 +836,9 @@ independent BMSs to one.
 
 - Recorded so the question does not return. **The GC2 at four units remains the only
 Battle Born configuration worth costing.**
-- If the compartment turns out to have **13.15 in of clear depth** at 7 in of height,
-this reopens — but one unit would still be a capacity downgrade, so it would need two,
-and two do not fit.
+- **The compartment does allow one**, on a floor rebuilt to 13.15 in — but one is a
+capacity downgrade, and two are 45.66 in wide against 28. **Quantity closes this, not
+the envelope.**
 
 
 
@@ -843,11 +870,12 @@ and with no discrete output; Battle Born
 grades **F** and depends entirely on the lead-acid sink. **It is the only option where
 the failure mode is designed out rather than mitigated.**
 
-**Fit with margin.** At 25.28 × 9.33 × 5.98 in it is the only option that clears the
-envelope on every axis with room to spare. The Epoch exceeds the nominal depth, Battle
-Born the nominal width, the Victron NG is tight on both — and the height profile that
-would settle all three is still unmeasured. **It is the only choice that does not
-depend on that measurement.**
+**Fit with margin.** At 25.28 × 9.33 × 5.98 in it is **the only option that fits the
+compartment as it stands** — 2.7 in of width and 4.0 in of height spare on the existing
+shelf, with no floor work at all. Now that the compartment is measured, though, this is
+a convenience rather than a discriminator: the Epoch and the SuperPack both fit on a
+rebuilt floor, and only the Battle Born GC2 is ruled out, on width. **The case for this
+option rests on load-dump protection, not on fit.**
 
 **What each rival gives up to be cheaper or larger:**
 
@@ -866,7 +894,7 @@ depend on that measurement.**
 |---|---|---|
 | **Epoch** | ~~Does the BMS publish charge limits?~~ **✅ Answered 4 Aug — yes.** Remaining: does a Cerbo re-publish DVCC in the RV-C (the recreational-vehicle CAN standard) form the WS500 expects? | **Pre-disconnect is satisfied.** It stays second on hardware-vs-software protection and the mandatory GX, not on the criterion |
 | **Battle Born** | How cold does the compartment get in winter? | Heating becomes necessary rather than optional |
-| **Victron NG** | What is the height profile at depth? | Its tighter fit stops being a penalty |
+| **Victron NG** | ~~What is the height profile at depth?~~ **✅ Measured 30 Aug — it fits on the existing shelf** with 1.1 in of width and 0.75 in of height to spare. Remaining: its depth is not recorded | **Its fit stops being a penalty** |
 
 ## Not yet priced
 

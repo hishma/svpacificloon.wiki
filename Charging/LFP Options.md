@@ -112,8 +112,8 @@ bank, is *appropriate*: LFP wants absorption capped at minutes, so `A1c` goes to
 12-minute minimum and `FBA` is raised rather than lowered. **The settings logic
 inverts entirely from §6.2.**
 
-**But temperature compensation must be zero.** If an MC-TS-B is ever fitted, it
-must go on **terminal #14** (over-temp shutdown only), *not* #15 (which actively
+**But temperature compensation must be zero.** If an MC-TS-B is ever fitted, its lead
+must go in **terminal #14 of the MC-612** (over-temp shutdown only), *not* #15 (which actively
 varies charge voltage with temperature). That would fight the LFP profile. The
 sensor's current absence is accidentally correct.
 

@@ -179,20 +179,60 @@ compensation must be disabled entirely.
 
 ---
 
-## While it's out — relocation notes
+## Terminal map
 
-Since the unit has to come off anyway and the SmartSolar controllers are going in the
+From the MC-612 manual (2005–2009 revision). The legend printed on the case carries
+the same names.
+
+| # | Name | Wire | Notes |
+|---|---|---|---|
+| 1 | Magnetic Reed Switch | — | Where the programming magnet goes |
+| 2 | Positive Sense Wire | RED, **1 A** fuse | Female quick-connect fitted at the factory. **On this boat the fuse is in the Blue Sea block**, not Balmar's inline holder |
+| 3 | Ground *(independent)* | BLACK | To the alternator ground |
+| 4 | Ground | BLACK | **Ford-style plug** |
+| 5 | Power | RED, **10 A** fuse | **Ford-style plug.** Balmar expects it at the same point as #2 |
+| 6 | Ignition / Switch | BROWN | **Ford-style plug** |
+| 7 | Field | BLUE | **Ford-style plug** |
+| 8 | Numeric display | — | |
+| 9 | Stator In | WHITE | |
+| 10 | Tach Out | — | |
+| 11 / 12 | Data RX / TX | — | Not used |
+| 13 | Alternator Temp | MC-TS-A | |
+| 14 | Battery #2 Temp | MC-TS-B | **Over-temp shutdown only.** Balmar's intended use is the *starting* battery |
+| 15 | Battery #1 Temp | MC-TS-B | **Over-temp shutdown *and* compensation.** Balmar recommends it for the *house* bank |
+| 16 | Aux. 1 Out | — | Grounds at full output, Small Engine Mode, Equalize |
+| 17 | Dash Lamp | — | Grounds on low/high system voltage, high alternator or battery temperature |
+
+**Terminals 4–7 arrive as one factory-fitted Ford-style plug.** A single connector
+carrying those four colours is correct, not a bodge.
+
+**Sensor placement:** the lug goes on a **negative** post, and with more than one
+battery in the bank, *"the negative terminal CLOSEST TO THE CENTER of the battery
+bank."*
+
+---
+
+## While it's out — relocation notes *(optional)*
+
+> **Optional, and probably not worth doing.** The MC-612 is to be **replaced, not
+> relocated** — the WS500 takes over at the winter battery conversion, so anything
+> invested in remounting this unit is written off within months. Kept because the
+> notes still apply if it does come down for another reason.
+
+Since the unit would be off anyway, and the SmartSolar controllers are going in the
 same area:
 
 - [ ] Choose a mounting position where the **RED dot is reachable** without removing the
       unit again
 - [ ] Keep it away from inverters and RF sources; ensure airflow around the heat sink
 - [ ] Harness is 54 in; beyond ~8 ft, upsize the wire
-- [ ] **Check where the positive battery sense wire terminates.** It must land on the
-      house bank positive post, not the alternator output — §5.5. This is the easiest
-      time you will ever have to fix it
+- [x] **Where the positive battery sense wire terminates** → **the common positive
+      stud.** #2 runs to position 4 of the Blue Sea fuse block (1 A); #5 to position 5
+      (10 A); the block is fed from the **stud side of the ANL 200 A**. Both locations
+      are permitted by Balmar, but the house post reads truer — §5.5
 - [ ] **Check the MC-TS-B**, if one exists: terminal **#15** for temperature
-      compensation, not #14
+      compensation, not #14. **#15 gives up nothing** — it keeps #14's over-temp
+      shutdown and adds compensation
 - [ ] Confirm Small Engine Mode is not toggled on
 - [ ] Photograph the installation and every wire termination before disturbing anything
 
@@ -216,6 +256,6 @@ documentation. If the regulator is ever replaced, this is what tells you how it 
 | Meter at posts during absorption | | |
 | `bu` reading at same moment | | |
 | Advisory codes seen | | |
-| Sense wire terminates at | | |
+| Sense wire terminates at | **Positive stud, via fuse block pos. 4** | |
 | MC-TS-B terminal (#14 / #15 / absent) | | |
 | Date | | |

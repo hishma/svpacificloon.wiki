@@ -103,9 +103,10 @@ at all.** Firmware, not a setting.
 
 ### Finding 3 — the alternator has never had temperature compensation
 
-The MC-TS-B is installed on the house bank but wired to **terminal #14**, which
-performs over-temperature shutdown only. **Terminal #15 compensates.** One lead
-fixes it (§6.2).
+The MC-TS-B — the Balmar bank temperature sensor — has its lug on the house bank, but
+its lead is plugged into **terminal #14 on the MC-612 regulator**, which performs
+over-temperature shutdown only. **Terminal #15 on the same regulator compensates.**
+Moving two spade connectors fixes it (§6.2).
 
 ---
 
@@ -225,15 +226,17 @@ feeds the voltage regulator and the Duo Charge; the house, start and parallel
 switches sit in a band below the batteries; each battery negative carries its own
 shunt and monitor.
 
-> ✅ **This one is current — drawn 6 August 2026, after the boat tracing.** It is
-> **not** covered by the ⚠️ staleness warning that the four
+> ✅ **Drawn 6 August 2026, after the boat tracing**, and not covered by the ⚠️
+> staleness warning the four
 > [Instruments](https://github.com/hishma/svpacificloon/wiki/Instruments) network
-> diagrams carry. It agrees with the inventory below, and with §5.5 on bank wiring.
+> diagrams carry. The topology still holds, and agrees with §5.5 on bank wiring.
 >
-> ⚠️ **What it does not settle** is the two questions §5.5 leaves open — whether the
-> main takeoffs are actually diagonal, and whether the regulator's positive sense
-> lands on the house post or the alternator output. **The schematic shows intent;
-> those need eyes on the terminals.**
+> ⚠️ **It predates the 30 August split, so it draws the house bank as 440 Ah over four
+> batteries.** The bank is now two, 220 Ah nominal — see
+> [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card).
+>
+> **The sense question it left open is now answered** — the regulator senses at the
+> common positive stud, via the fuse block. See §5.5.
 
 **Detail A — the galvanic isolator**, an antiparallel diode pair in the AC grounding
 conductor with a capacitor across it:
@@ -273,7 +276,7 @@ installed in circuit"*, which is the element drawn across the diode pair.
 | House shunt | Installed, negative bus bar above it. **No readable markings** |
 | Start monitor | **Ample Power "Energy Monitor"** — own shunt. Vendor defunct |
 | **Balmar MC-TS-A** | **Installed** on the alternator |
-| **Balmar MC-TS-B** | **Installed on the house bank — wired to terminal #14.** Over-temp shutdown only, not compensation |
+| **Balmar MC-TS-B** *(bank temperature)* | **Lug on battery 2 negative; lead on MC-612 terminal #15** since 30 August. Was on #14 — over-temp shutdown only, no compensation — and its lug was on battery 4, which left with string B |
 | **Magnum BTS** | **Installed and working** — 21 °C |
 | Pulse desulfator | Nanopulser PG-12N — **removed 30 July 2026** |
 | Residual load | **0.3 A** with everything off (~7.2 Ah/day). Source unidentified |
@@ -814,11 +817,61 @@ required:
 
 #### ⚠️ The battery sense wire
 
-**The MC-612's positive battery sense must terminate on the house bank positive post,
-not the alternator output.** Sensing at the alternator means the regulator reads *its
-own output voltage* rather than the battery's, so any drop between the two goes
+**The MC-612's positive battery sense should terminate on the house bank positive
+post, not the alternator output.** Sensing at the alternator means the regulator reads
+*its own output voltage* rather than the battery's, so any drop between the two goes
 uncorrected and **the bank charges low by exactly that drop** — silently, and on top
 of every other fault in §6.2.
+
+**Balmar permits either.** The manual lists the alternator's positive output *first*
+among workable sensing locations, alongside the common side of a battery switch and
+the battery post itself — while terminal #2's own description says the wire *"must see
+battery voltage directly for proper operation."* So alternator-side sensing is a
+**standard installation that gives up accuracy**, not a wiring error: an improvement
+available, not a defect found.
+
+**Balmar supplies both wires with their own inline ATC fuses — 1 amp on the sense
+pigtail, 10 amp on the RED power wire — but this boat does not use them.** Both feed
+from the **Blue Sea fuse block** beside the regulator, on glass fuses. **Rating still
+identifies them**: colour and gauge do not.
+
+> ⭐ **Answered, 30 August 2026: it senses at the stud.** The sense wire runs from
+> MC-612 terminal #2 to **position 4 of the Blue Sea fuse block**, and the block's
+> supply lands on the **stud side of the ANL 200 A** — the alternator, charger and solar
+> side, upstream of the fuse. **So the regulator measures the common positive stud, not
+> the battery post**, and reads high by the ANL and cable drop whenever the bank is
+> charging.
+>
+> **Rank it honestly: the drop missed is one ANL fuse and a short heavy run — tens of
+> millivolts at 80 A.** Against a 14.18 V absorption setpoint that is 0.22 V low, this
+> is a rounding error.
+
+#### The fuse block as wired
+
+All six positions are fed from the stud side of the ANL 200 A.
+
+| Pos | Fuse | Goes to |
+|---|---|---|
+| 1 | 1 A | Xantrex battery monitor *(blue)* |
+| 2 | 1 A | Xantrex battery monitor *(red)* |
+| 3 | — | empty |
+| **4** | **1 A** | **MC-612 #2 — positive sense** |
+| **5** | **10 A** | **MC-612 #5 — power** |
+| 6 | 30 A | Digital Duo Charge, input |
+
+**The Xantrex senses from the same bus**, so the battery monitor's voltage carries the
+same upstream error, in the same direction, whenever a charge source is running.
+
+**The fix is the block's feed, not the sense wire.** Moving that one heavy ring terminal
+from the stud side of the ANL to the battery side corrects the regulator *and* the
+monitor together, and costs nothing. Two things to weigh first:
+
+- ⚠️ **Check what protects the feed cable** in either position before moving it.
+- **It also changes the failure mode, arguably for the better.** Fed from the stud side,
+  an opened ANL leaves the regulator powered and sensing while the bank is disconnected
+  — the alternator keeps driving into no battery. Fed from the battery side, the
+  regulator loses power with the bank and drops its field. ***TBC*** — reasoned from the
+  topology, not tested.
 
 #### The bank as wired
 
@@ -973,10 +1026,11 @@ Beta parts page and the engine manual. *Possibly obtainable under the Mahle P/N
 
 **The MC-612 is live** — field wire landed on the alternator, `FE` responds.
 
-#### ⚠️ MC-TS-B is on the wrong terminal
+#### ⚠️ MC-TS-B is on the wrong MC-612 terminal
 
-The sensor is installed on the house bank but wired to **Battery #2, terminal
-#14** — which per Balmar *"indicates an over-temperature condition at secondary
+**Both ends matter, and only the regulator end is wrong.** The MC-TS-B's lug is
+correctly on a house bank negative post; its lead is plugged into the wrong socket on
+the **MC-612 regulator** — **"Bat. 2 Temp", terminal #14** — which per Balmar *"indicates an over-temperature condition at secondary
 battery bank… discontinues field current… activates Dash Lamp."* **That is
 protection only. Terminal #15 performs temperature compensation.**
 
@@ -984,9 +1038,11 @@ protection only. Terminal #15 performs temperature compensation.**
 > The sensor has been fitted the whole time, waiting for a thermal event that never
 > came.
 
-**Moving one lead from #14 to #15 fixes it** — the cheapest real improvement
-available. Confirm afterwards via the `b1` display. *(This reverses under LFP,
-which wants no compensation.)*
+**Moving that lead from #14 to #15 — two spades, on the MC-612 itself — fixes it** — the cheapest real improvement
+available, and **nothing is traded away**: #15 carries the same over-temperature
+shutdown as #14 and adds compensation on top. Balmar intends #14 for the starting
+battery and recommends #15 for the house bank. Confirm afterwards via the `b1`
+display. *(This reverses under LFP, which wants no compensation.)*
 
 **MC-TS-A is installed** on the alternator, so the regulator already reduces field
 output on alternator over-temperature.
@@ -1488,7 +1544,7 @@ same panels off four times.
       is as much capacity as fits at a reasonable price
 - [ ] **Compartment height profile** at 8, 10, 12, 14 in of depth — the last
       untouched battery-order blocker
-- [ ] **Move the MC-TS-B lead from #14 to #15** (§6.2)
+- [ ] **Move the MC-TS-B lead from #14 to #15 on the MC-612** (§6.2)
 - [x] ~~**⭐ Are the main takeoffs diagonal?**~~ — **yes.** Main positive on 1+,
       main negative off 4−, opposite corners, and the paths through the two strings
       balance. **Wiring asymmetry does not explain why string B failed** (§5.5)

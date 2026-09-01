@@ -30,13 +30,17 @@ another.
 
 | | Do | Why | Needs first |
 |---|---|---|---|
-| ⭐ | **Equalize string A** | **The one thing that decides whether string A carries the trip.** Its condition is still unproven. Lifeline specify 15.5–16.3 V for 6–8 hours — a shore-power job, best done before leaving | Nothing |
+| ⭐ | **Equalize string A** | **The one thing that decides whether string A carries the trip.** Rested alone it reads **12.77 V — ~90%**, so it is **mildly sulfated rather than damaged**, with ~18–20 Ah locked up. Lifeline specify 15.5–16.3 V for 6–8 hours — a shore-power job, best done before leaving | Nothing |
 | ⭐ | **Watch one full charge cycle** | Confirms the corrections actually took: absorption reaching 14.4 V, termination on tail current rather than a timer, and temperature compensation now that the MC-TS-B lead is on MC-612 terminal 15 | An hour on shore power or the engine |
 | | **Find the 0.3 A residual draw** | 7.2 Ah/day. **Lower priority than it looked** — with shore power at the dock and the engine daily on the trip, it is replenished almost as fast as it accrues | A clamp meter on the Magnum's `CHG` cable, everything off |
 
 > **Equalization detail** is in [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging)
 > §5.4 and the Lifeline reply. **It could not be done before the split** — 15.5 V across
 > an unbalanced bank would have driven a weak cell far too high. That objection is gone.
+>
+> ⚠️ **Position 4 is what the temperature limit is for.** It dried itself out by being
+> gassed above its ceiling on every cycle (§5.2). Equalization is deliberate gassing:
+> **the 6–8 hour window and the 130 °F / 55 °C hard stop are limits, not targets.**
 
 ### ⚠️ The Duo Charge toggle — considered and rejected
 
@@ -92,5 +96,5 @@ Kept here so they are not rediscovered and chased again.
 | The House and Engine switch terminals | Items 4 and 5 on the field-check sheet. Only the Cross Connect matters |
 | Whether the main 2/0 run passes through a hot space | Would only change things if the cable were marginal, and it is not |
 | A cover for the ANL fuse holder | Do it if the fuse is ever open. Not worth a trip |
-| Batteries 3 and 4, self-discharge test | A disposal decision, not a charging one. They are already out of the boat |
+| ~~Batteries 3 and 4, self-discharge test~~ | ✅ **Answered 1 September — both are scrap.** Position 3 is **internally shorted** (5.87 V isolated, having held 6.01 for a week); position 4 is **dried out** (6.54 V isolated, above its ceiling with nothing connected). Neither is treatable. Disposal only — [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.2 |
 | Identifying the Xantrex model | An older block diagram calls it a **LinkLITE**, unconfirmed. **It changes nothing** — the unit is already verified against a clamp meter for current, its `Battery full` is known not to be trusted, and the **BMV-712 replaces it at the conversion** |

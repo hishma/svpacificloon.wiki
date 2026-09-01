@@ -590,6 +590,113 @@ reporting** (§3).
 
 ---
 
+## ✅ Session 8 — Tuesday 1 September 2026
+
+*The first rested readings of each string on its own — Steps 3 and 4 together.*
+
+**String A is in the boat**, carrying the 0.3 A residual, **18 hours** since the
+charger came off. **Batteries 3 and 4 are out of the boat and fully isolated**,
+roughly three days since the split. The two are therefore not comparable to each
+other, and are not treated as such below.
+
+### String A — rested alone for the first time
+
+| | Pos 1 | Pos 2 | String A | Condition |
+|---|---|---|---|---|
+| 31 July | 6.39 | 6.29 | 12.68 | paralleled, 24 h from full |
+| 6 August | 6.33 | 6.23 | 12.57 | paralleled, 48 h, no charge source |
+| **1 September** | **6.43** | **6.33** | **12.77** | **alone, 18 h from full** |
+
+Xantrex **12.76 V · −0.3 A · −4.1 Ah**. At the terminals **12.77 V**. Start battery
+**12.87 V**.
+
+### ⭐ String A rests 0.09 V higher without string B attached
+
+Same test, same starting condition, one variable removed. **12.68 → 12.77.**
+String A was losing charge into string B continuously, and stopping that is worth
+0.09 V of resting voltage.
+
+### String A is still short of full — and that is its own condition
+
+12.77 V is **~90% state of charge (SOC)** on the §5.3 table, against **4.1 Ah actually
+removed** — under 2% of 220 Ah. Replace those and it still reads ~92% where it should
+read 12.85–12.9.
+
+**Roughly 18–20 Ah remains locked as sulfate**, against the 66–79 Ah figured for the
+440 Ah bank. It sits 0.03 V under Lifeline's 12.8 V "healthy" line and nowhere near
+the **12.2–12.5 V** band they call sulfated.
+
+> [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+> Step 3 set the brackets in advance — **near 12.85 → sound**, **12.6–12.7 → sulfated
+> as measured**. 12.77 lands between them: **mildly sulfated, and worth conditioning.**
+
+### ✅ String A's split is 0.10 V — fourth consecutive reading
+
+**6.43 / 6.33**, unchanged across five weeks and a re-wiring. Position 1 sits in the
+**6.42–6.45** full-charge band; position 2 reads **~80%**.
+
+**Stable, so not deteriorating** — and far inside the 0.30 V at which Lifeline call
+for conditioning. But **in series the weaker battery sets what the string delivers**,
+so string A's working capacity is position 2's, not the pair's average.
+
+### ⭐⭐ Position 4 stays above its ceiling with nothing connected
+
+| | Pos 3 | Pos 4 | Condition |
+|---|---|---|---|
+| 31 July | 6.02 | 6.66 | paralleled, 24 h |
+| 6 August | 6.01 | 6.54 | paralleled, 48 h |
+| **1 September** | **5.87** | **6.54** | **out of the boat, isolated ~3 days** |
+
+**6.54 V with both terminals bare.** Step 3 expected **6.35–6.42 if sound**, or
+materially lower if damaged; it did neither. It also read 6.54 on 6 August, took a
+full charge on 26 August, and **returned to the same figure** — an elevated resting
+point it holds rather than drifts from.
+
+> **Current from string A cannot be the explanation any more**, because there is no
+> string A attached. Of the three candidates Lifeline set out on 7 August, **water
+> loss is the one left standing**: concentrated acid raises open-circuit voltage while
+> lowering capacity. It is consistent with string B accepting only ~6 A in bulk and
+> 1.6 A in absorption on 26 August, and **an AGM cannot be re-watered.**
+
+### ⭐ Position 3 self-discharged to empty in isolation
+
+**6.02 → 6.01 → 5.87.** It held a plateau for a week in the boat, then fell **0.14 V
+below its own floor** once nothing was connected to it. 5.87 V is below the bottom of
+the §5.3 table; on the table's slope that is **0% SOC**.
+
+A healthy Lifeline AGM loses **1–3% per month**. This one emptied itself over days
+with no load. **Step 4's second branch: internally shorted. Scrap.**
+
+> ⚠️ **The test began from a part charge**, not the dedicated full charge Step 4
+> asked for — string B took only ~1.6 A in absorption on 26 August. **Lifeline's
+> caveat does not reach this result**: it warns that a low battery which *stays* low
+> is indistinguishable from one never filled, and position 3 did not stay low, it
+> fell. The same caveat biases position 4's reading **downward**, which makes 6.54 V
+> the more remarkable.
+
+### ✅ The Xantrex is honest at rest
+
+**12.76 V against 12.77 V** at the terminals. The block's stud-side feed reads high
+only while current is flowing, so with the bank idle the monitor and the posts agree
+inside meter resolution. [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.5.
+
+**−4.1 Ah over 18 hours is 0.23 A average**, consistent with the 0.3 A residual and
+nothing else drawing.
+
+### ✅ The start battery is full
+
+**12.87 V.** The Digital Duo Charge is its only charge path, and it is working.
+
+### ⚠️ Not measured
+
+- **A 24-hour string A reading.** 18 h is past the point where surface charge matters,
+  but it is short of the table's basis, and the settled figure will be slightly
+  **lower**, not higher
+- **String B daily thereafter.** Both verdicts are in; the remaining rows of the Step 4
+  table would only watch scrap decline
+
+---
+
 ## Superseded
 
 **The clamp-meter and next-charge measurements** that were drafted here have moved

@@ -10,14 +10,14 @@ is string B scrap? See [DC Charging](https://github.com/hishma/svpacificloon/wik
 
 **Six steps, in order. Do not skip ahead — each one enables the next.**
 
-| | Step | Answers |
-|---|---|---|
-| **1** | **Clamp readings** while the bank is assembled and charging | String A vs string B current division — **unobtainable once it is split** |
-| **2** | **Split the strings** | Stops position 4 being driven above 6.6 V every cycle. **Precondition for everything below** |
-| **3** | **Rest 24 h, read both strings** | Does position 4 fall? Does position 3 rise? |
-| **4** | **Self-discharge test, several days** *(string B)* | **Sulfated or internally shorted?** |
-| **5** | **Equalize string A** — 15.58 V at 70°F, 8 h (**7.79 V per battery**) | Can the sulfation be reversed? |
-| **6** | **Capacity test**, scored against **220 Ah** | Under 80% → condition again. Under 50% → replace |
+| | Step | Answers | |
+|---|---|---|---|
+| **1** | **Clamp readings** while the bank is assembled and charging | String A vs string B current division — **unobtainable once it is split** | ✅ **~90% went to string A** |
+| **2** | **Split the strings** | Stops position 4 being driven above 6.6 V every cycle. **Precondition for everything below** | ✅ 30 Aug |
+| **3** | **Rest, read both strings** | Does position 4 fall? Does position 3 rise? | ✅ **Neither. String A 12.77** |
+| **4** | **Self-discharge test** *(string B)* | **Sulfated or internally shorted?** | ✅ **Shorted, and dried out. Scrap** |
+| **5** | **Equalize string A** — 15.58 V at 70°F, 8 h (**7.79 V per battery**) | Can the sulfation be reversed? | ⭐ **Next** |
+| **6** | **Capacity test**, scored against **220 Ah** | Under 80% → condition again. Under 50% → replace | |
 
 ⚠️ **Never equalize the assembled bank** — 15.5 V across it would drive position 4
 above 8 V.
@@ -260,9 +260,15 @@ the paths balance.)*
 
 ---
 
-## Step 3 — Rest 24 hours, then read both strings independently
+## ✅ Step 3 — Rest, then read both strings independently
 
-**The first time either string has been measured without the other feeding it.**
+**Done 1 September 2026 — the first time either string was measured without the other
+feeding it.** String A read **12.77 V** (6.43 / 6.33) after 18 hours, string B
+**5.87 / 6.54** after roughly three days isolated. **String A lands between the
+brackets below: mildly sulfated, worth conditioning. String B is scrap.**
+[Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions)
+Session 8 · [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging)
+§5.1a and §5.2.
 
 > **Both strings start charged**, because Step 1 involved a full charge cycle. That
 > satisfies the requirement to compare *"from a charged starting point"* rather
@@ -279,33 +285,41 @@ the paths balance.)*
 
 ### Procedure
 
-1. [ ] Everything off — charger, inverter, house switch, Duo Charge spade out
-2. [ ] Wait **24 hours minimum**
-3. [ ] Read at the posts, two decimals
+1. [x] Everything off — charger, inverter, house switch, Duo Charge spade out
+2. [x] Wait **24 hours minimum** — *string A was read at 18 h; string B at ~3 days*
+3. [x] Read at the posts, two decimals
 
 | | Reading | Date/time |
 |---|---|---|
-| Position 1 | ______ | |
-| Position 2 | ______ | |
-| **String A total** | ______ | |
-| Position 3 | ______ | |
-| Position 4 | ______ | |
-| **String B total** | ______ | |
+| Position 1 | **6.43** | 1 Sep, 18 h rest, in the boat |
+| Position 2 | **6.33** | 1 Sep, 18 h rest, in the boat |
+| **String A total** | **12.77** | *terminals; Xantrex 12.76, −0.3 A, −4.1 Ah* |
+| Position 3 | **5.87** | 1 Sep, ~3 days isolated |
+| Position 4 | **6.54** | 1 Sep, ~3 days isolated |
+| **String B total** | *n/a* | *read individually — the string was broken up* |
 
 ### Interpretation — the drift direction is the diagnosis
 
-| | Was | Expect if sound | Expect if damaged |
-|---|---|---|---|
-| **Position 4** | 6.66 | **Falls to 6.35–6.42** — it survived being held high | **Materially lower** — the overcharge damaged it |
-| **Position 3** | 6.02 | **Rises** — it was merely being held down | **Stays or falls** — internal defect |
-| **String A** | 12.68 | Near **12.85** → sound | Still ~12.6–12.7 → sulfated, as measured |
+| | Was | Expect if sound | Expect if damaged | **Measured** |
+|---|---|---|---|---|
+| **Position 4** | 6.66 | **Falls to 6.35–6.42** — it survived being held high | **Materially lower** — the overcharge damaged it | ⚠️ **6.54 — neither.** Still above its ceiling in isolation: **water loss** |
+| **Position 3** | 6.02 | **Rises** — it was merely being held down | **Stays or falls** — internal defect | ⚠️ **5.87 — fell.** Internal defect |
+| **String A** | 12.68 | Near **12.85** → sound | Still ~12.6–12.7 → sulfated, as measured | ⭐ **12.77 — between.** Mildly sulfated, treatable |
 
 > **Position 4 has been held above its natural ceiling by current from string A.**
 > With that removed it must fall. Where it settles is the answer.
 
 ---
 
-## Step 4 — Self-discharge test, several days
+## ✅ Step 4 — Self-discharge test, several days
+
+**Done 1 September 2026, and it did not need several days.** ⚠️ **The dedicated full
+charge below was not run** — the batteries were read as removed. **The verdict holds
+anyway**: position 3 *fell* rather than staying low, which the caveat does not cover,
+and an incomplete charge can only bias position 4 **downward**, which makes 6.54 V the
+stronger reading. **Both are scrap.**
+[Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions)
+Session 8.
 
 **The definitive test.** Distinguishes sulfation, which equalization can reverse,
 from an internal short, which nothing can.
@@ -324,18 +338,18 @@ from an internal short, which nothing can.
 > indistinguishable from one that was never full. Charging it also answers the first
 > question about position 4 — whether it accepts a normal charge at all.
 
-1. [ ] **Full normal charge on string B alone**, if it will take one
-2. [ ] **Disconnect completely** — both terminals, nothing attached
-3. [ ] Read each battery at 24 hours, then daily
+1. [ ] ~~**Full normal charge on string B alone**~~ — **not done.** See the note above
+2. [x] **Disconnect completely** — both terminals, nothing attached
+3. [x] Read each battery at 24 hours, then daily — *one reading settled it*
 
 | Day | Position 3 | Position 4 |
 |---|---|---|
-| 0 *(fully charged, at disconnect)* | | |
-| 1 | | |
-| 2 | | |
-| 3 | | |
-| 5 | | |
-| 7 | | |
+| *31 July, in the boat, 24 h* | 6.02 | 6.66 |
+| *6 August, in the boat, 48 h* | 6.01 | 6.54 |
+| **~3 — 1 September, isolated** | **5.87** — *fell 0.14 below its plateau* | **6.54** — *held, above the 6.42–6.45 ceiling* |
+
+**No further rows were taken.** Both verdicts were in, and the remaining readings
+would only have watched scrap decline.
 
 ### Interpretation
 
@@ -347,8 +361,13 @@ from an internal short, which nothing can.
 | Holds steady | **Sulfated** | Equalization may recover it |
 | **Drops measurably** | **Internally shorted** | **Scrap. No voltage will fix it** |
 
-⚠️ **Do not leave position 3 sitting near 6.0 V for weeks** — that deepens
-sulfation. A week for diagnosis is fine.
+**Position 3 dropped — scrap.** **Position 4 held, but it held *above* its ceiling**,
+which this table does not anticipate: a battery reading high with nothing connected has
+concentrated electrolyte, not surplus charge. **Also scrap** — an AGM cannot be
+re-watered. [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.2.
+
+~~⚠️ **Do not leave position 3 sitting near 6.0 V for weeks**~~ — moot. It is at
+**5.87 V and shorted**; there is nothing left to preserve.
 
 ---
 
@@ -488,8 +507,8 @@ full bank.*
 | After | If | Then |
 |---|---|---|
 | **Step 1** | String B takes little or nothing | **Position 3 is refusing charge** — measured rather than deduced |
-| **Step 4** | Position 3 self-discharges | **String B is scrap.** Don't attempt equalization on it |
-| **Step 4** | Position 3 holds steady | Consider equalizing string B separately, after string A |
+| **Step 4** | ✅ Position 3 self-discharged — **5.87 V** | **String B is scrap.** Don't attempt equalization on it. **Position 4 is scrap too**, on a separate finding: 6.54 V isolated is water loss, not charge |
+| **Step 4** | ~~Position 3 holds steady~~ | ~~Consider equalizing string B separately~~ — did not occur |
 | **Step 6** | String A recovers | Run on it until the conversion |
 | **Step 6** | String A doesn't recover | **110 usable amp-hours will not carry a season.** Bring the conversion forward |
 

@@ -13,11 +13,17 @@ Diagnosis and current state, organised by charge source.
 
 ## TL;DR
 
-- **The bank is sulfated, not shorted** — it accepts only 1.5 A after three hours
-  of absorption yet rests at 12.68 V. Roughly 66–79 Ah locked up as hard sulfate.
-  **Treatable**, and Lifeline publish the procedure
-- **String A (6.39 / 6.29) is worth saving. String B (6.02 / 6.66) probably isn't** —
-  position 4 is being driven above its ceiling on every charge cycle
+- **Chronic undercharge sulfated the whole bank** — it accepted only 1.5 A after
+  three hours of absorption yet rested at 12.68 V, roughly 66–79 Ah locked up as
+  hard sulfate across the 440 Ah. **Treatable where the plates survived**, and
+  Lifeline publish the procedure
+- ⭐ **String B is scrap, confirmed on the bench 1 September** — position 3 is
+  **internally shorted** (5.87 V isolated, from a plateau it had held a week);
+  position 4 is **dried out** (6.54 V isolated, above the ceiling with nothing
+  connected). Neither is treatable (§5.2)
+- **String A is worth saving.** Rested alone it reads **12.77 V — ~90%**, mildly
+  sulfated and matched at a 0.10 V split. **Equalization is the indicated
+  treatment** (§5.1a, §5.4)
 - **No charge source terminates on acceptance current**, and the Magnum **skips
   absorption entirely above 12.8 V**. Both are firmware, unaltered since 2009 — **if
   this system undercharges, it always has.** §4 measures it doing so
@@ -25,16 +31,17 @@ Diagnosis and current state, organised by charge source.
   and no service-life precedent can be drawn from them (§9)
 - **The MS2012 cannot be configured for lithium.** Firmware Rev 1.8 is below every
   compatibility tier
-- **Next:** split the strings → condition string A. The millivolt drop test is
-  skipped; the 27 A acceptance reading retired the bad-connection hypothesis
-  (§4, §5.1). See
+- **Next: equalize string A**, then capacity-test it — the strings are split and the
+  diagnosis is complete. The millivolt drop test is skipped; the 27 A acceptance
+  reading retired the bad-connection hypothesis (§4, §5.1). See
   [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+  Steps 5 and 6
 
 ---
 
 ## 1. Summary
 
-### Finding 1 — one battery has failed, and it is damaging its partner
+### Finding 1 — both string B batteries have failed
 
 Position 3 will not hold charge; position 4 is driven far above what a 6 V absorbent glass mat (AGM) can
 sit at. Measured 31 July after a full charge and 24 hours' rest:
@@ -52,9 +59,9 @@ sit at. Measured 31 July after a full charge and 24 hours' rest:
 12.77 / 12.77. Position 4 up another 0.05 V, string B's spread 0.66 V. See
 [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) Session 3.*
 
-Position 4 cannot hold 6.66 V unaided — **string A is still feeding string B with
-everything disconnected.** Because the strings are paralleled, string B caps the
-whole bank, and the imbalance widens under charge.
+Because the strings were paralleled, string B capped the whole bank and the imbalance
+widened under charge — and string A was feeding it continuously. **Both strings were
+separated on 30 August**; string A now rests 0.09 V higher without it (§5.1a).
 
 > **Further evidence, 6 August 2026.** After 48 hours with no charge source at all,
 > position 4 fell to **6.54 V** — 0.12 V, against 0.06 / 0.06 / 0.01 at the other
@@ -63,20 +70,21 @@ whole bank, and the imbalance widens under charge.
 > unmoved from 31 July; its 6.25 on 4 August was surface charge that did not hold.
 > [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) Session 6.
 
-> ⚠️ **The mechanism is the leading explanation, not a proven one — Lifeline,
-> 7 August 2026.** Concorde decline to draw this conclusion from these readings:
-> *"their individual voltages can divide unevenly while the total string voltage
-> remains the same."* **Every reading so far was taken with the strings paralleled**,
-> which is precisely the condition that cannot separate the candidates:
+> ⭐ **Resolved on the bench, 1 September 2026.** Concorde declined to draw a
+> conclusion from paralleled readings — *"their individual voltages can divide
+> unevenly while the total string voltage remains the same"* — and set out three
+> candidates. **Reading both batteries isolated, three days after removal, decides
+> among them:**
 >
-> | Candidate | What it would mean |
+> | Candidate | Verdict |
 > |---|---|
-> | String A feeding string B | **A wiring problem** — the parallel connection |
-> | Uneven division within series string B | **A battery problem** — position 3's state |
-> | Water loss in position 4 | Concentrated acid **raises open-circuit voltage while lowering capacity** — position 4 damaged, not driven |
+> | String A feeding string B | **Real, and not the whole story.** Position 4 fell 6.66 → 6.54 off the bus and **stopped there**, still above its ceiling |
+> | Uneven division within series string B | **True, and position 3 is why** — 5.87 V isolated, an internal short |
+> | Water loss in position 4 | ⭐ **The surviving explanation.** 6.54 V with nothing connected is the battery's own voltage. Concentrated acid **reads high while holding little** |
 >
-> **Splitting the strings distinguishes all three**, and nothing short of it does.
-> [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) Step 2 · full reply in
+> **Neither is treatable. String B is scrap.** §5.2 ·
+> [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions)
+> Session 8 · full reply in
 > [Lifeline Enquiry](https://github.com/hishma/svpacificloon/wiki/Lifeline-Enquiry).
 
 ### Finding 2 — no charge source terminates on acceptance current
@@ -392,11 +400,18 @@ settings where it exposes less than documented (§6.1).
 | Absorption | `AGM 1` 14.3 + 0.12 compensation = **14.42** | **14.4** |
 | Float | `AGM 1` 13.1 + 0.12 = **13.22** | **~13.3** |
 
-#### 3 — ⭐ The bank is sulfated, not shorted
+#### 3 — ⭐ The bank is sulfated
 
 **Tail current tapered to 1.5 A** — *below* the 2.2 A end-amps figure for 440 Ah.
 The shorted-cell signature is current that **stalls at a higher value and stops
 falling**. That is not what happened.
+
+> ⚠️ **This measurement cannot see inside string B, and position 3 is shorted.**
+> Session 7 established that **~90% of charge current went to string A** — so the
+> whole-bank taper describes string A's plates and is nearly blind to the other pair.
+> The two results do not conflict; the taper was never able to test string B.
+> §5.2 · [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions)
+> Sessions 7 and 8.
 
 #### 4 — The negative float current is surface charge, not a fault
 
@@ -500,11 +515,9 @@ observed **bulk → absorb (~90 min) → float**.*
 >
 > **What survives unqualified is the resting-voltage evidence** — 12.68 V after a
 > complete charge, 12.57 V after 48 hours — because rest voltage does not care how
-> the bank was charged. But it is a *whole-bank* figure, and string B drags it down.
-> **String A has never been rested on its own.** Step 3 of
-> [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
-> is the first reading that will separate them, and it may well be kinder to string A
-> than anything here.
+> the bank was charged. But those are *whole-bank* figures, and string B drags them
+> down. **String A rested alone reads 12.77 V** (§5.1a), which is the figure that
+> applies to the bank now in service.
 
 #### The finding: sulfation, not a shorted cell
 
@@ -561,23 +574,87 @@ see §5.5.
 
 ---
 
+### 5.1a String A alone — measured 1 September 2026
+
+**The first rested reading of string A without string B attached**, 18 hours after
+the charger came off, 4.1 Ah down.
+
+| | Pos 1 | Pos 2 | String A | Condition |
+|---|---|---|---|---|
+| 31 July | 6.39 | 6.29 | 12.68 | paralleled, 24 h from full |
+| 6 August | 6.33 | 6.23 | 12.57 | paralleled, 48 h, no charge source |
+| **1 September** | **6.43** | **6.33** | **12.77** | **alone, 18 h from full** |
+
+⭐ **Removing string B is worth 0.09 V of resting voltage** — same test, same starting
+condition, one variable gone. String A had been draining into string B continuously.
+
+**But 12.77 V is ~90% SOC** on the §5.3 table with under 2% actually removed. Add
+those amp-hours back and it still falls short of the 12.85–12.9 V a full 12 V AGM
+holds. **Roughly 18–20 Ah is locked as sulfate** — against 66–79 Ah for the 440 Ah
+bank, and it sits nowhere near the **12.2–12.5 V** Lifeline call sulfated.
+
+> **Mildly sulfated, and treatable.**
+> [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+> Step 3 set the brackets before the reading — near 12.85 → sound, 12.6–12.7 →
+> sulfated as measured. **12.77 lands between them**, and §5.4 is the indicated
+> treatment.
+
+**The split is 0.10 V for the fourth consecutive reading**, unchanged across five
+weeks and a re-wiring. Position 1 sits in the 6.42–6.45 full-charge band; position 2
+reads ~80%. Stable, so not deteriorating — but **in series position 2 sets what the
+string delivers**, so string A's working capacity is its weaker battery's.
+
+⚠️ **18 hours, not the 24 the table assumes.** Surface charge is long gone by then and
+the settled figure would be marginally **lower**, not higher.
+
+---
+
 ### 5.2 The failure mechanism
 
-**Why 6.66 V is the tell.** A Lifeline 6 V AGM tops out near 6.42–6.45 V open
-circuit. Position 4 can only be held above that by current flowing in. String A is
-continuously pushing current through string B; position 3 can no longer hold its
-share, so position 4 takes the remainder needed to match the parallel bus.
+**Both string B batteries have failed, by different routes.** The isolated readings
+of 1 September separate them; string B is scrap and neither failure is treatable.
 
-**Why it is self-reinforcing.** Position 3 is held in permanent partial charge,
-accelerating sulfation. Position 4 is held above its natural resting voltage,
-accelerating grid corrosion. String A drains continuously into string B, which is
-why the bank never rests where it should.
+| | Pos 3 | Pos 4 |
+|---|---|---|
+| 31 July, paralleled, 24 h | 6.02 | 6.66 |
+| 6 August, paralleled, 48 h | 6.01 | 6.54 |
+| **1 September, isolated ~3 days** | **5.87** | **6.54** |
 
-**Why one battery and not four.** All four lived in the same box on the same
-charging system. Chronic undercharge degrades batteries roughly evenly — and it
-did, since positions 1 and 2 remain matched. It does not explain one unit
-diverging. **That points to either a defect in that battery or a high-resistance
-connection in string B.**
+**Why 6.54 V is the tell.** A Lifeline 6 V AGM tops out near **6.42–6.45 V** open
+circuit. Position 4 holds **6.54 V with both terminals bare** — the same figure it
+reached on the bus in August, returned to after a full charge on 26 August. **No
+current can be flowing into an isolated battery**, so the elevation is the battery's
+own.
+
+> ⭐ **That leaves water loss**, the third of the three candidates Lifeline set out on
+> 7 August: **concentrated acid raises open-circuit voltage while lowering capacity.**
+> It also explains string B accepting ~6 A in bulk and 1.6 A in absorption on
+> 26 August — a battery reading high with nothing in it. **An AGM cannot be
+> re-watered.**
+
+**And the loop closes.** Being driven above its ceiling on every cycle is what dries
+an AGM out: overvoltage → gassing → water vented past the valve → concentrated
+electrolyte → a permanently elevated resting voltage and lost capacity. **The
+overcharge is the cause; the high reading is now the symptom rather than the
+evidence.**
+
+**Why position 3 is an internal short, not sulfation.** It held **6.01–6.02 V for a
+week** in the boat, then fell **0.14 V below its own floor** once isolated with no
+load at all. 5.87 V is below the bottom of the §5.3 table — effectively empty. A
+healthy Lifeline AGM loses **1–3% per month**
+([Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
+Step 4): anything that empties itself over days is shorted internally, and **no
+voltage will fix that.**
+
+**Why two batteries and not four.** All four lived in the same box on the same
+charging system, and chronic undercharge degrades a bank roughly evenly — as it did,
+since positions 1 and 2 remain matched at 0.10 V. What it does not explain is one
+unit diverging. **Position 3's short is the initiating defect**; once it could no
+longer hold its share, string A pushed the remainder through position 4 to match the
+parallel bus, and position 4 gassed itself dry making up the difference.
+
+> **String A was paying for it throughout.** It rests **0.09 V higher** with string B
+> removed (§5.1a) — the drain was real, and it is now stopped.
 
 **Note on position 3's location.** Inner batteries run warmer, and heat accelerates
 degradation. But position 2 is equally inner and reads fine, so heat alone is not

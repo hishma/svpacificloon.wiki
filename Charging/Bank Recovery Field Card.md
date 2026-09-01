@@ -26,7 +26,8 @@ negatives upper-right. **Slots 1 and 2 are empty.**
 - [x] **6 · Read the temperature sensors** — ME-RC `BTS` **17 °C**. MC-612 `b1`
       **deferred**: unreachable as mounted, read it at the relocation.
 - [x] **7 · Commission the MPPT** in VictronConnect.
-- [ ] **8 · Read batteries 3 and 4** — the self-discharge test.
+- [x] **8 · Read batteries 3 and 4** — the self-discharge test. **Both are scrap.**
+- [ ] **9 · Equalize string A.** The one job left before the trip.
 
 ---
 
@@ -214,42 +215,58 @@ nothing while adaptive absorption is on.**
 
 ---
 
-## 8 · The self-discharge test — two minutes a visit
+## 8 · The self-discharge test — ✅ done, 1 September 2026
 
-**Read batteries 3 and 4 every day or two**, wherever they are stored. That is the
-whole test.
+**Both batteries are scrap, for two different reasons.** Nothing here is
+conditionable; the only remaining decision is disposal.
 
-| | Means |
-|---|---|
-| **Holds steady** | **Sulfated.** Conditioning may recover it |
-| **Drops measurably** | **Internally shorted. Scrap** — no voltage will fix it |
+| | Pos 3 | Pos 4 |
+|---|---|---|
+| 31 July, paralleled, 24 h | 6.02 | 6.66 |
+| 6 August, paralleled, 48 h | 6.01 | 6.54 |
+| **1 September, isolated ~3 days** | **5.87** | **6.54** |
 
-A healthy Lifeline AGM in isolation loses a few percent per **month**, so anything
-falling over days has an internal short.
+**Position 3 — internally shorted.** It held 6.01–6.02 for a week in the boat, then
+fell **0.14 V below its own floor** with nothing attached. 5.87 V is below the bottom
+of the state of charge (SOC) table — **empty.** A healthy Lifeline loses 1–3% per
+*month*. **No voltage will fix an internal short.**
 
-⚠️ **Do not leave battery 3 sitting near 6.0 V for weeks** — that deepens sulfation.
-A week for diagnosis is fine.
+**Position 4 — dried out.** **6.54 V with both terminals bare**, against the
+**6.42–6.45 V** ceiling a 6 V Lifeline AGM can hold open-circuit. Current from string A
+was the old explanation and there is no string A attached. What is left is **water
+loss — concentrated acid reads high while holding little**, which is also why string B
+took only 1.6 A in absorption on 26 August. **An AGM cannot be re-watered.**
 
-| Date & time | Condition | Pos 1 | Pos 2 | A total | Pos 3 | Pos 4 | B total |
-|---|---|---|---|---|---|---|---|
-| | **B Day 0, charged** | | | | | | |
-| | B Day 1 | | | | | | |
-| | B Day 2 | | | | | | |
-| | B Day 3 | | | | | | |
-| | B Day 5 | | | | | | |
-| | B Day 7 | | | | | | |
+> ⭐ **Read position 4 as a warning for Step 9.** It is what uncontrolled gassing does
+> to an AGM. Equalization is deliberate gassing — **the 6–8 hour window and the
+> 130 °F / 55 °C hard stop are limits, not targets.**
 
 ---
 
-## Later — not this week
+## 9 · Equalize string A — the one job left
 
-**Conditioning charge on string A, then a capacity test.** One 8-hour cycle at
-15.58 V, then **test** — do not run cycles back-to-back on voltage alone. Hard
-stop **130 °F / 55 °C**.
+**String A rested alone for the first time on 1 September: 12.77 V after 18 hours,
+4.1 Ah down.** That is **~90% SOC** where full is 12.85–12.9 — **roughly 18–20 Ah
+locked as sulfate**, against 66–79 Ah for the old 440 Ah bank. Mildly sulfated,
+matched at a 0.10 V split for the fourth consecutive reading, and **worth conditioning.**
 
-Full procedure, and the Lifeline reply it is built from, in
+| | Pos 1 | Pos 2 | String A |
+|---|---|---|---|
+| 31 July, paralleled | 6.39 | 6.29 | 12.68 |
+| **1 September, alone** | **6.43** | **6.33** | **12.77** |
+
+**Position 1 is at its full-charge ceiling; position 2 reads ~80%** — and in series
+**position 2 sets what the string delivers.** That gap is what equalization is for.
+
+**The old objection is gone.** 15.5 V could not be put across the assembled bank
+because it would have driven position 3's weak cell far too high. Position 3 is out of
+the boat.
+
+**One 8-hour cycle at 15.58 V, then a capacity test** — do not run cycles
+back-to-back on voltage alone. ⚠️ **Hard stop 130 °F / 55 °C.** Shore-power job, best
+done before leaving. Full procedure and the Lifeline reply it is built from:
 [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
-Steps 5 and 6.
+Steps 5 and 6 · [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.4.
 
 ---
 

@@ -424,6 +424,31 @@ is the wrong device in a lithium system anyway**: the interrupt rating the §D n
 specifies Class T for is the reason, and the BMS's documented **EDS** fail-short mode is
 precisely when the bank's full fault current would reach it.
 
+#### ⚠️ Open — the windlass is on the house bus, against a 200 A ceiling
+
+**Found 31 August 2026.** The engine-bay common stud carries the alternator, the house
+bank, **and the windlass** — which has its own EGIS-style breaker in the run, so the
+cable is properly protected. **The protection is fine. The ceiling is the problem.**
+
+[LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs)
+§D raised this as a hypothetical — *"a windlass on this bus would change the
+arithmetic"* — and it is not hypothetical.
+
+**The Smart BMS 12/200 caps the whole system at 200 A, on the load side.** A 12 V
+windlass on a boat this size is typically 40–90 A working and over 100 A at maximum
+pull; the MultiPlus peaks near 208 A on surge; and **anchoring with the inverter running
+is not an exotic scenario.** This is the first load found that could challenge Option B's
+ceiling on its own — where **Option C's Lynx Smart BMS NG has no such ceiling.**
+
+> ⭐ **Read the rating stamped on the windlass breaker.** The EGIS 4703 series the wiki
+> already records is **50–150 A**, and a breaker sized to protect the run is a
+> reasonable upper bound on sustained draw. **At the bottom of that band this is a
+> non-issue; at 150 A, windlass plus a MultiPlus surge goes straight through 200 A** and
+> the ceiling becomes a live constraint on the BMS choice rather than a footnote.
+>
+> **Not a decision yet — it needs that number.** But it is the cheapest reading on the
+> list that could move the largest line item in the plan.
+
 > ⚠️ **What is still open is the *other* conductors.** Raising the main fuse from 200 A
 > to 300 A under-protects anything downstream sized for 200 A. **The stud-to-fuse-block
 > feed and the main negative run are both still unrecorded** — see
@@ -448,10 +473,42 @@ combine operated by a removable plastic key, the key stored out of the switch.**
 not a 1-2-BOTH selector, and the combine already carries the defeat-resistance §5.2 says
 that route would need.
 
+**It is one integrated Blue Sea DC Parallel Panel**, not three switches — Carling house
+toggle, Blue Sea rotary for the engine, key cross-connect, two indicator LEDs, inspection
+sticker 2004-12-17. Full description in
+[DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.5.
+
+> ⭐ **So "remove the parallel switch" is not on the menu.** Taking out the emergency
+> combine means replacing both bank disconnects and the indicators with it. **That
+> strengthens the case for designing around it** — and its key interlock is already the
+> defeat-resistance §5.2 said the emergency-parallel route would need.
+
 ⬜ **What is left is where the combine's two cables land** — a battery post puts it
 *upstream* of the BMS and makes it a candidate for the emergency start path; the common
 stud puts it *downstream*, where cranking would have to pass through the BMS's 200 A
-switch and cannot. **Print and annotate:**
+switch and cannot.
+
+> ### The non-invasive test — two voltage readings
+>
+> **Reading the panel's part number would mean removing the panel**, which is
+> impractical. This settles it without disassembly:
+>
+> 1. **House OFF, Engine OFF, key out.** Note the resting voltage at the **start
+>    battery** posts and at the house bank posts. They differ
+> 2. **Insert the key, cross-connect ON**
+> 3. **Re-read the start battery**
+>
+> | Start battery voltage | The bridge is |
+> |---|---|
+> | **Moves toward the house voltage** | **Battery side** — upstream of a future BMS, and usable as the emergency start path |
+> | **Does not move** | **Switch-output side** — downstream of the BMS under lithium, and cannot crank |
+>
+> Both switches off is what makes it clean: nothing else is connected, so the only
+> current is bank to bank. ⚠️ **Expect a click and possibly a spark** — this parallels
+> two banks at different states of charge. Brief, and better done when the two are
+> close in voltage than after a long discharge.
+
+**Print and annotate:**
 [`switch-band-field-check.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/switch-band-field-check.svg)
 — letter portrait, five numbered items, ruled for writing on.
 
@@ -664,28 +721,20 @@ separate problems** and the jump pack does not substitute for this one either.
 > can share the existing house shunt or wants its own affects both cost and the
 > Phase 1 SmartShunt decision.
 >
-> ### ⭐ And it shares a location with the solar install
+> ### ⭐ And it shares an area with the solar install
 >
-> **The MC-612 panel is where the Balmar units live and where both MPPTs are going**
-> — *"mounting at the MC-612 panel (ventilated, next to bank)."* So the sequence
-> matters:
+> ✅ **Both MPPTs are installed, near the Balmar panel rather than on it.** That
+> settles what used to be a sequencing problem: there is no risk of mounting
+> controllers and then disturbing them to fit a regulator.
 >
-> - **Solar first, WS500 later** → mount two controllers, then disturb them to fit a
->   regulator with different wiring and different access needs
-> - **Planned together** → one layout exercise, one set of holes
+> **The Balmar board only gets emptier.** It carries the six-way fuse block, the
+> MC-612 and the Duo Charge; the conversion removes two of those and adds one. **The
+> WS500 has room by construction**, and the Duo Charge's real estate frees up with it.
 >
-> **The access requirement changes too.** The MC-612 field card's "mount it where the
+> **The access requirement still changes.** The MC-612 field card's "mount it where the
 > RED dot is reachable" consideration disappears — the WS500 needs reachable **DIP
-> switches and a USB port** instead. Same problem if discovered after drilling.
->
-> **And the Duo Charge's space is temporary** — it disappears at conversion, not
-> replaced. Worth knowing which real estate frees up later.
->
-> **Practical answer: plan the whole panel layout once, now** — WS500, both MPPTs,
-> and the Duo Charge's eventual departure — then install as parts arrive. Solar
-> needn't wait on a regulator order, and nothing gets mounted twice. **This argues
-> for ordering the WS500 sooner rather than later**, since a job you are about to
-> start depends on its footprint.
+> switches and a USB port** instead. Same problem if discovered after drilling, and the
+> MC-612 mounted edge-on and unreadable is the cautionary example already aboard.
 
 **Why WS500 rather than Zeus, given these guidelines:** §12.5 found the two closer
 than first thought once both datasheets were read. But the WS500 has **DIP switches
@@ -759,6 +808,14 @@ point.*
 > screen over VE.Direct, a Phase 0 BMV-712 alongside them, VRM, and N2K onto the
 > Zeus2 — none of which waits on the battery decision. ⭐ **A case exists for the
 > Cerbo in Phase 0 and the DMC at the conversion.**
+>
+> ⚠️ **But a Cerbo is a continuous load of its own** — a small computer, a few watts,
+> which is a few hundred milliamps at 12 V. That is **the same order as the untraced
+> 0.3 A residual** currently being hunted in
+> [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging). If the
+> residual turns out to be the MS2012 and ME-RC pair, the conversion removes it and a
+> Phase 0 Cerbo **puts a comparable draw straight back** — on an interim bank of
+> 220 Ah that is already short. **Weigh that against bringing it forward.**
 >
 > ❌ **No battery temperature sensor.** LFP wants compensation *off* and the BMS
 > handles over-temperature; fitting one would reintroduce what you don't want.
@@ -933,15 +990,15 @@ whether — and it converts a season of running into evidence while the diagnosi
 
 > ### C's physical work is one project, in one area
 >
-> The MC-612 panel hosts the Balmar units, both MPPTs are going there, **and the
-> shunt is in the same general location.** So the WS500, the SmartShunt and the
-> solar install are not three jobs — they are one layout exercise and one work
-> session.
+> The MC-612 panel hosts the Balmar units, **both MPPTs are installed nearby, and the
+> shunt is in the same general location.** So the WS500 and the shunt are not separate
+> jobs from each other — one layout exercise and one work session, in an area whose
+> solar half is already done.
 >
 > **Settle on paper first:**
 >
-> 1. **Panel layout** — WS500 (DIP switches and USB reachable), both MPPTs, and the
->    Duo Charge's eventual departure
+> 1. **Panel layout** — WS500 (DIP switches and USB reachable), and the Duo Charge's
+>    eventual departure, which frees the space the WS500 needs
 >
 >    ⚠️ **Take this seriously — there is already a cautionary example aboard.** On
 >    31 July the Duo Charge's startup LED could not be read with confidence, and
@@ -1215,9 +1272,12 @@ inconvenient, not disabling.
   decision before the order, not after**
 - ⬜ **The switch band** — §5, still untraced, and option 2 of the emergency start
   decision is that switch under another name
-- ⬜ ⭐ **Trace the 0.3 A residual draw** — §5.2. Solar cannot reach the start battery
-  under lithium, so whether that matters depends on what loads it. **Free to answer,
-  and it decides between ~$149 of DC-DC and no action**
+- ⬜ ⭐ **The windlass breaker rating** — §5. It may bear on the BMS choice, which is
+  the largest line item in the plan. **Cheapest reading on the list**
+- ⬜ ⭐ **Trace the 0.3 A residual draw** — §5.2. Leading suspect is the MS2012 and
+  ME-RC pair; **clamp the Magnum's `CHG` 2 AWG.** ⚠️ That is a *house-side* load, so if
+  it is the answer the **start battery still needs its own reading** — the solar gap
+  depends on what loads the start battery, not the house bank
 - ⬜ **Vertical clearance** where the MultiPlus would mount — ~16 in
 - ⬜ **Sensata** on Rev 1.8 — could change §5.6 entirely
 

@@ -93,6 +93,7 @@ still worth measuring, but it validates the choice rather than deciding it.
 | [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card) | The plan's **actions only**, in the order they happen, for use at the boat. The plan stays authoritative |
 | [Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions) | **Record** of the seven sessions, 30 July to 26 August — what was done, what was found, what's still outstanding |
 | [MC612 Programming Procedure](https://github.com/hishma/svpacificloon/wiki/MC612-Programming-Procedure) | Field card for reprogramming the Balmar MC-612, written to be read on a phone at the boat |
+| ⭐ [Open Questions](https://github.com/hishma/svpacificloon/wiki/Open-Questions) | **Everything outstanding, in one place, ranked** — what to find out at the boat, what it decides, and which decisions are waiting on it |
 | [Documentation Status](https://github.com/hishma/svpacificloon/wiki/Documentation-Status) | Which components we have manuals and specs for, which we don't, and what still needs identifying |
 | [Solar Shopping List](https://github.com/hishma/svpacificloon/wiki/Solar-Shopping-List) | Parts, what's on hand, what's pending |
 | [Solar Controller Wiring](https://github.com/hishma/svpacificloon/wiki/Solar-Controller-Wiring) | Where the maximum power point tracking (MPPT) output lands, fusing and placement rules |

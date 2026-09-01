@@ -483,7 +483,10 @@ VE.Direct connectors cannot be extended.*
 > and 300 A gives headroom. ⚠️ **Fuse and cable are sized together**: 300 A needs
 > 2/0 AWG minimum, more if the run is long or hot. **Have the installer confirm
 > against the final cable and a full load list** — a windlass on this bus would
-> change the arithmetic.
+> change the arithmetic. ⚠️ **It is on the bus** — confirmed at the engine-bay stud,
+> 31 August 2026, with its own breaker. **And it lands harder on the BMS's 200 A
+> ceiling than on this fuse.** See
+> [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.
 >
 > **Class T specifically**, not ANL or MRBF — lithium can deliver enormous fault
 > current, and Class T's ~20,000 A interrupt rating is the reason it is specified.

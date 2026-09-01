@@ -17,6 +17,7 @@
   - [LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options)
   - [Lifeline Enquiry](https://github.com/hishma/svpacificloon/wiki/Lifeline-Enquiry)
   - [MC612 Programming Procedure](https://github.com/hishma/svpacificloon/wiki/MC612-Programming-Procedure)
+  - [Open Questions](https://github.com/hishma/svpacificloon/wiki/Open-Questions)
   - [Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry)
 - **[Instruments](https://github.com/hishma/svpacificloon/wiki/Instruments)**
   - **[Upgrade Plan](https://github.com/hishma/svpacificloon/wiki/Upgrade-Plan)**

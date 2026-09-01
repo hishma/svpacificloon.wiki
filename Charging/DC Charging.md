@@ -837,16 +837,20 @@ pigtail, 10 amp on the RED power wire — but this boat does not use them.** Bot
 from the **Blue Sea fuse block** beside the regulator, on glass fuses. **Rating still
 identifies them**: colour and gauge do not.
 
-> ⭐ **Answered, 30 August 2026: it senses at the stud.** The sense wire runs from
-> MC-612 terminal #2 to **position 4 of the Blue Sea fuse block**, and the block's
-> supply lands on the **stud side of the ANL 200 A** — the alternator, charger and solar
-> side, upstream of the fuse. **So the regulator measures the common positive stud, not
-> the battery post**, and reads high by the ANL and cable drop whenever the bank is
-> charging.
+> ⭐ **Answered, 30 August 2026: it senses downstream of the ANL.** The sense wire runs
+> from MC-612 terminal #2 to **position 4 of the Blue Sea fuse block**, and the block's
+> supply lands on **the ANL's own load stud** — not the engine-bay common stud, which is
+> a 2/0 run further aft and is where the alternator and windlass land. **So the regulator
+> measures a point one heavy run closer to the battery than the alternator does**, and
+> reads high by the ANL's drop whenever the bank is charging.
 >
-> **Rank it honestly: the drop missed is one ANL fuse and a short heavy run — tens of
-> millivolts at 80 A.** Against a 14.18 V absorption setpoint that is 0.22 V low, this
-> is a rounding error.
+> **Rank it honestly: the drop missed is one ANL fuse.** Tens of millivolts at 80 A,
+> against a 14.18 V absorption setpoint that is 0.22 V low — a rounding error, and
+> smaller than it looked before the run was traced on 31 August.
+>
+> **The Magnum lands on that same forward stud**, so on shore power the sense point and
+> the charger's output are the same node. It is only the alternator that sits a heavy
+> run away.
 
 #### The main positive run — **2/0 AWG**
 
@@ -860,6 +864,76 @@ See [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrad
 
 > ⚠️ **2/0 at 300 A is the minimum, not a margin.** If any part of this run passes
 > through a hot space the ampacity derates. ***TBC*** — the route has not been walked.
+
+**The positive distribution is two nodes, not one.** Confirmed 31 August 2026.
+
+**Forward — the ANL's load stud**, three conductors:
+
+| | |
+|---|---|
+| Heavy run aft | To the engine-bay stud below |
+| **Magnum charger** | The `CHG` cable. **It lands here, not in the engine bay** |
+| **Blue-crimped light cable** | The Blue Sea six-way block's feed — see below |
+
+**Aft — the engine-bay stud:** alternator, windlass, the run from the ANL, one more
+heavy red cable ***TBC***, several smaller ***TBC***, and the bilge pump's fuse.
+
+> **The two schematics draw this as one node, and that is not an error** — the 2/0
+> between them makes it a single net, and a schematic shows nets. **The physical split
+> is recorded here** because a reader tracing the boat would otherwise look for the
+> charger in the engine bay and not find it.
+
+> **The holder has no cover**, with a corrugated conduit and a yellow cable crossing
+> over the studs. Cheap to put right when the ANL comes out at the conversion.
+
+#### The Balmar panel
+
+**The six-way block, the MC-612 and the Duo Charge share one board**, forward with the
+battery rather than in the engine bay — which is why the block's feed reaches the ANL
+directly, and why the MC-612 is mounted edge-on and cannot be read in place.
+
+> **Both MPPTs are installed near this board, not on it**, so the lithium plan removes
+> two units from it — the MC-612 and the Duo Charge — and adds one, the WS500. **The
+> board gets emptier.** See
+> [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.4.
+
+#### The switch panel — **Blue Sea DC Parallel Panel**
+
+**One integrated panel, not three switches.** Photographed 31 August 2026; inspection
+sticker behind it reads **2004-12-17**, so it is original to that refit.
+
+| | |
+|---|---|
+| **HOUSE** | **Carling** switch, heavy threaded studs *(caution label: 35 in-lbs max)*, with thin red/yellow leads for its indicator |
+| **ENGINE** | **Blue Sea rotary**, on/off. Knob marked PN 9006 |
+| **EMERGENCY CROSS CONNECT** | Key-operated, *"pull key to remove"*. **Key stored out of the switch** |
+| Indicators | Two LEDs, House and Engine, part of the panel |
+
+> ⭐ **It cannot be partially removed.** The cross-connect, both bank disconnects and
+> the indicators are one assembly — so at the lithium conversion, taking out the
+> emergency combine means replacing all three. See
+> [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.
+>
+> ⬜ **Where the cross-connect bridges is still unknown**, and the panel would have to
+> come out to read its part number. The non-invasive test is in §5 of the strategy.
+
+#### The common stud — in the engine bay
+
+**A common positive block, and the only overcurrent device on it is the bilge pump's
+fuse.** Read 31 August 2026.
+
+| On the stud | |
+|---|---|
+| **Alternator** | Cable labelled `ALT` |
+| **House bank** | The 2/0 run above |
+| ⭐ **Windlass** | **On the house bus.** Has its own circuit breaker in the run — an EGIS 4703-style surface mount |
+| One more heavy red cable | ***TBC*** — expected to be the Magnum's `CHG` 2 AWG |
+| Several smaller cables | ***TBC*** |
+| Bilge pump | **The one fused circuit here** |
+
+**There are two fuse blocks, not one.** This engine-bay block is distinct from the
+six-way glass-fuse block below, which carries the Xantrex, the MC-612 and the Duo
+Charge and has no bilge or windlass position.
 
 #### The fuse block as wired
 
@@ -910,11 +984,25 @@ to the **WS500**, which senses a millivolt drop across a shunt, and the Xantrex 
 tens of millivolts on the least-used charge source for the remainder of the AGM bank's
 life. **Worth doing if the panel is open anyway; not worth opening the panel for.**
 
-> **Separately, and outliving both:** the block's feed cable is backed only by that
-> 200 A ANL, while the branches it carries sum to **43 A**. A 200 A fuse cannot protect
-> a cable that size — the cable fails first. That is true in either position and after
-> the conversion, and it should be put right whenever the block is next disturbed.
-> ***TBC*** — the feed cable's gauge is not recorded.
+> ⚠️ **Separately, and confirmed 31 August: the feed is light cable on a 200 A fuse.**
+> It lands on the ANL's load stud in a **blue crimp terminal** — 16–14 AWG, so roughly
+> 20–25 A of ampacity — while the branches it carries sum to **43 A**. A 200 A fuse
+> cannot protect a cable that size; the cable fails first. ***TBC*** — read the gauge
+> off the jacket. **A blue crimp caps it at 14 AWG, but an oversized crimp on 12 or
+> 10 AWG would move this from *defect* to *tight*.**
+>
+> ⭐ **The live case is normal operation, not a fault.** Five branches are trivial — two
+> 1 A monitor feeds, the MC-612's 1 A sense and 10 A power. **Position 6 is the Duo
+> Charge at 30 A**, and when it is genuinely charging the start battery that current
+> goes through this feed.
+>
+> ⭐ **§6.4 already prescribes the fix for another reason.** It calls for a **toggle on
+> the Duo Charge** to kill its ~500 mA standby, *"the largest confirmed drain."* The
+> same toggle — or simply pulling the 30 A fuse — removes the overload path. **Two
+> problems, one action, no cost.**
+>
+> **It self-resolves at the conversion**, when the Duo Charge, the MC-612 and the
+> Xantrex all leave and the block empties. This is an AGM-season problem.
 
 #### The bank as wired
 
@@ -1222,6 +1310,15 @@ unit and its neighbours.
 **Basic four-wire installation** — input and output on screw terminals, **ground and
 ON/OFF the only pins in use.** Temperature sensor and solenoid drive pins unused.
 
+✅ **Fused at both ends, correctly.** **30 A at block position 6** on the input side, and
+**30 A close to the start battery's positive post** on the output. A cable joining two
+batteries needs protection at each end, because either one can source a fault into it,
+and this one has it.
+
+> ⚠️ **It also confirms the circuit is designed to pass 30 A** — which is the case
+> against the six-way block's own feed in §5.5. Two matching 30 A fuses either side of a
+> **blue-crimp feed cable** is the whole of that finding in one sentence.
+
 > **All temperature sensors are on the MC-612.** There is exactly one MC-TS-A and
 > one MC-TS-B on the boat.
 
@@ -1371,6 +1468,14 @@ On 220 Ah these matter roughly twice as much as they did on 440 Ah.
 - **Residual load: 0.3 A** with everything off — **~7.2 Ah/day**. Source
   unidentified; the ProSafe One, both monitors and the inverter control board are
   all fed upstream of the house switch. **Trace by pulling one fuse at a time**
+  - ⭐ **Leading suspect: the MS2012 and ME-RC as a pair.** A backlit remote with a
+    live control board is the right order of magnitude, and the ME-RC has **no fuse to
+    pull** — it is powered by the inverter, which sits unswitched on the stud
+  - ⚠️ **Not the backlight.** It times out, and the 0.3 A was read after **48 hours
+    settled**, so it is a genuinely steady load
+  - ⭐ **The test is a DC clamp on the Magnum's `CHG` 2 AWG with everything off** —
+    non-invasive, decisive, and the same tool that verified the Xantrex in Session 7.
+    Isolating a 2 AWG at the stud is not worth doing for a measurement
 - **Inverter — already handled.** 25 W inverting, <8 W searching. *Switched off when
   not in use, so not being incurred.* **The off-state draw is unknown** — neither
   manual specifies it
@@ -1597,7 +1702,9 @@ same panels off four times.
 - [ ] **Trace the residual draw** — **0.3 A confirmed 6 August** after 48 hours
       settled, matching 30 July and closing out the −0.5 A of 4 August as the
       unsettled reading it was. 7.2 Ah/day. **The baseline is established; the
-      source is not** — pull fuses one at a time and watch the Xantrex
+      source is not.** ⭐ **Clamp the Magnum's `CHG` 2 AWG first** — the MS2012 and
+      ME-RC are the leading suspect and have no fuse to pull. Then the block, one
+      fuse at a time
 - [x] ~~**Xantrex Ah convention**~~ — **settled 26 August: signed net amp-hours from
       full, negative = consumed.** −1.7 Ah full, −44.6 Ah after 4¾ h of loads,
       +4.8 Ah once recharged

@@ -88,7 +88,7 @@
 <line x1="402" y1="674" x2="420" y2="674" stroke="#1c1c1c" stroke-width="1.5"/>
 <line x1="402" y1="680" x2="420" y2="680" stroke="#1c1c1c" stroke-width="1.5" stroke-dasharray="3 3"/>
 <text class="th" x="438" y="660">DC-DC charger</text>
-<text class="ts" x="438" y="676">to the start battery</text>
+<text class="ts" x="438" y="676">Orion XS 12/12-50</text>
 <line x1="365" y1="696" x2="365" y2="730" stroke="#E24B4A" stroke-width="2"/>
 <circle cx="365" cy="730" r="4" fill="#E24B4A"/>
 

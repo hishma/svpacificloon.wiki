@@ -8,10 +8,10 @@ and [LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options).
 | | Amount |
 |---|---|
 | **Phase 0** *(WS500, BMV-712, solar, platform)* | **~$1,000** |
-| **Phase 1** *(batteries, battery management system (BMS), MultiPlus, control, fusing)* | **$4,133 quoted, ~$4,200–4,500 realistic** |
-| **Installation total** | **~$5,200–5,500** |
+| **Phase 1** *(batteries, battery management system (BMS), MultiPlus, control, fusing, start-battery DC-DC)* | **$4,433 quoted, ~$4,500–4,800 realistic** |
+| **Installation total** | **~$5,500–5,800** |
 | **Spares** — offshore kit, a separate decision (§5b) | **$600–750** |
-| **With spares** | **~$5,800–6,250** |
+| **With spares** | **~$6,100–6,550** |
 
 **Hardware only. Labour, American Boat and Yacht Council (ABYC) compliance and scheduling are out of scope here**, as
 they are in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) — they change the
@@ -51,7 +51,7 @@ Route A — alternator direct to the lithium bank (§12.2, §12.5).
 | **Alternator regulator — Wakespeed WS500** | 💲 **$584.99** *(Fisheries)* | §12.5 recommends it on regulation capability and service life; the stated wariness of software dependence confirms it (DIP-switch fallback). Replaces the MC-612, which becomes surplus. ⚠️ **Harness must match field polarity — P-type or N-type** |
 | Current shunt for the regulator | **$0** | **Shared with the BMV-712's shunt** — 500 A / 50 mV, the WS500's exact default. The WS500 ships without one and senses across it. *Verify the shared-shunt arrangement before committing* |
 | Alternator + battery temperature sensors | **$0** | **Zeus includes both**; WS500 includes them in its harness |
-| **DC-DC charger for the start battery** | ≈ **$150** | ⚠️ **Needed after all — decided 1 September 2026.** The alternator path below is real, but it is **the only source that reaches the start battery**: solar and shore charge the lithium bank, and the BMS passes current one way. §3's design target is *"days at anchor, limited solar, less motoring"* — so the case that matters is the one the alternator does not cover. See [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.2 |
+| **DC-DC charger for the start battery** | 💲 **$300** *(Fisheries)* | ⭐ **Victron Orion XS 12/12-50**, chosen 1 September 2026. ⚠️ **Needed after all.** The alternator path below is real, but it is **the only source that reaches the start battery**: solar and shore charge the lithium bank, and the BMS passes current one way. §3's design target is *"days at anchor, limited solar, less motoring"* — so the case that matters is the one the alternator does not cover. See [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.2 |
 | ~~Not needed on the alternator path~~ | | ✅ **Confirmed from the Smart BMS 12/200 datasheet, 2 August 2026.** Its port is labelled **Alternator/Starter Batt+**: the alternator and start battery share that node, so the start battery is charged directly by the alternator and is *protected from excessive discharge*. The BMS passes one-way current into the lithium bank, limited to **100 A with a 125 A fuse** — comfortably above the 80–95 A this alternator sustains |
 | Alternator | **$0** | **Mahle AAK4855, 120 A** — new October 2025, retained |
 | Belt | **$0** | 6PK serpentine upgrade already fitted |
@@ -523,11 +523,12 @@ VE.Direct connectors cannot be extended.*
 | Section | | Amount |
 |---|---|---|
 | **A** | Battery and BMS | **$3,023.55** |
+| **A2** | **Orion XS 12/12-50** — §2 | **$300.00** |
 | **B** | Inverter/charger and control | **$876.25** |
 | **C** | Accessories | **$102.86** |
 | **D** | Class T fuse and block | **$130.43** |
 | **E** | Disposal | **$0** |
-| | **Hardware priced** | **$4,133.09** |
+| | **Hardware priced** | **$4,433.09** |
 
 **Still unpriced:**
 
@@ -569,10 +570,10 @@ inconvenient, not disabling.
 | | Low | High |
 |---|---|---|
 | **Phase 0** — hardware and consumables | $1,000 | $1,000 |
-| **Phase 1** — hardware | $4,200 | $4,500 |
-| **Installation total** | **$5,200** | **$5,500** |
+| **Phase 1** — hardware | $4,500 | $4,800 |
+| **Installation total** | **$5,500** | **$5,800** |
 | **Spares** — offshore kit, a separate decision (§5b) | $600 | $750 |
-| **With spares** | **~$5,800** | **~$6,250** |
+| **With spares** | **~$6,100** | **~$6,550** |
 
 *The like-for-like comparison against AGM, both chemistries on this same basis, is
 in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-track-c--replacing-the-bank-costed-over-ten-years) §2.*

@@ -29,7 +29,7 @@ Spares are a separate ~$600–750 decision, §7.*
   this compartment at any price
 - **The kit:** 2 × Victron LFP Smart 200 Ah + Smart BMS 12/200 · Wakespeed WS500 ·
   MultiPlus 12/1200/50-16 · BMV-712. Alternator direct to the bank through the BMS
-- **Installed, C3 plus the monitor and regulator is ~$5,200–5,500** in hardware
+- **Installed, C3 plus the monitor and regulator is ~$5,500–5,800** in hardware
 - **Your guidelines decided two things:** wariness of software complexity settles the
   **Smart BMS build** over the Lynx NG build, and the WS500 over the Zeus
 
@@ -194,7 +194,7 @@ of which **two** is the maximum the compartment takes.*
 > every path needs them; **§6 budgets the installation and §7 the spares.**
 >
 > **Use §2 to choose a chemistry and §6 to decide what it costs.** §2's $4,201.76 and
-> the ~$5,200–5,500 installation total are not the same kind of number.
+> the ~$5,500–5,800 installation total are not the same kind of number.
 
 | Function | Part | Cost | Why |
 |---|---|---|---|
@@ -412,7 +412,14 @@ lithium path, and which phase it belongs to.
 
 ### Where the lithium path lands
 
-![Proposed lithium charging system schematic](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-schematic-lfp.svg)
+![Proposed lithium charging system schematic](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-schematic-future.svg)
+
+**The same proposal in block form**, which is the version to work through with anyone
+else — part numbers and connections rather than symbols:
+
+![Proposed lithium system, positive side, block form](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-positive-future.svg)
+
+![Proposed lithium system, negative side, block form](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-negative-future.svg)
 
 ✅ **The ANL 200 A is removed at the conversion, not re-rated.** The main positive run —
 battery 1 positive, through the ANL, to the ANL load stud — was read as **2/0 AWG**
@@ -528,7 +535,8 @@ from the start battery. If both are in the engine bay it is short.
 
 > ⚠️ **What is still open is the *other* conductors.** Raising the main fuse from 200 A
 > to 300 A under-protects anything downstream sized for 200 A. **The stud-to-fuse-block
-> feed and the main negative run are both still unrecorded** — see
+> feed is still unrecorded, though ✅ **the main negative run is 2/0**, matching the
+> positive — see
 > [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.5.
 
 ⚠️ **Proposed, not installed** — the end state of §6's track C3, drawn in the same
@@ -735,9 +743,17 @@ if none does, a week at anchor costs the GPL-27 almost nothing.**
 
 ### ✅ Decided — a DC-DC charger is in the plan
 
-**Add a DC-DC charger from the lithium bank to the start battery**, about $150. It
-restores what the Duo Charge does today: **one gateway, source-agnostic**, working
-whatever is charging the house bank.
+**Add a Victron Orion XS 12/12-50**, $300 at Fisheries, from the lithium bank to the
+start battery. It restores what the Duo Charge does today: **one gateway,
+source-agnostic**, working whatever is charging the house bank.
+
+> **Chosen on size and idle draw, not capacity.** 50 A is far more than a start battery
+> top-up needs — limit the output current in software. But at **5.4 × 4.85 × 1.6 in and
+> 0.73 lb** it is about a third the volume and a fifth the weight of the Orion-Tr Smart
+> 12/12-18, which was the cheaper alternative at $150. It is also **IP65**, the current
+> generation rather than the outgoing one, and draws **under 100 mA unloaded and under
+> 1.5 mA in standby** — against the Duo Charge's 500 mA, which is the drain problem
+> going away rather than being rebuilt. Datasheet on file.
 
 **Why it is not optional.** §3 states the design target as *"days at anchor, limited
 solar, less motoring"* — that is the whole case for lithium. **But the alternator is the
@@ -1302,17 +1318,18 @@ the MultiPlus is eventually required.
 
 ### C3 — the lithium conversion
 
-**Hardware: $4,133 priced, ~$4,200–4,500 realistic.** Full itemisation in
+**Hardware: $4,433 priced, ~$4,500–4,800 realistic.** Full itemisation in
 [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs) §5a.
 
 | Section | Amount |
 |---|---|
 | Batteries and BMS | $3,023.55 |
+| **Orion XS 12/12-50** — start battery | $300.00 |
 | MultiPlus, DMC, Cerbo, MK3-USB | $876.25 |
 | Cables and accessories | $102.86 |
 | Class T fuse and block | $130.43 |
 | Disposal | $0 — Fisheries take the old batteries |
-| **Priced** | **$4,133.09** |
+| **Priced** | **$4,433.09** |
 | Cable, lugs, BMS link | ❓ |
 
 | | Task |

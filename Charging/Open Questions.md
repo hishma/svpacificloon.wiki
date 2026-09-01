@@ -93,3 +93,4 @@ Kept here so they are not rediscovered and chased again.
 | Whether the main 2/0 run passes through a hot space | Would only change things if the cable were marginal, and it is not |
 | A cover for the ANL fuse holder | Do it if the fuse is ever open. Not worth a trip |
 | Batteries 3 and 4, self-discharge test | A disposal decision, not a charging one. They are already out of the boat |
+| Identifying the Xantrex model | An older block diagram calls it a **LinkLITE**, unconfirmed. **It changes nothing** — the unit is already verified against a clamp meter for current, its `Battery full` is known not to be trusted, and the **BMV-712 replaces it at the conversion** |

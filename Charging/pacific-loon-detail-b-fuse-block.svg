@@ -44,7 +44,7 @@
 <line x1="108" y1="243" x2="172" y2="243" stroke="#E24B4A" stroke-width="2"/>
 <line x1="124" y1="257" x2="156" y2="257" stroke="#C9A227" stroke-width="4"/>
 <text class="th" x="184" y="235">House bank</text>
-<text class="ts" x="184" y="251">220 Ah AGM</text>
+<text class="ts" x="184" y="251">440 Ah AGM, as installed</text>
 <line x1="140" y1="257" x2="140" y2="326" stroke="#C9A227" stroke-width="2"/>
 <line x1="126" y1="326" x2="154" y2="326" stroke="#C9A227" stroke-width="3"/>
 <text class="ts" x="162" y="330">to DC negative</text>

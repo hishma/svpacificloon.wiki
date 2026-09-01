@@ -228,17 +228,32 @@ shunt and monitor.
 
 > ✅ **Maintained, and not covered by the ⚠️ staleness warning the four
 > [Instruments](https://github.com/hishma/svpacificloon/wiki/Instruments) network
-> diagrams carry.** Drawn after the boat tracing and kept current since: it shows the
-> bank at **220 Ah**, the single series string left after the 30 August split.
+> diagrams carry.** This is the **now** drawing; the **future** is in
+> [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.
+>
+> ⭐ **The bank is drawn at 440 Ah, and that is deliberate.** It is what is installed and
+> **what the whole system is sized for** — the cable gauges, the ANL rating, the
+> alternator and the charger all belong to a 440 Ah bank. Since 30 August it has run on
+> one string at 220 Ah, which is **a temporary state rather than a redesign**. Drawing
+> 220 would describe the interim and hide why everything is rated as it is. The split is
+> a footnote on the drawing; the detail is in
+> [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card).
 >
 > **The sense question it left open is now answered** — the regulator senses at the
 > ANL load stud, via the six-way fuse block. See §5.5.
 >
-> The battery symbol is the conventional multi-cell one, so it does not count cells or
-> batteries; the string is two **GPL-4CT** in series, per
-> [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card).
 > Control wiring is out of scope throughout — the three temperature sensors are not
-> drawn, and neither are the fuse block's two Xantrex supply positions.
+> drawn, and neither are the six-way fuse block's two Xantrex supply positions.
+
+#### The same system in block form
+
+**Easier to read than the schematic, and the version to talk someone through.** Part
+numbers, cable IDs and gauges, at the cost of the electrical precision the circuit
+drawing carries. The two are companions, not alternatives.
+
+![Charging system, positive side, block form](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-positive.svg)
+
+![Charging system, negative side, block form](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-negative.svg)
 
 **Detail A — the galvanic isolator**, an antiparallel diode pair in the AC grounding
 conductor with a capacitor across it:
@@ -864,6 +879,21 @@ See [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrad
 
 > ⚠️ **2/0 at 300 A is the minimum, not a margin.** If any part of this run passes
 > through a hot space the ampacity derates. ***TBC*** — the route has not been walked.
+
+#### The main negative run — **2/0 AWG**
+
+**House bank negative → shunt → negative bus, 2/0 AWG throughout**, in two segments:
+`HN-1` from the bank to the shunt's bank side, `HN-2` from its load side to the bus.
+Confirmed 1 September 2026.
+
+**So both sides of the bank are 2/0**, and the 300 A Class T that replaces the ANL at the
+conversion is supported on the negative as well as the positive.
+
+| Also recorded | |
+|---|---|
+| Start battery negative, `SN-1` | **4 AWG**, to its own shunt and the Ample Power monitor, then to engine ground |
+| Boat ground | 10 AWG, existing |
+| The house shunt | A brass block with its bank side and load side marked. **MPPT negatives land on the load side** — the bank side bypasses the shunt and the Xantrex reads high |
 
 **The positive distribution is two nodes, not one.** Confirmed 31 August 2026.
 

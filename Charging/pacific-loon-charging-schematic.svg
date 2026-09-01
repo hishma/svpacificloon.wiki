@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="940" viewBox="0 0 1240 940" role="img">
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="984" viewBox="0 0 1240 984" role="img">
 <title>Pacific Loon charging system schematic</title>
 <desc>Wide-format two-wire DC charging schematic in conventional symbols. Solar, alternator and shore power occupy separate columns and converge on one positive stud; a six-way fuse block feeds the voltage regulator and DC-DC charger; the House, Engine and Emergency Cross Connect switches of one Blue Sea DC Parallel Panel sit below the batteries; each battery negative carries a shunt feeding its own monitor.</desc>
 <style>
@@ -13,7 +13,7 @@
     <path d="M2 1L8 5L2 9" fill="none" stroke="#E24B4A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
   </marker>
 </defs>
-<rect x="0" y="0" width="1240" height="940" fill="#ffffff"/>
+<rect x="0" y="0" width="1240" height="984" fill="#ffffff"/>
 
 <!-- ===== SOLAR ===== -->
 <line x1="56" y1="28" x2="74" y2="46" stroke="#1c1c1c" stroke-width="1" marker-end="url(#aD)"/>
@@ -203,7 +203,7 @@
 <line x1="528" y1="708" x2="592" y2="708" stroke="#E24B4A" stroke-width="2"/>
 <line x1="544" y1="722" x2="576" y2="722" stroke="#C9A227" stroke-width="4"/>
 <text class="th" x="604" y="700">House bank</text>
-<text class="ts" x="604" y="716">220 Ah AGM</text>
+<text class="ts" x="604" y="716">440 Ah AGM</text>
 <line x1="560" y1="722" x2="560" y2="880" stroke="#C9A227" stroke-width="2"/>
 <rect x="546" y="730" width="28" height="40" rx="2" fill="none" stroke="#C9A227" stroke-width="2"/>
 <circle cx="546" cy="750" r="3" fill="#9a9a9a"/>
@@ -298,4 +298,6 @@
 <path d="M574 925 A 7 7 0 0 1 588 925" fill="none" stroke="#1c1c1c" stroke-width="1.5"/>
 <path d="M588 925 L602 925" fill="none" stroke="#1c1c1c" stroke-width="1.5"/>
 <text class="ts" x="608" y="929">crossing, not joined</text>
+<text class="ts" x="60" y="962">The bank is drawn as installed, and as the whole system is sized — 440 Ah over four batteries. Since 30 August it has run on one string, 220 Ah.</text>
+<text class="ts" x="60" y="976">That is a temporary state rather than a redesign, and the cable, fuse and charger ratings here all belong to the 440 Ah bank.</text>
 </svg>

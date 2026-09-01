@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1016" height="672" viewBox="0 0 1016 672" font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<rect width="1016" height="672" fill="#ffffff"/>
+<text x="30" y="46" font-size="26" font-weight="700" fill="#1a1a1a">Pacific Loon — Anchor Rode</text>
+<text x="30" y="72" font-size="15" fill="#555">100' chain + 150' rope = 250' total. Pay out to the mark shown.</text>
+<rect x="30" y="104" width="76" height="36" fill="#2f3a3f"/>
+<rect x="30" y="104" width="76" height="36" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="68.0" y="127.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">Depth</text>
+<rect x="106" y="104" width="140" height="36" fill="#2f3a3f"/>
+<rect x="106" y="104" width="140" height="36" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="176.0" y="127.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">3:1</text>
+<rect x="246" y="104" width="140" height="36" fill="#2f3a3f"/>
+<rect x="246" y="104" width="140" height="36" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="316.0" y="127.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">4:1</text>
+<rect x="386" y="104" width="140" height="36" fill="#2f3a3f"/>
+<rect x="386" y="104" width="140" height="36" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="456.0" y="127.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">5:1</text>
+<rect x="526" y="104" width="140" height="36" fill="#2f3a3f"/>
+<rect x="526" y="104" width="140" height="36" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="596.0" y="127.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">7:1</text>
+<rect x="30" y="140" width="76" height="48" fill="#2f3a3f"/>
+<rect x="30" y="140" width="76" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="68.0" y="169.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">10'</text>
+<rect x="106" y="140" width="140" height="48" fill="#FFFB00"/>
+<rect x="106" y="140" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="120" y="169.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">40'</tspan><tspan font-weight="400"> (chain)</tspan></text>
+<rect x="246" y="140" width="140" height="48" fill="#FFFB00"/>
+<rect x="246" y="140" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="260" y="169.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">40'</tspan><tspan font-weight="400"> (chain)</tspan></text>
+<rect x="386" y="140" width="140" height="48" fill="#0096FF"/>
+<rect x="386" y="140" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="400" y="169.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">60'</tspan><tspan font-weight="400"> (chain)</tspan></text>
+<rect x="526" y="140" width="140" height="48" fill="#FF85FF"/>
+<rect x="526" y="140" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="540" y="169.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">80'</tspan><tspan font-weight="400"> (chain)</tspan></text>
+<rect x="30" y="188" width="76" height="48" fill="#2f3a3f"/>
+<rect x="30" y="188" width="76" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="68.0" y="217.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">20'</text>
+<rect x="106" y="188" width="140" height="48" fill="#0096FF"/>
+<rect x="106" y="188" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="120" y="217.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">60'</tspan><tspan font-weight="400"> (chain)</tspan></text>
+<rect x="246" y="188" width="140" height="48" fill="#FF85FF"/>
+<rect x="246" y="188" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="260" y="217.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">80'</tspan><tspan font-weight="400"> (chain)</tspan></text>
+<rect x="386" y="188" width="140" height="48" fill="#ffffff"/>
+<rect x="386" y="188" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="400" y="217.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">100'</tspan><tspan font-weight="400"> (splice)</tspan></text>
+<rect x="526" y="188" width="140" height="48" fill="#FF2600"/>
+<rect x="526" y="188" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="540" y="217.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">140'</tspan><tspan font-weight="400"> (3rd)</tspan></text>
+<rect x="30" y="236" width="76" height="48" fill="#2f3a3f"/>
+<rect x="30" y="236" width="76" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="68.0" y="265.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">30'</text>
+<rect x="106" y="236" width="140" height="48" fill="#ffffff"/>
+<rect x="106" y="236" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="120" y="265.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">100'</tspan><tspan font-weight="400"> (splice)</tspan></text>
+<rect x="246" y="236" width="140" height="48" fill="#FF2600"/>
+<rect x="246" y="236" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="260" y="265.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">120'</tspan><tspan font-weight="400"> (2nd)</tspan></text>
+<rect x="386" y="236" width="140" height="48" fill="#FF2600"/>
+<rect x="386" y="236" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="400" y="265.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">160'</tspan><tspan font-weight="400"> (4th)</tspan></text>
+<rect x="526" y="236" width="140" height="48" fill="#33CC33"/>
+<rect x="526" y="236" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="540" y="265.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">230'</tspan><tspan font-weight="400"> (2nd)</tspan></text>
+<rect x="30" y="284" width="76" height="48" fill="#2f3a3f"/>
+<rect x="30" y="284" width="76" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="68.0" y="313.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">40'</text>
+<rect x="106" y="284" width="140" height="48" fill="#FF2600"/>
+<rect x="106" y="284" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="120" y="313.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">120'</tspan><tspan font-weight="400"> (2nd)</tspan></text>
+<rect x="246" y="284" width="140" height="48" fill="#FF2600"/>
+<rect x="246" y="284" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="260" y="313.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">160'</tspan><tspan font-weight="400"> (4th)</tspan></text>
+<rect x="386" y="284" width="140" height="48" fill="#33CC33"/>
+<rect x="386" y="284" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="400" y="313.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">200'</tspan><tspan font-weight="400"> (1st)</tspan></text>
+<rect x="526" y="284" width="140" height="48" fill="#e9e9e9"/>
+<rect x="526" y="284" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="596.0" y="313.0" font-size="15" text-anchor="middle" fill="#8a8a8a" font-weight="400">—</text>
+<rect x="30" y="332" width="76" height="48" fill="#2f3a3f"/>
+<rect x="30" y="332" width="76" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="68.0" y="361.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">50'</text>
+<rect x="106" y="332" width="140" height="48" fill="#FF2600"/>
+<rect x="106" y="332" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="120" y="361.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">160'</tspan><tspan font-weight="400"> (4th)</tspan></text>
+<rect x="246" y="332" width="140" height="48" fill="#33CC33"/>
+<rect x="246" y="332" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="260" y="361.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">200'</tspan><tspan font-weight="400"> (1st)</tspan></text>
+<rect x="386" y="332" width="140" height="48" fill="#33CC33"/>
+<rect x="386" y="332" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="400" y="361.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">250'</tspan><tspan font-weight="400"> (3rd)</tspan></text>
+<rect x="526" y="332" width="140" height="48" fill="#e9e9e9"/>
+<rect x="526" y="332" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="596.0" y="361.0" font-size="15" text-anchor="middle" fill="#8a8a8a" font-weight="400">—</text>
+<rect x="30" y="380" width="76" height="48" fill="#2f3a3f"/>
+<rect x="30" y="380" width="76" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="68.0" y="409.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">60'</text>
+<rect x="106" y="380" width="140" height="48" fill="#FF2600"/>
+<rect x="106" y="380" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="120" y="409.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">180'</tspan><tspan font-weight="400"> (5th)</tspan></text>
+<rect x="246" y="380" width="140" height="48" fill="#33CC33"/>
+<rect x="246" y="380" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="260" y="409.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">250'</tspan><tspan font-weight="400"> (3rd)</tspan></text>
+<rect x="386" y="380" width="140" height="48" fill="#e9e9e9"/>
+<rect x="386" y="380" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="456.0" y="409.0" font-size="15" text-anchor="middle" fill="#8a8a8a" font-weight="400">—</text>
+<rect x="526" y="380" width="140" height="48" fill="#e9e9e9"/>
+<rect x="526" y="380" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="596.0" y="409.0" font-size="15" text-anchor="middle" fill="#8a8a8a" font-weight="400">—</text>
+<rect x="30" y="428" width="76" height="48" fill="#2f3a3f"/>
+<rect x="30" y="428" width="76" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="68.0" y="457.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">70'</text>
+<rect x="106" y="428" width="140" height="48" fill="#33CC33"/>
+<rect x="106" y="428" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="120" y="457.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">230'</tspan><tspan font-weight="400"> (2nd)</tspan></text>
+<rect x="246" y="428" width="140" height="48" fill="#e9e9e9"/>
+<rect x="246" y="428" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="316.0" y="457.0" font-size="15" text-anchor="middle" fill="#8a8a8a" font-weight="400">—</text>
+<rect x="386" y="428" width="140" height="48" fill="#e9e9e9"/>
+<rect x="386" y="428" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="456.0" y="457.0" font-size="15" text-anchor="middle" fill="#8a8a8a" font-weight="400">—</text>
+<rect x="526" y="428" width="140" height="48" fill="#e9e9e9"/>
+<rect x="526" y="428" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="596.0" y="457.0" font-size="15" text-anchor="middle" fill="#8a8a8a" font-weight="400">—</text>
+<rect x="30" y="476" width="76" height="48" fill="#2f3a3f"/>
+<rect x="30" y="476" width="76" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="68.0" y="505.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">80'</text>
+<rect x="106" y="476" width="140" height="48" fill="#33CC33"/>
+<rect x="106" y="476" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="120" y="505.0" font-size="15" text-anchor="start" fill="#1a1a1a"><tspan font-weight="700">250'</tspan><tspan font-weight="400"> (3rd)</tspan></text>
+<rect x="246" y="476" width="140" height="48" fill="#e9e9e9"/>
+<rect x="246" y="476" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="316.0" y="505.0" font-size="15" text-anchor="middle" fill="#8a8a8a" font-weight="400">—</text>
+<rect x="386" y="476" width="140" height="48" fill="#e9e9e9"/>
+<rect x="386" y="476" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="456.0" y="505.0" font-size="15" text-anchor="middle" fill="#8a8a8a" font-weight="400">—</text>
+<rect x="526" y="476" width="140" height="48" fill="#e9e9e9"/>
+<rect x="526" y="476" width="140" height="48" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="596.0" y="505.0" font-size="15" text-anchor="middle" fill="#8a8a8a" font-weight="400">—</text>
+<rect x="700" y="104" width="78" height="36" fill="#2f3a3f"/>
+<rect x="700" y="104" width="78" height="36" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="739.0" y="127.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">Out</text>
+<rect x="778" y="104" width="196" height="36" fill="#2f3a3f"/>
+<rect x="778" y="104" width="196" height="36" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="876.0" y="127.0" font-size="14" text-anchor="middle" fill="#fff" font-weight="700">Mark</text>
+<rect x="700" y="140" width="78" height="32" fill="#f4f4f4"/>
+<rect x="700" y="140" width="78" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="739.0" y="161.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="700">20'</text>
+<rect x="778" y="140" width="196" height="32" fill="#ffffff"/>
+<rect x="778" y="140" width="196" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="876.0" y="161.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">white</text>
+<rect x="700" y="172" width="78" height="32" fill="#f4f4f4"/>
+<rect x="700" y="172" width="78" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="739.0" y="193.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="700">40'</text>
+<rect x="778" y="172" width="196" height="32" fill="#FFFB00"/>
+<rect x="778" y="172" width="196" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="876.0" y="193.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">yellow</text>
+<rect x="700" y="204" width="78" height="32" fill="#f4f4f4"/>
+<rect x="700" y="204" width="78" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="739.0" y="225.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="700">60'</text>
+<rect x="778" y="204" width="196" height="32" fill="#0096FF"/>
+<rect x="778" y="204" width="196" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="876.0" y="225.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">blue</text>
+<rect x="700" y="236" width="78" height="32" fill="#f4f4f4"/>
+<rect x="700" y="236" width="78" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="739.0" y="257.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="700">80'</text>
+<rect x="778" y="236" width="196" height="32" fill="#FF85FF"/>
+<rect x="778" y="236" width="196" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="876.0" y="257.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">pink</text>
+<rect x="700" y="268" width="78" height="32" fill="#f4f4f4"/>
+<rect x="700" y="268" width="78" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="739.0" y="289.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="700">100'</text>
+<rect x="778" y="268" width="196" height="32" fill="#ffffff"/>
+<rect x="778" y="268" width="196" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="876.0" y="289.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">white + 1st red</text>
+<rect x="700" y="300" width="78" height="32" fill="#f4f4f4"/>
+<rect x="700" y="300" width="78" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="739.0" y="321.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="700">120'</text>
+<rect x="778" y="300" width="196" height="32" fill="#FF2600"/>
+<rect x="778" y="300" width="196" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="876.0" y="321.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">2nd red</text>
+<rect x="700" y="332" width="78" height="32" fill="#f4f4f4"/>
+<rect x="700" y="332" width="78" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="739.0" y="353.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="700">140'</text>
+<rect x="778" y="332" width="196" height="32" fill="#FF2600"/>
+<rect x="778" y="332" width="196" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="876.0" y="353.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">3rd red</text>
+<rect x="700" y="364" width="78" height="32" fill="#f4f4f4"/>
+<rect x="700" y="364" width="78" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="739.0" y="385.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="700">160'</text>
+<rect x="778" y="364" width="196" height="32" fill="#FF2600"/>
+<rect x="778" y="364" width="196" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="876.0" y="385.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">4th red</text>
+<rect x="700" y="396" width="78" height="32" fill="#f4f4f4"/>
+<rect x="700" y="396" width="78" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="739.0" y="417.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="700">180'</text>
+<rect x="778" y="396" width="196" height="32" fill="#FF2600"/>
+<rect x="778" y="396" width="196" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="876.0" y="417.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">5th red</text>
+<rect x="700" y="428" width="78" height="32" fill="#f4f4f4"/>
+<rect x="700" y="428" width="78" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="739.0" y="449.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="700">200'</text>
+<rect x="778" y="428" width="196" height="32" fill="#33CC33"/>
+<rect x="778" y="428" width="196" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="876.0" y="449.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">1st green</text>
+<rect x="700" y="460" width="78" height="32" fill="#f4f4f4"/>
+<rect x="700" y="460" width="78" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="739.0" y="481.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="700">230'</text>
+<rect x="778" y="460" width="196" height="32" fill="#33CC33"/>
+<rect x="778" y="460" width="196" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="876.0" y="481.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">2nd green</text>
+<rect x="700" y="492" width="78" height="32" fill="#f4f4f4"/>
+<rect x="700" y="492" width="78" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="739.0" y="513.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="700">250'</text>
+<rect x="778" y="492" width="196" height="32" fill="#33CC33"/>
+<rect x="778" y="492" width="196" height="32" fill="none" stroke="#8d8d8d" stroke-width="1"/>
+<text x="876.0" y="513.0" font-size="14" text-anchor="middle" fill="#1a1a1a" font-weight="400">3rd green</text>
+<circle cx="33" cy="554" r="2.6" fill="#6b6b6b"/>
+<text x="46" y="558" font-size="13.5" fill="#444">Chain marks are spray paint; rope marks are flags woven into the plait.</text>
+<circle cx="33" cy="576" r="2.6" fill="#6b6b6b"/>
+<text x="46" y="580" font-size="13.5" fill="#444">Depth = bow roller to bottom at HIGH WATER: sounder reading + roller height + tide rise.</text>
+<circle cx="33" cy="598" r="2.6" fill="#6b6b6b"/>
+<text x="46" y="602" font-size="13.5" fill="#444">3:1 lunch hook  ·  4:1 quiet overnight  ·  5:1 normal overnight  ·  7:1 wind forecast.</text>
+<circle cx="33" cy="620" r="2.6" fill="#6b6b6b"/>
+<text x="46" y="624" font-size="13.5" fill="#444">Past the splice you're on rope — no catenary, so treat the ratio as one step weaker.</text>
+<circle cx="33" cy="642" r="2.6" fill="#6b6b6b"/>
+<text x="46" y="646" font-size="13.5" fill="#444">Swing radius ≈ rode paid out + 34'.</text>
+</svg>

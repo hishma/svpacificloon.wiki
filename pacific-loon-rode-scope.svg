@@ -218,11 +218,11 @@
 <circle cx="33" cy="554" r="2.6" fill="#6b6b6b"/>
 <text x="46" y="558" font-size="13.5" fill="#444">Chain marks are spray paint; rope marks are flags woven into the plait.</text>
 <circle cx="33" cy="576" r="2.6" fill="#6b6b6b"/>
-<text x="46" y="580" font-size="13.5" fill="#444">Depth = bow roller to bottom at HIGH WATER: sounder reading + roller height + tide rise.</text>
+<text x="46" y="580" font-size="13.5" fill="#444">Depth = bow roller to bottom at the <tspan font-weight="700">highest tide before you leave</tspan>: current depth + 5' roller height + rise to come.</text>
 <circle cx="33" cy="598" r="2.6" fill="#6b6b6b"/>
 <text x="46" y="602" font-size="13.5" fill="#444">3:1 lunch hook  ·  4:1 quiet overnight  ·  5:1 normal overnight  ·  7:1 wind forecast.</text>
 <circle cx="33" cy="620" r="2.6" fill="#6b6b6b"/>
-<text x="46" y="624" font-size="13.5" fill="#444">Past the splice you're on rope — no catenary, so treat the ratio as one step weaker.</text>
+<text x="46" y="622" font-size="13.5" fill="#444">Past the splice you're on rope — no catenary, so treat the ratio as one step weaker.</text>
 <circle cx="33" cy="642" r="2.6" fill="#6b6b6b"/>
-<text x="46" y="646" font-size="13.5" fill="#444">Swing radius ≈ rode paid out + 34'.</text>
+<text x="46" y="644" font-size="13.5" fill="#444">Swing radius ≈ rode paid out + 34'.</text>
 </svg>

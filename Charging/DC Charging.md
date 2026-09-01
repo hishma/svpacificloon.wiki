@@ -221,7 +221,7 @@ answer it is all four.
 ![Pacific Loon charging system schematic](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-schematic.svg)
 
 **Two-wire DC, in conventional symbols.** Solar, alternator and shore power occupy
-separate columns and converge on a common positive stud; a fused distribution block
+separate columns and converge on one positive stud; a fused distribution block
 feeds the voltage regulator and the Duo Charge; the house, start and parallel
 switches sit in a band below the batteries; each battery negative carries its own
 shunt and monitor.
@@ -232,7 +232,7 @@ shunt and monitor.
 > bank at **220 Ah**, the single series string left after the 30 August split.
 >
 > **The sense question it left open is now answered** — the regulator senses at the
-> common positive stud, via the fuse block. See §5.5.
+> ANL load stud, via the six-way fuse block. See §5.5.
 >
 > The battery symbol is the conventional multi-cell one, so it does not count cells or
 > batteries; the string is two **GPL-4CT** in series, per
@@ -839,7 +839,7 @@ identifies them**: colour and gauge do not.
 
 > ⭐ **Answered, 30 August 2026: it senses downstream of the ANL.** The sense wire runs
 > from MC-612 terminal #2 to **position 4 of the Blue Sea fuse block**, and the block's
-> supply lands on **the ANL's own load stud** — not the engine-bay common stud, which is
+> supply lands on **the ANL load stud** — not the engine-bay stud, which is
 > a 2/0 run further aft and is where the alternator and windlass land. **So the regulator
 > measures a point one heavy run closer to the battery than the alternator does**, and
 > reads high by the ANL's drop whenever the bank is charging.
@@ -848,13 +848,13 @@ identifies them**: colour and gauge do not.
 > against a 14.18 V absorption setpoint that is 0.22 V low — a rounding error, and
 > smaller than it looked before the run was traced on 31 August.
 >
-> **The Magnum lands on that same forward stud**, so on shore power the sense point and
+> **The Magnum charger lands on the ANL load stud too**, so on shore power the sense point and
 > the charger's output are the same node. It is only the alternator that sits a heavy
 > run away.
 
 #### The main positive run — **2/0 AWG**
 
-**Battery 1 positive → ANL 200 A → common positive stud, 2/0 AWG throughout.** Read at
+**Battery 1 positive → ANL 200 A → ANL load stud → engine-bay stud, 2/0 AWG throughout.** Read at
 the boat, 31 August 2026.
 
 **It sizes the lithium conversion as well as the present system.** The Class T that
@@ -867,7 +867,7 @@ See [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrad
 
 **The positive distribution is two nodes, not one.** Confirmed 31 August 2026.
 
-**Forward — the ANL's load stud**, three conductors:
+**Forward — the ANL load stud**, three conductors:
 
 | | |
 |---|---|
@@ -886,13 +886,13 @@ heavy red cable ***TBC***, several smaller ***TBC***, and the bilge pump's fuse.
 > **The holder has no cover**, with a corrugated conduit and a yellow cable crossing
 > over the studs. Cheap to put right when the ANL comes out at the conversion.
 
-#### The Balmar panel
+#### The Balmar board
 
-**The six-way block, the MC-612 and the Duo Charge share one board**, forward with the
+**The six-way fuse block, the MC-612 and the Duo Charge share one board**, forward with the
 battery rather than in the engine bay — which is why the block's feed reaches the ANL
 directly, and why the MC-612 is mounted edge-on and cannot be read in place.
 
-> **Both MPPTs are installed near this board, not on it**, so the lithium plan removes
+> **Both MPPTs are installed near the Balmar board, not on it**, so the lithium plan removes
 > two units from it — the MC-612 and the Duo Charge — and adds one, the WS500. **The
 > board gets emptier.** See
 > [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.4.
@@ -917,7 +917,7 @@ sticker behind it reads **2004-12-17**, so it is original to that refit.
 > ⬜ **Where the cross-connect bridges is still unknown**, and the panel would have to
 > come out to read its part number. The non-invasive test is in §5 of the strategy.
 
-#### The common stud — in the engine bay
+#### The engine-bay stud
 
 **A common positive block, and the only overcurrent device on it is the bilge pump's
 fuse.** Read 31 August 2026.
@@ -985,7 +985,7 @@ tens of millivolts on the least-used charge source for the remainder of the AGM 
 life. **Worth doing if the panel is open anyway; not worth opening the panel for.**
 
 > ⚠️ **Separately, and confirmed 31 August: the feed is light cable on a 200 A fuse.**
-> It lands on the ANL's load stud in a **blue crimp terminal** — 16–14 AWG, so roughly
+> It lands on the ANL load stud in a **blue crimp terminal** — 16–14 AWG, so roughly
 > 20–25 A of ampacity — while the branches it carries sum to **43 A**. A 200 A fuse
 > cannot protect a cable that size; the cable fails first. ***TBC*** — read the gauge
 > off the jacket. **A blue crimp caps it at 14 AWG, but an oversized crimp on 12 or
@@ -1017,7 +1017,7 @@ and its negative at the upper right.
 | **Main negative** *(yellow)* | Leaves **4−** for the house shunt |
 
 Series links are **1− → 2+** and **3− → 4+**. **Every termination is directly on a
-battery post — there is no bus bar or common stud inside the compartment.**
+battery post — there is no bus bar or shared stud inside the compartment.**
 
 #### Status on this boat
 

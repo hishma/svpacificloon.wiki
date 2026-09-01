@@ -415,7 +415,7 @@ lithium path, and which phase it belongs to.
 ![Proposed lithium charging system schematic](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-schematic-lfp.svg)
 
 ✅ **The ANL 200 A is removed at the conversion, not re-rated.** The main positive run —
-battery 1 positive, through the ANL, to the common positive stud — was read as **2/0 AWG**
+battery 1 positive, through the ANL, to the ANL load stud — was read as **2/0 AWG**
 on 31 August 2026, which is the minimum gauge a **300 A Class T** may protect. So the
 Class T takes over as the main battery fuse and the existing cable carries over
 unaltered. **A 200 A ANL retained downstream would sit exactly at the BMS's own 200 A
@@ -424,9 +424,80 @@ is the wrong device in a lithium system anyway**: the interrupt rating the §D n
 specifies Class T for is the reason, and the BMS's documented **EDS** fail-short mode is
 precisely when the bank's full fault current would reach it.
 
+### ⭐ Design rule — no protection that depends on remembering
+
+**Rank every protection three ways, and reject the third.**
+
+| Tier | | Verdict |
+|---|---|---|
+| **Structural** | Nothing to do. Cannot be forgotten | **Best** |
+| **Visible state** | Can be got wrong, but you can see which way it is set | **Acceptable** |
+| **Invisible state, needs memory** | Depends on someone doing the right thing at the right time, with nothing showing they did | ⚠️ **Never** |
+
+> **This rule was earned, not assumed.** A toggle on the Duo Charge's ON/OFF wire was
+> recommended to recover its 500 mA standby draw, and rejected on this ground: it needed
+> flipping several times a day from memory, nothing showed its position, and **left off
+> it silently strands the start battery**, which has no other charge path. See
+> [Open Questions](https://github.com/hishma/svpacificloon/wiki/Open-Questions) §1.
+
+**Most of the lithium design is tier 1, which is why it is a good design:**
+
+| | |
+|---|---|
+| **Load dump** | The start battery sits permanently on the BMS's Alternator/Starter Batt+ node. **Structural, not a mitigation anyone has to remember** |
+| **Charge disconnect** | The BMS opens ATC; the MultiPlus and both MPPTs stop |
+| **Cold charging** | Pack temperature reaches the BMS over the M8 cables and charging stops. **This matters — charging LFP below freezing damages it permanently** |
+| **Fault current** | Class T at the battery. Passive |
+| **Bypass** | All system current passes through the BMS, so its protection cannot be defeated by forgetting anything |
+
+**Tier 2, and acceptable:** the **Emergency Cross Connect**. A key sticking out of the
+panel is visible. **That is exactly why it is a sound manual control where a toggle was
+not**, and it is a stronger point in its favour than the cost comparison in §5.2.
+
+---
+
+#### ⚠️ Open — the pre-alarm reaches no one
+
+**The BMS pre-alarms when any cell drops below 3.1 V, then disconnects the load at
+2.8 V.** [LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options) designs
+that contact into the **regulator's** charge-disable input — machine to machine, and
+worth doing.
+
+⚠️ **But nothing in the plan tells a person.** As drawn, **the first human-visible sign
+of a bank about to go offline is the bank going offline** — lights, instruments and
+autopilot together, with no warning. **That is the same silent, asymmetric failure the
+design rule above rejects, built into the new system.**
+
+| Fix | |
+|---|---|
+| ⭐ **A buzzer or lamp at the panel**, driven from the pre-alarm contact | Converts a silent failure into a warned one. Cheap, passive, nothing to remember |
+| **The same contact into the Cerbo** | Gives a VRM alert away from the boat as well |
+
+⬜ **Settle the contact's type and polarity at design time** — it has to drive both the
+regulator's charge-disable input and an indicator. §5.4 and
+[LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options) carry the
+regulator half.
+
+---
+
+#### ⚠️ The jump pack is tier 3 by nature
+
+**Its state is invisible and it needs periodic checking** — the flaw the design rule
+rejects. Leaving it permanently on charge reduces that but does not remove it.
+
+> ⭐ **So if the Emergency Cross Connect turns out to bridge on the battery side, prefer
+> it over the jump pack.** Visible state, no maintenance, and already installed. **That
+> is a better reason than the cost argument in §5.2**, and it should decide that choice.
+>
+> The jump pack keeps its one advantage — it still works when the BMS itself has failed
+> — so it remains worth carrying as a backstop. **It should not be the primary answer if
+> the Cross Connect can be.**
+
+---
+
 #### ⚠️ Open — the windlass is on the house bus, against a 200 A ceiling
 
-**Found 31 August 2026.** The engine-bay common stud carries the alternator, the house
+**Found 31 August 2026.** The engine-bay stud carries the alternator, the house
 bank, **and the windlass** — which has its own EGIS-style breaker in the run, so the
 cable is properly protected. **The protection is fine. The ceiling is the problem.**
 
@@ -463,8 +534,8 @@ can be read side by side. The subsections below are the components in it.
 battery fuse and every amp the system draws passes through the BMS; the alternator and
 the start battery share the BMS's Alternator/Starter Batt+ node, which is why no DC-DC
 appears anywhere. ***TBC*** on the drawing: **whether the ANL 200 A and the house /
-start / parallel switch band survive the conversion.** ✅ **The ANL is answered above.**
-The switch band is not, and remains a design-time decision — and the parallel switch carries a second question with it,
+start / parallel switches of the DC Parallel Panel survive the conversion.** ✅ **The ANL is answered above.**
+The DC Parallel Panel is not, and remains a design-time decision — and the parallel switch carries a second question with it,
 **how the engine starts if the start battery fails**, which §5.2 sets out.
 
 **Traced so far, 31 August 2026:** **two independent disconnects** — a large rotary
@@ -473,7 +544,7 @@ combine operated by a removable plastic key, the key stored out of the switch.**
 not a 1-2-BOTH selector, and the combine already carries the defeat-resistance §5.2 says
 that route would need.
 
-**It is one integrated Blue Sea DC Parallel Panel**, not three switches — Carling house
+**It is one integrated Blue Sea DC Parallel Panel**, not three separate switches — Carling house
 toggle, Blue Sea rotary for the engine, key cross-connect, two indicator LEDs, inspection
 sticker 2004-12-17. Full description in
 [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.5.
@@ -990,7 +1061,7 @@ whether — and it converts a season of running into evidence while the diagnosi
 
 > ### C's physical work is one project, in one area
 >
-> The MC-612 panel hosts the Balmar units, **both MPPTs are installed nearby, and the
+> The Balmar board hosts the two Balmar units, **both MPPTs are installed nearby, and the
 > shunt is in the same general location.** So the WS500 and the shunt are not separate
 > jobs from each other — one layout exercise and one work session, in an area whose
 > solar half is already done.
@@ -1270,7 +1341,7 @@ inconvenient, not disabling.
 - ⬜ ⭐ **The emergency start path** — §5.2. The conversion removes the parallel
   switch's ability to crank off the house bank and replaces it with nothing. **Needs a
   decision before the order, not after**
-- ⬜ **The switch band** — §5, still untraced, and option 2 of the emergency start
+- ⬜ **The DC Parallel Panel** — §5, still untraced, and option 2 of the emergency start
   decision is that switch under another name
 - ⬜ ⭐ **The windlass breaker rating** — §5. It may bear on the BMS choice, which is
   the largest line item in the plan. **Cheapest reading on the list**

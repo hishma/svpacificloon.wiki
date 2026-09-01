@@ -11,7 +11,7 @@
       covers. Busbars **PN 8796 / 8798** link breaker inputs, which may also cover the
       bus bar line item below.
       Mounting at the bank (lift the cushion) — easier to hit the 7" rule than at the
-      MC-612 panel, and no real loss of access.
+      Balmar board, and no real loss of access.
 - [ ] **Terminal-mount positive bus bar** — bolts directly onto the ANL takeoff stud.
       One lug on the stud instead of two, room to grow, no unprotected link cable.
       Swing clearance confirmed adequate. **Stud is 5/16" — the part number is
@@ -38,7 +38,7 @@
 
 ## Already have
 
-- Victron SmartSolar MPPT 75/10 × 2 — mounting at the MC-612 panel (ventilated, next to bank)
+- Victron SmartSolar MPPT 75/10 × 2 — mounting at the Balmar board (ventilated, next to bank)
 - SunPower SPR-E-Flex 50W — forward of dodger. Voc 21.5V, Vmp 17.7V, Imp 2.8A
 - SunPower SPR-E-Flex 95W — bimini. Voc ~20V, Vmp ~16.5V, Imp ~5.7A
 - Scanstrut double horizontal cable seal (6mm ports, 2 per gland)

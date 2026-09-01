@@ -82,7 +82,7 @@ this season.* Full detail:
 
 **⭐ The block is fed from the STUD SIDE of the ANL 200 A** — the alternator, charger
 and solar side, upstream of the fuse. **So everything fed from this block measures the
-common positive stud, not the battery post**, and reads high by the ANL and cable drop
+ANL load stud, not the battery post**, and reads high by the ANL and cable drop
 whenever the bank is charging.
 
 **The blue wire on the top position goes to the Xantrex battery monitor** — it is *not*

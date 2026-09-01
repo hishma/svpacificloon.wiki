@@ -384,11 +384,35 @@ Datasheets and manuals live in the [manuals repo](https://github.com/hishma/svpa
 
 **Wiring diagrams** — [positive](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/charging-positive.svg) · [negative](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/charging-negative.svg)
 
+## What things are called
+
+**The same words are used on every page.** Several parts of this system are easy to
+confuse with each other, so each has one name and only that name is used.
+
+| Name | What it is |
+|---|---|
+| **ANL load stud** | Forward, by the battery. The far side of the ANL 200 A fuse. Carries the run aft, the Magnum charger cable, and the six-way fuse block's feed |
+| **Engine-bay stud** | Aft. Carries the alternator, the windlass, and the bilge pump feed |
+| **Six-way fuse block** | The glass-fuse block that feeds the Xantrex, the MC-612 and the Duo Charge |
+| **Balmar board** | The board the six-way fuse block, the MC-612 and the Duo Charge are mounted on |
+| **DC Parallel Panel** | The Blue Sea switch panel — House, Engine, and the key-operated Emergency Cross Connect |
+| **AC panel** · **DC panel** | The boat's two distribution panels, by their own labels |
+| **Charging schematic** | `pacific-loon-charging-schematic.svg` — the system as it is now |
+| **LFP schematic** | `pacific-loon-charging-schematic-lfp.svg` — the proposed lithium system |
+| **Detail A** · **Detail B** | The galvanic isolator; the six-way fuse block with the two Balmar units |
+
+> **Two studs, not one.** A 2/0 cable joins them, so electrically they are a single
+> point and the schematics draw them as one. **Physically they are metres apart**, and
+> which one a thing lands on is often the answer to a question — so they are always
+> named separately in the text.
+
+---
+
 **Schematics** — drawn August 2026 and embedded in
 [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging). Unlike the
 four Instruments network diagrams, these are **not** known-stale.
 
-- [`pacific-loon-charging-schematic.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-schematic.svg) — the whole charging system in conventional symbols: three sources onto a common stud, the switch band, and a shunt per battery. **Kept current** — the bank is drawn at 220 Ah, the single string left after the 30 August split.
+- [`pacific-loon-charging-schematic.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-schematic.svg) — the whole charging system in conventional symbols: three sources onto one positive stud, the DC Parallel Panel, and a shunt per battery. **Kept current** — the bank is drawn at 220 Ah, the single string left after the 30 August split.
 - [`pacific-loon-detail-a-galvanic-isolator.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-detail-a-galvanic-isolator.svg) — detail A, the isolator's internal topology. §3.
 - [`pacific-loon-detail-b-fuse-block.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-detail-b-fuse-block.svg) — detail B, the Blue Sea 6-way block and the two Balmar units it feeds, with the MC-612's terminals as found. §5.5.
 - [`pacific-loon-charging-schematic-lfp.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/pacific-loon-charging-schematic-lfp.svg) — ⚠️ **proposed, not installed.** The same system after the lithium conversion: 2 × LFP Smart 200 Ah behind a Smart BMS 12/200, WS500, MultiPlus, BMV-712. In [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.

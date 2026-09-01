@@ -1,67 +1,95 @@
-Everything outstanding on the charging system, in one place, ranked. Each row says what
-to find out, how, and what it decides.
+Everything outstanding, sorted by which of the two goals it serves. If a thing serves
+neither, it is parked at the bottom rather than carried.
+
+**The two goals:**
+
+1. **Keep string A healthy through the season** — it has one week-long trip left to carry
+2. **Plan the lithium conversion accurately**
 
 Companion to [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging)
 (what is true now) and
 [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy)
-(what to do about it). **Those two pages own the detail. This one is the index to what
-is still unknown.**
+(what to do about it). Those two own the detail.
 
 ---
 
-## 1 · At the boat — do these first
+## 1 · Keep string A healthy
 
-**Four readings. All cheap, and each one settles something that is currently blocking a
-decision.**
+**How the boat is used decides what matters here.** It lies on **shore power between
+trips**, the solar is permanently connected, and the engine will be run **daily** on the
+week-long trip. So the bank is being recharged almost every day, from one source or
+another.
 
-| # | Find out | How | Decides |
+> ⭐ **That reframes the parasitic drains.** The Duo Charge's 500 mA and the 0.3 A
+> residual together cost about **19 Ah/day** — but only while nothing is charging. **On
+> this boat something almost always is.** They are real, and they are not what threatens
+> string A.
+>
+> **What threatens string A is its own condition, and whether it is being charged
+> properly.** Those are the two jobs below.
+
+| | Do | Why | Needs first |
 |---|---|---|---|
-| **1** | **Windlass breaker rating** | Number stamped on the breaker body | ⭐ **The BMS choice.** Option B caps the system at 200 A. EGIS 4703 breakers run 50–150 A — at the low end this is a non-issue, at 150 A the windlass plus a MultiPlus surge exceeds the cap, and Option C's Lynx has no such ceiling |
-| **2** | **Where the emergency cross-connect bridges** | Two voltage readings — procedure in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5 | ⭐ **The emergency start path.** Battery side = usable, upstream of the BMS. Switch-output side = unusable under lithium |
-| **3** | **What draws the 0.3 A residual** | DC clamp on the Magnum's `CHG` cable, everything off | Whether it is the MS2012 and ME-RC pair. **They leave at the conversion**, so if it is them, it needs no spending |
-| **4** | **The fuse block feed's gauge** | Read the jacket | Whether the block feed is a **defect** or merely tight. A blue crimp caps it at 14 AWG, and the Duo Charge branch is fused **30 A at both ends** — so 30 A through that feed is the design intent, not a fault case |
+| ⭐ | **Equalize string A** | **The one thing that decides whether string A carries the trip.** Its condition is still unproven. Lifeline specify 15.5–16.3 V for 6–8 hours — a shore-power job, best done before leaving | Nothing |
+| ⭐ | **Watch one full charge cycle** | Confirms the corrections actually took: absorption reaching 14.4 V, termination on tail current rather than a timer, and temperature compensation now that the MC-TS-B lead is on MC-612 terminal 15 | An hour on shore power or the engine |
+| | **Find the 0.3 A residual draw** | 7.2 Ah/day. **Lower priority than it looked** — with shore power at the dock and the engine daily on the trip, it is replenished almost as fast as it accrues | A clamp meter on the Magnum's `CHG` cable, everything off |
 
----
+> **Equalization detail** is in [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging)
+> §5.4 and the Lifeline reply. **It could not be done before the split** — 15.5 V across
+> an unbalanced bank would have driven a weak cell far too high. That objection is gone.
 
-## 2 · At the boat — before the order
+### ⚠️ The Duo Charge toggle — considered and rejected
 
-| Find out | How | Decides |
-|---|---|---|
-| **What loads the start battery** | Clamp or shunt at its own posts | The solar gap in §5.2. **Solar cannot reach that battery under lithium** — if nothing loads it, no action; if something does, a DC-DC at ~$149 |
-| **Main negative gauge** — bank to shunt to bus | Read the jacket | Whether the negative side carries a 300 A Class T. The positive is already confirmed 2/0 |
-| **Batteries 3 and 4** — self-discharge | [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card) step 8 | Scrap or keep. Outstanding since the split |
-| **Balmar board dimensions** | Tape measure | Whether the WS500 drops in. The board **gets emptier** — MC-612 and Duo Charge leave, WS500 arrives, MPPTs are already mounted nearby |
+**Do not fit one.** Earlier notes recommended a switch in the Duo Charge's ON/OFF wire to
+kill its 500 mA standby draw. **The saving is real; the way it would have to be operated
+is not acceptable.**
 
----
+To be useful it would have to be switched off at anchor and back on whenever the engine
+runs — several changes a day, from memory, **with no indicator anywhere showing which way
+it is set.** The two mistakes are not equal:
 
-## 3 · Tidy-up — nothing hangs on these
-
-| Find out | Note |
+| Left | Cost |
 |---|---|
-| The remaining cables on the engine-bay stud | One heavy red, several small. Nothing currently depends on them |
-| House switch and rotary switch terminals | Items 4 and 5 on [`switch-band-field-check.svg`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/switch-band-field-check.svg) |
-| Whether the main 2/0 run passes through a hot space | Ampacity derates if it does. 2/0 at 300 A is the minimum, not a margin |
-| Victron NG depth · Epoch cradle headroom | Two ***TBC***s in [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison) |
-| Sensata on Rev 1.8 | [Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry). Could remove §5.6 entirely |
+| **On** by mistake | 12 Ah/day. Annoying |
+| **Off** by mistake | ⚠️ **The start battery has no charge path at all.** As the system stands the Duo Charge is its only one. It flattens silently, and **you find out when the engine will not crank** |
+
+**That is the same failure the emergency-start work in
+[DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy)
+§5.2 exists to prevent** — introduced deliberately, to save amp-hours that daily engine
+running replaces anyway, on a device that is removed at the conversion.
+
+**If one long anchorage ever genuinely needs them**, pull the **30 A fuse** at position 6
+of the six-way fuse block instead. **A fuse out of its holder is visible**, where a switch
+position is not.
 
 ---
 
-## 4 · Decisions waiting on those readings
+## 2 · Plan the lithium conversion accurately
 
-| Decision | Waiting on | Where |
+| | Find out | Decides |
 |---|---|---|
-| **Emergency start path** — jump pack, or the existing cross-connect | Reading 2 | §5.2 |
-| **Option B or C** — Smart BMS 12/200 or Lynx Smart BMS NG | Reading 1 | §5, and [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs) §1 |
-| **DC-DC for the start battery** | Section 2, row 1 | §5.2 |
-| **Cerbo now or at the conversion** | Reading 3 | §5.6. A Cerbo draws a few hundred mA itself — the same order as the residual being hunted |
-| **The switch panel's fate** | Reading 2 | §5. It is one integrated panel; the cross-connect cannot be removed alone |
+| ⭐ | **The rating stamped on the windlass breaker** | ⭐ **Option B or Option C** — the largest line item in the plan. The windlass is on the house bus, and **Option B's battery management caps the system at 200 A**. At the low end of the EGIS 4703 range this is a non-issue; at 150 A, windlass plus a MultiPlus surge exceeds the cap and Option C's Lynx has no such limit |
+| ⭐ | **Where the Emergency Cross Connect bridges** | **Whether an emergency start path already exists.** Battery side = it works, and it is **preferred over a jump pack** because its state is visible and it needs no upkeep. Switch-output side = it cannot crank under lithium. Two-reading voltage test in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5 |
+| | **What loads the start battery** | Whether a DC-DC charger at about $149 is needed. **Solar cannot reach that battery under lithium** — the battery management passes current one way only — so it depends entirely on what draws from it |
+| ⭐ | **Where the BMS pre-alarm should go** | ⚠️ **Currently nothing tells a person the bank is about to go offline.** The pre-alarm is designed into the regulator's charge-disable input only. Needs a buzzer or lamp at the panel, and a feed to the Cerbo. **A design decision, not a measurement** — [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5 |
+| | **Sensata's answer on inverter firmware Rev 1.8** | **About $876.** If Rev 1.8 can be upgraded the MS2012 stays and the MultiPlus, its remote and its control device all come out of the plan. [Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry) is drafted; it is a phone call |
+
+> **Conditional:** the Victron Lithium NG's depth is unrecorded in
+> [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison).
+> **That only matters if the windlass reading pushes the choice to Option C**, which is
+> the option that uses those batteries. No point chasing it first.
 
 ---
 
-## 5 · Fixes identified, no reading needed
+## 3 · Parked — serves neither goal
 
-| | |
+Kept here so they are not rediscovered and chased again.
+
+| | Why parked |
 |---|---|
-| **Toggle the Duo Charge** | Kills its ~500 mA standby **and** removes the 30 A overload on the light fuse-block feed. **Two problems, one action, no cost** |
-| **The ANL comes out at the conversion** | ✅ Answered — the main run is 2/0, which is the minimum a 300 A Class T may protect, so the Class T takes over |
-| **Cover the ANL holder** | Exposed studs under a bulkhead. Do it when the ANL comes out |
+| The six-way fuse block feed's exact gauge | It is a real fault, but **the fix is already the Duo Charge toggle above**, and the whole block empties at the conversion |
+| The remaining cables on the engine-bay stud | Cartography. Nothing depends on them |
+| The House and Engine switch terminals | Items 4 and 5 on the field-check sheet. Only the Cross Connect matters |
+| Whether the main 2/0 run passes through a hot space | Would only change things if the cable were marginal, and it is not |
+| A cover for the ANL fuse holder | Do it if the fuse is ever open. Not worth a trip |
+| Batteries 3 and 4, self-discharge test | A disposal decision, not a charging one. They are already out of the boat |

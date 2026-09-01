@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1020" viewBox="0 0 1240 1020" role="img">
 <title>Pacific Loon fuse block detail, with the MC-612 and the Duo Charge</title>
-<desc>Detail B. The house bank feeds the ANL 200 A and then the common positive stud; a single cable drops from the stud to the Blue Sea six-way fuse block, whose six positions supply the Xantrex battery monitor twice, the MC-612 regulator's positive sense and power, and the Balmar Digital Duo Charge. Regulator terminal assignments and the sensor and alternator connections are shown as labelled stubs.</desc>
+<desc>Detail B. The house bank feeds the ANL 200 A and then the ANL load stud; a light cable drops from that stud to the Blue Sea six-way fuse block, whose six positions supply the Xantrex battery monitor twice, the MC-612 regulator's positive sense and power, and the Balmar Digital Duo Charge. Regulator terminal assignments and the sensor and alternator connections are shown as labelled stubs.</desc>
 <style>
   .th { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 14px; font-weight: 600; fill: #1c1c1c; }
   .ts { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 400; fill: #6a6a6a; }
@@ -15,20 +15,21 @@
 
 <!-- ===== CONTEXT: WHAT ELSE THE STUD CARRIES ===== -->
 <line x1="700" y1="146" x2="700" y2="106" stroke="#E24B4A" stroke-width="1.5"/>
-<text class="ts" x="700" y="78" text-anchor="middle">Alternator</text>
-<text class="ts" x="700" y="94" text-anchor="middle">ALT 2/0</text>
+<text class="ts" x="700" y="78" text-anchor="middle">Magnum MS2012</text>
+<text class="ts" x="700" y="94" text-anchor="middle">CHG 2 AWG</text>
 <line x1="840" y1="146" x2="840" y2="106" stroke="#E24B4A" stroke-width="1.5"/>
-<text class="ts" x="840" y="78" text-anchor="middle">Magnum MS2012</text>
-<text class="ts" x="840" y="94" text-anchor="middle">CHG 2 AWG</text>
+<text class="ts" x="840" y="78" text-anchor="middle">Solar</text>
+<text class="ts" x="840" y="94" text-anchor="middle">EGIS bus</text>
 <line x1="980" y1="146" x2="980" y2="106" stroke="#E24B4A" stroke-width="1.5"/>
-<text class="ts" x="980" y="78" text-anchor="middle">Solar</text>
-<text class="ts" x="980" y="94" text-anchor="middle">EGIS bus</text>
+<text class="ts" x="980" y="78" text-anchor="middle">DC panel</text>
+<text class="ts" x="980" y="94" text-anchor="middle">via House switch</text>
 <line x1="1100" y1="146" x2="1100" y2="106" stroke="#E24B4A" stroke-width="1.5"/>
-<text class="ts" x="1100" y="78" text-anchor="middle">DC panel</text>
+<text class="ts" x="1100" y="78" text-anchor="middle">run aft</text>
+<text class="ts" x="1100" y="94" text-anchor="middle">alternator, windlass</text>
 
 <!-- ===== POSITIVE STUD ===== -->
 <rect x="250" y="146" width="900" height="8" fill="#E24B4A"/>
-<text class="th" x="254" y="136">Positive stud</text>
+<text class="th" x="254" y="136">ANL load stud</text>
 
 <!-- ===== HOUSE BANK + ANL ===== -->
 <line x1="140" y1="150" x2="180" y2="150" stroke="#E24B4A" stroke-width="2"/>
@@ -51,8 +52,8 @@
 <!-- ===== FEED CABLE, STUD TO BLOCK ===== -->
 <line x1="294" y1="154" x2="294" y2="372" stroke="#E24B4A" stroke-width="2"/>
 <text class="ts" x="312" y="214">block feed</text>
-<text class="ts" x="312" y="230">from the stud, downstream of the ANL</text>
-<text class="ts" x="312" y="246">gauge TBC — backed only by the 200 A</text>
+<text class="ts" x="312" y="230">blue crimp terminal, 16-14 AWG</text>
+<text class="ts" x="312" y="246">backed only by the 200 A ANL</text>
 
 <!-- ===== BLUE SEA 6-WAY FUSE BLOCK ===== -->
 <rect x="270" y="340" width="230" height="332" rx="6" fill="none" stroke="#1c1c1c" stroke-width="1.5"/>
@@ -142,8 +143,11 @@
 <text class="th" x="754" y="846">DC-DC charger</text>
 <text class="ts" x="754" y="862">Balmar DDC-12/24</text>
 <text class="ts" x="754" y="884">input</text>
-<line x1="1000" y1="884" x2="1030" y2="884" stroke="#E24B4A" stroke-width="2" marker-end="url(#aR)"/>
-<text class="ts" x="1038" y="888">output — start battery</text>
+<line x1="1000" y1="884" x2="1020" y2="884" stroke="#E24B4A" stroke-width="2"/>
+<rect x="1020" y="874" width="28" height="20" rx="2" fill="#ffffff" stroke="#1c1c1c" stroke-width="1.5"/>
+<text class="ts" x="1034" y="866" text-anchor="middle">30 A</text>
+<line x1="1048" y1="884" x2="1078" y2="884" stroke="#E24B4A" stroke-width="2" marker-end="url(#aR)"/>
+<text class="ts" x="1086" y="888">start battery</text>
 <line x1="1000" y1="914" x2="1030" y2="914" stroke="#9a9a9a" stroke-width="1.5" stroke-dasharray="4 4"/>
 <text class="ts" x="1038" y="918">ON/OFF — house positive</text>
 <line x1="790" y1="940" x2="790" y2="968" stroke="#C9A227" stroke-width="2"/>
@@ -157,8 +161,8 @@
 <text class="ts" x="92" y="814">Do not move the block feed to the battery side of the ANL.</text>
 <text class="ts" x="92" y="832">The ANL is the main battery fuse; everything belongs downstream of it.</text>
 <circle cx="76" cy="858" r="4" fill="#E24B4A"/>
-<text class="ts" x="92" y="862">Position 4 senses the stud, not the battery post, and the same feed carries</text>
-<text class="ts" x="92" y="880">the Duo Charge's 30 A. The regulator reads high while charging.</text>
+<text class="ts" x="92" y="862">Position 4 senses the ANL load stud, not the battery post, and the same light</text>
+<text class="ts" x="92" y="880">feed carries the Duo Charge, fused 30 A at both ends.</text>
 <circle cx="76" cy="906" r="4" fill="#9a9a9a"/>
 <text class="ts" x="92" y="910">Optional: a dedicated conductor from MC-612 #2 to the house bank positive</text>
 <text class="ts" x="92" y="928">post, fused 1 A at the post, taking that circuit off the block.</text>

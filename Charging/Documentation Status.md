@@ -77,12 +77,18 @@ ZincSaver 30, PN 22033.)*
 | ANL fuse holder | ❓ make unidentified — but the **stud is 5/16"**, measured 30 July 2026, which is all the bus bar order needed |
 | DC distribution panel | ❓ unidentified |
 
+## Installed since this list was written
+
+| Component | |
+|---|---|
+| Victron SmartSolar MPPT 75/10 × 2 | **Both controllers in**, with both EGIS 4703-025 breakers, 31 August 2026 |
+| Victron Smart Battery Sense | **Installed and paired** |
+| SunPower SPR-E-Flex 95 W | **Connected and working.** Only the 50 W panel remains |
+
 ## On hand, not yet installed
 
 | Component | Doc |
 |---|---|
-| Victron SmartSolar MPPT 75/10 × 2 | ✅ `Datasheet-SmartSolar…MPPT-75-10,-75-15,-100-15,-100-20_48V` + general MPPT manual + range overview |
-| Victron Smart Battery Sense × 2 | ✅ `17801-Smart_Battery_Sense_Manual` |
 | SunPower SPR-E-Flex 50 W | ✅ two datasheets |
 | **SunPower SPR-E-Flex 95 W** | ❌ **not covered** — folder has 50 W and 100/110 W only. Can't locate |
 | Scanstrut DS-HD6 cable seal | ✅ instructions + technical drawing |

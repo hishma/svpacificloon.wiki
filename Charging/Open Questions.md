@@ -68,9 +68,9 @@ position is not.
 
 | | Find out | Decides |
 |---|---|---|
-| ⭐ | **The rating stamped on the windlass breaker** | ⭐ **Option B or Option C** — the largest line item in the plan. The windlass is on the house bus, and **Option B's battery management caps the system at 200 A**. At the low end of the EGIS 4703 range this is a non-issue; at 150 A, windlass plus a MultiPlus surge exceeds the cap and Option C's Lynx has no such limit |
+| | ~~The windlass breaker rating~~ | ✅ **Answered — Lewmar H3, 85 A working, 110 A breaker.** It does not challenge Option B's 200 A cap, and **it moves to the Alternator / Starter node at the conversion anyway**, which takes it off that budget entirely. §5 |
 | ⭐ | **Where the Emergency Cross Connect bridges** | **Whether an emergency start path already exists.** Battery side = it works, and it is **preferred over a jump pack** because its state is visible and it needs no upkeep. Switch-output side = it cannot crank under lithium. Two-reading voltage test in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5 |
-| | **What loads the start battery** | Whether a DC-DC charger at about $149 is needed. **Solar cannot reach that battery under lithium** — the battery management passes current one way only — so it depends entirely on what draws from it |
+| | ~~What loads the start battery~~ | ✅ **No longer a gate.** A DC-DC charger is in the plan regardless — the design target is less motoring, and the alternator is the only source that reaches the start battery. §5.2 |
 | ⭐ | **Where the BMS pre-alarm should go** | ⚠️ **Currently nothing tells a person the bank is about to go offline.** The pre-alarm is designed into the regulator's charge-disable input only. Needs a buzzer or lamp at the panel, and a feed to the Cerbo. **A design decision, not a measurement** — [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5 |
 | | **Sensata's answer on inverter firmware Rev 1.8** | **About $876.** If Rev 1.8 can be upgraded the MS2012 stays and the MultiPlus, its remote and its control device all come out of the plan. [Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry) is drafted; it is a phone call |
 

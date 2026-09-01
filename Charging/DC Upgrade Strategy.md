@@ -495,30 +495,36 @@ rejects. Leaving it permanently on charge reduces that but does not remove it.
 
 ---
 
-#### ⚠️ Open — the windlass is on the house bus, against a 200 A ceiling
+#### ✅ Decided — move the windlass to the Alternator / Starter node
 
-**Found 31 August 2026.** The engine-bay stud carries the alternator, the house
-bank, **and the windlass** — which has its own EGIS-style breaker in the run, so the
-cable is properly protected. **The protection is fine. The ceiling is the problem.**
+**Lewmar H3, 12 V, 1000 W, 85 A at working load**, with a **110 A** breaker — part
+`68000350`, the rating their manual specifies. Read at the boat 31 August 2026.
 
-[LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs)
-§D raised this as a hypothetical — *"a windlass on this bus would change the
-arithmetic"* — and it is not hypothetical.
+**It is on the house bus today, and it should not be under lithium.**
 
-**The Smart BMS 12/200 caps the whole system at 200 A, on the load side.** A 12 V
-windlass on a boat this size is typically 40–90 A working and over 100 A at maximum
-pull; the MultiPlus peaks near 208 A on surge; and **anchoring with the inverter running
-is not an exotic scenario.** This is the first load found that could challenge Option B's
-ceiling on its own — where **Option C's Lynx Smart BMS NG has no such ceiling.**
+| | |
+|---|---|
+| ⭐ **It leaves the BMS's 200 A budget** | 85 A is the only load found that came close to Option B's cap. On the Alternator / Starter node it is **not behind the BMS at all** |
+| **It follows Lewmar's own instruction** | *"Keep windlass wiring separate from other wiring, and **connect to starter battery where possible**."* |
+| **The alternator supplies it directly** | Which is what a 120 A alternator is for, and it is the case Lewmar assume |
+| **The start battery is not drawn down** | ✅ **The engine is always running when the windlass is used** — confirmed 1 September 2026. That is the condition the whole arrangement rests on |
 
-> ⭐ **Read the rating stamped on the windlass breaker.** The EGIS 4703 series the wiki
-> already records is **50–150 A**, and a breaker sized to protect the run is a
-> reasonable upper bound on sustained draw. **At the bottom of that band this is a
-> non-issue; at 150 A, windlass plus a MultiPlus surge goes straight through 200 A** and
-> the ceiling becomes a live constraint on the BMS choice rather than a footnote.
->
-> **Not a decision yet — it needs that number.** But it is the cheapest reading on the
-> list that could move the largest line item in the plan.
+> **It also cleans up the Class T load list.** Without the windlass the worst case is the
+> MultiPlus's ~208 A surge alone, rather than 85 + 208 = 293 A against a 300 A fuse.
+> **300 A stays right** — [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs)
+> §D notes 250 A *"sits uncomfortably close"* — but now with margin instead of 7 A.
+
+✅ **The cable carries over unchanged.** It is **2 AWG**, which is Lewmar's own figure for
+a 50–80 ft round trip and well above what a 110 A breaker asks of it.
+
+⬜ **The only unknown is the move itself** — how far the windlass cable's termination sits
+from the start battery. If both are in the engine bay it is short.
+
+> ⚠️ **This holds only while the engine runs during windlass use.** Under lithium the
+> alternator is the start battery's main charge path, so using an 85 A windlass on it with
+> the engine off would draw down the battery you need to start. **The DC-DC in §5.2
+> recovers it afterwards, so it is a discipline point rather than a hazard** — but it is
+> the assumption the decision rests on.
 
 > ⚠️ **What is still open is the *other* conductors.** Raising the main fuse from 200 A
 > to 300 A under-protects anything downstream sized for 200 A. **The stud-to-fuse-block
@@ -700,11 +706,16 @@ compartment space, in a boat where space is the binding constraint on everything
 **A separate hole, found from the same question.** Trace every charge source that
 reaches the start battery under lithium:
 
-| Source | Reaches the start battery? |
-|---|---|
-| Alternator | ✅ It is on that node by construction |
-| Shore | ✅ The MultiPlus's 1 A starter output — §5.3 |
-| **Solar** | ❌ **The MPPTs land on System+, and the BMS port is one-way into the lithium bank** |
+| Source | Now | Under lithium |
+|---|---|---|
+| Alternator | ✅ via the Duo Charge | ✅ **directly** — it shares that node by construction |
+| Shore | ✅ via the Duo Charge | ◐ **only the MultiPlus's 1 A starter output** — §5.3 |
+| Solar | ✅ via the Duo Charge | ❌ **The MPPTs land on System+, and the BMS port passes current one way only** |
+
+⭐ **State it plainly: today every charge source maintains the start battery, because the
+Duo Charge is a single gateway that only asks whether the house bank is above 13 V. After
+the conversion, only the engine does.** The mechanism is in
+[DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §6.4.
 
 **So at anchor — engine off, no shore power, solar only — the start battery has no
 charge source at all.** The same one-way port that makes the architecture elegant is
@@ -722,17 +733,51 @@ if none does, a week at anchor costs the GPL-27 almost nothing.**
 > item, it is free to answer, and it decides between roughly $150 of hardware and no
 > action at all.
 
-**If it does need covering, the fix is a DC-DC charger from the house bank** — about
-$149, the same direction of flow the Duo Charge provides today. Two things follow:
-**the Duo Charge itself cannot be reused**, being unusable against LFP resting voltage
-([LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options)); and §5.3's
-claim of *"a genuine simplification — one device disappears with nothing taking its
-place"* would be **partly walked back**, since a DC-DC is that device's job under a new
-name.
+### ✅ Decided — a DC-DC charger is in the plan
 
-⚠️ **A DC-DC is not an answer to the emergency start question above.** It charges a flat
-battery; it does not revive a failed one, and it cannot crank an engine. **The two are
-separate problems** and the jump pack does not substitute for this one either.
+**Add a DC-DC charger from the lithium bank to the start battery**, about $150. It
+restores what the Duo Charge does today: **one gateway, source-agnostic**, working
+whatever is charging the house bank.
+
+**Why it is not optional.** §3 states the design target as *"days at anchor, limited
+solar, less motoring"* — that is the whole case for lithium. **But the alternator is the
+only source that reaches the start battery under this architecture.** So the better the
+lithium system works, the less the engine runs, and the less the start battery is
+charged. **The system's success is what creates the gap.**
+
+> ⚠️ **This makes the cost sheet's ~~"$0 — not needed"~~ line wrong for the design
+> target** — see
+> [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs)
+> §2. It was true of the alternator path, which is real, but the alternator is not the
+> case that matters. And §5.3's *"one device disappears with nothing taking its place"*
+> is now **half true**: the Duo Charge goes, and something smaller takes its job.
+
+#### The accepted cost is complexity, not money
+
+**Another device is another thing to fail.** That is the real objection, and it is worth
+stating what failure actually costs.
+
+| | |
+|---|---|
+| **The failure degrades, it does not strand** | The alternator still reaches the start battery directly through the BMS node. **You can still start the engine, and running it still charges the start battery.** What is lost is solar and shore top-up |
+| ⭐ **Two paths where there is currently one** | Today the Duo Charge is the start battery's **only** charge path — if it dies, nothing charges it. **So this is less fragile than the boat is now**, not more |
+| **The failure is visible** | The BMV-712's auxiliary input carries start-battery voltage on the same head, so a failed unit shows as the voltage drifting down. **Tier 2, not tier 3** |
+
+**It also lands neatly.** It replaces the Duo Charge one for one — same job, same place on
+the Balmar board, same shape of wiring. That board loses the MC-612 and the Duo Charge and
+gains the WS500, so there is room.
+
+> ⬜ **One setting to get right: the input voltage lockout** — the house-bank voltage
+> below which the unit refuses to run. Set too low it would keep feeding the start battery
+> from a nearly flat house bank. **This is the same job the Duo Charge's 13 V input gate
+> does today**, and it is a configuration item rather than a wiring one.
+
+⚠️ **The Duo Charge itself cannot be reused** — it is unusable against LFP resting voltage
+([LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options)).
+
+⚠️ **And a DC-DC is not an answer to the emergency start question above.** It charges a
+flat battery; it does not revive a failed one, and it cannot crank an engine. **The two
+are separate problems**, and neither fix substitutes for the other.
 
 ### 5.3 Battery combiner
 
@@ -743,8 +788,9 @@ separate problems** and the jump pack does not substitute for this one either.
 | **Lithium path** | ⚠️ **Removed, not replaced.** The Smart BMS 12/200 has a **dedicated alternator input**: the alternator feeds the start battery directly, and the BMS current-limits what passes to the lithium bank while blocking reverse current. **No combiner needed.** Shore-side top-up comes from the MultiPlus's **1 A starter output** |
 | **Phase** | Program check now; removal at the conversion |
 
-> **This is a genuine simplification** — one device disappears with nothing taking
-> its place.
+> **A partial simplification.** The Duo Charge disappears and no combiner replaces it —
+> but **a small DC-DC takes over its start-battery charging job**, because solar and
+> shore cannot reach that battery through the BMS. See §5.2.
 >
 > ✅ **Confirmed from the [Smart BMS 12/200 datasheet](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Datasheet-Smart-BMS-12-200-EN.pdf), 2 August 2026.**
 > The port is labelled **Alternator/Starter Batt+**, and Victron state it *"lets you
@@ -1014,7 +1060,7 @@ is trivial either way.*
 
 | | |
 |---|---|
-| **Now** | **Fully purchased, nothing outstanding.** 2 × Victron SmartSolar maximum power point tracking (MPPT) 75/10, SunPower 50 W and 95 W panels, EGIS 4703-025 breakers, EGIS 6100-004 bus onto the ANL stud, cable, glands and consumables. **Awaiting installation only** |
+| **Now** | ◐ **Part installed, 31 August 2026.** **Both MPPT 75/10 controllers and both EGIS 4703-025 breakers are in**, mounted near the Balmar board rather than on it. **the 95 W panel is connected and working**. Battery Sense installed and paired. **Only the 50 W panel is left to mount and connect** |
 | **Both paths** | **Install now.** Chemistry-agnostic, no rework beyond settings |
 | **Settings** | AGM: 14.4 V, fixed 2–3 h absorption, tail current 1.1 A on string A, temperature compensation on. **LFP: 14.2 V, 15 min, float 13.5 V, temperature compensation OFF** |
 | **Phase** | **Now** |

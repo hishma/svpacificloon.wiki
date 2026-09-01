@@ -161,9 +161,11 @@
 
 <!-- ===== POSITIVE STUD ===== -->
 <rect x="557" y="286" width="6" height="314" fill="#E24B4A"/>
-<line x1="563" y1="300" x2="690" y2="300" stroke="#E24B4A" stroke-width="2" marker-end="url(#aR)"/>
-<text class="ts" x="698" y="296">Windlass</text>
-<text class="ts" x="698" y="312">own breaker</text>
+<line x1="563" y1="300" x2="650" y2="300" stroke="#E24B4A" stroke-width="2" marker-end="url(#aR)"/>
+<rect x="586" y="286" width="28" height="28" rx="2" fill="none" stroke="#E24B4A" stroke-width="2"/>
+<text class="ts" x="600" y="278" text-anchor="middle">110 A</text>
+<text class="th" x="658" y="296">Windlass</text>
+<text class="ts" x="658" y="312">Lewmar H3, 85 A</text>
 <text class="ts" x="576" y="336">Positive studs</text>
 <text class="ts" x="576" y="352">two, joined by 2/0</text>
 <circle cx="560" cy="410" r="4" fill="#E24B4A"/>

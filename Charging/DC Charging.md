@@ -268,7 +268,7 @@ installed in circuit"*, which is the element drawn across the diode pair.
 | DC-DC to start | Balmar DDC-12/24 Digital Duo Charge, 30 A |
 | Inverter/charger | **Magnum MS2012**, 2000 W / 100 A charger. **Firmware Rev 1.8** |
 | Charger remote | Magnum ME-RC, Rev 1.2 |
-| Solar | Victron SmartSolar maximum power point tracking (MPPT) 75/10 × 2, SunPower 50 W + 95 W — **purchased, awaiting installation** |
+| Solar | Victron SmartSolar maximum power point tracking (MPPT) 75/10 × 2, SunPower 50 W + 95 W. **Both controllers and both EGIS breakers installed; the 95 W panel connected and working, 31 August 2026.** Only the 50 W panel remains to be mounted and connected |
 
 ### Monitoring
 
@@ -926,7 +926,7 @@ fuse.** Read 31 August 2026.
 |---|---|
 | **Alternator** | Cable labelled `ALT` |
 | **House bank** | The 2/0 run above |
-| ⭐ **Windlass** | **On the house bus.** Has its own circuit breaker in the run — an EGIS 4703-style surface mount |
+| ⭐ **Windlass** | **Lewmar H3, 12 V, 1000 W, 85 A at working load.** On the house bus, with its own **110 A** breaker — Lewmar part `68000350`, the rating their manual specifies |
 | One more heavy red cable | ***TBC*** — expected to be the Magnum's `CHG` 2 AWG |
 | Several smaller cables | ***TBC*** |
 | Bilge pump | **The one fused circuit here** |
@@ -934,6 +934,25 @@ fuse.** Read 31 August 2026.
 **There are two fuse blocks, not one.** This engine-bay block is distinct from the
 six-way glass-fuse block below, which carries the Xantrex, the MC-612 and the Duo
 Charge and has no bilge or windlass position.
+
+> ⚠️ **Lewmar specify the windlass on the start battery, not the house bank** —
+> *"Keep windlass wiring separate from other wiring, and **connect to starter battery
+> where possible**."* On this boat it is on the house bus. **Under the present system that
+> is a preference; under lithium it matters** — see
+> [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.
+>
+> **Cable is sized on the total round trip** — battery to windlass and back:
+>
+> | Total run | Cable |
+> |---|---|
+> | 0–15 m *(0–50 ft)* | 25 mm² *(4 AWG)* |
+> | **15–24 m** *(50–80 ft)* | **35 mm² — 2 AWG** ← fitted |
+> | 24–34 m *(80–110 ft)* | 50 mm² *(1 AWG)* |
+>
+> ✅ **2 AWG is fitted, which is Lewmar's own figure for a 50–80 ft round trip** — the
+> band a bow windlass on a 34 ft boat falls in. **Correctly sized, and correctly
+> protected**: 2 AWG carries well above the 110 A breaker. It also carries over unchanged
+> if the feed moves to the Alternator / Starter node at the conversion.
 
 #### The fuse block as wired
 
@@ -1222,7 +1241,7 @@ capability requires a **Wakespeed WS500**, which is the recommendation in
 
 ### 6.3 Solar — Victron SmartSolar MPPT 75/10 × 2
 
-**Purchased, awaiting installation.** Everything is on hand.
+**Part installed, 31 August 2026.** **Both controllers and both EGIS 4703-025 breakers are in and wired.** **The 95 W panel is connected and working**, and the Smart Battery Sense is installed and paired. **Only the 50 W panel remains** — mount it and connect it, and the solar install is complete.
 
 #### Sizing checks out
 
@@ -1288,6 +1307,60 @@ absorption** — which is precisely when sulfation prevention matters most.
 **DDC-12/24, 30 A.** Charges the start battery from the house bank whenever house
 voltage exceeds 13 V.
 
+#### How the start battery actually gets charged
+
+**The alternator never touches it.** The alternator charges the **house bank** only —
+Balmar's own reasoning is that the unit *"installs between the vessel's house and
+starting batteries rather than between the alternator and batteries,"* which *"allows
+the alternator and regulator to concentrate output based on the house battery's needs."*
+
+The chain, every time the engine is started:
+
+1. The starter draws from the start battery, through the Engine rotary switch
+2. The alternator charges the **house bank**
+3. House voltage climbs past **13 V**
+4. The Duo Charge wakes and passes up to **30 A** into the start battery
+5. Cranking costs well under an amp-hour, so it is replaced in minutes
+
+⭐ **The Duo Charge does not care what is upstream.** It watches only for more than 13 V
+at its input, so **every charge source reaches the start battery the same way:**
+
+| Source | Charges the house bank | Reaches the start battery via |
+|---|---|---|
+| Alternator | ✅ | the Duo Charge |
+| Shore power, MS2012 | ✅ | the Duo Charge |
+| Solar, MPPT | ✅ | the Duo Charge |
+
+**That is why the start battery reads a healthy 12.9 V.** The boat lies on shore power
+between trips, so the house bank is held up, the Duo Charge wakes, and the start battery
+is maintained continuously without anyone doing anything.
+
+> ⚠️ **The lithium plan inverts this, and it is the sharpest way to state the gap in
+> [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy)
+> §5.2.** There the alternator reaches the start battery **directly**, through the BMS's
+> shared Alternator/Starter Batt+ node — but **shore and solar no longer reach it at
+> all**, beyond the MultiPlus's 1 A starter output. **Today every source maintains the
+> start battery. After the conversion, only the engine does.**
+
+#### It stops when the start battery is full
+
+**Two thresholds, not one continuous push.** Beyond the four battery-type programs the
+unit has an adjustable **lower voltage limit** — the start-battery voltage at which it
+begins — and an **upper voltage limit**, the ceiling it charges to, in 0.1 V steps to
+above 14.6 V.
+
+So the cycle is: start battery falls below the lower limit → charge → reach the upper
+limit → stop. **It does not resume until the start battery drops back below the lower
+threshold**, however long the engine runs.
+
+> **This is why the wrong program has done no harm.** A flooded profile on an AGM means a
+> slightly high ceiling — but the battery is charged to it and then left alone, not held
+> there. Twenty months of that, on a battery reading 12.9 V. §6.4 concluded it was not
+> worth fixing, and this is the mechanism behind that conclusion.
+
+**And the input gate protects the house bank.** Below 13 V at its input the unit sleeps,
+so **it can never drain the house bank into the start battery at rest.**
+
 #### Status, 31 July 2026 — wrong program, **not worth fixing**
 
 **The LED sequence showed #3 or #4 — a lead-acid profile, definitely not #6 (AGM).**
@@ -1325,9 +1398,35 @@ and this one has it.
 #### The standby draw
 
 **~500 mA asleep** with the ON/OFF wire on house battery positive — about **12
-Ah/day**, over 5% of a 220 Ah bank across a 48-hour rest. **Fit a toggle**, or
-relocate the wire to the regulator ignition circuit. *A toggle is preferable:* the
-ignition option means the start battery no longer tops up from shore power or solar.
+Ah/day**. It sleeps whenever input voltage is below **13 V** and wakes above it, so the
+draw is only incurred while nothing is charging.
+
+> ⚠️ **Do not fit a toggle on this boat.** Balmar's manual scopes that fix narrowly:
+> *"**If the vessel remains disconnected from a charge source for an extended period**,
+> the Digital Duo Charge can be disabled by disconnecting the ON/OFF wire … or by
+> installing and using an ON/OFF toggle."* **That is long lay-up, not day-to-day use.**
+> This boat lies on shore power between trips with solar permanently connected, and runs
+> the engine daily on passage — so the draw is replenished about as fast as it accrues,
+> and a switch would only add a way to strand the start battery. Reasoning in
+> [Open Questions](https://github.com/hishma/svpacificloon/wiki/Open-Questions) §1.
+
+The other option Balmar offers is the **regulator's ignition circuit**, which automates
+it — but the start battery would then never charge from shore power or solar.
+
+#### ⚠️ The input cable departs from Balmar's specification
+
+**Balmar ship a 30 A fused 10 AWG input cable and specify it lands on the house battery
+positive post** — *"Connect the larger of the two ring terminal connections to the
+positive post of your house battery."*
+
+**On this boat it does not.** The input comes from **position 6 of the six-way fuse
+block**, and that block is fed by a **blue-crimp cable of 16–14 AWG** off the ANL load
+stud. So a 10 AWG run to the battery post has been replaced by a tap on a light shared
+feed — which is the §5.5 finding, now with the manufacturer's own specification behind
+it rather than ampacity reasoning alone.
+
+**The output side is correct.** The 30 A fuse close to the start battery's positive post
+is Balmar's own, in the supplied output cable.
 
 #### Installation detail worth checking
 
@@ -1335,6 +1434,9 @@ Balmar specify a **short input cable** to the house battery and a **minimum 8 ft
 output run** to the start battery — the long output acts as an "electric spring"
 that lets the unit deliver higher current. **If the runs are reversed, output is
 being limited by the installation.**
+
+**It cannot overload itself.** Above 30 A of demand the unit stops, waits, and retries —
+so 30 A is a genuine ceiling on what the feed ever carries.
 
 **Voltage limits are independently programmable** in 0.1 V steps from 12.3 V to
 above 14.6 V, so the unit is not restricted to its four presets.
@@ -1464,7 +1566,8 @@ kept here because it follows directly from the measurements above.*
 On 220 Ah these matter roughly twice as much as they did on 440 Ah.
 
 - **Duo Charge standby: ~500 mA** = 12 Ah/day, **5.5% of a 220 Ah bank every day the
-  boat sits.** Fit a toggle. **The largest confirmed drain**
+  boat sits.** ⚠️ **Do not fit a toggle** — §6.4. **The largest confirmed drain, but
+  replenished daily by shore power, solar and the engine**
 - **Residual load: 0.3 A** with everything off — **~7.2 Ah/day**. Source
   unidentified; the ProSafe One, both monitors and the inverter control board are
   all fed upstream of the house switch. **Trace by pulling one fuse at a time**

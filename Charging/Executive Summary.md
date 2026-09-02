@@ -68,7 +68,7 @@ system, a new alternator regulator, a new charger/inverter and a proper battery 
 
 | | |
 |---|---|
-| **Hardware** | **$4,433 priced**, about **$5,500–5,800** realistic with the parts still to be quoted |
+| **Hardware** | **$5,220 as carted**, **$5,739** collected with tax — plus cable, lugs and battery mounting, still to be quoted |
 | **Capacity** | **45% more usable** than the original bank, in the same space |
 | **Already owned** | The solar, and the alternator, which is new |
 

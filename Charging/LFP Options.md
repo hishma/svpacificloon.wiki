@@ -6,7 +6,7 @@ readable.
 
 | | |
 |---|---|
-| The plan and phasing | [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) |
+| The plan | [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) |
 | Battery options compared and priced | [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison) |
 | Full project costs | [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs) |
 

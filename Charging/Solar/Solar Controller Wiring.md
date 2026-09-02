@@ -11,13 +11,14 @@ and
 **Positive** — each controller reaches the ANL 200 A fuse stud through an **EGIS
 4703-025** 25 A breaker, both breakers landing on the **EGIS 6100-004 bus** which bolts
 to the stud (**5/16"**). That puts the overcurrent device inside the 7-inch rule below.
+**All of it is installed**, with the 95 W panel producing; only the 50 W panel remains.
 
 > ⚠️ **Negative must land on the load side of the shunt.** The bank side bypasses it,
 > so solar current never passes the shunt and **the Xantrex state of charge (SOC)
 > drifts high** — the panel flattering the bank, the same self-concealing pattern the
 > diagnosis has already been caught by twice.
 
-Two consequences worth knowing before either is energized:
+Two consequences worth knowing:
 
 - **Solar feeds the bank side of the house switch.** It charges regardless of switch
   position, and **the breakers are the only solar disconnect.**
@@ -50,15 +51,14 @@ bar, with the positive lead fused close to the battery.
 - Rate at **~1.25× controller max output current**
 - Place **within ~7 inches** of the battery positive terminal
 
-## Notes on the 285-Series 25A panel-mount thermal breaker
+## Breaker placement and sizing
 
-> **Superseded — the 285-series is not being used.** Retained below because the placement
-> and sizing reasoning still applies to whatever replaces it. The candidate on file is the
-> **EGIS Mobile Electric 4703 series** (`4703-025`), which is ignition protected to
-> SAE J1171 and ingress protection rating IP67 — both preferable near the bank. Its input-linking busbars
-> (PN 8796 / 8798) may also replace the separate positive bus bar.
+**The EGIS 4703-025 is what is fitted**, chosen over the Blue Sea 285-series because it is
+ignition protected to SAE J1171 and rated IP67 — both preferable at a battery-compartment
+mount. 25 A suits a controller up to roughly **20 A output**, so it is generous for a
+75/10's 10 A.
 
-Works fine as controller output protection. 25A suits a controller up to roughly **20A output**.
+The reasoning below is why it sits where it does.
 
 ### Placement caveat
 The "within 7 inches of the battery" rule applies to **the overcurrent device**. A panel-mount
@@ -70,16 +70,16 @@ If the controller's positive lead taps the battery directly and runs to a remote
 - Adding an inline ANL/MRBF at the battery end, **or**
 - Mounting the breaker right at the bus bar
 
-### Things to verify on the datasheet
-- DC voltage rating
-- Whether it's rated for the **reverse-current direction** — solar output flows *into* the
-  battery, opposite normal load direction. Most thermal breakers are non-polarized, but confirm.
+### ⬜ Still worth confirming on the datasheet
+**Whether the 4703 is rated for the reverse-current direction.** Solar output flows *into*
+the battery, opposite normal load direction. Most thermal breakers are non-polarized, but
+it is unverified for this part.
 
 ## Open questions / to check on the boat
 
 - [x] ~~Controller max output current~~ — 10 A per maximum power point tracking (MPPT) 75/10
 - [x] ~~Where the output terminates~~ — **ANL fuse stud lug (positive), negative bus on
       the load side of the shunt (negative)**
+- [x] ~~Cable OD against the 6 mm gland ports~~ — cable is run and landed
 - [ ] Existing protection between house bank and DC panel
-- [x] ~~285-series datasheet: DC rating + polarity~~ — moot, part dropped
-- [ ] Wire gauge for the controller-to-bank run (length + current)
+- [ ] **4703 reverse-current rating** — see above

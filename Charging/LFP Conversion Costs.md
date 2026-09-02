@@ -7,11 +7,11 @@ and [LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options).
 
 | | Amount |
 |---|---|
-| **Phase 0** *(WS500, BMV-712, solar, platform)* | **~$1,000** |
-| **Phase 1** *(batteries, battery management system (BMS), MultiPlus, control, fusing, start-battery DC-DC)* | **$4,433 quoted, ~$4,500–4,800 realistic** |
-| **Installation total** | **~$5,500–5,800** |
+| **Hardware, as carted** *(bank, battery management system (BMS), WS500, MultiPlus, control, monitoring, fusing, start-battery DC-DC)* | **$5,220.49** |
+| **With sales tax, collected in person** | **$5,739.25** |
+| **Still unpriced** — cable, lugs, battery mounting | ❓ |
 | **Spares** — offshore kit, a separate decision (§5b) | **$600–750** |
-| **With spares** | **~$6,100–6,550** |
+| **With spares** | **~$6,350–6,500** |
 
 **Hardware only. Labour, American Boat and Yacht Council (ABYC) compliance and scheduling are out of scope here**, as
 they are in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) — they change the
@@ -51,7 +51,7 @@ Route A — alternator direct to the lithium bank (§12.2, §12.5).
 | **Alternator regulator — Wakespeed WS500** | 💲 **$584.99** *(Fisheries)* | §12.5 recommends it on regulation capability and service life; the stated wariness of software dependence confirms it (DIP-switch fallback). Replaces the MC-612, which becomes surplus. ⚠️ **Harness must match field polarity — P-type or N-type** |
 | Current shunt for the regulator | **$0** | **Shared with the BMV-712's shunt** — 500 A / 50 mV, the WS500's exact default. The WS500 ships without one and senses across it. *Verify the shared-shunt arrangement before committing* |
 | Alternator + battery temperature sensors | **$0** | **Zeus includes both**; WS500 includes them in its harness |
-| **DC-DC charger for the start battery** | 💲 **$300** *(Fisheries)* | ⭐ **Victron Orion XS 12/12-50**, chosen 1 September 2026. ⚠️ **Needed after all.** The alternator path below is real, but it is **the only source that reaches the start battery**: solar and shore charge the lithium bank, and the BMS passes current one way. §3's design target is *"days at anchor, limited solar, less motoring"* — so the case that matters is the one the alternator does not cover. See [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.2 |
+| **DC-DC charger for the start battery** | 💲 **$301.46** *(Fisheries, `ORI121217050`)* | ⭐ **Victron Orion XS 12/12-50**, chosen 1 September 2026. ⚠️ **Needed after all.** The alternator path below is real, but it is **the only source that reaches the start battery**: solar and shore charge the lithium bank, and the BMS passes current one way. §3's design target is *"days at anchor, limited solar, less motoring"* — so the case that matters is the one the alternator does not cover. See [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5.2 |
 | ~~Not needed on the alternator path~~ | | ✅ **Confirmed from the Smart BMS 12/200 datasheet, 2 August 2026.** Its port is labelled **Alternator/Starter Batt+**: the alternator and start battery share that node, so the start battery is charged directly by the alternator and is *protected from excessive discharge*. The BMS passes one-way current into the lithium bank, limited to **100 A with a 125 A fuse** — comfortably above the 80–95 A this alternator sustains |
 | Alternator | **$0** | **Mahle AAK4855, 120 A** — new October 2025, retained |
 | Belt | **$0** | 6PK serpentine upgrade already fitted |
@@ -412,10 +412,12 @@ is the only route that puts the §1 criterion on shore power.
 
 ---
 
-## 5a. Phase 1 bill of materials
+## 5a. Bill of materials
 
-*Everything remaining once Phase 0 — WS500, BMV-712, solar — is done. Assumes
-**Option B** (LFP Smart + Smart BMS 12/200) and **route 3c** (MultiPlus).*
+*The conversion hardware, beyond the solar install, which is done. Assumes
+**Option B** (LFP Smart + Smart BMS 12/200) and **route 3c** (MultiPlus). The WS500
+and the BMV-712 are in the same order but priced in §2 and §5.8 — the carted total
+below reconciles them.*
 
 **Legend:** 💲 real quote · ≈ budget estimate, unverified · ❓ needs quoting
 
@@ -462,11 +464,23 @@ is the only route that puts the §1 criterion on shore power.
 | M8 circular 3-pole cable, 2 m, pack of 2 | `ASS030560200` | 💲 **$45.97** |
 | VE.Direct cable, 5 m × 2 | `ASS030530250` | 💲 **$41.22** |
 | RJ45 UTP network cable, 5 m | `ASS030065001` | 💲 **$15.67** |
-| **Cable, Smart BMS 12/200 → MultiPlus** remote on/off | | ❓ **not found in the catalogue.** May simply be two conductors from the BMS's **ATC** terminal to the MultiPlus's remote port. Budget **<$50**; settle at design time |
-| **Subtotal** | | **$102.86 + unknown** |
+| **Smart BMS → MultiPlus** remote on/off cable | `ASS070200100` | 💲 **$15.85** — ⚠️ **special order**, not stock |
+| **Subtotal** | | **$118.71** |
 
 *Cable lengths chosen long deliberately — the MultiPlus location is unsettled, and
 VE.Direct connectors cannot be extended.*
+
+> **The remote on/off cable is a catalogue part**, listed as the *Smart BMS CL 12-100
+> to MultiPlus cable* and covered by the Smart BMS 12/200 manual. It carries the
+> **ATC** and **ATD** outputs into the MultiPlus remote connector. On a
+> **500 VA–1200 VA MultiPlus, which is ours**, the black wire lands on **ON** and the
+> red on **(+)**.
+>
+> ⚠️ **Both signals must be high for the MultiPlus to run**, so wired this way a
+> charge fault stops the inverter as well. Victron's **two-signal BMS support
+> assistant** reads the two separately and disables charging and inverting
+> independently — worth loading, and it is configured with VEConfigure, so it needs
+> the MK3-USB-C or a Cerbo with a working internet connection.
 
 ### D. DC installation materials
 
@@ -499,10 +513,10 @@ VE.Direct connectors cannot be extended.*
 | Recycling 4 × ~66 lb AGMs | ✅ **$0 — Fisheries accept the old batteries free with the purchase of new ones.** Section closed |
 | MS2012, ME-RC, Duo Charge, Xantrex, Ample Power monitor | **Possible resale value** — the MS2012 works and the Duo Charge is current stock |
 
-> **A mild argument for consolidating the purchase at Fisheries** rather than
-> chasing a few dollars elsewhere: free disposal plus **one trip** — collect the
-> new, drop the old — against a separate haul to a scrap yard for a credit you
-> would spend in fuel and time.
+> ✅ **Collected in person, not shipped.** One trip — collect the new, drop the old.
+> It also avoids **$120.11 of shipping, almost all of it the hazardous-materials fee
+> on the lithium batteries**, which is worth more than the disposal credit a scrap
+> yard would pay.
 >
 > **The remaining cost is handling.** Four batteries at ~66 lb each, up a
 > companionway and down a dock. Plan a hand truck and a second pair of hands.
@@ -518,28 +532,32 @@ VE.Direct connectors cannot be extended.*
 
 ---
 
-### Phase 1 running total
+### Running total
 
 | Section | | Amount |
 |---|---|---|
 | **A** | Battery and BMS | **$3,023.55** |
-| **A2** | **Orion XS 12/12-50** — §2 | **$300.00** |
+| **A2** | **Orion XS 12/12-50** — §2 | **$301.46** |
 | **B** | Inverter/charger and control | **$876.25** |
-| **C** | Accessories | **$102.86** |
+| **C** | Accessories | **$118.71** |
 | **D** | Class T fuse and block | **$130.43** |
 | **E** | Disposal | **$0** |
-| | **Hardware priced** | **$4,433.09** |
+| | **Hardware priced** | **$4,450.40** |
 
 **Still unpriced:**
 
 | | Estimate |
 |---|---|
-| BMS → MultiPlus remote cable | <$50 |
 | Battery cable, lugs, heat shrink | ❓ |
 | Bus bars — **may reuse existing** | ❓ |
 | Battery mounting and restraint | ❓ |
 
-**So Phase 1 hardware lands near $4,200–4,500.**
+**So this section lands at $4,450.40 priced**, plus cable, lugs and mounting.
+
+**As carted at Fisheries, 1 September 2026:** $5,220.49 of hardware — this section plus
+the WS500, the BMV-712 and a `WSTHREEMTHERM` temperature sensor — **$5,739.25 with sales
+tax, collected.** ⚠️ **One temperature sensor is carted**, and the WS500 senses both
+alternator and battery; confirm what ships in the box before assuming one is enough.
 
 ## 5b. Spares
 
@@ -552,7 +570,7 @@ a chandlery.
 | **Spare Smart BMS 12/200** | 💲 **$212.93** | **The single point of failure in Route A.** Current passes through it — if it fails the house bank is offline, not degraded. Cheap insurance against the one component whose loss stops everything |
 | 6PK serpentine belts × 2–3 | ≈ $50–100 | Consumable, essential, no substitute available offshore |
 | Fuse set — spare 300 A Class T, ANLs, ATCs, MRBFs | ≈ $150–200 | Including a spare `B/S 5119` at $83.26 |
-| Spare temperature sensors for the WS500 | ≈ $50–100 | Alternator and battery |
+| Spare temperature sensors for the WS500 | 💲 **$36.88** each — `WSTHREEMTHERM`, 3 m | Alternator and battery |
 | Cable, lugs, heat shrink, assorted terminals | ≈ $100 | |
 | Spare VE.Direct and RJ45 cables | ≈ $40 | Proprietary connectors, not improvised |
 | **Total** | **~$600–750** | |
@@ -569,14 +587,15 @@ inconvenient, not disabling.
 
 | | Low | High |
 |---|---|---|
-| **Phase 0** — hardware and consumables | $1,000 | $1,000 |
-| **Phase 1** — hardware | $4,500 | $4,800 |
-| **Installation total** | **$5,500** | **$5,800** |
+| **Hardware, carted** | $5,220.49 | $5,220.49 |
+| Cable, lugs, battery mounting | ❓ | ❓ |
+| **Sales tax** | $518.76 | $518.76 |
+| **Collected in person** | **$5,739.25** | **$5,739.25** |
 | **Spares** — offshore kit, a separate decision (§5b) | $600 | $750 |
-| **With spares** | **~$6,100** | **~$6,550** |
+| **With spares** | **~$6,350** | **~$6,500** |
 
 *The like-for-like comparison against AGM, both chemistries on this same basis, is
-in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-track-c--replacing-the-bank-costed-over-ten-years) §2.*
+in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-replacing-the-bank-costed-over-ten-years) §2.*
 
 **What to chase next:**
 
@@ -594,7 +613,7 @@ in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade
 | Victron SmartSolar maximum power point tracking (MPPT) 75/10 × 2 | On hand |
 | SunPower 50 W + 95 W panels | On hand |
 | Victron Smart Battery Sense × 2 | On hand |
-| Scanstrut DS-HD6 gland | 1 of 2 on hand |
+| Scanstrut DS-HD6 gland × 2 | On hand |
 | ProMariner ProSafe One | Installed |
 | Lifeline GPL-27 start battery | Retained — needs its own charge path, §2 |
 

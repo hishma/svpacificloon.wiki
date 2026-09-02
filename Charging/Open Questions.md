@@ -72,16 +72,17 @@ position is not.
 
 | | Find out | Decides |
 |---|---|---|
-| | ~~The windlass breaker rating~~ | ✅ **Answered — Lewmar H3, 85 A working, 110 A breaker.** It does not challenge Option B's 200 A cap, and **it moves to the Alternator / Starter node at the conversion anyway**, which takes it off that budget entirely. §5 |
+| | ~~The windlass breaker rating~~ | ✅ **Answered — Lewmar H3, 85 A working, 110 A breaker**, the unit marked `185110P` and read at the panel 1 September 2026. It does not challenge Option B's 200 A cap, and **it moves to the Alternator / Starter node at the conversion anyway**, which takes it off that budget entirely. §5 |
 | ⭐ | **Where the Emergency Cross Connect bridges** | **Whether an emergency start path already exists.** Battery side = it works, and it is **preferred over a jump pack** because its state is visible and it needs no upkeep. Switch-output side = it cannot crank under lithium. Two-reading voltage test in [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5 |
 | | ~~What loads the start battery~~ | ✅ **No longer a gate.** A DC-DC charger is in the plan regardless — the design target is less motoring, and the alternator is the only source that reaches the start battery. §5.2 |
 | ⭐ | **Where the BMS pre-alarm should go** | ⚠️ **Currently nothing tells a person the bank is about to go offline.** The pre-alarm is designed into the regulator's charge-disable input only. Needs a buzzer or lamp at the panel, and a feed to the Cerbo. **A design decision, not a measurement** — [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) §5 |
+| | **Whether the six-way block's 6 AWG feed is protected for its gauge** | **A fuse at the ANL load stud, or nothing.** The block's glass fuses protect what is downstream of the block, not the feed cable itself, and the only device upstream is the ANL 200 A — sized for 2/0. **Cheap to put right while the ANL comes out at the conversion**, and the requirement survives the block emptying, since the WS500 still needs powering. [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5 |
 | | **Sensata's answer on inverter firmware Rev 1.8** | **About $876.** If Rev 1.8 can be upgraded the MS2012 stays and the MultiPlus, its remote and its control device all come out of the plan. [Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry) is drafted; it is a phone call |
 
-> **Conditional:** the Victron Lithium NG's depth is unrecorded in
-> [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison).
-> **That only matters if the windlass reading pushes the choice to Option C**, which is
-> the option that uses those batteries. No point chasing it first.
+> ✅ **Resolved by the windlass reading.** The Victron Lithium NG's depth is unrecorded
+> in [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison),
+> and it only mattered if the windlass pushed the choice to Option C. **At 85 A working
+> it does not**, so the depth never needs chasing.
 
 ---
 

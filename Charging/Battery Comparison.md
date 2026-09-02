@@ -86,7 +86,7 @@ negotiate.
 
 **This document assumes lithium and asks which one.** Whether lithium at all — against
 replacing the absorbent glass mat (AGM) bank, costed over ten years — is settled in
-[DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-track-c--replacing-the-bank-costed-over-ten-years) §2.
+[DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy#2-replacing-the-bank-costed-over-ten-years) §2.
 
 **Requirements being tested against:**
 

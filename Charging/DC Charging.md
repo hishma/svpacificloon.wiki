@@ -3,7 +3,7 @@ Diagnosis and current state, organised by charge source.
 | Looking for | Go to |
 |---|---|
 | **What to do with the bank** | [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan) |
-| **The upgrade plan and phasing** | [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) |
+| **The upgrade plan** | [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) |
 | **Battery options priced** | [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison) |
 | **Full project costs** | [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs) |
 | **LFP reasoning in detail** | [LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options) |
@@ -980,7 +980,7 @@ conversion is supported on the negative as well as the positive.
 |---|---|
 | Heavy run aft | To the engine-bay stud below |
 | **Magnum charger** | The `CHG` cable. **It lands here, not in the engine bay** |
-| **Blue-crimped light cable** | The Blue Sea six-way block's feed — see below |
+| **Blue-crimped light cable** | The Blue Sea six-way block's feed — **6 AWG**. See below |
 
 **Aft — the engine-bay stud:** alternator, windlass, the run from the ANL, one more
 heavy red cable ***TBC***, several smaller ***TBC***, and the bilge pump's fuse.
@@ -1033,7 +1033,7 @@ fuse.** Read 31 August 2026.
 |---|---|
 | **Alternator** | Cable labelled `ALT` |
 | **House bank** | The 2/0 run above |
-| ⭐ **Windlass** | **Lewmar H3, 12 V, 1000 W, 85 A at working load.** On the house bus, with its own **110 A** breaker — Lewmar part `68000350`, the rating their manual specifies |
+| ⭐ **Windlass** | **Lewmar H3, 12 V, 1000 W, 85 A at working load.** On the house bus, with its own **110 A** breaker — Lewmar part `68000350`, the rating their manual specifies. **The breaker on the boat is marked `185110P`** — a 185-series thermal breaker, 110 A, 42 V DC maximum, ignition protected and waterproof, on a panel labelled WINDLASS by the chart table. *Lewmar's part number is for the same device resold, so both numbers describe one breaker* |
 | One more heavy red cable | ***TBC*** — expected to be the Magnum's `CHG` 2 AWG |
 | Several smaller cables | ***TBC*** |
 | Bilge pump | **The one fused circuit here** |
@@ -1063,7 +1063,29 @@ Charge and has no bilge or windlass position.
 
 #### The fuse block as wired
 
-All six positions are fed from the stud side of the ANL 200 A.
+All six positions are fed from the stud side of the ANL 200 A, through a **6 AWG**
+feed cable.
+
+> ⬜ **Is that feed protected for its own gauge?** The block's glass fuses protect
+> everything *downstream* of the block. **The feed cable between the ANL load stud and
+> the block is a different conductor**, and the only thing upstream of it is the
+> **ANL 200 A** — which is sized for the 2/0 main, not for 6 AWG.
+>
+> **The gauge is not the problem.** The block can draw about **43 A** with everything
+> live — 30 A Duo Charge, 10 A regulator power, three 1 A senses — and 6 AWG carries
+> far more than that. **The question is the overcurrent device**, which ABYC E-11 wants
+> sized to the conductor and placed at the source of power.
+>
+> **Look for an inline fuse or breaker at the stud end.** Nothing recorded here shows
+> one, but the run has not been traced end to end. If there is none, the fix is a fuse
+> at the stud sized for 6 AWG — and it is **cheap to do while the ANL comes out at the
+> conversion**, which is the same visit.
+>
+> ⚠️ **It does not disappear at the conversion.** The block empties — the MC-612 and
+> Duo Charge both go — but the WS500 still needs powering and sensing from somewhere,
+> so whatever replaces this feed inherits the same requirement. See
+> [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy)
+> §5, *no protection that depends on remembering*.
 
 | Pos | Fuse | Goes to |
 |---|---|---|

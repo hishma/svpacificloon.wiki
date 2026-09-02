@@ -13,8 +13,10 @@ now, is [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging).
 
 **The replacement is decided but not bought.** 2 × Victron LFP Smart 200 Ah behind a
 Smart BMS 12/200, with a WS500, a MultiPlus, a BMV-712 and an Orion XS for the start
-battery — **$4,433 priced, ~$5,500–5,800 installed.** The reasoning and the phased path
-are [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy).
+battery — **$5,220 carted, $5,739 collected with tax.** The reasoning and the path are
+[DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy);
+the plain list is
+[Future State Components](https://github.com/hishma/svpacificloon/wiki/Future-State-Components).
 
 > ⭐ **What is still open is on one page.**
 > [Open Questions](https://github.com/hishma/svpacificloon/wiki/Open-Questions) ranks
@@ -40,8 +42,10 @@ are [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrad
 
 | | |
 |---|---|
-| [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) | ⭐ **Start here for the plan.** Component by component, what happens on each path, the design rules, and the phasing |
+| [DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy) | ⭐ **Start here for the plan.** Component by component, what happens on each path, the design rules, and what happens when |
+| [Future State Components](https://github.com/hishma/svpacificloon/wiki/Future-State-Components) | ⭐ **The single list** — every component the lithium system needs, what is already aboard, and what carries over. **The one to take shopping**; the reasoning is elsewhere |
 | [LFP Conversion Costs](https://github.com/hishma/svpacificloon/wiki/LFP-Conversion-Costs) | The **whole** conversion priced — regulator, shore charging, fusing, mounting — not just the batteries |
+| [Component Dimensions](https://github.com/hishma/svpacificloon/wiki/Component-Dimensions) | Every component's physical size in inches, with mounting centres and cut-outs. **For working out where things go before buying** |
 | [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison) | The options priced and graded side by side. **The basis for the choice, kept live until the batteries are bought** |
 | [LFP Options](https://github.com/hishma/svpacificloon/wiki/LFP-Options) | The detailed reasoning behind the lithium decisions — architectures considered, criteria applied. Reference, not a plan |
 | [Sensata Enquiry](https://github.com/hishma/svpacificloon/wiki/Sensata-Enquiry) | Whether inverter firmware Rev 1.8 can be upgraded. ⬜ **Not yet sent — worth about $876** |

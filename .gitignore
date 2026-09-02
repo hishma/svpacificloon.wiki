@@ -21,5 +21,7 @@ __pycache__/
 *.pyc
 
 # Printable field cards — generated from the wiki page of the same name,
-# kept local so the repo keeps a single source of truth per card.
+# kept local so the repo keeps a single source of truth per card. Regenerate
+# them from the page rather than editing them; the page is authoritative.
 Charging/bank-recovery-field-card.txt
+Charging/equalize-string-a.txt

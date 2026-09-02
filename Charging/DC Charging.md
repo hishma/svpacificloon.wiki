@@ -1372,6 +1372,38 @@ capability requires a **Wakespeed WS500**, which is the recommendation in
 
 **Part installed, 31 August 2026.** **Both controllers and both EGIS 4703-025 breakers are in and wired.** **The 95 W panel is connected and working**, and the Smart Battery Sense is installed and paired. **Only the 50 W panel remains** — mount it and connect it, and the solar install is complete.
 
+**The bimini 95 W panel runs on controller `HQ254377ARC`.**
+
+> ✅ **It reaches absorption.** Controller history for **30 August 2026** — the first
+> full uninterrupted day — shows **140 Wh yield, 36 W peak, and the battery reaching
+> 14.44 V**. That is the AGM absorption target met by the one charge source aboard that
+> terminates on tail current rather than a timer.
+>
+> ⚠️ **Daily yield figures are not a measurement of the panel.** A maximum power point
+> tracking (MPPT) controller delivers only what the bank will accept, and the boat lies
+> on shore power between trips, so the bank starts most days nearly full and the
+> controller tapers. Judging the panel needs a genuinely discharged bank on a clear day.
+>
+> **A battery minimum of 0.01 V in the history is the controller reading its own
+> terminals with the breaker open** — expected whenever the bank is deliberately
+> isolated to rest, not a fault.
+
+> ⚠️ ⭐ **The `Consumption` figure is fictional — nothing is on the load output.**
+> The controller reports the load output at **0.1 A / 1 W with nothing connected**,
+> which integrates to the **~40 Wh a day** the history shows. **It is sensor offset.**
+> Victron's position is that the load-output measurement is imprecise at small currents
+> and should be ignored when nothing is landed there; **a solar charger cannot measure
+> battery consumption at all**, only what leaves its own load output.
+>
+> ⬜ **Switch the load output off.** It drives nothing, and leaving it on accumulates a
+> false **~3 Ah/day** in the history — in a boat where a **real** 0.3 A residual is
+> being hunted, a phantom 0.1 A in the same system is worth removing rather than
+> rediscovering. Consumption measurement is the BMV-712's job.
+
+> **Float at 13.37 V, drawing 14 W from a 95 W panel** — read 1 September 2026, and the
+> clearest illustration of the point above. The panel is not underperforming; the bank
+> is full and the controller has throttled to a trickle.
+
 #### Sizing checks out
 
 One panel per controller: **50 W** (Vmp 17.7, Imp 2.8, Voc 21.5) and **~95 W**

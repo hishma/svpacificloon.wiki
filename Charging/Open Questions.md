@@ -31,7 +31,8 @@ another.
 | | Do | Why | Needs first |
 |---|---|---|---|
 | ⭐ | **Equalize string A** | **The one thing that decides whether string A carries the trip.** Rested alone it reads **12.77 V — ~90%**, so it is **mildly sulfated rather than damaged**, with ~18–20 Ah locked up. Lifeline specify 15.5–16.3 V for 6–8 hours — a shore-power job, best done before leaving | Nothing |
-| ⭐ | **Watch one full charge cycle** | Confirms the corrections actually took: absorption reaching 14.4 V, termination on tail current rather than a timer, and temperature compensation now that the MC-TS-B lead is on MC-612 terminal 15 | An hour on shore power or the engine |
+| ⭐ | **Watch one full charge cycle** | Confirms the corrections actually took: absorption reaching 14.4 V, termination on tail current rather than a timer, and temperature compensation now that the MC-TS-B lead is on MC-612 terminal 15. **Partly evidenced already** — solar reached 14.44 V on 30 August ([DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §6.3). **What is unproven is the engine path**, which is the one the MC-612 governs | An hour on shore power or the engine |
+| | **Switch the MPPT load output off** | Nothing is connected to it, but it reports 0.1 A and books **~3 Ah/day** of consumption that never happened. **Two taps in VictronConnect**, and it stops a phantom competing with the real residual below. [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §6.3 | Nothing |
 | | **Find the 0.3 A residual draw** | 7.2 Ah/day. **Lower priority than it looked** — with shore power at the dock and the engine daily on the trip, it is replenished almost as fast as it accrues | A clamp meter on the Magnum's `CHG` cable, everything off |
 
 > **Equalization detail** is in [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging)

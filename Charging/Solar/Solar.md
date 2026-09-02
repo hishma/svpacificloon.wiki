@@ -1,4 +1,4 @@
-The solar install: two SmartSolar 75/10 controllers and 145 W of SunPower flex panels, feeding the house bank directly. **Installed and producing** — controllers, breakers, bus bar, wiring and the 95 W bimini panel. Mounting the 50 W panel completes it.
+The solar install: two SmartSolar 75/10 controllers and 145 W of SunPower flex panels, feeding the house bank directly. **Installed and producing** — controllers, breakers, bus bar, wiring and the 95 W bimini panel. The 50 W panel is on hand and deliberately not being mounted for now, so the boat runs on 95 W of the 145 W installed.
 
 Part of [Charging](https://github.com/hishma/svpacificloon/wiki/Charging) — start there for the diagnosis and the wider plan.
 
@@ -11,7 +11,7 @@ Part of [Charging](https://github.com/hishma/svpacificloon/wiki/Charging) — st
 
 ## Outstanding
 
-**Mount and connect the SunPower 50 W panel**, forward of the dodger — and return the unused 285-series breakers. The 95 W bimini panel has been working since 31 August 2026; see [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging).
+**Return the unused 285-series breakers.** That is all — the 95 W bimini panel has been working since 31 August 2026 ([DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging)), and the 50 W panel is deferred rather than pending.
 
 ## Manuals
 

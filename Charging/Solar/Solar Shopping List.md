@@ -1,11 +1,14 @@
 **Everything for the solar install is bought and in the boat, and the 95 W panel is
-working. Mounting the 50 W panel completes it.**
+working. The 50 W panel is on hand and deliberately not being mounted for now.**
 
 ## Outstanding
 
-- [ ] **Mount and connect the SunPower 50 W panel** — forward of the dodger
 - [ ] **Return the 285-series panel-mount breakers × 2** — superseded by the EGIS
       4703s below, and never installed
+
+> **The 50 W panel is not on this list because it is not outstanding.** It is aboard,
+> and its controller and breaker are already installed and waiting — connecting it
+> later is panel and cable work, nothing electrical at the bank.
 
 ## Installed
 

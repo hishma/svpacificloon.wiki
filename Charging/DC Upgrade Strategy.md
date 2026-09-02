@@ -1092,7 +1092,7 @@ is trivial either way.*
 
 | | |
 |---|---|
-| **Now** | ◐ **Part installed, 31 August 2026.** **Both MPPT 75/10 controllers and both EGIS 4703-025 breakers are in**, mounted near the Balmar board rather than on it. **the 95 W panel is connected and working**. Battery Sense installed and paired. **Only the 50 W panel is left to mount and connect** |
+| **Now** | ◐ **Part installed, 31 August 2026.** **Both MPPT 75/10 controllers and both EGIS 4703-025 breakers are in**, mounted near the Balmar board rather than on it. **the 95 W panel is connected and working**. Battery Sense installed and paired. **The 50 W panel is on hand and deliberately not being mounted for now** — the second controller and its breaker are in and waiting for it |
 | **Both paths** | **Install now.** Chemistry-agnostic, no rework beyond settings |
 | **Settings** | AGM: 14.4 V, fixed 2–3 h absorption, tail current 1.1 A on string A, temperature compensation on. **LFP: 14.2 V, 15 min, float 13.5 V, temperature compensation OFF** |
 | **When** | **Now** |
@@ -1133,7 +1133,7 @@ string A runs on **220 Ah** with nothing further to spend.
 |---|---|---|
 | ✅ | **Diagnostic readings** — 30 July, 31 July and 1 August ([Diagnostic Sessions](https://github.com/hishma/svpacificloon/wiki/Diagnostic-Sessions)) | Done. `Batt AmpHrs` confirmed at 180 min; tail current 1.5 A |
 | ✅ | **Split the bank** — string B isolated | Stopped the damage to position 4 |
-| ✅ | **Solar** — controllers, breakers, bus bar, wiring and the 95 W panel | The only tail-current-capable source aboard. **The 50 W panel remains**; see [Solar](https://github.com/hishma/svpacificloon/wiki/Solar) |
+| ✅ | **Solar** — controllers, breakers, bus bar, wiring and the 95 W panel | The only tail-current-capable source aboard. **The 50 W panel is deferred, not outstanding**; see [Solar](https://github.com/hishma/svpacificloon/wiki/Solar) |
 | ✅ | **Compartment height profile** — measured 30 August | 10 in clear height, 28 in width, floor removable |
 | ⬜ | **Move the MC-TS-B lead from #14 to #15 on the MC-612** | Restores cold-weather compensation the alternator has never had. One wire, $0 |
 | ⬜ | **Set the Duo Charge to program #6 (AGM)** if it isn't | It has been running a lead-acid profile into an AGM start battery |

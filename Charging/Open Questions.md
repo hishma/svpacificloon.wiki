@@ -93,7 +93,8 @@ Kept here so they are not rediscovered and chased again.
 
 | | Why parked |
 |---|---|
-| The six-way fuse block feed's exact gauge | It is a real fault, but **the fix is already the Duo Charge toggle above**, and the whole block empties at the conversion |
+| ~~The six-way fuse block feed's exact gauge~~ | ✅ **Answered 1 September — 6 AWG.** Generous for the ~43 A the block can draw. **What it opened is a different question** — whether that feed is protected for its own gauge, now in §2 |
+| **Mounting the 50 W panel** | ⏸ **Deferred — no time.** The panel is aboard and its controller and breaker are already wired, so nothing is blocked and nothing degrades. It costs about 5 Ah/day of solar that the boat is not currently relying on |
 | The remaining cables on the engine-bay stud | Cartography. Nothing depends on them |
 | The House and Engine switch terminals | Items 4 and 5 on the field-check sheet. Only the Cross Connect matters |
 | Whether the main 2/0 run passes through a hot space | Would only change things if the cable were marginal, and it is not |

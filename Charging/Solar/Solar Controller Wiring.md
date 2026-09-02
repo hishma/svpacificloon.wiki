@@ -11,7 +11,7 @@ and
 **Positive** — each controller reaches the ANL 200 A fuse stud through an **EGIS
 4703-025** 25 A breaker, both breakers landing on the **EGIS 6100-004 bus** which bolts
 to the stud (**5/16"**). That puts the overcurrent device inside the 7-inch rule below.
-**All of it is installed**, with the 95 W panel producing; only the 50 W panel remains.
+**All of it is installed**, with the 95 W panel producing. The 50 W panel is on hand and deliberately deferred, so its controller sits wired and idle.
 
 > ⚠️ **Negative must land on the load side of the shunt.** The bank side bypasses it,
 > so solar current never passes the shunt and **the Xantrex state of charge (SOC)

@@ -83,7 +83,7 @@ ZincSaver 30, PN 22033.)*
 |---|---|
 | Victron SmartSolar MPPT 75/10 × 2 | **Both controllers in**, with both EGIS 4703-025 breakers, 31 August 2026 |
 | Victron Smart Battery Sense | **Installed and paired** |
-| SunPower SPR-E-Flex 95 W | **Connected and working.** Only the 50 W panel remains |
+| SunPower SPR-E-Flex 95 W | **Connected and working.** The 50 W panel is on hand, deliberately deferred |
 
 ## On hand, not yet installed
 

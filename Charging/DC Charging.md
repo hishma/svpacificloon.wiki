@@ -291,7 +291,7 @@ installed in circuit"*, which is the element drawn across the diode pair.
 | DC-DC to start | Balmar DDC-12/24 Digital Duo Charge, 30 A |
 | Inverter/charger | **Magnum MS2012**, 2000 W / 100 A charger. **Firmware Rev 1.8** |
 | Charger remote | Magnum ME-RC, Rev 1.2 |
-| Solar | Victron SmartSolar maximum power point tracking (MPPT) 75/10 × 2, SunPower 50 W + 95 W. **Both controllers and both EGIS breakers installed; the 95 W panel connected and working, 31 August 2026.** Only the 50 W panel remains to be mounted and connected |
+| Solar | Victron SmartSolar maximum power point tracking (MPPT) 75/10 × 2, SunPower 50 W + 95 W. **Both controllers and both EGIS breakers installed; the 95 W panel connected and working, 31 August 2026.** The 50 W panel is on hand and deliberately deferred |
 
 ### Monitoring
 
@@ -1370,7 +1370,7 @@ capability requires a **Wakespeed WS500**, which is the recommendation in
 
 ### 6.3 Solar — Victron SmartSolar MPPT 75/10 × 2
 
-**Part installed, 31 August 2026.** **Both controllers and both EGIS 4703-025 breakers are in and wired.** **The 95 W panel is connected and working**, and the Smart Battery Sense is installed and paired. **Only the 50 W panel remains** — mount it and connect it, and the solar install is complete.
+**Part installed, 31 August 2026.** **Both controllers and both EGIS 4703-025 breakers are in and wired.** **The 95 W panel is connected and working**, and the Smart Battery Sense is installed and paired. **The 50 W panel is on hand and deliberately not being mounted for now**, so the boat runs on 95 W of the 145 W installed. Its controller and breaker are already in, so connecting it later is panel and cable work only.
 
 **The bimini 95 W panel runs on controller `HQ254377ARC`.**
 

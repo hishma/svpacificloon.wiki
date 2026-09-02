@@ -27,8 +27,7 @@ negatives upper-right. **Slots 1 and 2 are empty.**
 - [ ] **5 · Is the six-way block's 6 AWG feed protected for its gauge?** Look for a
       fuse or breaker at the ANL load stud end
 - [ ] **6 · Vertical clearance where the MultiPlus mounts** — it needs ~16 in
-- [ ] **7 · How far the hull rises between 10 and 14 in of compartment depth**
-- [ ] **8 · Trace the 0.3 A residual draw.** Clamp the Magnum's `CHG` 2 AWG,
+- [ ] **7 · Trace the 0.3 A residual draw.** Clamp the Magnum's `CHG` 2 AWG,
       everything off
 
 *Not a boat job: return the two unused 285-series breakers.*
@@ -135,7 +134,7 @@ happened. It is sensor offset; a solar charger cannot measure battery consumptio
 all, only what leaves its own load output.
 
 **Turn it off** so the history stops accumulating a phantom that competes with the
-real 0.3 A residual in item 8.
+real 0.3 A residual in item 7.
 [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §6.3.
 
 ---
@@ -201,36 +200,7 @@ can be added, the mounting surface is continuous fiberglass.
 
 ---
 
-## 7 · The compartment — one measurement still open
-
-Measured 30 August: **fabricated floor 28 × 10 in** with 10 in of height above it,
-**access opening 28 × 14 in**, and **28 in of width — the one hard dimension.**
-Fabrication cannot buy width.
-
-| Depth into compartment | 8 in | 10 in | 12 in | 14 in |
-|---|---|---|---|---|
-| Clear height | 10 in | 10 in | 9 in | 8.5 in |
-
-⚠️ **What is still needed is clear height above a *level* plane.** A battery needs one
-flat floor across its whole depth, so what matters is the height above a single plane
-spanning 0 to its depth — not the clearance at each station. If the hull rises past
-10 in, a floor extended to 12 in has to be built up to meet it, and **that raised plane
-loses height everywhere.**
-
-- [ ] **How far does the hull rise between 10 and 14 in of depth?** ______ in
-
-> **The 10 in of depth is the shelf, not the boat.** The fabricated floor and the
-> wooden cross-beam restraint are both removable and can be re-made for whatever bank
-> is chosen.
-
-Feeds [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison)
-and the platform build in
-[DC Upgrade Strategy](https://github.com/hishma/svpacificloon/wiki/DC-Upgrade-Strategy)
-§6.
-
----
-
-## 8 · The 0.3 A residual
+## 7 · The 0.3 A residual
 
 7.2 Ah/day, source unknown. **Leading suspect is the MS2012 and ME-RC pair.**
 
@@ -268,6 +238,18 @@ high by the ANL and cable drop whenever the bank is charging.
 
 ⚠️ **Do not move the block's feed to the battery side of the ANL** — that is the main
 battery fuse, and the block belongs downstream of it.
+
+**The compartment**, measured 30 August. **28 in of width is the one hard
+dimension** — fabrication cannot buy width. The floor and the cross-beam restraint are
+both removable and can be re-made.
+
+| Depth into compartment | 8 in | 10 in | 12 in | 14 in |
+|---|---|---|---|---|
+| Clear height | 10 in | 10 in | 9 in | 8.5 in |
+
+*It no longer gates anything. Side-mounted, each LFP Smart 200 Ah is **5.98 in high**
+and two need **25.3 in** of the 28 — slack in every direction. The height question
+mattered only while the taller Lynx NG build was live.*
 
 **MPPT targets for a 220 Ah bank** — the controller has no capacity setting, so
 capacity enters *only* through tail current. 440 would put that at 2.2 A instead

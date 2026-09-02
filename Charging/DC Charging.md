@@ -245,7 +245,7 @@ shunt and monitor.
 > one string at 220 Ah, which is **a temporary state rather than a redesign**. Drawing
 > 220 would describe the interim and hide why everything is rated as it is. The split is
 > a footnote on the drawing; the detail is in
-> [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card).
+> [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/bank-recovery-field-card).
 >
 > **The sense question it left open is now answered** — the regulator senses at the
 > ANL load stud, via the six-way fuse block. See §5.5.

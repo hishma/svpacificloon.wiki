@@ -46,7 +46,7 @@ validates the choice rather than setting it.
 
 ⬜ **It is scheduled for the string split**, which is the only time the compartment is
 empty enough to measure — see
-[Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card).
+[Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/bank-recovery-field-card).
 **It could reopen two options:** the NG build *"deserves a second look"* with more
 room, and depth is the Epoch's only real fit objection.
 

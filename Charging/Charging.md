@@ -54,7 +54,7 @@ the plain list is
 
 | | |
 |---|---|
-| [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card) | The outstanding work in the order it happens, written to be read on a phone |
+| [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/bank-recovery-field-card) | The outstanding work in the order it happens, written to be read on a phone |
 | [MC612 Programming Procedure](https://github.com/hishma/svpacificloon/wiki/MC612-Programming-Procedure) | Reprogramming the Balmar MC-612, plus its terminal map. Live until the WS500 replaces it |
 
 **History**

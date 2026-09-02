@@ -24,7 +24,7 @@ Two consequences worth knowing:
   position, and **the breakers are the only solar disconnect.**
 - **Both landing points are boat-side of the battery posts**, so neither is disturbed
   by splitting the bank — see
-  [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card).
+  [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/bank-recovery-field-card).
   Nothing solar lands on a battery terminal, and nothing solar rides on string B.
 
 The general rule this satisfies: controller output goes **directly to the house bank**,

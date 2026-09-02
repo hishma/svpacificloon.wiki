@@ -399,7 +399,7 @@ The note's 15.5–16.3 V band is the temperature curve flattened. **16.3 V is it
 Measure battery temperature and read the figure off the table.
 
 > ⭐ **The procedure itself is on the
-> [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card)
+> [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/bank-recovery-field-card)
 > §9** — preparation, the temperature table, the Magnum's key sequence, the
 > 130 °F / 55 °C hard stop and the five abort signals, in the order they happen.
 > **That page is the one to have at the boat; this one is why.**
@@ -417,7 +417,7 @@ what the resting voltage looks like.
 ### Procedure
 
 **On the
-[Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card)
+[Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/bank-recovery-field-card)
 §9**, together with the reading sheet and the pass marks.
 
 **Lifeline's own test**, stricter and needing a 25 A load you can hold steady

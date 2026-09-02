@@ -9,7 +9,7 @@
   - **[Solar](https://github.com/hishma/svpacificloon/wiki/Solar)**
     - [Solar Controller Wiring](https://github.com/hishma/svpacificloon/wiki/Solar-Controller-Wiring)
     - [Solar Shopping List](https://github.com/hishma/svpacificloon/wiki/Solar-Shopping-List)
-  - [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card)
+  - [bank-recovery-field-card](https://github.com/hishma/svpacificloon/wiki/bank-recovery-field-card)
   - [Battery Comparison](https://github.com/hishma/svpacificloon/wiki/Battery-Comparison)
   - [Component Dimensions](https://github.com/hishma/svpacificloon/wiki/Component-Dimensions)
   - [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging)

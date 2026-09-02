@@ -1,0 +1,115 @@
+======================================================================
+EQUALIZE STRING A -- Lifeline GPL-4CT, 2 x 6V in series
+Field card. Full version: wiki / Bank-Recovery-Field-Card  section 9
+======================================================================
+
+WHY
+  Pos 1 is at its full-charge ceiling, pos 2 reads about 80%.
+  In series, POS 2 SETS WHAT THE STRING DELIVERS.
+  1 Sep 2026 rested 18h: pos1 6.43  pos2 6.33  string 12.77 V
+  About 90% SOC. ~18-20 Ah locked as sulfate.
+
+----------------------------------------------------------------------
+BEFORE STARTING
+----------------------------------------------------------------------
+  [ ] ME-RC  04 Battery Type = AGM 1
+        AGM 2 and GEL DISABLE equalization. They set the equalize
+        voltage equal to absorption. Check this first.
+  [ ] House switch OFF
+        15.5 V can damage electronics. Charger still reaches bank.
+  [ ] Solar breaker OFF
+        Solar charges regardless of switch position.
+  [ ] Compartment open and ventilated
+        AGMs gas at this voltage and run hot. Space is closed and
+        below the waterline.
+  [ ] Way to read case temperature in hand
+
+----------------------------------------------------------------------
+TARGET VOLTAGE -- read it off BATTERY temperature
+----------------------------------------------------------------------
+    Battery temp     String A      Per 6V battery
+       60 F           15.73 V         7.87 V
+       70 F           15.58 V         7.79 V     <-- typical
+       77 F           15.48 V         7.74 V
+
+  DO NOT use the 15.5-16.3 V band from Lifeline's blog note.
+  Its 16.3 V is the 30 F figure. It would badly overcharge a
+  compartment at 70 F.
+
+  Measured battery temp ......... ______ F
+  Target string voltage ......... ______ V
+
+----------------------------------------------------------------------
+ON THE MAGNUM
+----------------------------------------------------------------------
+  1 [ ] Normal full charge until display reads FLOAT or FULL CHARGE
+  2 [ ] Hold ON/OFF CHARGER about 5 seconds -> reads EQUALIZING
+  3 [ ] Runs 4 hours, then returns to float on its own
+  4 [ ] RE-TRIGGER ONCE. Target is 8 hours total.
+  5 [ ] Let it cool and rest
+
+  Start time ....... ______   Re-trigger at ....... ______
+  End time ......... ______
+
+  Current / temperature log
+     time ______  amps ______  temp ______
+     time ______  amps ______  temp ______
+     time ______  amps ______  temp ______
+     time ______  amps ______  temp ______
+     time ______  amps ______  temp ______
+     time ______  amps ______  temp ______
+
+**********************************************************************
+  HARD STOP  130 F / 55 C
+  ABORT EARLIER, without waiting for a number, on any of:
+     - heating faster than the other battery
+     - swelling
+     - heavy venting
+     - unusual odour
+     - temperature that keeps climbing instead of settling
+**********************************************************************
+
+----------------------------------------------------------------------
+THEN -- DID IT WORK?
+----------------------------------------------------------------------
+  ONE CYCLE, THEN TEST. Not two or three back to back.
+  A capacity gain justifies another cycle. A better-looking
+  voltage does not.
+
+  1 [ ] Full normal charge, then REST 24 HOURS
+
+                      before (1 Sep)      after
+        Position 1        6.43           ______
+        Position 2        6.33           ______
+        String A         12.77           ______
+
+  2 [ ] Next charge -- record TAIL CURRENT.
+        End-amps for a 220 Ah string is about 1.1 A
+
+        30 min ______   1 h ______   2 h ______   2h50 ______
+
+  3 [ ] CAPACITY TEST. Discharge at a known steady load, counting
+        amp-hours, until string A reaches 50% (about 12.1 V under
+        light load).
+
+        Ah delivered ...... ______
+
+----------------------------------------------------------------------
+PASS MARKS
+----------------------------------------------------------------------
+  RECOVERED
+     rest near 12.85 V, tail below ~1.1 A, ~110 Ah to the 50% point
+     -> good for a season or two
+
+  NOT RECOVERED
+     rest still ~12.68 V, little change
+     -> sulfation too hard to reverse. Conversion moves up.
+
+  PARTIAL
+     a measured CAPACITY gain justifies one more cycle
+
+  Scored against 220 Ah, not 110. Two 220 Ah 6V batteries in series
+  are a 220 Ah 12V string -- series doubles voltage and leaves
+  capacity alone. The 110 Ah is the USABLE half at 50% DOD.
+
+======================================================================

@@ -247,8 +247,8 @@ took only 1.6 A in absorption on 26 August. **An AGM cannot be re-watered.**
 
 **String A rested alone for the first time on 1 September: 12.77 V after 18 hours,
 4.1 Ah down.** That is **~90% SOC** where full is 12.85–12.9 — **roughly 18–20 Ah
-locked as sulfate**, against 66–79 Ah for the old 440 Ah bank. Mildly sulfated,
-matched at a 0.10 V split for the fourth consecutive reading, and **worth conditioning.**
+locked as sulfate**. Mildly sulfated, matched at a 0.10 V split for the fourth
+consecutive reading, and **worth conditioning.**
 
 | | Pos 1 | Pos 2 | String A |
 |---|---|---|---|
@@ -258,13 +258,83 @@ matched at a 0.10 V split for the fourth consecutive reading, and **worth condit
 **Position 1 is at its full-charge ceiling; position 2 reads ~80%** — and in series
 **position 2 sets what the string delivers.** That gap is what equalization is for.
 
-**The old objection is gone.** 15.5 V could not be put across the assembled bank
-because it would have driven position 3's weak cell far too high. Position 3 is out of
-the boat.
+### Before starting
 
-**One 8-hour cycle at 15.58 V, then a capacity test** — do not run cycles
-back-to-back on voltage alone. ⚠️ **Hard stop 130 °F / 55 °C.** Shore-power job, best
-done before leaving. Full procedure and the Lifeline reply it is built from:
+- [ ] **Confirm ME-RC `04 Battery Type` = `AGM 1`.** `AGM 2` and `GEL` disable
+      equalization entirely, by setting equalize voltage equal to absorption
+- [ ] **House switch OFF.** 15.5 V is above normal system voltage and can damage
+      electronics. This isolates the loads while the charger still reaches the bank
+- [ ] **Open the compartment up.** AGMs gas at this voltage and run hotter than a
+      normal charge, and this space is closed and below the waterline
+- [ ] **Have a way to read case temperature**
+- [ ] **Solar breaker off** — it charges regardless of switch position
+
+*String B being out of the boat is what makes this possible; 15.5 V could not go
+across the assembled bank.*
+
+### The target
+
+**Read it off battery temperature** — Technical Manual Table 5-2. Per 6 V battery,
+halve it.
+
+| Battery temp | String A | Per battery |
+|---|---|---|
+| 60 °F | 15.73 V | 7.87 V |
+| **70 °F** | **15.58 V** | **7.79 V** |
+| 77 °F | 15.48 V | 7.74 V |
+
+⚠️ **Do not use the 15.5–16.3 V band from Lifeline's blog note.** Its 16.3 V is the
+30 °F figure and would badly overcharge a compartment at 70 °F.
+
+### On the Magnum
+
+1. [ ] Run a **normal full charge** until the display reads **`Float`** or
+       **`Full Charge`**
+2. [ ] **Hold `ON/OFF CHARGER` about 5 seconds** until it reads `Equalizing`
+3. [ ] It runs **4 hours**, then returns to float on its own
+4. [ ] **Re-trigger once** — the target is **8 hours** total
+5. [ ] Record current periodically: ______ A
+6. [ ] **Let it cool and rest**
+
+> ⚠️ **Hard stop 130 °F / 55 °C.** **Abort earlier, without waiting for a number**, on
+> any of: heating faster than the other battery · swelling · heavy venting · an
+> unusual odour · a temperature that keeps climbing instead of settling.
+
+### Then — did it work?
+
+**One cycle, then test.** Not two or three back to back: a capacity gain justifies
+another cycle, a better-looking voltage does not.
+
+1. [ ] **Full normal charge, then rest 24 hours**
+
+| | Before *(1 Sep)* | After |
+|---|---|---|
+| Position 1 | 6.43 | ______ |
+| Position 2 | 6.33 | ______ |
+| **String A** | **12.77** | ______ |
+
+2. [ ] **Next charge — record tail current** at 30 min, 1 h, 2 h, 2 h 50 m.
+       End-amps for a 220 Ah string is **~1.1 A**
+3. [ ] **Capacity test** — discharge at a known steady load, counting amp-hours,
+       until string A reaches 50% *(≈12.1 V under light load)*. **Near 110 Ah
+       delivered means the pair is serviceable**
+
+| Result | Means |
+|---|---|
+| **Rest near 12.85 V, tail below ~1.1 A, ~110 Ah to the 50% point** | **Recovered.** Good for a season or two |
+| **Rest still ~12.68 V, little change** | Sulfation too hard to reverse. **The conversion moves up the calendar** |
+| Partial improvement | A measured **capacity** gain justifies one more cycle |
+
+> ⚠️ **Scored against 220 Ah, not 110.** Two 220 Ah 6 V batteries in series make a
+> 220 Ah 12 V string — series doubles voltage and leaves capacity alone. The 110 Ah
+> is the *usable* half at 50% depth of discharge.
+
+> 📄 **Printable, with blanks to write in:**
+> [`equalize-string-a.txt`](https://raw.githubusercontent.com/wiki/hishma/svpacificloon/Charging/equalize-string-a.txt)
+> — plain text, readable with no signal. Same numbers, same order, plus a
+> current-and-temperature log and the reading sheet.
+
+**Why one cycle, Lifeline's stricter test, and the two meanings of "110 Ah":**
 [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
 Steps 5 and 6 · [DC Charging](https://github.com/hishma/svpacificloon/wiki/DC-Charging) §5.4.
 

@@ -398,45 +398,11 @@ The note's 15.5–16.3 V band is the temperature curve flattened. **16.3 V is it
 30°F value** — applying that to a compartment at 70°F would badly overcharge.
 Measure battery temperature and read the figure off the table.
 
-### ⚠️ Before starting
-
-- [ ] **String B disconnected and isolated** — non-negotiable
-- [ ] **Disconnect sensitive DC loads.** 15.5 V is above normal system voltage and
-      can damage electronics. Magnum's own warning: *"Ensure the DC loads will not
-      be damaged by the higher voltage… If in doubt, disconnect the DC loads."*
-      **House switch off isolates the loads while the charger still reaches the
-      bank**
-- [ ] **Ventilate.** AGMs gas somewhat at 15.5 V, and Lifeline stress that *"there is
-      always more heat generation during an elevated-voltage conditioning charge."*
-      **This compartment is closed and below the waterline** — open it up
-- [ ] **Have a way to monitor case temperature**
-
-> ⭐ **Stop temperature: 130 °F / 55 °C — Lifeline, 7 August 2026.** Their own recovery
-> procedures use it, and *"I would certainly not allow a battery to approach that."*
->
-> **Abort immediately on any of these**, without waiting for a number:
->
-> - **Heating rapidly relative to the other batteries**
-> - **Abnormal swelling**
-> - **Heavy venting**
-> - **An unusual odour**
-> - **A temperature that keeps climbing rather than stabilising**
->
-> Thermal runaway is a real valve-regulated lead-acid (VRLA) hazard when voltage or
-> temperature goes excessive — the reason temperature compensation must stay active
-> throughout.
-
-### Procedure on the Magnum
-
-1. [ ] Run a **normal full charge** until it reaches **`Float`** or **`Full Charge`**
-2. [ ] **Hold `ON/OFF CHARGER` for about 5 seconds** until the display reads
-       `Equalizing`
-3. [ ] It runs **4 hours at 15.5 V**, then returns to float automatically
-4. [ ] **Re-trigger once** to reach the manual's **8 hours**
-5. [ ] Monitor **case temperature** throughout — **stop at 130 °F / 55 °C**, or on
-       any abort signal above
-6. [ ] Record current periodically: ______ A
-7. [ ] **Let the batteries cool and rest**, then go to Step 6
+> ⭐ **The procedure itself is on the
+> [Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card)
+> §9** — preparation, the temperature table, the Magnum's key sequence, the
+> 130 °F / 55 °C hard stop and the five abort signals, in the order they happen.
+> **That page is the one to have at the boat; this one is why.**
 
 > **`AGM 1` is the right battery type to keep** — `AGM 2` and `GEL` disable
 > equalization entirely by setting the equalize voltage equal to absorption.
@@ -450,25 +416,16 @@ what the resting voltage looks like.
 
 ### Procedure
 
-1. [ ] **Full normal charge**, then rest **24 hours**
-2. [ ] Read string A and both batteries
+**On the
+[Bank Recovery Field Card](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Field-Card)
+§9**, together with the reading sheet and the pass marks.
 
-| | Before *(31 Jul)* | After |
-|---|---|---|
-| Position 1 | 6.39 | ______ |
-| Position 2 | 6.29 | ______ |
-| **String A** | 12.68 | ______ |
-
-3. [ ] **Next charge: record the tail current** at 30 min, 1 h, 2 h, 2 h 50 m
-4. [ ] **Capacity test.** Two versions — run whichever is practical:
-       - **Boat-practical:** discharge at a known steady load, counting amp-hours,
-         until string A reaches 50% (≈12.1 V under light load). **Close to 110 Ah
-         delivered means the pair is serviceable**
-       - **Lifeline's own** ([manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Lifeline-Technical-Manual.pdf), section 5.8): stabilize at 68–86°F for
-         24 h, full charge, then discharge at a **constant 25 A until 10.5 V**
-         (5.25 V per 6 V battery) and compare the minutes against the published 25 A
-         reserve rating. **Under 80% → condition again and retest. Under 50% →
-         replace.** Stricter, and it needs a 25 A load you can hold steady
+**Lifeline's own test**, stricter and needing a 25 A load you can hold steady
+([manual](https://github.com/hishma/svpacificloon/blob/main/manuals/Charging/Lifeline-Technical-Manual.pdf),
+section 5.8): stabilize at 68–86 °F for 24 h, full charge, then discharge at a
+**constant 25 A until 10.5 V** (5.25 V per 6 V battery) and compare the minutes
+against the published 25 A reserve rating. **Under 80% → condition again and retest.
+Under 50% → replace.**
 
 > ⚠️ **The two tests both turn on "110 Ah" and mean opposite things by it.** The
 > boat-practical version stops at 50% state of charge, so **110 Ah delivered is a

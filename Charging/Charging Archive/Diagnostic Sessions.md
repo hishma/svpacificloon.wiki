@@ -697,6 +697,124 @@ nothing else drawing.
 
 ---
 
+## ✅ Session 9 — Wednesday 2 September 2026, 15:00
+
+*The settled string A reading Session 8 asked for, at more than double the rest.*
+
+**String A alone in the boat**, carrying the 0.3 A residual, more than a day further
+into the same rest than Session 8's 18-hour reading and well past the 24 hours the
+§5.3 table is based on. **The solar breaker has been off since 31 August**, so the
+rest is uncontaminated — no charge source of any kind since the charger came off. **Batteries 3 and 4 remain out of the boat and were not
+read** — both verdicts are in.
+
+### String A — the 24-hour figure
+
+| | Pos 1 | Pos 2 | String A | Condition |
+|---|---|---|---|---|
+| 31 July | 6.39 | 6.29 | 12.68 | paralleled, 24 h from full |
+| 6 August | 6.33 | 6.23 | 12.57 | paralleled, 48 h, no charge source |
+| 1 September | 6.43 | 6.33 | 12.77 | alone, 18 h from full |
+| **2 September** | **6.40** | **6.31** | **12.72** | **alone, past 24 h** |
+
+Xantrex **12.77 V · −0.3 A · −1.09 Ah**. At the terminals **12.72 V**. Start battery
+**12.85 V**.
+
+### ✅ The settled figure is lower, exactly as Session 8 said it would be
+
+**12.77 → 12.72.** Session 8 listed a 24-hour reading under *Not measured* and called
+the direction in advance — *"the settled figure will be slightly **lower**, not
+higher."* It fell 0.05 V.
+
+On the §5.3 table that is **~87% SOC**, between 80% at 12.65 and 90% at 12.75.
+**Session 8's ~90% was flattered by the short rest**, and the amount locked as
+sulfate is correspondingly nearer the top of the 18–20 Ah estimate than the bottom.
+
+**Nothing about the diagnosis changes.** 12.72 V still sits above Lifeline's
+12.2–12.5 V sulfated band and below their 12.8 V healthy line — mildly sulfated, and
+still worth conditioning. It moves the reading closer to the recovery plan's
+*"12.6–12.7 → sulfated as measured"* bracket without reaching it.
+
+### ✅ The split holds at 0.09 V — fifth consecutive reading
+
+**6.40 / 6.31.** The pair has read 0.10, 0.10, 0.10 and now 0.09 across five weeks, a
+re-wiring and a change of rest length. **Stable, so still not deteriorating.**
+
+Read against the table individually, **position 1 is ~95%** — just under its 6.42–6.45
+full-charge band — and **position 2 is ~77%**, below the 6.33 the table calls 80%.
+In series that lower figure is what the string can deliver, whatever the pair averages.
+
+### ⚠️ The Xantrex rebased its amp-hour count again
+
+**−4.1 Ah on 1 September, −1.09 Ah now**, with the 0.3 A residual drawing continuously
+between the two and no deliberate charge. Continued straight through, the counter
+should read roughly **−11 Ah**. It reads a fifth of that.
+
+The convention settled in Session 7 is **signed net amp-hours *from full***, so a
+rebase means the monitor decided the bank had reached full. **−1.09 Ah at 0.3 A is
+about 3.6 hours**, putting the sync near **11:20 that morning**.
+
+> Session 7 already caught this instrument flashing `Battery full` at **4.2 A**
+> against a 2.2 A criterion. This is the same looseness seen from the other side:
+> **the amp-hour figure cannot measure a rest**, because the reference it counts from
+> moves. Across a rest, read the voltage.
+
+### ⭐⭐ Nothing charged — the rebase has no external explanation
+
+**The solar breaker has been off since 31 August.** With the charger off since before
+Session 8 and the solar isolated, **string A had no charge source of any kind between
+the two readings.** The only current in the system was the 0.3 A residual, flowing
+out.
+
+**So the counter moved 3 Ah *towards* zero over a period in which roughly 6 Ah left
+the bank.** It is out by about 9 Ah, in the wrong direction, on a boat where nothing
+was charging. That is not drift and not miscounting — **the reference it counts from
+was reset.**
+
+> **The likely mechanism is its own sync criteria, and they have never been read.**
+> A monitor of this kind declares "full" when voltage sits above a programmed
+> threshold while current sits below another, for a set time. **A bank resting at
+> 12.77 V drawing 0.3 A will satisfy both if the thresholds are set loose** — and
+> Session 7 already caught this unit calling `Battery full` at 4.2 A against a 2.2 A
+> criterion, which is the same looseness at the other end of a charge.
+
+**This promotes an item that has been sitting in Documentation Status as
+housekeeping.** The Xantrex's programmed parameters — charged voltage, tail current,
+charged-detection time — **must come off the device**, and they are now a
+prerequisite rather than a curiosity: **the capacity test is counted in amp-hours by
+this instrument.**
+
+*The rest itself is clean.* With no charge source since 31 August, the 12.72 V is an
+uncontaminated settled reading and the string A trend above stands without
+qualification.
+
+### ⚠️ The monitor now reads 0.05 V above the terminals
+
+**12.77 V against 12.72 V**, where 1 September had **12.76 against 12.77** — the
+reading on which Session 8 marked the Xantrex ✅ honest at rest, and §7 concluded it
+tracks the posts.
+
+**One reading does not overturn that.** 0.05 V is close to meter resolution, and the
+gap leans the way §5.5 predicts for the stud-side feed with current flowing. But it is
+a departure in the opposite direction to the previous day, on the same boat in the same
+state, **and it appeared the same day the counter rebased.** Take both together next
+time before concluding anything.
+
+### ✅ The start battery is still full
+
+**12.87 → 12.85 V.** Unchanged inside resolution across the same rest, on a bank whose
+only charge path is the Digital Duo Charge. It continues to work.
+
+### ⚠️ Not measured
+
+- **Battery or compartment temperature.** Needed before equalization sets its target,
+  and this was a free opportunity to take a baseline
+- **The Xantrex's programmed parameters.** Charged voltage, tail current and
+  charged-detection time, off the device. **They explain the rebase if anything does**,
+  and the capacity test is counted in amp-hours by this instrument
+- **String B.** Deliberately, and unchanged from Session 8's reasoning
+
+---
+
 ## Superseded
 
 **The clamp-meter and next-charge measurements** that were drafted here have moved

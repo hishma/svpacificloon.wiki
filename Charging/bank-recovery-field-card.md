@@ -17,7 +17,8 @@ negatives upper-right. **Slots 1 and 2 are empty.**
 ## What is left
 
 - [ ] **1 · Equalize string A.** ⭐ The job that decides whether string A carries the
-      trip. A shore-power day — 8 hours plus a full charge either side
+      trip. **Four consecutive days** — a shore-power day of 8 hours plus a full charge
+      either side, then a rest, then the capacity test that scores it
 - [ ] **2 · Switch the MPPT load output off.** Two taps. Nothing is connected to it,
       and it books ~3 Ah/day of consumption that never happened
 - [ ] **3 · Confirm the Duo Charge is on program #6 (AGM).** It has been running a
@@ -36,89 +37,217 @@ negatives upper-right. **Slots 1 and 2 are empty.**
 
 ## 1 · Equalize string A — the big one
 
-**String A rested alone for the first time on 1 September: 12.77 V after 18 hours,
-4.1 Ah down.** That is **~90% SOC** where full is 12.85–12.9 — **roughly 18–20 Ah
-locked as sulfate**. Mildly sulfated, matched at a 0.10 V split for the fourth
-consecutive reading, and **worth conditioning.**
+**String A's settled figure is 12.72 V.** Rested 44 hours with the solar off since 31
+August and nothing else charging, it reads **~87% SOC** where full is 12.85–12.9 —
+**roughly 18–20 Ah locked as sulfate**. Mildly sulfated, matched at a 0.09 V split for
+the fifth consecutive reading, and **worth conditioning.**
 
 | | Pos 1 | Pos 2 | String A |
 |---|---|---|---|
 | 31 July, paralleled | 6.39 | 6.29 | 12.68 |
-| **1 September, alone** | **6.43** | **6.33** | **12.77** |
+| 1 September, alone, 18 h | 6.43 | 6.33 | 12.77 |
+| **2 September, alone, settled** | **6.40** | **6.31** | **12.72** |
 
-**Position 1 is at its full-charge ceiling; position 2 reads ~80%** — and in series
+> **Score against the 2 September row, not the 1st's.** 12.77 V was taken at 18 hours
+> and reads high; 12.72 V is the settled figure at the same rest length the after-test
+> uses. Session 9.
+
+**Position 1 is at its full-charge ceiling; position 2 reads ~77%** — and in series
 **position 2 sets what the string delivers.** That gap is what equalization is for.
+
+### Four consecutive days
+
+| Day | | Aboard |
+|---|---|---|
+| **1** | Full charge, then 8 hours conditioning. Shore power overnight | **~12 h** |
+| **2** | Charger off in the morning. The rest runs | 5 min |
+| **3** | Rested readings. Recharge. Start the capacity test | Twice |
+| **4** | Discharge ends, recharge immediately | On and off |
+
+**A fifth day is in play** if the day 1 charge hits the 180-minute absorption ceiling
+still above 1.1 A — see *Fill it* below.
+
+### Bring aboard
+
+- [ ] **DC clamp meter, with a zero function.** The full-charge step cannot be done
+      without it, and it gates everything after. **Check its low-end specification** —
+      many are ±(2% + 0.5 A), which is half the reading at 1.1 A
+- [ ] **Infrared thermometer.** The BTS is on battery 1 only; the abort criterion
+      compares battery 1 against battery 2
+- [ ] **A DC voltmeter** for the terminals, independent of both panels
 
 ### Before starting
 
+- [ ] **Shore power from the evening before.** The conditioning charge starts from
+      full, and an overnight does the bulk of it. **This is what keeps the run to four
+      days**
 - [ ] **Confirm ME-RC `04 Battery Type` = `AGM 1`.** `AGM 2` and `GEL` disable
       equalization entirely, by setting equalize voltage equal to absorption
+- [ ] **Read the Xantrex's programmed parameters** — charged voltage, tail current,
+      charged-detection time. **Not needed to condition; required before the capacity
+      test.** It has rebased itself twice, once during a rest with nothing connected
 - [ ] **House switch OFF.** 15.5 V is above normal system voltage and can damage
       electronics. This isolates the loads while the charger still reaches the bank
 - [ ] **Open the compartment up.** AGMs gas at this voltage and run hotter than a
       normal charge, and this space is closed and below the waterline
-- [ ] **Have a way to read case temperature**
-- [ ] **Solar breaker off** — it charges regardless of switch position
+- [ ] **Solar breaker off** — confirm it. It charges regardless of switch position
 
 *String B being out of the boat is what makes this possible; 15.5 V could not go
 across the assembled bank.*
 
-### The target
+### Baseline, before anything is charging
 
-**Read it off battery temperature** — Technical Manual Table 5-2. Per 6 V battery,
-halve it.
+- [ ] **Temperature three ways:** ME-RC `TECH → 01 Temperatures → BTS` ______ °C ·
+      **IR on battery 1** ______ °C · **IR on battery 2** ______ °C
+- [ ] **Terminals:** pos 1 ______ · pos 2 ______ · pair ______
+- [ ] **Xantrex:** ______ V · ______ A · ______ Ah
+
+> **The IR readings are the ones the abort criterion needs.** The BTS is on battery 1
+> alone, so the panel cannot tell you that *one battery is heating faster than the
+> other* — Concorde's first abort condition.
+
+### Fill it, and prove it is full
+
+**The conductor is `HN-1`** — the 2/0 main negative, from **battery 2's negative post
+(`2−`, slot 4) to the bank side of the *house* shunt**. `HN-1` is the only
+current-carrying conductor on that post, so every amp entering or leaving the bank
+traverses it. It is also the conductor the Xantrex's shunt reads, so clamp and monitor
+measure the same thing at the same point.
+
+| Telling the two shunts apart | |
+|---|---|
+| **House shunt** — the Xantrex's | `HN-1` into it is **2/0**. Brass block, bank side and load side marked |
+| Start battery shunt — the Ample Power's | `SN-1` into it is **4 AWG** |
+
+**Gauge is the tell**, because neither shunt has readable rating markings. **Clamp
+anywhere along `HN-1`; not `HN-2`**, the load-side run to the negative bus — the MPPT
+negatives land on the load side, so that segment can carry solar current that never
+reached the battery.
+
+> **Not the Magnum's `CHG` cable at the ANL load stud.** That gives charger *output*,
+> which is larger than what the bank accepts by whatever the residual and the Duo
+> Charge are taking. Lifeline's 0.5% is the current **the battery accepts** — net at
+> the bank is that number.
+
+- [ ] **Zero the clamp against the residual, before you need it.** DC-zero with the
+      jaws shut and away from the cable, then clamp `HN-1` with the charger off. It
+      should read **0.3 A flowing out** — confirmed on a settled boat, Session 6.
+      Reads ______ A · discharge direction is jaw arrow ____________
+
+> **This is the calibration that matters.** You are asking the clamp for 1.1 A on a
+> cable that carried ~58 A in bulk an hour earlier — the bottom of its range. The
+> residual gives you a known value at the right scale to check it against, and settles
+> which way the jaw arrow means *into* the bank. **If it reads 0.0 or 1.5, you have
+> learned that before it mattered.**
+
+**Every reading, the same seven moves.** No need to watch it continuously — these are
+spot readings, taken more often as it closes on 1.1 A.
+
+1. Meter on, **DC amps** (`A⎓`), not AC
+2. **Jaws closed, away from every cable**
+3. Press **ZERO** *(may be `REL`, `Δ`, or `DC ZERO`)* — display goes to 0.0
+4. **Then** clamp `HN-1`, one conductor only, jaws fully shut
+5. Let it settle two or three seconds
+6. Press **HOLD**, read the frozen number, write it down
+7. Release hold, open the jaws
+
+> **Data hold, not peak or MAX hold** — peak catches transients rather than the settled
+> acceptance current. **You cannot zero while hold is active**, so zeroing always comes
+> first. And **re-zero every time, not once at the start**: a DC clamp drifts with
+> temperature and elapsed time, and across a twelve-hour day that drift is the size of
+> the number being chased.
+
+- [ ] **Run a normal charge. Clamp `HN-1`. Wait for it below 1.1 A.**
+      Record: 30 min ______ · 1 h ______ · 2 h ______ · 2 h 50 m ______
+
+**The residual keeps drawing throughout**, so at a true 1.1 A of acceptance the
+charger is delivering about 1.4 A. **Net at the bank is the number to score against.**
+
+> ⚠️ **Do not judge this from a display.** The ME-RC's `Full Charge` was caught
+> reporting done before the battery was (Session 3), and the Xantrex flashed
+> `Battery full` at **4.2 A** against a 2.2 A criterion (Session 7). **1.1 A is the
+> criterion** for a 220 Ah string — Concorde's answer #7 — and the clamp is the only
+> honest way to see it.
+
+**If absorption runs its 180-minute ceiling still above 1.1 A, the recharge is
+unfinished.** Let it fall to float and run a second cycle. **This is the five-day
+case.** Do not condition on an unfinished recharge.
+
+### On the Magnum
+
+1. [ ] Wait until the display reads **`Float`** or **`Full Charge`** — the hold is
+       only accepted from those states
+2. [ ] **Hold `ON/OFF CHARGER` about 5 seconds** until it reads `Equalizing`
+3. [ ] **Measure the voltage at the posts** once it settles: ______ V
+4. [ ] It runs **4 hours**, then returns to float on its own
+5. [ ] **Re-trigger once** — the target is **8 hours** total
+6. [ ] **Check hourly:** batt 1 ______ °C · batt 2 ______ °C · ______ A
+7. [ ] **Let it cool, then leave it on shore power overnight.** That float period is
+       the normal full charge Concorde specify on the far side
+
+### The target — a check, not a setting
+
+**Read it off battery temperature** — Technical Manual §5.5. Per 6 V battery, halve it.
 
 | Battery temp | String A | Per battery |
 |---|---|---|
-| 60 °F | 15.73 V | 7.87 V |
-| **70 °F** | **15.58 V** | **7.79 V** |
-| 77 °F | 15.48 V | 7.74 V |
+| 60 °F / 15.6 °C | 15.73 V | 7.87 V |
+| **70 °F / 21 °C** | **15.58 V** | **7.79 V** |
+| 77 °F / 25 °C | 15.48 V | 7.74 V |
+
+> **`AGM 1` carries a fixed 15.5 V equalize — you cannot dial it in.** The BTS should
+> compensate it, and measuring at the posts is how you find out whether it did. At
+> 21 °C the wanted figure is 15.58 V, so a bare 15.5 V is 0.08 V low and of no
+> consequence. **A colder compartment widens the gap — record it rather than
+> correcting it.**
 
 ⚠️ **Do not use the 15.5–16.3 V band from Lifeline's blog note.** Its 16.3 V is the
 30 °F figure and would badly overcharge a compartment at 70 °F.
 
-### On the Magnum
-
-1. [ ] Run a **normal full charge** until the display reads **`Float`** or
-       **`Full Charge`**
-2. [ ] **Hold `ON/OFF CHARGER` about 5 seconds** until it reads `Equalizing`
-3. [ ] It runs **4 hours**, then returns to float on its own
-4. [ ] **Re-trigger once** — the target is **8 hours** total
-5. [ ] Record current periodically: ______ A
-6. [ ] **Let it cool and rest**
-
 > ⚠️ **Hard stop 130 °F / 55 °C.** **Abort earlier, without waiting for a number**, on
 > any of: heating faster than the other battery · swelling · heavy venting · an
-> unusual odour · a temperature that keeps climbing instead of settling.
+> unusual odour · a temperature that keeps climbing instead of settling. To abort,
+> press `ON/OFF CHARGER` to drop out of `Equalizing`.
 
 ### Then — did it work?
 
 **One cycle, then test.** Not two or three back to back: a capacity gain justifies
 another cycle, a better-looking voltage does not.
 
-1. [ ] **Full normal charge, then rest 24 hours**
+1. [ ] **Morning after: charger off, shore power off, solar stays off.** Note the
+       time — the 24 hours run from here. Xantrex ______ V ______ Ah
+2. [ ] **24 hours later, same time of day:**
 
-| | Before *(1 Sep)* | After |
+| | Before *(2 Sep, settled)* | After |
 |---|---|---|
-| Position 1 | 6.43 | ______ |
-| Position 2 | 6.33 | ______ |
-| **String A** | **12.77** | ______ |
+| Position 1 | 6.40 | ______ |
+| Position 2 | 6.31 | ______ |
+| **String A** | **12.72** | ______ |
 
-2. [ ] **Next charge — record tail current** at 30 min, 1 h, 2 h, 2 h 50 m.
-       End-amps for a 220 Ah string is **~1.1 A**
-3. [ ] **Capacity test** — discharge at a known steady load, counting amp-hours,
-       until string A reaches 50% *(≈12.1 V under light load)*. **Near 110 Ah
-       delivered means the pair is serviceable**
+3. [ ] **Recharge to full** — clamp `HN-1` below 1.1 A again. The capacity test starts
+       from full and temperature-stabilised, or it measures nothing
+4. [ ] **Capacity test** — discharge at a known steady load, counting amp-hours, until
+       string A reaches 50% *(≈12.1 V under light load)*.
+       Start ______ Ah · load ______ A · clamp × elapsed ______ Ah · Xantrex delta ______ Ah
+5. [ ] **Recharge immediately.** Do not leave it at 50%
+
+> ⚠️ **Count the test with the clamp and a clock as well as the Xantrex.** It rebased
+> mid-charge at 4.2 A (Session 7) and again during a rest with no charge source
+> connected, finishing ~9 Ah out in the wrong direction (Session 9).
 
 | Result | Means |
 |---|---|
-| **Rest near 12.85 V, tail below ~1.1 A, ~110 Ah to the 50% point** | **Recovered.** Good for a season or two |
-| **Rest still ~12.68 V, little change** | Sulfation too hard to reverse. **The conversion moves up the calendar** |
-| Partial improvement | A measured **capacity** gain justifies one more cycle |
+| **≥ ~176 Ah delivered** *(80%)* | **Recovered.** Good for a season or two |
+| 110–176 Ah | Partial — a measured **capacity** gain justifies one more cycle |
+| **< ~110 Ah** *(50%)* | Sulfation too hard to reverse. **The conversion moves up the calendar** |
 
 > ⚠️ **Scored against 220 Ah, not 110.** Two 220 Ah 6 V batteries in series make a
 > 220 Ah 12 V string — series doubles voltage and leaves capacity alone. The 110 Ah
 > is the *usable* half at 50% depth of discharge.
+
+**If you abort:** stop the equalize, restore a normal charge, let it complete. A
+partial conditioning charge is not harmful — it is simply not one, and the capacity
+test would be scoring nothing. **Record what stopped it and at what hour.**
 
 **Why one cycle, Lifeline's stricter test, and the two meanings of "110 Ah":**
 [Bank Recovery Plan](https://github.com/hishma/svpacificloon/wiki/Bank-Recovery-Plan)
